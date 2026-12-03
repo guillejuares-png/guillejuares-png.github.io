@@ -78,6 +78,9 @@ y con saltos atípicos. Estos últimos quedan listados en `revisar` dentro de `f
 CAFCI publica la planilla los días hábiles, alrededor de las 20:15, y **solo deja descargar la del último día**: un
 día que no se baja se pierde del historial.
 
+**Desde el 2/12/2026 esta tarea está desactivada:** la carga la hace GitHub Actions (ver abajo). Se puede
+reactivar con `Enable-ScheduledTask -TaskName "Web corto plazo - CAFCI diario"`, pero no conviene tener las dos.
+
 Una tarea del Programador de tareas de Windows, **"Web corto plazo - CAFCI diario"**, corre
 `scripts/cafci/tarea-diaria.ps1`:
 
