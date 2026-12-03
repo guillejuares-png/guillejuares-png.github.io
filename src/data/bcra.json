@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-03T00:47:42.432Z",
+  "actualizado": "2026-12-03T14:02:50.481Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
@@ -113,7 +113,7 @@
     }
   },
   "plazo_fijo": {
-    "consultado": "2026-12-02",
+    "consultado": "2026-12-03",
     "base_semana_anterior": null,
     "fuente": "BCRA · Comparador de plazos fijos online",
     "url_fuente": "https://www.bcra.gob.ar/plazos-fijos-online/",
