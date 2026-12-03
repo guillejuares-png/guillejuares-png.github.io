@@ -33,6 +33,14 @@ fondo (`"tipo": "fondo"` con su `codigo_cafci`), el rendimiento real se calcula 
   y sumala en `EMPRESAS` y en `GESTORA_A_EMPRESA` (o en el `id` de la billetera).
 - Si una empresa no tiene logo, el sitio muestra sus iniciales.
 
+## Imagen del día para redes
+
+`src/lib/imagen-redes.ts` arma dos imágenes con el ranking en pesos de la página Hoy (hasta 30 días):
+`/redes/posteo.png` (1080 × 1350, feed de Instagram) y `/redes/historia.png` (1080 × 1920, deja libres arriba y
+abajo las zonas que tapa Instagram). Se regeneran en cada publicación, o sea todos los días con los datos nuevos.
+La página `/redes` (fuera del menú) las muestra con botón de descarga y un texto sugerido para copiar.
+Se dibujan con satori y resvg, con las tipografías Manrope e Inter de `@fontsource`.
+
 ## Letras y bonos del Tesoro (Secretaría de Finanzas)
 
 `scripts/finanzas/licitaciones.mjs` lee los "Resultado de la licitación" de la Secretaría de Finanzas en

@@ -1,0 +1,78 @@
+---
+// Imagen del día para redes: vista previa, descarga y texto sugerido.
+// No está en el menú: es una herramienta para la autora (se entra con la dirección /redes).
+import Base from '../../layouts/Base.astro';
+import { textoSugerido, MEDIDAS } from '../../lib/imagen-redes';
+import { actualizado } from '../../lib/datos';
+import { fechaAR } from '../../lib/formato';
+
+const texto = textoSugerido();
+const dia = actualizado.slice(0, 10);
+const formatos = [
+  { id: 'posteo', titulo: 'Posteo', detalle: `Feed de Instagram, ${MEDIDAS.posteo.ancho} × ${MEDIDAS.posteo.alto} (4:5)` },
+  { id: 'historia', titulo: 'Historia', detalle: `Historias y reels, ${MEDIDAS.historia.ancho} × ${MEDIDAS.historia.alto} (9:16)` },
+];
+---
+<Base titulo="Imagen del día para redes" activo="redes">
+  <div class="redes">
+    <p class="eyebrow">Hoy · {fechaAR(actualizado)}</p>
+    <h1>Imagen del día para redes</h1>
+    <p class="bajada">
+      Se arma sola todos los días con el ranking en pesos de la página Hoy. Descargala y publicala con el texto
+      sugerido de abajo.
+    </p>
+
+    <div class="imagenes">
+      {formatos.map((f) => (
+        <figure class="tarjeta">
+          <img src={`/redes/${f.id}.png?d=${dia}`} alt={`Imagen del día, formato ${f.titulo.toLowerCase()}`} loading="lazy" />
+          <figcaption>
+            <span><strong>{f.titulo}</strong><br /><span class="detalle">{f.detalle}</span></span>
+            <a class="btn" href={`/redes/${f.id}.png?d=${dia}`} download={`rinde-${dia}-${f.id}.png`}>Descargar</a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <section class="tarjeta texto">
+      <div class="cabecera">
+        <h2>Texto sugerido</h2>
+        <button class="btn btn-sec" type="button" id="copiar">Copiar texto</button>
+      </div>
+      <textarea id="texto" rows="16" readonly>{texto}</textarea>
+      <p class="detalle" role="status" id="estado"></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const boton = document.getElementById('copiar')!;
+  const area = document.getElementById('texto') as HTMLTextAreaElement;
+  const estado = document.getElementById('estado')!;
+  boton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(area.value);
+      estado.textContent = 'Texto copiado.';
+    } catch {
+      area.select();
+      estado.textContent = 'Seleccioná el texto y copialo con Ctrl+C.';
+    }
+  });
+</script>
+
+<style>
+  .redes { max-width: 1000px; }
+  .bajada { color: var(--color-text-muted); max-width: 60ch; }
+  .imagenes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 24px 0; align-items: start; }
+  figure { margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--color-border); }
+  figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .detalle { color: var(--color-text-muted); font-size: .875rem; }
+  .texto { padding: 20px; }
+  .cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .cabecera h2 { margin: 0; }
+  textarea {
+    width: 100%; box-sizing: border-box; font: inherit; font-size: .95rem; line-height: 1.5; padding: 14px;
+    border: 1px solid var(--color-input-border); border-radius: var(--radius-control); background: var(--color-bg); resize: vertical;
+  }
+</style>
