@@ -1,0 +1,64 @@
+# Actualiza los datos (CAFCI, BCRA, INDEC, Secretaría de Finanzas) y publica el sitio en GitHub Pages.
+# Corre sola en la nube: no depende de que la compu esté prendida.
+name: Actualizar datos y publicar
+
+on:
+  push:
+    branches: [main]          # cada vez que se sube un cambio, se vuelve a publicar
+  schedule:
+    - cron: '45 0 * * 2-6'    # lunes a viernes 21:45 (hora argentina = UTC-3)
+    - cron: '0 12 * * 2-6'    # martes a sábado 9:00, por si la de la noche falló
+  workflow_dispatch:          # botón "Run workflow" para correrla a mano
+
+permissions:
+  contents: write             # para guardar los datos nuevos en el repositorio
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Actualizar datos
+        if: github.event_name != 'push'
+        run: npm run datos
+
+      - name: Guardar los datos nuevos en el repositorio
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add -A datos src/data
+          if git diff --cached --quiet; then
+            echo "Sin datos nuevos."
+          else
+            git commit -m "Datos del $(TZ=America/Argentina/Buenos_Aires date +%F)"
+            git push
+          fi
+
+      - run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

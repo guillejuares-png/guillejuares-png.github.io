@@ -1,0 +1,214 @@
+---
+// Ficha de una clase de fondo · spec §5.2.3. Datos de la planilla diaria de CAFCI.
+import Base from '../../layouts/Base.astro';
+import Icono from '../../components/Icono.astro';
+import Termino from '../../components/Termino.astro';
+import clasesJson from '../../data/fondos-clases.json';
+import { referencias, mes } from '../../lib/datos';
+import RefInflacion from '../../components/RefInflacion.astro';
+import Logo from '../../components/Logo.astro';
+import { logoGestora } from '../../data/logos';
+import { compararConReferencia, temDesdeRendimiento } from '../../lib/tasas';
+import { pct, fecha, numero } from '../../lib/formato';
+
+type Clase = (typeof clasesJson.clases)[number];
+type Periodo = { nombre: string; desde: string; dias: number } | null;
+const datos = clasesJson as typeof clasesJson & { periodos: Record<string, Periodo> };
+
+export function getStaticPaths() {
+  return clasesJson.clases.map((c) => ({ params: { codigo: String(c.codigo) }, props: { codigo: c.codigo } }));
+}
+
+const { codigo } = Astro.props;
+const c = datos.clases.find((x: Clase) => x.codigo === codigo)!;
+const categoria = (datos.categorias as Record<string, { nombre: string; moneda: string }>)[c.categoria];
+const enDolares = c.moneda === 'USD' || c.moneda === 'USB';
+const ref = enDolares ? referencias.USD : referencias.ARS;
+const refTexto = enDolares ? 'plazo fijo en dólares promedio' : `inflación de ${mes(referencias.ARS.fecha)}`;
+const signo = enDolares ? 'US$ ' : '$';
+const dinero = (x: number | null) => {
+  if (x === null || x === undefined) return '—';
+  const a = Math.abs(x);
+  const s = x < 0 ? '−' : x > 0 ? '+' : '';
+  if (a >= 1e9) return `${signo}${numero(a / 1e9, 1)} mil millones`;
+  if (a >= 1e6) return `${signo}${numero(a / 1e6, 0)} millones`;
+  return `${signo}${numero(a, 0)}`;
+};
+const dineroConSigno = (x: number | null) => (x === null ? '—' : `${x > 0 ? '+' : x < 0 ? '−' : ''}${dinero(Math.abs(x))}`);
+
+const rendimientos = Object.entries(datos.periodos)
+  .filter(([, p]) => p)
+  .map(([k, p]) => {
+    const r = c[k as keyof Clase] as number | null;
+    const tem = r === null ? null : temDesdeRendimiento(r, p!.dias);
+    // La referencia es de un mes: no se usa para el año ni 12 meses (haría falta la inflación acumulada)
+    const largo = k === 'rytd' || k === 'r12m';
+    return { nombre: p!.nombre, desde: p!.desde, dias: p!.dias, r, tem, ref: tem === null || largo ? null : compararConReferencia(tem, ref.tem) };
+  });
+
+const hermanas = datos.clases
+  .filter((x: Clase) => x.fondo === c.fondo && x.gestora === c.gestora && x.codigo !== c.codigo)
+  .sort((a: Clase, b: Clase) => String(a.clase).localeCompare(String(b.clase)));
+
+const sinDatoHoy = c.fecha !== datos.fecha;
+---
+<Base titulo={c.nombre} descripcion={`${c.nombre}: rendimiento, costos y datos oficiales de CAFCI.`} activo="fondos">
+  <article class="ficha">
+    <nav aria-label="Ruta" class="ruta"><a href="/fondos">Fondos</a> › {categoria.nombre}</nav>
+
+    <header class="cabeza">
+      <div class="titulo-fondo">
+        <Logo src={logoGestora(c.gestora)} nombre={c.gestora} tam="grande" />
+        <div>
+          <h1>{c.fondo}</h1>
+          <p class="clase">{c.clase ? `Clase ${c.clase}` : 'Clase única'} · {c.gestora}</p>
+        </div>
+      </div>
+      <ul class="pastillas-info" aria-label="Características">
+        <li>{categoria.nombre}</li>
+        <li>Rescate {c.rescate === 0 ? 'en el día' : `T+${c.rescate}`}</li>
+        <li>Mínimo {dinero(c.minimo)}</li>
+        <li>{enDolares ? (c.moneda === 'USB' ? 'Dólares (billete)' : 'Dólares') : 'Pesos'}</li>
+        {c.calificacion && <li>Calificación {c.calificacion}</li>}
+      </ul>
+    </header>
+
+    {(!c.valida || sinDatoHoy) && (
+      <p class="aviso-muestra" role="note">
+        <Icono nombre="info" size={18} />
+        <span>
+          {sinDatoHoy
+            ? `CAFCI no informó datos de esta clase el ${fecha(datos.fecha)}. Último dato: ${c.fecha ? fecha(c.fecha) : 'sin fecha'}.`
+            : `Esta clase no aparece en el ranking: ${c.motivo?.toLowerCase()}.`}
+        </span>
+      </p>
+    )}
+
+    <section aria-labelledby="t-rend">
+      <h2 id="t-rend">Rendimiento</h2>
+      <div class="tabla-caja">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Período</th>
+              <th scope="col" class="num">Rendimiento</th>
+              <th scope="col" class="num"><Termino id="tem" def="Tasa efectiva mensual equivalente: el rendimiento del período llevado a 30 días.">TEM</Termino></th>
+              <th scope="col" class="c-ref">vs. {refTexto} ({pct(ref.tem, enDolares ? 2 : 1)})</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rendimientos.map((r) => (
+              <tr>
+                <th scope="row">
+                  {r.nombre}
+                  <span class="desde">desde el {fecha(r.desde)} ({r.dias} días)</span>
+                </th>
+                <td class="num"><strong>{pct(r.r as number)}</strong></td>
+                <td class="num">{r.tem === null ? '—' : pct(r.tem)}</td>
+                <td class="c-ref">
+                  {r.ref && r.tem !== null && <RefInflacion tem={r.tem} referencia={ref.tem} nombreRef={enDolares ? 'el plazo fijo en dólares' : 'la inflación'} />}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="fuente">
+        Variación del valor de la cuotaparte, neta de honorarios y gastos pero no de comisiones de ingreso o rescate.
+        Rendimiento pasado: no garantiza resultados futuros. La comparación con la inflación se muestra solo para períodos
+        de hasta un mes. El gráfico de evolución se va a sumar cuando haya historial propio.
+      </p>
+    </section>
+
+    <div class="dos-col">
+      <section aria-labelledby="t-costos">
+        <h2 id="t-costos">Costos</h2>
+        <dl class="datos">
+          <div><dt>Honorarios de la sociedad gerente</dt><dd>{numero(c.hon_sg ?? 0, 2)}% anual</dd></div>
+          <div><dt>Honorarios de la depositaria</dt><dd>{numero(c.hon_sd ?? 0, 2)}% anual</dd></div>
+          <div><dt>Gastos ordinarios de gestión</dt><dd>{numero(c.gastos ?? 0, 2)}% anual</dd></div>
+          <div><dt>Comisión de ingreso</dt><dd>{numero(c.com_ing ?? 0, 2)}%</dd></div>
+          <div><dt>Comisión de rescate</dt><dd>{numero(c.com_res ?? 0, 2)}%</dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="t-datos">
+        <h2 id="t-datos">Datos del fondo</h2>
+        <dl class="datos">
+          <div><dt>Patrimonio de la clase</dt><dd>{dinero(c.patrimonio)}</dd></div>
+          <div><dt>Flujo del último día</dt><dd class={c.flujo_dia && c.flujo_dia > 0 ? 'sube' : c.flujo_dia && c.flujo_dia < 0 ? 'baja' : ''}>{dineroConSigno(c.flujo_dia)}</dd></div>
+          <div><dt><Termino id="cuotaparte" def="El valor de cada parte del fondo. CAFCI lo informa cada mil cuotapartes.">Valor de cuotaparte</Termino> (cada mil)</dt><dd>{signo}{numero(c.vcp ?? 0, 3)}</dd></div>
+          <div><dt>Sociedad gerente</dt><dd>{c.gestora_completa}</dd></div>
+          <div><dt>Sociedad depositaria</dt><dd>{c.depositaria ?? '—'}</dd></div>
+          <div><dt>Código CAFCI</dt><dd>{c.codigo}</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    {hermanas.length > 0 && (
+      <section aria-labelledby="t-clases">
+        <h2 id="t-clases">Otras clases de este fondo</h2>
+        <p class="sub">Mismo fondo y misma cartera; cambian el mínimo, los honorarios o a quién está dirigida.</p>
+        <ul class="hermanas">
+          {hermanas.map((h: Clase) => (
+            <li>
+              <a href={`/fondos/${h.codigo}`}>Clase {h.clase ?? 'única'}</a>
+              <span>{h.rmes === null ? 'sin dato' : `${pct(h.rmes)} en 30 días`} · mínimo {dinero(h.minimo)}{!h.valida ? ` · fuera del ranking (${h.motivo?.toLowerCase()})` : ''}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <p class="fuente pie-ficha">
+      Fuente: CAFCI, planilla diaria del {fecha(datos.fecha)} (valores sujetos a revisión). Composición de la cartera y
+      reglamento de gestión: próximamente.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .ficha { display: flex; flex-direction: column; gap: 28px; max-width: 900px; }
+  .ruta { font-size: 14px; color: var(--texto-3); }
+  .ruta a { color: var(--texto-2); }
+  .cabeza { display: flex; flex-direction: column; gap: 8px; }
+  .clase { font-size: 18px; color: var(--texto-2); }
+  .titulo-fondo { display: flex; align-items: center; gap: 16px; }
+  .titulo-fondo > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  @media (max-width: 560px) { .titulo-fondo { align-items: flex-start; } .titulo-fondo :global(.logo) { width: 48px; height: 48px; } }
+  .pastillas-info { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pastillas-info li { font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: var(--radius-pill); background: var(--color-accent-tint); color: var(--color-accent); }
+  section { display: flex; flex-direction: column; gap: 12px; }
+  section h2 { font-size: 22px; }
+  .sub { color: var(--texto-2); font-size: 15px; }
+
+  .tabla-caja, .datos, .hermanas {
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card); overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 12px; border-bottom: 1px solid var(--color-row-divider); text-align: left; vertical-align: middle; font-size: 15px; }
+  thead th { border-bottom-color: var(--color-border); }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  tbody th { font-weight: 600; }
+  .desde { display: block; font-size: 12px; font-weight: 400; color: var(--texto-3); }
+  .num, .c-ref { text-align: right; white-space: nowrap; }
+  @media (max-width: 560px) { th, td { padding: 10px 6px; font-size: 14px; } }
+
+  .dos-col { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  @media (min-width: 760px) { .dos-col { grid-template-columns: 1fr 1fr; } }
+  .datos { margin: 0; }
+  .datos div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 16px; border-bottom: 1px solid var(--color-row-divider); font-size: 15px; }
+  .datos div:last-child { border-bottom: 0; }
+  .datos dt { color: var(--texto-2); }
+  .datos dd { margin: 0; text-align: right; font-weight: 600; }
+  .sube { color: var(--positivo); }
+  .baja { color: var(--color-text-muted); }
+
+  .hermanas { list-style: none; margin: 0; padding: 0; }
+  .hermanas li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 12px 16px; border-bottom: 1px solid var(--color-row-divider); font-size: 14px; max-width: none; }
+  .hermanas li:last-child { border-bottom: 0; }
+  .hermanas a { font-weight: 700; }
+  .hermanas span { color: var(--texto-2); }
+  .pie-ficha { line-height: 1.6; }
+</style>

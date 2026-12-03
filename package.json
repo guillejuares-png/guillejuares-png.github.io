@@ -1,0 +1,22 @@
+{
+  "name": "web-corto-plazo",
+  "type": "module",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "datos:descargar": "node scripts/cafci/descargar.mjs",
+    "datos:procesar": "node scripts/cafci/procesar.mjs",
+    "datos:bcra": "node scripts/bcra/actualizar.mjs",
+    "datos:billeteras": "node scripts/billeteras/validar.mjs",
+    "datos": "node scripts/actualizar-todo.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

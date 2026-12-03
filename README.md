@@ -1,0 +1,125 @@
+# Web de inversiones de corto plazo
+
+Sitio en [Astro](https://astro.build). Especificación: `../especificacion-web-corto-plazo.md`.
+
+## Comandos
+
+```powershell
+npm install      # la primera vez
+npm run dev      # sitio de prueba en http://localhost:4321
+npm run build    # genera dist/ para publicar
+npm run datos    # actualiza todas las fuentes: CAFCI, BCRA e INDEC
+```
+
+## Billeteras (carga manual semanal)
+
+Instrucciones paso a paso en `datos/COMO-CARGAR-BILLETERAS.md`. Se edita `datos/billeteras.json` y se corre
+`npm run datos:billeteras`, que revisa el archivo y solo publica si está todo bien. Si una billetera invierte en un
+fondo (`"tipo": "fondo"` con su `codigo_cafci`), el rendimiento real se calcula solo, todos los días, con CAFCI.
+
+## Logos
+
+- **Se muestra solo el isotipo** (el símbolo, sin el nombre escrito), en una caja cuadrada: el nombre ya va al lado.
+- **Bancos:** `public/logos/bancos-iso/<código BCRA de 5 dígitos>.*`: el logo vectorial o el ícono grande del sitio
+  oficial; si el sitio solo tiene uno chico, el ícono de la app oficial del banco en Google Play; y si no, el
+  símbolo recortado del logo del BCRA.
+- **Calidad:** cada logo necesita al menos 72 px de origen (la caja mide 36 px y las pantallas actuales usan el
+  doble de píxeles). Si no, se ve borroso. Los logos completos del BCRA (con nombre) quedan guardados en
+  `public/logos/bancos/` pero no se usan.
+- **Billeteras y gestoras:** `public/logos/empresas/`, bajados del sitio oficial de cada empresa (Ualá: imagen
+  enviada por la autora).
+- **Qué logo usa cada empresa:** `src/data/logos.ts`. Las gestoras que pertenecen a un banco usan el logo del banco.
+- **Para agregar uno:** guardá la imagen en `public/logos/empresas/` (PNG o SVG, cuadrada, idealmente 180 px o más)
+  y sumala en `EMPRESAS` y en `GESTORA_A_EMPRESA` (o en el `id` de la billetera).
+- Si una empresa no tiene logo, el sitio muestra sus iniciales.
+
+## Letras y bonos del Tesoro (Secretaría de Finanzas)
+
+`scripts/finanzas/licitaciones.mjs` lee los "Resultado de la licitación" de la Secretaría de Finanzas en
+argentina.gob.ar (licencia Creative Commons Atribución 4.0), guarda una copia por licitación en
+`datos/finanzas/licitaciones/` y genera `src/data/licitaciones.json` con el último resultado de cada título vigente.
+Son **tasas de corte de licitación, no precios de mercado**.
+
+**Qué no se publica y por qué:** los precios de mercado de letras y bonos, las tasas de caución y el dólar MEP
+salen de BYMA, que no autoriza su uso sin licencia y no ofrece sus APIs a particulares (respuesta de BYMA por mail,
+2/12/2026). El riesgo país (JP Morgan) tampoco tiene fuente oficial de uso libre.
+
+## Datos del BCRA e INDEC
+
+`npm run datos:bcra` (`scripts/bcra/actualizar.mjs`) genera `src/data/bcra.json` con:
+
+- **Series de la API oficial del BCRA** (Estadísticas Monetarias v4.0, pública y sin clave): dólar mayorista
+  Com. A 3500 (serie 5), TAMAR (44), BADLAR (7), tasa promedio de plazo fijo a 30 días (12), plazo fijo en dólares
+  (1193), inflación mensual e interanual del INDEC (27 y 28) y expectativa de inflación del REM (29).
+- **Comparador de plazos fijos online** del BCRA: tasa para clientes y no clientes de cada banco. El BCRA no
+  guarda historial de esta tabla, así que se guarda una copia por día en `datos/bcra/plazos-fijos/`.
+
+`src/lib/datos.ts` junta todas las fuentes (BCRA, CAFCI y lo que todavía es de ejemplo en `src/data/hoy.json`)
+y es lo que usan las páginas.
+
+## Datos de CAFCI
+
+`npm run datos` hace dos cosas:
+
+1. **Descarga** (`scripts/cafci/descargar.mjs`): baja la planilla diaria desde el botón "Descargar" de cafci.org.ar
+   y la guarda en `datos/cafci/planillas/` con su nombre original (`AAAAMMDD_Planilla_Diaria_A.xlsx`).
+   Si ya estaba, no la vuelve a bajar.
+2. **Procesa** (`scripts/cafci/procesar.mjs`):
+   - Pasa cada planilla nueva a `datos/cafci/historial/AAAA-MM-DD.json.gz` (una fila por clase, comprimido). **Este historial es
+     la base de los gráficos, la volatilidad y los rendimientos a 7 días: no hay que borrarlo.**
+   - Genera `src/data/fondos.json` con las mejores clases por categoría, los flujos del día y las exclusiones.
+
+Reglas de calidad (editables en `REGLAS`, dentro de `procesar.mjs`): se excluyen clases sin dato del día, con
+cuotaparte sin cambios, solo para inversores calificados, con mínimo alto (institucionales), con patrimonio chico
+y con saltos atípicos. Estos últimos quedan listados en `revisar` dentro de `fondos.json` para mirarlos a mano.
+
+### Carga automática
+
+CAFCI publica la planilla los días hábiles, alrededor de las 20:15, y **solo deja descargar la del último día**: un
+día que no se baja se pierde del historial.
+
+Una tarea del Programador de tareas de Windows, **"Web corto plazo - CAFCI diario"**, corre
+`scripts/cafci/tarea-diaria.ps1`:
+
+- de lunes a viernes a las 21:30, y
+- de martes a sábado a las 9:00, por si la compu estaba apagada a la noche.
+
+Si la compu estaba apagada a esa hora, corre apenas se prende. Si la planilla ya estaba bajada, no hace nada.
+Cada ejecución queda anotada en `datos/cafci/registro.log` (termina en `--- OK` o `--- ERROR`).
+
+Comandos útiles:
+
+```powershell
+Start-ScheduledTask -TaskName "Web corto plazo - CAFCI diario"      # correrla ahora
+Get-ScheduledTaskInfo -TaskName "Web corto plazo - CAFCI diario"    # última y próxima ejecución
+Unregister-ScheduledTask -TaskName "Web corto plazo - CAFCI diario" # borrarla
+```
+
+### En la nube (GitHub Actions)
+
+`.github/workflows/actualizar-y-publicar.yml` hace lo mismo en GitHub, sin depender de la compu: de lunes a viernes
+a las 21:45 y de martes a sábado a las 9:00 corre `npm run datos`, guarda los datos nuevos en el repositorio,
+arma el sitio y lo publica en GitHub Pages. También publica cada vez que se sube un cambio.
+Antes de editar algo en la compu, conviene traer los datos nuevos con `git pull`.
+
+### Sitio oculto a buscadores
+
+Mientras `indexable` sea `false` en `src/config.ts`, el sitio está online pero pide a Google y a los demás
+buscadores que no lo muestren (etiqueta `noindex` y `robots.txt`). Para hacerlo público, cambiarlo a `true`.
+
+## Dónde está cada cosa
+
+| Archivo | Qué tiene |
+|---|---|
+| `src/config.ts` | Nombre del sitio (provisorio), secciones del menú, plazos, aviso legal |
+| `src/data/hoy.json` | Datos de la página Hoy. **Hoy son de ejemplo**: después los genera la carga automática |
+| `src/lib/tasas.ts` | Fórmulas de la metodología (TNA → TEM/TEA, tasa real, le gana / empata / pierde) |
+| `src/lib/formato.ts` | Formato argentino de números, porcentajes y fechas |
+| `src/styles/global.css` | Colores, tipografías y piezas comunes |
+| `src/layouts/Base.astro` | Menú lateral, barra superior con selectores, barra inferior del celular, pie legal |
+| `src/pages/index.astro` | Página Hoy |
+| `src/pages/fondos/index.astro` | Ranking de fondos (filtros, períodos, podio), comparador y flujos |
+| `src/pages/fondos/[codigo].astro` | Ficha de cada clase de fondo (una página por código CAFCI) |
+| `src/pages/plazo-fijo.astro` | Plazo fijo banco por banco |
+| `src/data/fondos-clases.json` | Todas las clases de las categorías, con motivo de exclusión (lo genera `procesar.mjs`) |
+| `src/pages/[seccion].astro` | Páginas provisorias de las secciones que faltan |

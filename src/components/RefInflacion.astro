@@ -1,0 +1,40 @@
+---
+// Indicador "vs. inflación" de la guía de estilo:
+//  - vista simple: pastilla suave (Le gana / Empata / Por debajo), sin rojo
+//  - modo análisis: diferencia en puntos porcentuales con caret (▲ +0,26 pp / ▼ −0,54 pp / = 0,00 pp)
+// Los íconos son decorativos; el significado va en el texto y en aria-label.
+import Icono from './Icono.astro';
+import { compararConReferencia, TEXTO_REFERENCIA } from '../lib/tasas';
+import { numero } from '../lib/formato';
+
+interface Props {
+  tem: number;
+  referencia: number;
+  nombreRef?: string; // "la inflación", "el plazo fijo en dólares"
+  modo?: 'auto' | 'pastilla' | 'pp';
+}
+const { tem, referencia, nombreRef = 'la inflación', modo = 'auto' } = Astro.props;
+const estado = compararConReferencia(tem, referencia);
+const dif = tem - referencia;
+const difTxt = `${dif > 0.00005 ? '+' : dif < -0.00005 ? '−' : ''}${numero(Math.abs(dif) * 100, 2)} pp`;
+const ppTexto = `${numero(Math.abs(dif) * 100, 2)} puntos porcentuales`;
+const aria = estado === 'gana'
+  ? `Le gana a ${nombreRef} por ${ppTexto}`
+  : estado === 'debajo'
+    ? `Por debajo de ${nombreRef} por ${ppTexto}`
+    : `Empata con ${nombreRef}`;
+const iconoPastilla = estado === 'gana' ? 'gana' : estado === 'empata' ? 'empata' : null;
+const iconoDif = estado === 'gana' ? 'caret-up' : estado === 'debajo' ? 'caret-down' : 'empata';
+---
+{modo !== 'pp' && (
+  <span class:list={['ref', `ref-${estado}`, { 'solo-simple': modo === 'auto' }]} aria-label={aria} role="img">
+    {iconoPastilla && <Icono nombre={iconoPastilla} size={13} />}
+    {TEXTO_REFERENCIA[estado]}
+  </span>
+)}
+{modo !== 'pastilla' && (
+  <span class:list={['dif', `dif-${estado}`, { 'solo-analisis': modo === 'auto' }]} aria-label={aria} role="img">
+    <Icono nombre={iconoDif} size={14} />
+    {difTxt}
+  </span>
+)}

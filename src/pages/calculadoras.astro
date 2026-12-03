@@ -1,0 +1,328 @@
+---
+// Calculadoras · spec §5.8. Se calculan en el navegador; los valores de partida salen de los datos oficiales del día.
+import Base from '../layouts/Base.astro';
+import Termino from '../components/Termino.astro';
+import { bcra, fondos, mes } from '../lib/datos';
+import { tnaDesdeRendimiento } from '../lib/tasas';
+import { pct, fecha } from '../lib/formato';
+
+const s = bcra.series;
+const inflMensual = s.inflacion_mensual.valor;
+const inflEsperadaAnual = s.inflacion_esperada_12m.valor;
+const inflEsperadaMensual = Math.pow(1 + inflEsperadaAnual, 1 / 12) - 1;
+const mejorPf = Math.max(...bcra.plazo_fijo.bancos.map((b) => b.tna_no_clientes ?? 0));
+const mm = fondos.categorias.money_market_clasico.mejores[0];
+const tnaMm = mm ? tnaDesdeRendimiento(mm.rend_mes, fondos.dias_mes) : 0.2;
+
+// Números con coma decimal para los campos
+const n = (x: number, d = 2) => (x * 100).toFixed(d).replace('.', ',');
+const valores = {
+  tnaPf: n(mejorPf),
+  tnaMm: n(tnaMm),
+  infl: n(inflMensual, 1),
+  inflEsperada: n(inflEsperadaMensual),
+};
+---
+<Base titulo="Calculadoras" descripcion="Calculadoras de tasas: de TNA a TEM y TEA, si tu inversión le gana a la inflación, interés compuesto y comparación de dos opciones." activo="calculadoras">
+  <div class="pagina">
+    <section class="intro">
+      <p class="eyebrow">Calculadoras</p>
+      <h1>Hacé las cuentas</h1>
+      <p class="bajada">
+        Las tasas se publican de formas distintas y así es difícil compararlas. Estas calculadoras las llevan a la misma
+        medida. Vienen con valores del día para empezar: cambialos por los tuyos.
+      </p>
+      <nav class="indice" aria-label="Calculadoras">
+        <a href="#tna-tem">TNA a TEM y TEA</a>
+        <a href="#inflacion">¿Le gana a la inflación?</a>
+        <a href="#compuesto">Interés compuesto</a>
+        <a href="#comparar">Comparar dos opciones</a>
+      </nav>
+    </section>
+
+    <!-- 1. TNA → TEM / TEA -->
+    <section class="calc" id="tna-tem" aria-labelledby="t1">
+      <h2 id="t1">De TNA a TEM y TEA</h2>
+      <p class="que">
+        Los bancos y billeteras publican la <Termino id="tna" def="Tasa nominal anual: la tasa que se publica. No incluye el efecto de reinvertir los intereses.">TNA</Termino>.
+        Para saber cuánto gana tu plata en un mes, pasala a <Termino id="tem" def="Tasa efectiva mensual: lo que efectivamente gana tu inversión en un mes.">TEM</Termino>.
+      </p>
+      <form class="campos" data-calc="tna">
+        <label>TNA (%)
+          <input name="tna" inputmode="decimal" autocomplete="off" value={valores.tnaPf} />
+        </label>
+        <label>¿Cada cuánto se cobran los intereses?
+          <select name="cap">
+            <option value="1">Todos los días (billeteras, money market)</option>
+            <option value="7">Cada 7 días</option>
+            <option value="30" selected>Cada 30 días (plazo fijo)</option>
+            <option value="90">Cada 90 días</option>
+            <option value="365">Una vez al año</option>
+          </select>
+        </label>
+      </form>
+      <div class="resultado" aria-live="polite" data-out="tna"></div>
+    </section>
+
+    <!-- 2. ¿Le gana a la inflación? -->
+    <section class="calc" id="inflacion" aria-labelledby="t2">
+      <h2 id="t2">¿Le gana a la inflación?</h2>
+      <p class="que">
+        Calcula cuánto ganás en pesos y cuánto poder de compra ganás o perdés según la inflación que esperás.
+        De partida usamos la inflación que esperan los analistas para los próximos 12 meses
+        ({pct(inflEsperadaAnual, 1)} anual, {pct(inflEsperadaMensual)} por mes; REM del BCRA, {mes(s.inflacion_esperada_12m.fecha)}).
+        La última inflación publicada fue {pct(inflMensual, 1)} ({mes(s.inflacion_mensual.fecha)}).
+      </p>
+      <form class="campos" data-calc="infl">
+        <label>Monto ($)
+          <input name="monto" inputmode="decimal" autocomplete="off" value="1.000.000" />
+        </label>
+        <label>TNA (%)
+          <input name="tna" inputmode="decimal" autocomplete="off" value={valores.tnaPf} />
+        </label>
+        <label>Plazo (días)
+          <input name="dias" inputmode="numeric" autocomplete="off" value="30" />
+        </label>
+        <label>Inflación mensual esperada (%)
+          <input name="infl" inputmode="decimal" autocomplete="off" value={valores.inflEsperada} />
+        </label>
+      </form>
+      <div class="resultado" aria-live="polite" data-out="infl"></div>
+    </section>
+
+    <!-- 3. Interés compuesto vs simple -->
+    <section class="calc" id="compuesto" aria-labelledby="t3">
+      <h2 id="t3">Interés compuesto vs. simple</h2>
+      <p class="que">
+        Si cada mes reinvertís los intereses, el mes siguiente ganás intereses sobre los intereses. Esa es la diferencia
+        entre interés simple (retirás los intereses) y compuesto (los dejás).
+      </p>
+      <form class="campos" data-calc="comp">
+        <label>Monto ($)
+          <input name="monto" inputmode="decimal" autocomplete="off" value="1.000.000" />
+        </label>
+        <label>TNA (%)
+          <input name="tna" inputmode="decimal" autocomplete="off" value={valores.tnaPf} />
+        </label>
+        <label>Meses
+          <input name="meses" inputmode="numeric" autocomplete="off" value="12" />
+        </label>
+      </form>
+      <div class="resultado" aria-live="polite" data-out="comp"></div>
+    </section>
+
+    <!-- 5. Comparar dos opciones -->
+    <section class="calc" id="comparar" aria-labelledby="t5">
+      <h2 id="t5">Comparar dos opciones</h2>
+      <p class="que">
+        Por ejemplo, un plazo fijo a 30 días contra un fondo money market durante 30 días. De partida: la mejor tasa
+        de plazo fijo para no clientes ({pct(mejorPf)}) y la TNA equivalente del money market que más rindió en los
+        últimos {fondos.dias_mes} días ({pct(tnaMm)}, al {fecha(fondos.fecha)}). El rendimiento pasado de un fondo no
+        garantiza el futuro.
+      </p>
+      <form class="campos" data-calc="cmp">
+        <label>Monto ($)
+          <input name="monto" inputmode="decimal" autocomplete="off" value="1.000.000" />
+        </label>
+        <label>Plazo (días)
+          <input name="dias" inputmode="numeric" autocomplete="off" value="30" />
+        </label>
+        <fieldset>
+          <legend>Opción A</legend>
+          <label>Nombre <input name="na" autocomplete="off" value="Plazo fijo" /></label>
+          <label>TNA (%) <input name="ta" inputmode="decimal" autocomplete="off" value={valores.tnaPf} /></label>
+          <label>Intereses
+            <select name="ca">
+              <option value="1">Diarios</option>
+              <option value="0" selected>Al vencimiento</option>
+            </select>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Opción B</legend>
+          <label>Nombre <input name="nb" autocomplete="off" value="Money market" /></label>
+          <label>TNA (%) <input name="tb" inputmode="decimal" autocomplete="off" value={valores.tnaMm} /></label>
+          <label>Intereses
+            <select name="cb">
+              <option value="1" selected>Diarios</option>
+              <option value="0">Al vencimiento</option>
+            </select>
+          </label>
+        </fieldset>
+      </form>
+      <div class="resultado" aria-live="polite" data-out="cmp"></div>
+    </section>
+
+    <p class="fuente">
+      Las calculadoras no incluyen impuestos ni comisiones. Fórmulas: TEM = (1 + TNA × d / 365)<sup>30/d</sup> − 1, con
+      d = días entre cada cobro de intereses. Tasa real = (1 + TEM) / (1 + inflación) − 1.
+      La calculadora de tasa neta de cauciones y letras llega con esas secciones.
+    </p>
+  </div>
+</Base>
+
+<script>
+  import { temDesdeTna, teaDesdeTna, tasaReal } from '../lib/tasas';
+
+  // ---------- Utilidades ----------
+  /** Acepta "1.000.000", "24,5", "24.5" */
+  function leer(v: string): number {
+    const t = v.trim().replace(/\s|\$|%/g, '');
+    if (!t) return NaN;
+    // Con coma: los puntos son de miles. Sin coma y con más de un punto (o 3 dígitos detrás): miles.
+    const limpio = t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : /\.\d{3}(\.|$)/.test(t) ? t.replace(/\./g, '') : t;
+    return Number(limpio);
+  }
+  const nf = (d: number) => new Intl.NumberFormat('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pct = (x: number, d = 2) => `${nf(d).format(x * 100)}%`;
+  const pesos = (x: number) => `${x < 0 ? '−' : ''}$${nf(0).format(Math.abs(x))}`;
+  const ppt = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${nf(2).format(Math.abs(x) * 100)} p.p.`;
+  const campos = (f: HTMLFormElement) => Object.fromEntries(new FormData(f).entries()) as Record<string, string>;
+  const fila = (t: string, v: string, clase = '') => `<div class="${clase}"><dt>${t}</dt><dd>${v}</dd></div>`;
+  const error = (msg: string) => `<p class="error" role="alert">${msg}</p>`;
+  const ok = (...xs: number[]) => xs.every((x) => Number.isFinite(x));
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  /** Interés de un monto a una TNA durante `dias`, con intereses que se reinvierten cada `cap` días (0 = al vencimiento). */
+  function crecimiento(tna: number, dias: number, cap: number) {
+    if (cap === 0) return (tna * dias) / 365;
+    return Math.pow(1 + (tna * cap) / 365, dias / cap) - 1;
+  }
+
+  // ---------- 1. TNA → TEM / TEA ----------
+  function calcTna(f: HTMLFormElement) {
+    const v = campos(f);
+    const tna = leer(v.tna) / 100;
+    const cap = Number(v.cap);
+    if (!ok(tna) || tna < 0) return error('Ingresá una TNA válida, por ejemplo 24 o 24,5.');
+    const tem = temDesdeTna(tna, cap);
+    const tea = teaDesdeTna(tna, cap);
+    return `<p class="grande">${pct(tem)} <span>por mes (TEM)</span></p>
+      <dl>${fila('TEA (en un año, reinvirtiendo)', pct(tea))}${fila('Tasa del período de cobro', pct((tna * cap) / 365, 3))}</dl>`;
+  }
+
+  // ---------- 2. ¿Le gana a la inflación? ----------
+  function calcInfl(f: HTMLFormElement) {
+    const v = campos(f);
+    const monto = leer(v.monto), tna = leer(v.tna) / 100, dias = leer(v.dias), infl = leer(v.infl) / 100;
+    if (!ok(monto, tna, dias, infl) || monto <= 0 || dias <= 0) return error('Revisá los valores: monto y plazo tienen que ser mayores a cero.');
+    const interes = monto * ((tna * dias) / 365);
+    const tem = temDesdeTna(tna, dias);
+    const real = tasaReal(tem, infl);
+    const inflPeriodo = Math.pow(1 + infl, dias / 30) - 1;
+    const poderCompra = (monto + interes) / (1 + inflPeriodo) - monto;
+    const k = real > 0.001 ? 'gana' : real < -0.001 ? 'debajo' : 'empata';
+    const texto = { gana: 'Le gana a la inflación', debajo: 'Por debajo de la inflación', empata: 'Empata con la inflación' }[k];
+    return `<p class="veredicto ref-${k}">${texto}</p>
+      <dl>
+        ${fila(`Intereses en ${nf(0).format(dias)} días`, pesos(interes))}
+        ${fila('Tasa por mes (TEM)', pct(tem))}
+        ${fila('Inflación por mes', pct(infl))}
+        ${fila('Tasa real por mes', ppt(real), real >= 0 ? 'sube' : 'baja')}
+        ${fila(`Poder de compra ${poderCompra >= 0 ? 'ganado' : 'perdido'}, en pesos de hoy`, pesos(poderCompra), poderCompra >= 0 ? 'sube' : 'baja')}
+      </dl>`;
+  }
+
+  // ---------- 3. Compuesto vs simple ----------
+  function calcComp(f: HTMLFormElement) {
+    const v = campos(f);
+    const monto = leer(v.monto), tna = leer(v.tna) / 100, meses = Math.round(leer(v.meses));
+    if (!ok(monto, tna, meses) || monto <= 0 || meses < 1 || meses > 120) return error('Revisá los valores. Los meses van de 1 a 120.');
+    const tasaMes = (tna * 30) / 365;
+    const simple = monto * (1 + tasaMes * meses);
+    const compuesto = monto * Math.pow(1 + tasaMes, meses);
+    const filas = Array.from({ length: meses }, (_, i) => i + 1)
+      .filter((m) => meses <= 12 || m % Math.ceil(meses / 12) === 0 || m === meses)
+      .map((m) => `<tr><th scope="row">${m}</th><td>${pesos(monto * (1 + tasaMes * m))}</td><td>${pesos(monto * Math.pow(1 + tasaMes, m))}</td></tr>`)
+      .join('');
+    return `<dl>
+        ${fila(`Con interés simple, a los ${meses} meses`, pesos(simple))}
+        ${fila(`Con interés compuesto, a los ${meses} meses`, pesos(compuesto))}
+        ${fila('Diferencia por reinvertir', pesos(compuesto - simple), 'sube')}
+      </dl>
+      <details><summary>Ver mes a mes</summary>
+        <table><thead><tr><th scope="col">Mes</th><th scope="col">Simple</th><th scope="col">Compuesto</th></tr></thead><tbody>${filas}</tbody></table>
+      </details>
+      <p class="nota">Supone que la TNA no cambia durante todo el período, algo que en la práctica casi nunca pasa.</p>`;
+  }
+
+  // ---------- 5. Comparar dos opciones ----------
+  function calcCmp(f: HTMLFormElement) {
+    const v = campos(f);
+    const monto = leer(v.monto), dias = leer(v.dias);
+    const a = { n: v.na || 'Opción A', tna: leer(v.ta) / 100, cap: Number(v.ca) };
+    const b = { n: v.nb || 'Opción B', tna: leer(v.tb) / 100, cap: Number(v.cb) };
+    if (!ok(monto, dias, a.tna, b.tna) || monto <= 0 || dias <= 0) return error('Revisá los valores: monto y plazo tienen que ser mayores a cero.');
+    const ga = monto * crecimiento(a.tna, dias, a.cap);
+    const gb = monto * crecimiento(b.tna, dias, b.cap);
+    const mejor = ga === gb ? null : ga > gb ? a : b;
+    return `<p class="grande">${mejor ? `${esc(mejor.n)} rinde ${pesos(Math.abs(ga - gb))} más` : 'Rinden lo mismo'}</p>
+      <dl>
+        ${fila(`${esc(a.n)}: intereses en ${nf(0).format(dias)} días`, pesos(ga))}
+        ${fila(`${esc(b.n)}: intereses en ${nf(0).format(dias)} días`, pesos(gb))}
+      </dl>
+      <p class="nota">Supone que las tasas no cambian. Antes de decidir mirá también el riesgo y cuándo podés retirar la plata.</p>`;
+  }
+
+  // ---------- Conexión ----------
+  const CALCS: Record<string, (f: HTMLFormElement) => string> = { tna: calcTna, infl: calcInfl, comp: calcComp, cmp: calcCmp };
+  document.querySelectorAll<HTMLFormElement>('form[data-calc]').forEach((f) => {
+    const salida = document.querySelector<HTMLElement>(`[data-out="${f.dataset.calc}"]`)!;
+    const correr = () => { salida.innerHTML = CALCS[f.dataset.calc!](f); };
+    f.addEventListener('input', correr);
+    f.addEventListener('change', correr);
+    f.addEventListener('submit', (e) => { e.preventDefault(); correr(); });
+    correr();
+  });
+</script>
+
+<style>
+  .pagina { display: flex; flex-direction: column; gap: 40px; max-width: 820px; }
+  .intro { display: flex; flex-direction: column; gap: 12px; }
+  .bajada { font-size: 18px; line-height: 1.55; color: var(--texto-2); }
+  .indice { display: flex; flex-wrap: wrap; gap: 8px; }
+  .indice a {
+    min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: var(--radius-pill);
+    border: 1px solid var(--color-chip-border); background: var(--color-surface); color: var(--color-text);
+    text-decoration: none; font-size: 14px; font-weight: 600;
+  }
+  .indice a:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+  .calc {
+    display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 150px;
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card); padding: 20px;
+  }
+  .que { color: var(--texto-2); line-height: 1.6; }
+
+  .campos { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .campos { grid-template-columns: repeat(2, 1fr); } }
+  .campos label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--color-text); }
+  .campos input, .campos select {
+    min-height: 48px; border: 1px solid var(--color-input-border); border-radius: var(--radius-control); padding: 0 12px;
+    font-size: 17px; background: var(--color-surface); color: var(--color-text); width: 100%; font-variant-numeric: tabular-nums;
+  }
+  .campos input:focus-visible, .campos select:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .campos fieldset { border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 10px; margin: 0; min-width: 0; }
+  .campos legend { font-weight: 700; padding: 0 4px; }
+
+  .resultado { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: 16px 18px; }
+  .resultado :global(.grande) { font-size: 28px; font-weight: 700; letter-spacing: -.5px; }
+  .resultado :global(.grande span) { font-size: 15px; font-weight: 500; color: var(--texto-2); letter-spacing: 0; }
+  .resultado :global(.veredicto) { display: inline-block; font-size: 18px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+  .resultado :global(dl) { margin: 10px 0 0; }
+  .resultado :global(dl div) { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--borde-suave); }
+  .resultado :global(dl div:last-child) { border-bottom: 0; }
+  .resultado :global(dt) { color: var(--texto-2); }
+  .resultado :global(dd) { margin: 0; font-weight: 700; text-align: right; white-space: nowrap; }
+  .resultado :global(.sube dd) { color: var(--positivo); }
+  .resultado :global(.baja dd) { color: var(--negativo); }
+  .resultado :global(.error) { color: var(--color-error); font-weight: 600; } /* único uso del rojo: error de formulario */
+  .resultado :global(.nota) { font-size: 13px; color: var(--texto-3); margin-top: 8px; }
+  .resultado :global(details) { margin-top: 10px; }
+  .resultado :global(summary) { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  .resultado :global(table) { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .resultado :global(th), .resultado :global(td) { padding: 6px 4px; border-bottom: 1px solid var(--borde-suave); text-align: right; }
+  .resultado :global(th:first-child) { text-align: left; }
+  .fuente { line-height: 1.6; }
+</style>

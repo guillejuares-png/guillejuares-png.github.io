@@ -1,0 +1,44 @@
+{
+  "_instrucciones": "Carga semanal manual. Ver datos/COMO-CARGAR-BILLETERAS.md. Después de editar, corré: npm run datos:billeteras",
+  "billeteras": [
+    {
+      "id": "mercado-pago",
+      "nombre": "Mercado Pago",
+      "activa": true,
+      "moneda": "ARS",
+      "tipo": "fondo",
+      "codigo_cafci": 1982,
+      "tna_publicada": null,
+      "tope": null,
+      "condiciones": "",
+      "fuente_url": "",
+      "verificado": null
+    },
+    {
+      "id": "uala",
+      "nombre": "Ualá",
+      "activa": true,
+      "moneda": "ARS",
+      "tipo": "fondo",
+      "codigo_cafci": 3713,
+      "tna_publicada": null,
+      "tope": null,
+      "condiciones": "",
+      "fuente_url": "",
+      "verificado": null
+    },
+    {
+      "id": "ejemplo-cuenta",
+      "nombre": "Ejemplo de cuenta remunerada (completar y activar)",
+      "activa": false,
+      "moneda": "ARS",
+      "tipo": "cuenta_remunerada",
+      "codigo_cafci": null,
+      "tna_publicada": 0.2,
+      "tope": 1000000,
+      "condiciones": "Ejemplo: la tasa aplica hasta el tope; el excedente no rinde.",
+      "fuente_url": "https://www.ejemplo.com.ar/legales",
+      "verificado": "2026-11-30"
+    }
+  ]
+}

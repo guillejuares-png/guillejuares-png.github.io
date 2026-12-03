@@ -1,0 +1,10 @@
+---
+// Término técnico con definición breve (tooltip) y enlace al glosario. Spec §2.2
+interface Props { id: string; def: string }
+const { id, def } = Astro.props;
+const uid = `def-${id}-${Math.random().toString(36).slice(2, 7)}`;
+---
+<span class="termino">
+  <a href={`/aprende#${id}`} aria-describedby={uid}><slot /></a>
+  <span role="tooltip" id={uid} class="termino-def">{def}</span>
+</span>

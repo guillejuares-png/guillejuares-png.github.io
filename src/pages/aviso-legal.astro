@@ -1,0 +1,114 @@
+---
+// Aviso legal y privacidad · spec §9.
+// BORRADOR: revisar con un/a abogado/a antes de publicar. Pendiente: identificación de la responsable
+// del sitio y contacto (spec §9: "Lic. en Administración · Examen de idoneidad CNV aprobado"; no usar
+// "asesora financiera" hasta completar la inscripción).
+import Base from '../layouts/Base.astro';
+import { SITIO } from '../config';
+---
+<Base titulo="Aviso legal" descripcion="Aviso legal, alcance de la información y política de privacidad del sitio." activo="aviso-legal">
+  <article class="pagina">
+    <header class="intro">
+      <p class="eyebrow">Aviso legal</p>
+      <h1>Aviso legal y privacidad</h1>
+      <p class="resumen">{SITIO.avisoLegal}</p>
+    </header>
+
+    <section aria-labelledby="t-1">
+      <h2 id="t-1">Qué es este sitio</h2>
+      <p>
+        {SITIO.nombre} es un sitio informativo y educativo que reúne datos públicos de fuentes oficiales sobre
+        instrumentos de inversión de corto plazo en Argentina: fondos comunes de inversión, plazos fijos, billeteras
+        virtuales, cauciones y títulos del Tesoro.
+      </p>
+      <p>
+        No es un agente de bolsa ni una entidad financiera. Desde el sitio no se pueden hacer inversiones ni se
+        reciben fondos.
+      </p>
+    </section>
+
+    <section aria-labelledby="t-2">
+      <h2 id="t-2">No es una recomendación de inversión</h2>
+      <p>
+        La información del sitio es general y tiene fines educativos. No constituye una recomendación, una oferta ni
+        un asesoramiento de inversión personalizado, y no tiene en cuenta tu situación, tus objetivos ni tu tolerancia
+        al riesgo.
+      </p>
+      <p>
+        Los rankings ordenan opciones según datos objetivos (por ejemplo, el rendimiento de un período). Que una opción
+        aparezca primera no significa que sea la adecuada para vos. Antes de invertir, leé la documentación de cada
+        producto y, si lo necesitás, consultá a un profesional registrado ante la Comisión Nacional de Valores (CNV).
+      </p>
+    </section>
+
+    <section aria-labelledby="t-3">
+      <h2 id="t-3">Rendimientos pasados y riesgos</h2>
+      <ul>
+        <li>Los rendimientos pasados no garantizan resultados futuros.</li>
+        <li>
+          Las inversiones en fondos comunes de inversión no son depósitos en entidades financieras, no cuentan con el
+          seguro de depósitos y su valor puede bajar.
+        </li>
+        <li>
+          Los plazos fijos en bancos cuentan con seguro de depósitos hasta el tope vigente, por persona y por entidad.
+          Consultá el monto actualizado en el sitio del BCRA.
+        </li>
+        <li>Las tasas que ofrecen bancos, billeteras y otros intermediarios pueden cambiar sin aviso.</li>
+        <li>Los títulos públicos pueden subir o bajar de precio si se venden antes del vencimiento.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-4">
+      <h2 id="t-4">Fuentes y exactitud de los datos</h2>
+      <p>
+        Los datos provienen de fuentes oficiales (CAFCI, BCRA, INDEC y Secretaría de Finanzas) y cada número indica su fuente y su fecha. Los
+        procesamos de forma automática según la <a href="/metodologia">metodología publicada</a>.
+      </p>
+      <p>
+        Aunque ponemos cuidado en que sean correctos, pueden contener errores, demoras o diferencias con la fuente
+        original, por ejemplo porque la fuente los corrige después de publicarlos. Verificá siempre las condiciones
+        vigentes con la entidad antes de invertir.
+      </p>
+      <p>
+        Los nombres y marcas de fondos, bancos, billeteras y otras entidades pertenecen a sus titulares y se mencionan
+        solo para identificar cada producto. Los enlaces a sitios de bancos son los que publica el BCRA en su comparador
+        de plazos fijos. No somos responsables por el contenido de sitios externos.
+      </p>
+    </section>
+
+    <section aria-labelledby="t-5" id="privacidad">
+      <h2 id="t-5">Privacidad</h2>
+      <p>Hoy el sitio no pide ni guarda datos personales: no hay registro, formularios activos ni publicidad.</p>
+      <ul>
+        <li>
+          <strong>Preferencias:</strong> lo que elegís en la barra superior (moneda, plazo y modo análisis) se guarda solo
+          en tu navegador para recordarlo en tu próxima visita. No se envía a ningún servidor y lo podés borrar desde
+          la configuración de tu navegador.
+        </li>
+        <li>
+          <strong>Tipografías:</strong> las fuentes del sitio se cargan desde Google Fonts, por lo que tu navegador se
+          conecta a servidores de Google al abrir las páginas.
+        </li>
+      </ul>
+      <p>
+        Cuando se habiliten el newsletter o el formulario de contacto, esta sección se va a actualizar para explicar
+        qué datos se piden, para qué se usan y cómo ejercer tus derechos de acceso, rectificación y supresión, según la
+        Ley 25.326 de Protección de los Datos Personales.
+      </p>
+    </section>
+
+    <p class="fuente">Última actualización de este aviso: 30/11/2026.</p>
+  </article>
+</Base>
+
+<style>
+  .pagina { display: flex; flex-direction: column; gap: 32px; max-width: 760px; }
+  .intro { display: flex; flex-direction: column; gap: 12px; }
+  .resumen {
+    font-size: 17px; line-height: 1.6; font-weight: 500; padding: 14px 16px;
+    background: var(--tarjeta); border: 1px solid var(--borde); border-left-width: 1px; border-radius: var(--radio);
+  }
+  section { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 140px; }
+  section p, section ul { color: var(--texto-2); line-height: 1.65; }
+  section ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+</style>

@@ -1,0 +1,318 @@
+---
+// Letras y bonos del Tesoro · spec §5.6, con los datos disponibles en forma libre:
+// resultados de las licitaciones de la Secretaría de Finanzas (CC BY 4.0). No son precios de mercado.
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Termino from '../components/Termino.astro';
+import RefInflacion from '../components/RefInflacion.astro';
+import licitacionesJson from '../data/licitaciones.json';
+import { referencias, mes, bcra } from '../lib/datos';
+import { pct, fecha, numero } from '../lib/formato';
+
+type Inst = {
+  ticker: string; tipo: string; titulo: string; nuevo: boolean; moneda: string; vencimiento: string | null;
+  tem: number | null; tem_derivada?: boolean; precio: number | null; margen: number | null; tirea: number | null;
+  vno_adjudicado: number | null; ve_adjudicado: number | null; fecha_licitacion: string; url: string;
+};
+const L = licitacionesJson as unknown as {
+  actualizado: string; fuente: string; url_fuente: string;
+  ultima: { fecha: string; url: string; ofertado_billones: number | null; adjudicado_billones: number | null; instrumentos: Inst[] };
+  instrumentos: Inst[];
+};
+const hoy = bcra.plazo_fijo.consultado;
+const dias = (v: string | null) => (v ? Math.round((Date.parse(v) - Date.parse(hoy)) / 86_400_000) : null);
+const infl = referencias.ARS;
+const tamarHoy = bcra.series.tamar.valor;
+
+const grupo = (tipos: string[]) => L.instrumentos.filter((i) => tipos.includes(i.tipo) && i.vencimiento && dias(i.vencimiento)! > 0);
+const tasaFija = grupo(['lecap', 'boncap']).filter((i) => i.tem !== null);
+const cer = grupo(['cer']);
+const tamar = grupo(['tamar']);
+const dl = grupo(['dolar_linked']);
+const duales = grupo(['dual']);
+
+const nombreTipo: Record<string, string> = { lecap: 'LECAP', boncap: 'BONCAP', cer: 'Bono CER', tamar: 'TAMAR', dolar_linked: 'Dólar linked', dual: 'Dual TAMAR / dólar linked' };
+
+// ---------- Gráfico: TEM de corte por plazo (tasa fija) ----------
+const G = { w: 720, h: 300, izq: 74, der: 24, arr: 20, aba: 44 };
+const maxDias = Math.max(...tasaFija.map((i) => dias(i.vencimiento)!), 60);
+const temMax = Math.max(...tasaFija.map((i) => i.tem!), infl.tem) * 1.15;
+const temMin = Math.max(0, Math.min(...tasaFija.map((i) => i.tem!), infl.tem) * 0.8);
+const x = (d: number) => G.izq + (d / (maxDias * 1.05)) * (G.w - G.izq - G.der);
+const y = (t: number) => G.arr + (1 - (t - temMin) / (temMax - temMin)) * (G.h - G.arr - G.aba);
+const puntos = tasaFija.map((i) => ({ ...i, d: dias(i.vencimiento)!, px: x(dias(i.vencimiento)!), py: y(i.tem!) })).sort((a, b) => a.d - b.d);
+const linea = puntos.map((p, k) => `${k ? 'L' : 'M'}${p.px.toFixed(1)},${p.py.toFixed(1)}`).join(' ');
+const pasoY = 0.0025;
+const ticksY: number[] = [];
+for (let t = Math.ceil(temMin / pasoY) * pasoY; t <= temMax; t += pasoY) ticksY.push(+t.toFixed(4));
+const ticksX = [0, 90, 180, 270, 360, 450, 540].filter((d) => d <= maxDias * 1.05);
+// Etiqueta solo el más corto, el más largo y la tasa más alta (no todos)
+const etiquetados = new Set([puntos[0]?.ticker, puntos.at(-1)?.ticker, [...puntos].sort((a, b) => b.tem! - a.tem!)[0]?.ticker]);
+---
+<Base titulo="Letras y bonos" descripcion="Tasas de corte de las letras y bonos del Tesoro en las últimas licitaciones: tasa fija, CER, TAMAR y dólar linked." activo="letras">
+  <div class="pagina">
+    <section class="intro">
+      <p class="eyebrow">Letras y bonos · última licitación del {fecha(L.ultima.fecha)}</p>
+      <h1>Letras y bonos del Tesoro</h1>
+      <p class="bajada">
+        Las tasas a las que el Tesoro colocó sus letras y bonos en las últimas licitaciones. Sirven para ver cuánto
+        paga el Estado según el plazo y el tipo de ajuste.
+      </p>
+      <p class="aviso-muestra" role="note">
+        <Icono nombre="info" size={18} />
+        <span>
+          <strong>Son tasas de corte de licitaciones, no precios de mercado.</strong> Cada título muestra la tasa del día
+          en que se licitó. Después cotizan en la bolsa y su tasa cambia todos los días.
+        </span>
+      </p>
+    </section>
+
+    <!-- Tasa fija -->
+    <section aria-labelledby="t-fija" class="bloque">
+      <h2 id="t-fija">Tasa fija: LECAP y BONCAP</h2>
+      <p class="sub">
+        Pagan un monto fijo al vencimiento. La <Termino id="tem" def="Tasa efectiva mensual: lo que rinde por mes, para compararla con la inflación.">TEM</Termino>{' '}
+        es lo que rinden por mes si se mantienen hasta el final.
+      </p>
+
+      <figure class="grafico caja" aria-labelledby="cap-curva">
+        <figcaption id="cap-curva" class="g-titulo">
+          TEM de corte según los días que faltan para el vencimiento
+          <span class="g-leyenda"><span class="g-raya" aria-hidden="true"></span>Inflación de {mes(infl.fecha)} {pct(infl.tem, 1)}</span>
+        </figcaption>
+        <svg viewBox={`0 0 ${G.w} ${G.h}`} role="img" aria-label={`Curva de tasa fija: ${puntos.map((p) => `${p.ticker} ${pct(p.tem!)} a ${p.d} días`).join('; ')}`}>
+          {ticksY.map((t) => (
+            <g class="eje">
+              <line x1={G.izq} x2={G.w - G.der} y1={y(t)} y2={y(t)} />
+              <text x={G.izq - 8} y={y(t) + 4} text-anchor="end">{pct(t, 2)}</text>
+            </g>
+          ))}
+          {ticksX.map((d) => <text class="eje-x" x={x(d)} y={G.h - G.aba + 20} text-anchor="middle">{d}</text>)}
+          <text class="eje-x" x={(G.izq + G.w - G.der) / 2} y={G.h - 6} text-anchor="middle">días al vencimiento</text>
+          <line class="infl" x1={G.izq} x2={G.w - G.der} y1={y(infl.tem)} y2={y(infl.tem)} />
+          <path class="curva" d={linea} />
+          {puntos.map((p) => (
+            <g class="punto" tabindex="0" data-tip={`${p.ticker} (${nombreTipo[p.tipo]}) · vence ${fecha(p.vencimiento!)} · TEM ${pct(p.tem!)} · licitación del ${fecha(p.fecha_licitacion)}`}>
+              <circle class="hit" cx={p.px} cy={p.py} r="14" />
+              <circle class="dot" cx={p.px} cy={p.py} r="5" />
+              {etiquetados.has(p.ticker) && <text class="etq" x={p.px} y={p.py - 12} text-anchor="middle">{p.ticker}</text>}
+            </g>
+          ))}
+        </svg>
+        <div class="tip" role="status" aria-live="polite" hidden></div>
+      </figure>
+
+      <div class="caja tabla-caja">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Título</th>
+              <th scope="col" class="secundaria">Vence</th>
+              <th scope="col" class="num secundaria">Días</th>
+              <th scope="col" class="num">TEM de corte</th>
+              <th scope="col" class="num secundaria"><Termino id="tir" def="Tasa interna de retorno anual: el rendimiento anual si se mantiene hasta el vencimiento.">TIREA</Termino></th>
+              <th scope="col" class="num">vs. inflación ({pct(infl.tem, 1)})</th>
+              <th scope="col" class="secundaria">Licitación</th>
+            </tr>
+          </thead>
+          <tbody>
+            {puntos.map((p) => (
+              <tr>
+                <td><strong>{p.ticker}</strong><span class="det">{nombreTipo[p.tipo]}</span><span class="det solo-movil">Vence {fecha(p.vencimiento!)} · licitación {fecha(p.fecha_licitacion)}</span></td>
+                <td class="secundaria">{fecha(p.vencimiento!)}</td>
+                <td class="num secundaria">{p.d}</td>
+                <td class="num"><strong>{pct(p.tem!)}</strong>{p.tem_derivada && <span class="det" title="Calculada a partir de la TIREA publicada">calculada</span>}</td>
+                <td class="num secundaria">{p.tirea !== null ? pct(p.tirea) : '—'}</td>
+                <td class="num"><RefInflacion tem={p.tem!} referencia={infl.tem} /></td>
+                <td class="secundaria"><a href={p.url} target="_blank" rel="noopener noreferrer">{fecha(p.fecha_licitacion)}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CER -->
+    {cer.length > 0 && (
+      <section aria-labelledby="t-cer" class="bloque">
+        <h2 id="t-cer">Ajustan por inflación: bonos CER</h2>
+        <p class="sub">
+          El capital se ajusta por <Termino id="cer" def="Coeficiente que sigue a la inflación, con un rezago.">CER</Termino>{' '}
+          y además pagan una tasa real. La TIREA es esa tasa real: lo que rinden por encima de la inflación.
+        </p>
+        <div class="caja tabla-caja">
+          <table>
+            <thead><tr><th scope="col">Título</th><th scope="col">Vence</th><th scope="col" class="num secundaria">Días</th><th scope="col" class="num">Rinde</th><th scope="col" class="secundaria">Licitación</th></tr></thead>
+            <tbody>
+              {cer.map((i) => (
+                <tr>
+                  <td><strong>{i.ticker}</strong><span class="det solo-movil">Licitación {fecha(i.fecha_licitacion)}</span></td>
+                  <td>{fecha(i.vencimiento!)}</td>
+                  <td class="num secundaria">{dias(i.vencimiento)}</td>
+                  <td class="num"><strong>Inflación {i.tirea !== null && i.tirea >= 0 ? '+' : '−'} {pct(Math.abs(i.tirea ?? 0))}</strong><span class="det">anual</span></td>
+                  <td class="secundaria"><a href={i.url} target="_blank" rel="noopener noreferrer">{fecha(i.fecha_licitacion)}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <!-- TAMAR -->
+    {tamar.length > 0 && (
+      <section aria-labelledby="t-tamar" class="bloque">
+        <h2 id="t-tamar">Tasa variable: TAMAR</h2>
+        <p class="sub">
+          Pagan la <Termino id="tamar" def="Tasa promedio que pagan los bancos por plazos fijos grandes. La publica el BCRA.">TAMAR</Termino>{' '}
+          (hoy {pct(tamarHoy)} anual, BCRA) más un margen fijo. Si las tasas suben, cobran más; si bajan, menos.
+        </p>
+        <div class="caja tabla-caja">
+          <table>
+            <thead><tr><th scope="col">Título</th><th scope="col">Vence</th><th scope="col" class="num secundaria">Días</th><th scope="col" class="num">Margen sobre TAMAR</th><th scope="col" class="num secundaria">TIREA</th><th scope="col" class="secundaria">Licitación</th></tr></thead>
+            <tbody>
+              {tamar.map((i) => (
+                <tr>
+                  <td><strong>{i.ticker}</strong><span class="det solo-movil">Licitación {fecha(i.fecha_licitacion)}</span></td>
+                  <td>{fecha(i.vencimiento!)}</td>
+                  <td class="num secundaria">{dias(i.vencimiento)}</td>
+                  <td class="num">{i.margen !== null ? `+ ${pct(i.margen)}` : '—'}</td>
+                  <td class="num secundaria">{i.tirea !== null ? pct(i.tirea) : '—'}</td>
+                  <td class="secundaria"><a href={i.url} target="_blank" rel="noopener noreferrer">{fecha(i.fecha_licitacion)}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <!-- Dólar linked y duales -->
+    {(dl.length > 0 || duales.length > 0) && (
+      <section aria-labelledby="t-dl" class="bloque">
+        <h2 id="t-dl">Siguen al dólar oficial: dólar linked</h2>
+        <p class="sub">
+          El capital se ajusta por el dólar oficial mayorista (Com. A 3500) y se cobra en pesos. La TIREA es lo que rinden por
+          encima de la suba del dólar oficial. Los duales pagan lo que resulte mayor entre TAMAR y dólar linked.
+        </p>
+        <div class="caja tabla-caja">
+          <table>
+            <thead><tr><th scope="col">Título</th><th scope="col">Vence</th><th scope="col" class="num secundaria">Días</th><th scope="col" class="num">Rinde</th><th scope="col" class="secundaria">Licitación</th></tr></thead>
+            <tbody>
+              {[...dl, ...duales].map((i) => (
+                <tr>
+                  <td><strong>{i.ticker}</strong><span class="det">{nombreTipo[i.tipo]}</span><span class="det solo-movil">Licitación {fecha(i.fecha_licitacion)}</span></td>
+                  <td>{fecha(i.vencimiento!)}</td>
+                  <td class="num secundaria">{dias(i.vencimiento)}</td>
+                  <td class="num"><strong>Dólar oficial + {pct(i.tirea ?? 0)}</strong><span class="det">anual</span></td>
+                  <td class="secundaria"><a href={i.url} target="_blank" rel="noopener noreferrer">{fecha(i.fecha_licitacion)}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <!-- Última licitación -->
+    <section aria-labelledby="t-ult" class="bloque">
+      <h2 id="t-ult">Última licitación: {fecha(L.ultima.fecha)}</h2>
+      <p class="sub">
+        {L.ultima.ofertado_billones !== null && <>Se ofrecieron ${numero(L.ultima.ofertado_billones, 2)} billones y </>}
+        {L.ultima.adjudicado_billones !== null && <>se adjudicaron ${numero(L.ultima.adjudicado_billones, 2)} billones </>}
+        en {L.ultima.instrumentos.length} títulos.
+        <a href={L.ultima.url} target="_blank" rel="noopener noreferrer">Ver el comunicado oficial</a>
+      </p>
+      <ul class="chips-ult">
+        {L.ultima.instrumentos.map((i) => (
+          <li>
+            <strong>{i.ticker}</strong> · {nombreTipo[i.tipo] ?? i.tipo}
+            {i.tem !== null ? ` · TEM ${pct(i.tem)}` : i.margen !== null ? ` · TAMAR + ${pct(i.margen)}` : i.tirea !== null ? ` · TIREA ${pct(i.tirea)}` : ''}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <p class="fuente pie">
+      Fuente: <a href={L.url_fuente} target="_blank" rel="noopener noreferrer">Secretaría de Finanzas, resultados de licitaciones</a>
+      (licencia Creative Commons Atribución 4.0). Se muestran los títulos que todavía no vencieron, con el resultado de su
+      última licitación. Días al vencimiento contados desde el {fecha(hoy)}. Los precios de mercado de BYMA no se muestran:
+      su uso requiere una licencia que no está disponible para este sitio.
+    </p>
+  </div>
+</Base>
+
+<script>
+  // Tooltip del gráfico: con el mouse o con el teclado (Tab) sobre cada punto
+  const fig = document.querySelector<HTMLElement>('.grafico');
+  const tip = fig?.querySelector<HTMLElement>('.tip');
+  fig?.querySelectorAll<SVGGElement>('.punto').forEach((p) => {
+    const mostrar = () => {
+      if (!tip || !fig) return;
+      tip.textContent = p.dataset.tip ?? '';
+      tip.hidden = false;
+      const r = p.querySelector('.dot')!.getBoundingClientRect();
+      const f = fig.getBoundingClientRect();
+      const izq = Math.min(Math.max(r.left - f.left + r.width / 2, 120), f.width - 120);
+      tip.style.left = `${izq}px`;
+      tip.style.top = `${r.top - f.top - 8}px`;
+      p.classList.add('activo');
+    };
+    const ocultar = () => { if (tip) tip.hidden = true; p.classList.remove('activo'); };
+    p.addEventListener('mouseenter', mostrar); p.addEventListener('focus', mostrar);
+    p.addEventListener('mouseleave', ocultar); p.addEventListener('blur', ocultar);
+  });
+</script>
+
+<style>
+  .pagina { display: flex; flex-direction: column; gap: 36px; max-width: 980px; }
+  .intro { display: flex; flex-direction: column; gap: 12px; }
+  .bloque { display: flex; flex-direction: column; gap: 12px; }
+  .sub { color: var(--color-text-muted); line-height: 1.6; }
+
+  .grafico { margin: 0; padding: 16px; position: relative; }
+  .g-titulo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .g-leyenda { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--color-text-muted); }
+  .g-raya { width: 22px; border-top: 2px dashed var(--color-text); }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .eje line { stroke: var(--color-row-divider); stroke-width: 1; }
+  .eje text, .eje-x { font-size: 12px; fill: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+  .infl { stroke: var(--color-text); stroke-width: 2; stroke-dasharray: 6 5; }
+  .curva { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .punto { cursor: pointer; outline: none; }
+  .punto .hit { fill: transparent; }
+  .punto .dot { fill: var(--color-accent); stroke: var(--color-surface); stroke-width: 2; }
+  .punto.activo .dot, .punto:focus-visible .dot { r: 7; }
+  .punto:focus-visible .hit { stroke: var(--color-accent); stroke-width: 2; }
+  .etq { font-size: 12px; font-weight: 600; fill: var(--color-text); }
+  .tip {
+    position: absolute; transform: translate(-50%, -100%); pointer-events: none; z-index: 5;
+    background: var(--color-text); color: #fff; font-size: 13px; line-height: 1.4; padding: 8px 10px; border-radius: 8px;
+    max-width: 240px; box-shadow: var(--shadow-card);
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--color-row-divider); font-size: 14px; vertical-align: middle; }
+  th { border-bottom-color: var(--color-border); white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; white-space: nowrap; }
+  .det { display: block; font-size: 12px; color: var(--color-text-muted); font-weight: 400; }
+  .solo-movil { display: none; }
+  @media (max-width: 640px) {
+    th, td { padding: 10px 8px; font-size: 13px; }
+    /* Columnas secundarias (días, TIREA): siguen en el tooltip del gráfico y en escritorio */
+    .secundaria { display: none; }
+    .solo-movil { display: block; }
+    /* El gráfico se achica entero: compensar textos, trazos y puntos */
+    .eje text, .eje-x { font-size: 24px; }
+    .etq { font-size: 24px; }
+    .curva, .infl { stroke-width: 4; }
+    .punto .dot { r: 9; stroke-width: 3; }
+    .punto.activo .dot { r: 11; }
+    .grafico { padding: 12px 8px; }
+  }
+
+  .chips-ult { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips-ult li { font-size: 13px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--color-surface); border: 1px solid var(--color-border); max-width: none; }
+  .pie { line-height: 1.6; max-width: none; }
+</style>

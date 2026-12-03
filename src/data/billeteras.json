@@ -1,0 +1,31 @@
+{
+  "revisado": "2026-12-03",
+  "billeteras": [
+    {
+      "id": "mercado-pago",
+      "nombre": "Mercado Pago",
+      "activa": true,
+      "moneda": "ARS",
+      "tipo": "fondo",
+      "codigo_cafci": 1982,
+      "tna_publicada": null,
+      "tope": null,
+      "condiciones": "",
+      "fuente_url": "",
+      "verificado": null
+    },
+    {
+      "id": "uala",
+      "nombre": "Ualá",
+      "activa": true,
+      "moneda": "ARS",
+      "tipo": "fondo",
+      "codigo_cafci": 3713,
+      "tna_publicada": null,
+      "tope": null,
+      "condiciones": "",
+      "fuente_url": "",
+      "verificado": null
+    }
+  ]
+}

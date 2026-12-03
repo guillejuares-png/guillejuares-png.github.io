@@ -1,0 +1,222 @@
+---
+// Metodología · spec §8. Los números (reglas, períodos, series) salen de los datos reales,
+// así esta página no queda desactualizada si cambia una regla.
+import Base from '../layouts/Base.astro';
+import { bcra, fondos } from '../lib/datos';
+import { pct, numero, fecha } from '../lib/formato';
+
+const reglas = fondos.reglas as {
+  patrimonioMinimo: { ARS: number; USD: number };
+  minimoInversionMaximo: { ARS: number; USD: number };
+  atipicoMensual: number;
+  atipicoDiario: number;
+};
+const series = Object.values(bcra.series);
+
+const FUENTES = [
+  { dato: 'Fondos comunes de inversión: valor de cuotaparte, patrimonio, rendimientos, honorarios, comisiones, depositaria, calificación, mínimo y plazo de rescate', fuente: 'CAFCI (Cámara Argentina de Fondos Comunes de Inversión)', donde: 'Planilla diaria, descargada de cafci.org.ar', cuando: 'Días hábiles, a la noche' },
+  { dato: 'Plazo fijo banco por banco (clientes y no clientes)', fuente: 'BCRA', donde: 'Comparador de plazos fijos online', cuando: 'Cuando cada banco informa un cambio' },
+  { dato: 'Tasas de referencia, dólar oficial y tasa promedio de plazo fijo', fuente: 'BCRA', donde: 'API de Estadísticas Monetarias v4.0', cuando: 'Diaria' },
+  { dato: 'Inflación (IPC) mensual e interanual', fuente: 'INDEC, republicada por el BCRA', donde: 'API de Estadísticas Monetarias v4.0', cuando: 'Mensual' },
+  { dato: 'Inflación esperada', fuente: 'BCRA, Relevamiento de Expectativas de Mercado (REM)', donde: 'API de Estadísticas Monetarias v4.0', cuando: 'Mensual' },
+  { dato: 'Letras y bonos del Tesoro: tasas de corte, precios, márgenes y vencimientos', fuente: 'Secretaría de Finanzas (Ministerio de Economía)', donde: 'Resultados de licitaciones en argentina.gob.ar (licencia Creative Commons Atribución 4.0)', cuando: 'Cada licitación, aproximadamente dos por mes' },
+  { dato: 'Billeteras: tasa publicada, tope y condiciones', fuente: 'Sitio oficial de cada billetera', donde: 'Carga manual semanal; si invierte en un fondo, el rendimiento sale de CAFCI', cuando: 'Semanal' },
+];
+
+const FORMULAS = [
+  { t: 'Rendimiento de un fondo en un período', f: 'r = VCP final / VCP inicial − 1', n: 'VCP es el valor de la cuotaparte. Está neto de honorarios y gastos, pero no de comisiones de ingreso o rescate.' },
+  { t: 'TNA equivalente de un rendimiento', f: 'TNA = r × 365 / días' },
+  { t: 'TEM a partir de una TNA', f: 'TEM = (1 + TNA × d / 365)^(30 / d) − 1', n: 'd es la cantidad de días entre cada cobro de intereses: 1 para billeteras y money market, 30 para un plazo fijo a 30 días.' },
+  { t: 'TEA a partir de una TNA', f: 'TEA = (1 + TNA × d / 365)^(365 / d) − 1' },
+  { t: 'TEM equivalente de un rendimiento de fondo', f: 'TEM = (1 + r)^(30 / días) − 1' },
+  { t: 'Tasa real mensual', f: 'Tasa real = (1 + TEM) / (1 + inflación mensual) − 1' },
+  { t: 'Flujo neto de un fondo en el día', f: 'Flujo ≈ (cuotapartes hoy − cuotapartes del día anterior) × VCP hoy', n: 'Es una estimación: la diferencia de patrimonio que no se explica por el rendimiento.' },
+];
+---
+<Base titulo="Metodología" descripcion="De dónde salen los datos del sitio, cómo se calculan las tasas y qué reglas se aplican a los rankings." activo="metodologia">
+  <article class="pagina">
+    <header class="intro">
+      <p class="eyebrow">Metodología</p>
+      <h1>Cómo armamos los datos</h1>
+      <p class="bajada">
+        De dónde sale cada número, cómo lo calculamos y qué reglas usamos para los rankings. Todo para que puedas
+        verificarlo.
+      </p>
+      <nav class="indice" aria-label="En esta página">
+        <a href="#fuentes">Fuentes</a>
+        <a href="#formulas">Fórmulas</a>
+        <a href="#referencia">Referencia contra la inflación</a>
+        <a href="#fondos">Reglas de los rankings</a>
+        <a href="#limites">Limitaciones</a>
+      </nav>
+    </header>
+
+    <section id="fuentes" aria-labelledby="t-fuentes">
+      <h2 id="t-fuentes">Fuentes</h2>
+      <p>
+        Usamos solo fuentes oficiales y cada número del sitio indica su fuente y su fecha. Los datos se actualizan
+        automáticamente todos los días hábiles.
+      </p>
+      <div class="tabla-caja">
+        <table>
+          <thead>
+            <tr><th scope="col">Dato</th><th scope="col">Fuente</th><th scope="col">Frecuencia</th></tr>
+          </thead>
+          <tbody>
+            {FUENTES.map((f) => (
+              <tr>
+                <td>{f.dato}</td>
+                <td><strong>{f.fuente}</strong><span class="det">{f.donde}</span></td>
+                <td>{f.cuando}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Series del BCRA que usamos</summary>
+        <ul class="series">
+          {series.map((s) => <li><span>{s.nombre}</span><span class="det">Serie {s.id} · último dato {fecha(s.fecha)}</span></li>)}
+        </ul>
+      </details>
+      <p class="nota">
+        <strong>Lo que no publicamos y por qué:</strong> los precios de mercado de letras y bonos, las tasas de caución y
+        el dólar MEP salen de BYMA, que no autoriza su uso sin una licencia, y esa licencia no está disponible para este
+        sitio. Por eso las letras se muestran con las tasas de corte de sus licitaciones (no con su precio de cada día) y
+        en cauciones se ofrece una calculadora con la tasa que le ofrece a cada persona su broker. El riesgo país lo
+        calcula JP Morgan y tampoco tiene una fuente oficial de uso libre.
+      </p>
+    </section>
+
+    <section id="formulas" aria-labelledby="t-formulas">
+      <h2 id="t-formulas">Fórmulas</h2>
+      <p>
+        Las tasas se publican de formas distintas. Para poder compararlas, las llevamos todas a la
+        <strong>TEM (tasa efectiva mensual)</strong>: lo que efectivamente gana la inversión en un mes.
+      </p>
+      <dl class="formulas">
+        {FORMULAS.map((f) => (
+          <div>
+            <dt>{f.t}</dt>
+            <dd>
+              <code>{f.f}</code>
+              {f.n && <p>{f.n}</p>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section id="referencia" aria-labelledby="t-ref">
+      <h2 id="t-ref">Referencia contra la inflación</h2>
+      <p>En pesos, cada opción se compara con la inflación mensual del último dato publicado por el INDEC:</p>
+      <ul class="reglas">
+        <li><strong>Le gana:</strong> la TEM supera a la inflación por más de 0,10 puntos porcentuales (pp).</li>
+        <li><strong>Empata:</strong> la diferencia es de 0,10 pp o menos, para arriba o para abajo.</li>
+        <li><strong>Por debajo:</strong> la TEM es menor que la inflación por más de 0,10 pp.</li>
+      </ul>
+      <p>
+        En modo análisis se muestra la diferencia exacta: TEM menos inflación, en puntos porcentuales. Elegimos no usar
+        rojo para los resultados por debajo de la referencia: hay evidencia de que mostrar las pérdidas en rojo cambia
+        la forma en que las personas evalúan el riesgo (Bazley, Cronqvist y Mormann, Management Science, 2021).
+      </p>
+      <p>
+        La inflación del mes en curso todavía no se conoce, así que la comparación es contra el último mes
+        publicado. En dólares, la referencia es la tasa promedio que pagan los bancos por plazos fijos en dólares (BCRA).
+        En los rankings de fondos, la comparación se muestra solo para períodos de hasta un mes: para el año o 12 meses
+        haría falta la inflación acumulada del mismo período.
+      </p>
+    </section>
+
+    <section id="fondos" aria-labelledby="t-fondos">
+      <h2 id="t-fondos">Reglas de los rankings de fondos</h2>
+      <p>
+        Nunca se rankean juntas categorías distintas. Para que el ranking muestre opciones a las que puede acceder
+        cualquier persona, quedan afuera las clases:
+      </p>
+      <ul class="reglas">
+        <li>sin dato del día o con el valor de la cuotaparte sin cambios;</li>
+        <li>con patrimonio menor a ${numero(reglas.patrimonioMinimo.ARS / 1e6)} millones (en pesos) o US$ {numero(reglas.patrimonioMinimo.USD / 1e6)} millón (en dólares);</li>
+        <li>con un mínimo de inversión mayor a ${numero(reglas.minimoInversionMaximo.ARS)} o US$ {numero(reglas.minimoInversionMaximo.USD)}, o indicadas como institucionales o solo para inversores calificados;</li>
+        <li>con valores atípicos: más de {pct(reglas.atipicoMensual, 0)} en el mes o un salto de más de {pct(reglas.atipicoDiario, 0)} en un día. Estas se revisan a mano.</li>
+      </ul>
+      <p>
+        Por defecto se muestra solo la clase que más rindió de cada fondo, para no repetir el mismo fondo varias
+        veces. El ranking se ordena por el rendimiento del período elegido.
+      </p>
+      <p>
+        Las categorías salen de la clasificación de CAFCI. Money market clásico y dinámico: fondos de mercado de
+        dinero en pesos. Renta fija T+1: fondos de renta fija en pesos de corto plazo con rescate a un día hábil. En
+        dólares: fondos de mercado de dinero y de renta fija de corto plazo con clases en dólares.
+      </p>
+    </section>
+
+    <section id="limites" aria-labelledby="t-limites">
+      <h2 id="t-limites">Limitaciones</h2>
+      <ul class="reglas">
+        <li>Los rendimientos de los fondos son pasados y no garantizan resultados futuros.</li>
+        <li>Los valores de CAFCI están sujetos a revisión y pueden corregirse después de publicados.</li>
+        <li>No incluimos impuestos ni comisiones de brokers, ingreso o rescate.</li>
+        <li>
+          Las tasas del comparador de plazos fijos corresponden a $100.000 a 30 días y pueden ser distintas para
+          otros montos o plazos. El BCRA no publica la fecha de cada tasa: usamos la fecha en que la consultamos.
+        </li>
+        <li>Las tasas de bancos y billeteras pueden cambiar en cualquier momento.</li>
+        <li>
+          Los rendimientos a 7 días, la volatilidad y los gráficos de evolución necesitan historial propio, que
+          guardamos desde el {fecha(fondos.fecha)}. Se van a sumar a medida que se acumulen datos.
+        </li>
+      </ul>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .pagina { display: flex; flex-direction: column; gap: 40px; max-width: 820px; }
+  .intro { display: flex; flex-direction: column; gap: 12px; }
+  .bajada { font-size: 18px; line-height: 1.55; color: var(--texto-2); }
+  .indice { display: flex; flex-wrap: wrap; gap: 8px; }
+  .indice a {
+    min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: var(--radius-pill);
+    border: 1px solid var(--color-chip-border); background: var(--color-surface); color: var(--color-text);
+    text-decoration: none; font-size: 14px; font-weight: 600;
+  }
+  .indice a:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  section { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 150px; }
+  section > p, .reglas { color: var(--texto-2); line-height: 1.65; }
+  .reglas { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .nota { font-size: 14px; }
+
+  .tabla-caja, .formulas {
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card); overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid var(--color-row-divider); font-size: 14px; line-height: 1.5; }
+  th { border-bottom-color: var(--color-border); }
+  tbody tr:last-child td { border-bottom: 0; }
+  .det { display: block; font-size: 13px; color: var(--texto-3); }
+  @media (max-width: 600px) {
+    thead { display: none; }
+    table, tbody, tr, td { display: block; }
+    tr { padding: 12px 14px; border-bottom: 1px solid var(--color-row-divider); }
+    td { border: 0; padding: 2px 0; }
+    td:first-child { font-weight: 600; }
+  }
+
+  details summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+  .series { list-style: none; margin: 0; padding: 0; }
+  .series li { padding: 8px 0; border-bottom: 1px solid var(--borde-suave); font-size: 14px; }
+
+  .formulas { margin: 0; }
+  .formulas div { padding: 14px 16px; border-bottom: 1px solid var(--color-row-divider); }
+  .formulas div:last-child { border-bottom: 0; }
+  .formulas dt { font-weight: 700; }
+  .formulas dd { margin: 6px 0 0; display: flex; flex-direction: column; gap: 6px; }
+  .formulas code {
+    display: block; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 14px;
+    background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: 8px 12px;
+    overflow-x: auto; white-space: pre-wrap;
+  }
+  .formulas p { font-size: 14px; color: var(--texto-2); }
+</style>

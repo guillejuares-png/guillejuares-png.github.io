@@ -1,0 +1,203 @@
+---
+// Plazo fijo banco por banco · spec §5.4. Fuente: comparador de plazos fijos online del BCRA.
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Termino from '../components/Termino.astro';
+import RefInflacion from '../components/RefInflacion.astro';
+import Logo from '../components/Logo.astro';
+import { logoBanco } from '../data/logos';
+import { bcra, referencias, nombreEntidad, mes } from '../lib/datos';
+import { temDesdeTna, compararConReferencia, type Referencia } from '../lib/tasas';
+import { pct, fecha } from '../lib/formato';
+
+const pf = bcra.plazo_fijo;
+const infl = referencias.ARS;
+const promedio = bcra.series.plazo_fijo_promedio;
+const promedioUsd = bcra.series.plazo_fijo_usd_promedio;
+
+type Fila = {
+  entidad: string; grupo: string; web: string | null; logo: string | null;
+  clientes: number | null; noClientes: number | null; mejor: number;
+  tem: number; ref: Referencia;
+};
+const filas: Fila[] = pf.bancos
+  .map((b) => {
+    const mejor = Math.max(b.tna_clientes ?? 0, b.tna_no_clientes ?? 0);
+    const tem = temDesdeTna(mejor, 30);
+    return {
+      entidad: nombreEntidad(b.entidad), grupo: b.grupo, web: b.web, logo: logoBanco(b.codigo),
+      clientes: b.tna_clientes, noClientes: b.tna_no_clientes, mejor, tem,
+      ref: compararConReferencia(tem, infl.tem),
+    };
+  })
+  .sort((a, b) => (b.noClientes ?? 0) - (a.noClientes ?? 0) || b.mejor - a.mejor);
+
+const mejorNoClientes = filas[0];
+const conMejor = filas.filter((f) => f.noClientes === mejorNoClientes.noClientes);
+const temMejor = temDesdeTna(mejorNoClientes.noClientes ?? 0, 30);
+const grupos = [
+  { id: 'otros', titulo: 'Bancos que aceptan no clientes', filas: filas.filter((f) => f.noClientes) },
+  { id: 'top10', titulo: 'Bancos más grandes, solo para clientes', filas: filas.filter((f) => !f.noClientes) },
+];
+---
+<Base titulo="Plazo fijo" descripcion="Tasas de plazo fijo banco por banco, con datos del comparador del BCRA y la inflación como referencia." activo="plazo-fijo">
+  <div class="pagina">
+    <section class="intro">
+      <p class="eyebrow">Plazo fijo · datos del {fecha(pf.consultado)}</p>
+      <h1>Plazo fijo banco por banco</h1>
+      <p class="bajada">
+        Cuánto paga cada banco por un plazo fijo online a 30 días, según lo que informan al BCRA.
+        Muchos bancos aceptan que lo hagas aunque no seas cliente.
+      </p>
+    </section>
+
+    <!-- Pesos -->
+    <div data-solo-moneda="ARS" class="bloque">
+      <section class="resumen" aria-label="Resumen">
+        <div class="tarjeta">
+          <p class="r-nombre">Mejor tasa para no clientes</p>
+          <p class="r-valor">{pct(mejorNoClientes.noClientes ?? 0)} <span>TNA</span></p>
+          <p class="fuente">
+            {pct(temMejor)} por mes ·
+            {conMejor.length === 1 ? conMejor[0].entidad : `${conMejor.length} bancos`}
+          </p>
+        </div>
+        <div class="tarjeta">
+          <p class="r-nombre">Promedio del sistema</p>
+          <p class="r-valor">{pct(promedio.valor)} <span>TNA</span></p>
+          <p class="fuente">{pct(temDesdeTna(promedio.valor, 30))} por mes · BCRA · {fecha(promedio.fecha)}</p>
+        </div>
+        <div class="tarjeta">
+          <p class="r-nombre">Inflación de {mes(infl.fecha)}</p>
+          <p class="r-valor acento">{pct(infl.tem, 1)}</p>
+          <p class="fuente">mensual · INDEC</p>
+        </div>
+      </section>
+
+      <p class="explica">
+        Para comparar con la inflación hay que pasar la <Termino id="tna" def="Tasa nominal anual: la que publican los bancos. No sirve para comparar sin pasarla a TEM.">TNA</Termino>{' '}
+        a <Termino id="tem" def="Tasa efectiva mensual: lo que efectivamente gana tu plata en un mes. Se compara con la inflación mensual.">TEM</Termino>.
+        Un plazo fijo de 30 días al {pct(mejorNoClientes.noClientes ?? 0, 0)} anual rinde {pct(temMejor)} en el mes.
+        La inflación de referencia es la de {mes(infl.fecha)}: la del mes en curso todavía no se conoce.
+      </p>
+
+      {grupos.map((g) => g.filas.length > 0 && (
+        <section class="grupo" aria-labelledby={`g-${g.id}`}>
+          <h2 id={`g-${g.id}`}>{g.titulo}</h2>
+          <div class="caja tabla-caja">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Banco</th>
+                  <th scope="col" class="num">Clientes</th>
+                  <th scope="col" class="num">No clientes</th>
+                  <th scope="col" class="c-ref">
+                    <Termino id="inflacion" def={`Inflación de ${mes(infl.fecha)}, último dato publicado. Fuente: INDEC.`}>vs. inflación ({pct(infl.tem, 1)})</Termino>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {g.filas.map((f) => (
+                  <tr>
+                    <td>
+                      <div class="con-logo">
+                        <Logo src={f.logo} nombre={f.entidad} tam="medio" />
+                        <div class="c-banco">
+                          <span class="banco">{f.entidad}</span>
+                          {f.web && (
+                            <a href={f.web} target="_blank" rel="noopener noreferrer">
+                              Hacer el plazo fijo<span class="visually-hidden"> en {f.entidad} (se abre en otra pestaña)</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </td>
+                    <td class="num">{f.clientes ? pct(f.clientes) : <span class="sin-dato" title="No informado">—</span>}</td>
+                    <td class="num">{f.noClientes ? pct(f.noClientes) : <span class="sin-dato" title="No acepta no clientes o no lo informó">—</span>}</td>
+                    <td class="c-ref">
+                      <RefInflacion tem={f.tem} referencia={infl.tem} />
+                      <span class="tem">{pct(f.tem)}/mes</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <!-- Dólares -->
+    <section data-solo-moneda="USD" class="bloque">
+      <div class="resumen">
+        <div class="tarjeta">
+          <p class="r-nombre">Plazo fijo en dólares, promedio</p>
+          <p class="r-valor">{pct(promedioUsd.valor)} <span>TNA</span></p>
+          <p class="fuente">{pct(temDesdeTna(promedioUsd.valor, 30))} por mes · BCRA · {fecha(promedioUsd.fecha)}</p>
+        </div>
+      </div>
+      <p class="explica">
+        El comparador del BCRA solo publica tasas en pesos. Por ahora mostramos la tasa promedio que pagan los bancos
+        por plazos fijos en dólares. Para ver las tasas en pesos, cambiá a «Pesos» arriba.
+      </p>
+    </section>
+
+    <section class="notas" aria-label="Aclaraciones">
+      <p class="aviso-muestra" role="note">
+        <Icono nombre="info" size={18} />
+        <span>
+          Los depósitos en bancos tienen seguro de depósitos hasta un tope por persona y por banco. Consultá el tope
+          vigente en el sitio del BCRA. Las tasas pueden cambiar sin aviso.
+        </span>
+      </p>
+      <p class="fuente">
+        Fuente: <a href={pf.url_fuente} target="_blank" rel="noopener noreferrer">{pf.fuente}</a>, consultado el {fecha(pf.consultado)}.
+        {pf.condiciones}; la tasa puede ser distinta para otros montos o plazos. Los bancos informan estas tasas al BCRA
+        (Régimen Informativo de Transparencia). Plazo fijo UVA: próximamente.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .pagina { display: flex; flex-direction: column; gap: 28px; max-width: 900px; }
+  .intro { display: flex; flex-direction: column; gap: 10px; }
+  .bajada { font-size: 18px; line-height: 1.55; color: var(--texto-2); }
+  .bloque { display: flex; flex-direction: column; gap: 24px; }
+
+  .resumen { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .resumen { grid-template-columns: repeat(3, 1fr); } }
+  .r-nombre { font-size: 13px; color: var(--texto-2); }
+  .r-valor { font-size: 28px; font-weight: 700; letter-spacing: -.5px; }
+  .r-valor span { font-size: 14px; font-weight: 600; color: var(--texto-3); }
+  .r-valor.acento { color: var(--acento); }
+  .explica { color: var(--texto-2); line-height: 1.6; }
+
+  .grupo { display: flex; flex-direction: column; gap: 12px; }
+  .grupo h2 { font-size: 22px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--color-border); }
+  td { padding: 12px; border-bottom: 1px solid var(--color-row-divider); vertical-align: middle; font-size: 15px; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; white-space: nowrap; }
+  .c-ref { text-align: right; }
+  .r-nombre { font-size: 12px !important; font-weight: 500; }
+  .con-logo { display: flex; align-items: center; gap: 12px; }
+  .c-banco { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  @media (max-width: 560px) {
+    .con-logo { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .con-logo :global(.logo) { width: 30px; height: 30px; padding: 3px; border-radius: 8px; }
+  }
+  .banco { font-weight: 600; }
+  .c-banco a { font-size: 13px; font-weight: 600; min-height: 24px; }
+  .sin-dato { color: var(--texto-3); }
+  .tem { display: block; font-size: 12px; color: var(--texto-3); margin-top: 3px; }
+
+  @media (max-width: 560px) {
+    th, td { padding: 10px 6px; }
+    td { font-size: 14px; }
+  }
+
+  .notas { display: flex; flex-direction: column; gap: 10px; }
+  .notas .fuente { line-height: 1.6; }
+</style>

@@ -1,0 +1,20 @@
+---
+// Logo de una empresa (banco, billetera, gestora) en una caja de tamaño fijo.
+// Si no hay logo cargado, muestra las iniciales. Es decorativo: el nombre siempre está escrito al lado.
+import { iniciales } from '../data/logos';
+
+import Icono from './Icono.astro';
+
+interface Props {
+  src: string | null;
+  nombre: string;
+  tam?: 'chico' | 'medio' | 'grande';
+  icono?: string; // para filas genéricas sin empresa (ej. "Caución a 7 días"): un ícono en lugar de iniciales
+}
+const { src, nombre, tam = 'chico', icono } = Astro.props;
+---
+<span class:list={['logo', `logo-${tam}`, { 'logo-sin': !src }]} aria-hidden="true">
+  {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : icono ? <Icono nombre={icono} size={18} /> : iniciales(nombre)}
+</span>
+<!-- Estilos en src/styles/global.css (.logo), porque también se usan en listas armadas en el navegador -->
+

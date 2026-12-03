@@ -1,0 +1,301 @@
+---
+// Aprendé · spec §5.9: guía por plazo, glosario, cómo leer cada dato y preguntas frecuentes.
+// BORRADOR: textos para revisar por la autora antes de publicar.
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import { GLOSARIO } from '../data/glosario';
+
+const nombre = Object.fromEntries(GLOSARIO.map((g) => [g.id, g.termino.split(' (')[0]]));
+
+const GUIA = [
+  {
+    plazo: 'Hoy o en cualquier momento',
+    detalle: 'Plata que puede hacer falta de un día para el otro.',
+    opciones: [
+      { t: 'Fondos money market', href: '/fondos', d: 'Rescate en el día. Riesgo bajo.' },
+      { t: 'Billeteras virtuales', href: '/billeteras', d: 'Disponibles al instante. Mirá si es un fondo o una cuenta remunerada y si tiene tope.' },
+      { t: 'Caución a 1 día', href: '/cauciones', d: 'Necesitás cuenta en un broker.' },
+    ],
+  },
+  {
+    plazo: 'En una semana',
+    detalle: 'Plata que no vas a tocar por unos días.',
+    opciones: [
+      { t: 'Fondos de renta fija T+1', href: '/fondos', d: 'Rinden algo más que un money market, pero su valor puede bajar algunos días.' },
+      { t: 'Caución a 7 días', href: '/cauciones', d: 'Tasa fija por la semana.' },
+    ],
+  },
+  {
+    plazo: 'En un mes',
+    detalle: 'Plata que podés dejar quieta 30 días.',
+    opciones: [
+      { t: 'Plazo fijo', href: '/plazo-fijo', d: 'Tasa conocida desde el principio. No se puede retirar antes.' },
+      { t: 'LECAP cortas', href: '/letras', d: 'Tasa fija del Tesoro. Si vendés antes del vencimiento, el precio puede variar.' },
+      { t: 'Caución a 30 días', href: '/cauciones', d: 'A través de un broker.' },
+    ],
+  },
+  {
+    plazo: 'En más de un mes',
+    detalle: 'Plata para dentro de varios meses.',
+    opciones: [
+      { t: 'LECAP y BONCAP', href: '/letras', d: 'Tasa fija a plazos más largos: el precio se mueve más.' },
+      { t: 'Bonos CER y plazo fijo UVA', href: '/letras', d: 'Ajustan por inflación.' },
+      { t: 'Fondos CER o de tasa fija', href: '/fondos', d: 'Más diversificados, con rescate en uno o dos días.' },
+    ],
+  },
+];
+
+const FAQ = [
+  {
+    p: '¿Por qué comparan con la TEM y no con la TNA?',
+    r: 'Porque la TNA no tiene en cuenta cada cuánto se cobran los intereses. Una billetera que paga todos los días y un plazo fijo que paga a los 30 días pueden publicar la misma TNA y rendir distinto. La TEM los pone en la misma medida y se puede comparar con la inflación del mes.',
+  },
+  {
+    p: '¿Por qué usan la inflación del mes pasado?',
+    r: 'Porque la del mes en curso todavía no se conoce: el INDEC la publica a mediados del mes siguiente. Es una referencia, no una garantía. En las calculadoras podés poner la inflación que esperás.',
+  },
+  {
+    p: '¿Un fondo money market es lo mismo que un plazo fijo?',
+    r: 'No. El plazo fijo es un depósito en un banco y tiene seguro de depósitos hasta un tope. El money market es un fondo común de inversión: no es un depósito y no tiene ese seguro, aunque invierte en instrumentos de muy bajo riesgo y se puede rescatar en el día.',
+  },
+  {
+    p: 'Si un fondo fue el que más rindió, ¿lo va a seguir siendo?',
+    r: 'No necesariamente. Los rankings muestran rendimientos pasados, y el pasado no garantiza el futuro. Por eso conviene mirar también el tamaño del fondo, los costos, el plazo de rescate y cómo se comportó en distintos períodos.',
+  },
+  {
+    p: '¿Por qué dos clases del mismo fondo rinden distinto?',
+    r: 'Porque cobran honorarios distintos. Invierten en la misma cartera, pero la clase con honorarios más altos rinde un poco menos. Suelen diferenciarse por el monto mínimo o por el tipo de inversor.',
+  },
+  {
+    p: '¿Por qué algunos fondos no aparecen en el ranking?',
+    r: 'Porque dejamos afuera las clases a las que no puede acceder cualquier persona (institucionales o con mínimos muy altos), las muy chicas, las que no informaron datos ese día y las que tuvieron saltos raros que hay que revisar. El detalle está al final de la sección Fondos.',
+  },
+  {
+    p: '¿Me recomiendan dónde invertir?',
+    r: 'No. Este sitio muestra información de fuentes oficiales para que puedas comparar y decidir mejor, pero no da recomendaciones personalizadas. Antes de invertir, evaluá tu situación y, si lo necesitás, consultá a un profesional registrado.',
+  },
+];
+---
+<Base titulo="Aprendé" descripcion="Guía por plazo, glosario de términos financieros y cómo leer cada dato del sitio, explicados sin vueltas." activo="aprende">
+  <div class="pagina">
+    <section class="intro">
+      <p class="eyebrow">Aprendé</p>
+      <h1>Lo básico para decidir mejor</h1>
+      <p class="bajada">
+        Qué opciones hay según cuándo necesitás la plata, qué significa cada término y cómo leer los datos del sitio.
+      </p>
+      <nav class="indice" aria-label="En esta página">
+        <a href="#guia">Guía por plazo</a>
+        <a href="#glosario">Glosario</a>
+        <a href="#como-leer">Cómo leer los datos</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+    </section>
+
+    <!-- Guía por plazo -->
+    <section id="guia" aria-labelledby="t-guia" class="bloque">
+      <h2 id="t-guia">¿Para cuándo necesitás la plata?</h2>
+      <p class="sub">
+        Lo primero es el plazo: cuanto antes la necesites, más importa poder sacarla rápido y que su valor no baje.
+        Estos son los tipos de instrumentos que se suelen usar en cada caso. No es una recomendación.
+      </p>
+      <div class="guia">
+        {GUIA.map((g, i) => (
+          <article class="paso">
+            <p class="paso-num" aria-hidden="true">{i + 1}</p>
+            <h3>{g.plazo}</h3>
+            <p class="paso-det">{g.detalle}</p>
+            <ul>
+              {g.opciones.map((o) => (
+                <li><a href={o.href}>{o.t}</a><span>{o.d}</span></li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Glosario -->
+    <section id="glosario" aria-labelledby="t-glosario" class="bloque">
+      <h2 id="t-glosario">Glosario</h2>
+      <label class="buscar">
+        <span class="visually-hidden">Buscar un término</span>
+        <input type="search" id="buscar" placeholder="Buscar un término, por ejemplo «TEM»" autocomplete="off" />
+      </label>
+      <p class="sub" id="buscar-estado" aria-live="polite"></p>
+      <dl class="glosario">
+        {GLOSARIO.map((g) => (
+          <div class="entrada" id={g.id} data-texto={`${g.termino} ${g.def}`.toLowerCase()}>
+            <dt><a href={`#${g.id}`} class="ancla">{g.termino}</a></dt>
+            <dd>
+              <p>{g.def}</p>
+              {g.ejemplo && <p class="ejemplo">{g.ejemplo}</p>}
+              {g.ver && (
+                <p class="ver">Ver también: {g.ver.map((v, i) => <>{i > 0 && ', '}<a href={`#${v}`}>{nombre[v]}</a></>)}</p>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <!-- Cómo leer -->
+    <section id="como-leer" aria-labelledby="t-leer" class="bloque">
+      <h2 id="t-leer">Cómo leer los datos del sitio</h2>
+      <div class="leer">
+        <article>
+          <h3>El ranking de Hoy</h3>
+          <p>
+            Pone todas las opciones en la misma medida, la TEM, y las ordena de mayor a menor. La línea punteada es la
+            inflación del último mes publicado: lo que está arriba le gana y lo que está abajo queda por debajo. La
+            barrita de cada opción muestra cuánto rinde, y la rayita vertical, dónde está la inflación. En dólares, la
+            referencia es la tasa promedio del plazo fijo en dólares.
+          </p>
+        </article>
+        <article>
+          <h3>Las etiquetas</h3>
+          <ul class="etiquetas">
+            <li><span class="ref ref-gana"><Icono nombre="gana" size={13} />Le gana</span> rinde más que la referencia por más de 0,10 pp.</li>
+            <li><span class="ref ref-empata"><Icono nombre="empata" size={13} />Empata</span> la diferencia es de 0,10 pp o menos.</li>
+            <li><span class="ref ref-debajo">Por debajo</span> rinde menos que la referencia.</li>
+          </ul>
+          <p class="nota-modo">
+            En modo análisis, en lugar de la etiqueta se ve la diferencia exacta en puntos porcentuales (pp), por ejemplo
+            <span class="dif dif-gana"><Icono nombre="caret-up" size={14} />+0,26 pp</span> o
+            <span class="dif dif-debajo"><Icono nombre="caret-down" size={14} />−0,54 pp</span>.
+          </p>
+        </article>
+        <article>
+          <h3>Fuente y fecha</h3>
+          <p>
+            Cada número dice de dónde sale y de qué día es. Los fondos se actualizan con la planilla diaria de CAFCI;
+            las tasas y la inflación, con el BCRA y el INDEC; las letras del Tesoro, con los resultados de las
+            licitaciones de la Secretaría de Finanzas.
+          </p>
+        </article>
+        <article>
+          <h3>Rendimiento de los fondos</h3>
+          <p>
+            Es cuánto varió el valor de la cuotaparte en el período, ya descontados los honorarios. No incluye las
+            comisiones de ingreso o rescate, que se cobran aparte. Es rendimiento pasado.
+          </p>
+        </article>
+        <article>
+          <h3>Modo análisis</h3>
+          <p>
+            El interruptor de arriba suma columnas para quien quiere más detalle: TEA, variación semanal, patrimonio,
+            flujos, honorarios, comisiones y calificación.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section id="preguntas" aria-labelledby="t-faq" class="bloque">
+      <h2 id="t-faq">Preguntas frecuentes</h2>
+      <div class="faq">
+        {FAQ.map((f) => (
+          <details>
+            <summary>{f.p}</summary>
+            <p>{f.r}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Buscador del glosario
+  const input = document.getElementById('buscar') as HTMLInputElement;
+  const estado = document.getElementById('buscar-estado')!;
+  const entradas = Array.from(document.querySelectorAll<HTMLElement>('.entrada'));
+  const normalizar = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const textos = entradas.map((e) => normalizar(e.dataset.texto ?? ''));
+  input.addEventListener('input', () => {
+    const q = normalizar(input.value.trim());
+    let n = 0;
+    entradas.forEach((e, i) => {
+      const ok = !q || textos[i].includes(q);
+      e.hidden = !ok;
+      if (ok) n++;
+    });
+    estado.textContent = q ? (n ? `${n} ${n === 1 ? 'término' : 'términos'}` : 'No encontramos ese término.') : '';
+  });
+
+  // Si se llega con #termino (desde un tooltip), resaltarlo
+  function resaltar() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    entradas.forEach((e) => e.classList.toggle('destacada', e.id === id));
+  }
+  window.addEventListener('hashchange', resaltar);
+  resaltar();
+</script>
+
+<style>
+  .pagina { display: flex; flex-direction: column; gap: 48px; max-width: 900px; }
+  .intro { display: flex; flex-direction: column; gap: 12px; }
+  .bajada { font-size: 18px; line-height: 1.55; color: var(--texto-2); }
+  .sub { color: var(--texto-2); line-height: 1.6; }
+  .bloque { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 140px; }
+  .indice { display: flex; flex-wrap: wrap; gap: 8px; }
+  .indice a {
+    min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: var(--radius-pill);
+    border: 1px solid var(--color-chip-border); background: var(--color-surface); color: var(--color-text);
+    text-decoration: none; font-size: 14px; font-weight: 600;
+  }
+  .indice a:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+  /* Guía */
+  .guia { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 700px) { .guia { grid-template-columns: repeat(2, 1fr); } }
+  .paso {
+    border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 18px; background: var(--color-surface);
+    box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 6px;
+  }
+  .paso-num {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    font-family: var(--font-titulos); font-weight: 800; font-size: 16px; line-height: 1;
+    background: var(--color-accent-tint); color: var(--color-accent);
+  }
+  .paso-det { color: var(--texto-2); font-size: 14px; }
+  .paso ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .paso li { display: flex; flex-direction: column; font-size: 14px; }
+  .paso li a { font-weight: 700; }
+  .paso li span { color: var(--texto-2); }
+
+  /* Glosario */
+  .buscar input {
+    width: 100%; min-height: 48px; border: 1px solid var(--color-input-border); border-radius: var(--radius-control);
+    padding: 0 14px; font-size: 16px; background: var(--color-surface);
+  }
+  .glosario, .faq {
+    margin: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card); overflow: hidden;
+  }
+  .entrada { padding: 16px 18px; border-bottom: 1px solid var(--color-row-divider); scroll-margin-top: 150px; transition: background .3s; }
+  .entrada:last-child { border-bottom: 0; }
+  .entrada.destacada { background: var(--color-accent-tint); }
+  .entrada dt { font-weight: 700; font-size: 17px; }
+  .ancla { color: var(--texto); text-decoration: none; }
+  .ancla:hover { text-decoration: underline; }
+  .entrada dd { margin: 6px 0 0; display: flex; flex-direction: column; gap: 6px; color: var(--texto-2); line-height: 1.6; }
+  .ejemplo { font-size: 14px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: 8px 12px; color: var(--texto); }
+  .ver { font-size: 14px; }
+
+  /* Cómo leer */
+  .leer { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 700px) { .leer { grid-template-columns: repeat(2, 1fr); } }
+  .leer article { display: flex; flex-direction: column; gap: 6px; }
+  .leer p { color: var(--texto-2); line-height: 1.6; }
+  .leer article { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 18px; }
+  .etiquetas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; color: var(--texto-2); }
+  .nota-modo { font-size: 14px; margin-top: 8px; }
+
+  /* FAQ */
+  .faq details { border-bottom: 1px solid var(--color-row-divider); padding: 0 18px; }
+  .faq details:last-child { border-bottom: 0; }
+  .faq summary { cursor: pointer; font-weight: 600; padding: 14px 0; min-height: 44px; list-style-position: inside; }
+  .faq summary::marker { color: var(--color-accent); }
+  .faq details p { color: var(--texto-2); line-height: 1.6; padding-bottom: 16px; }
+</style>

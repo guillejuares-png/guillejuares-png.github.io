@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+
+# Planillas crudas de CAFCI (pesadas): el historial comprimido en datos/cafci/historial/ sí se sube.
+datos/cafci/planillas/*.xlsx
+# Originales de los logos (solo para trabajo local; los que usa el sitio están en public/logos/).
+datos/logos-originales/
+# Registro local de la tarea de Windows.
+datos/cafci/registro.log
+# Configuración local de Claude
+.claude/

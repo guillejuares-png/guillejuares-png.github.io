@@ -1,0 +1,189 @@
+---
+// Cauciones · spec §5.5. Las tasas de caución de BYMA no se pueden publicar sin licencia (no disponible para este
+// sitio), así que la sección explica el instrumento y calcula la tasa neta con la tasa que le ofrece a cada persona su broker.
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Termino from '../components/Termino.astro';
+import { bcra } from '../lib/datos';
+import { pct, fecha } from '../lib/formato';
+
+const rix = bcra.series.rix;
+const n = (x: number, d = 2) => (x * 100).toFixed(d).replace('.', ',');
+---
+<Base titulo="Cauciones" descripcion="Qué es una caución, cómo funciona, sus riesgos y una calculadora de tasa neta descontando los costos del broker y del mercado." activo="cauciones">
+  <div class="pagina">
+    <section class="intro">
+      <p class="eyebrow">Cauciones</p>
+      <h1>Caución: prestar plata a días</h1>
+      <p class="bajada">
+        Es una forma de invertir pesos o dólares por pocos días, desde 1 día, a una tasa fija que se conoce de antemano.
+        Se hace a través de un broker, en la bolsa.
+      </p>
+    </section>
+
+    <section aria-labelledby="t-como" class="bloque">
+      <h2 id="t-como">Cómo funciona</h2>
+      <div class="pasos">
+        <article class="tarjeta">
+          <h3>1. Colocás la plata</h3>
+          <p>Desde tu cuenta en un broker elegís el plazo (1, 7, 14, 30 días…) y la tasa. Vos sos el "colocador": prestás.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>2. Alguien la toma con garantía</h3>
+          <p>Quien pide el préstamo deja títulos como garantía, por un valor mayor al préstamo. El mercado controla esa garantía.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>3. Cobrás al vencimiento</h3>
+          <p>Al final del plazo recibís lo que pusiste más los intereses, menos los costos del broker y del mercado.</p>
+        </article>
+      </div>
+      <ul class="riesgos">
+        <li><strong>Riesgo bajo:</strong> el mercado es la contraparte y la operación tiene garantía. Aun así, no tiene seguro de depósitos.</li>
+        <li><strong>La plata queda inmovilizada</strong> hasta el vencimiento.</li>
+        <li><strong>Los costos pesan más en plazos cortos:</strong> por eso conviene mirar la tasa <em>neta</em>, no la que se publica.</li>
+      </ul>
+    </section>
+
+    <!-- Calculadora -->
+    <section aria-labelledby="t-calc" class="bloque calc">
+      <h2 id="t-calc">Calculá tu tasa neta</h2>
+      <p class="sub">
+        Ingresá la tasa que te ofrece tu broker y sus costos. Los encontrás en la plataforma o en la sección de aranceles
+        del broker. Si no los conocés, dejalos en cero y la calculadora te muestra el rendimiento bruto.
+      </p>
+      <form class="campos" id="calc-caucion">
+        <label>Monto ($)
+          <input name="monto" inputmode="decimal" autocomplete="off" value="1.000.000" />
+        </label>
+        <label>Plazo (días)
+          <input name="dias" inputmode="numeric" autocomplete="off" value="7" />
+        </label>
+        <label>Tasa de la caución (TNA %)
+          <input name="tna" inputmode="decimal" autocomplete="off" value={n(rix.valor)} />
+          <small>De partida, la tasa RIX del BCRA. Reemplazala por la que te muestra tu broker.</small>
+        </label>
+        <label>Arancel del broker (% anual)
+          <input name="arancel" inputmode="decimal" autocomplete="off" value="0" />
+          <small>Suele expresarse como un porcentaje anual sobre el monto.</small>
+        </label>
+        <label>Derechos de mercado (% anual)
+          <input name="derechos" inputmode="decimal" autocomplete="off" value="0" />
+        </label>
+        <label>IVA sobre los costos
+          <select name="iva">
+            <option value="0">Ya está incluido</option>
+            <option value="0.21" selected>Sumar 21%</option>
+          </select>
+        </label>
+      </form>
+      <div class="resultado" id="res-caucion" aria-live="polite"></div>
+    </section>
+
+    <!-- Referencia -->
+    <section aria-labelledby="t-ref" class="bloque">
+      <h2 id="t-ref">Una referencia oficial</h2>
+      <div class="ref-grid">
+        <div class="tarjeta">
+          <p class="r-nombre">Pases entre agentes a 1 día (RIX)</p>
+          <p class="r-valor">{pct(rix.valor)} <span>TNA</span></p>
+          <p class="fuente">BCRA · {fecha(rix.fecha)}</p>
+        </div>
+        <p class="sub">
+          La RIX es la tasa promedio de los préstamos a 1 día entre bancos y agentes en el MAE, con títulos como garantía.
+          Es una referencia del costo del dinero a muy corto plazo. <strong>No es la tasa de caución</strong> que ves en tu
+          broker: esa se negocia en BYMA, varía durante el día y por plazo.
+        </p>
+      </div>
+      <p class="fuente">
+        Las tasas de caución de BYMA no se muestran en este sitio: BYMA no autoriza su uso sin una licencia, y esa licencia
+        no está disponible para particulares. Para verlas, consultá tu broker o la plataforma de BYMA.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { temDesdeTna } from '../lib/tasas';
+
+  const leer = (v: string) => {
+    const t = v.trim().replace(/\s|\$|%/g, '');
+    if (!t) return NaN;
+    const limpio = t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : /\.\d{3}(\.|$)/.test(t) ? t.replace(/\./g, '') : t;
+    return Number(limpio);
+  };
+  const nf = (d: number) => new Intl.NumberFormat('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pct = (x: number, d = 2) => `${nf(d).format(x * 100)}%`;
+  const pesos = (x: number) => `${x < 0 ? '−' : ''}$${nf(0).format(Math.abs(x))}`;
+  const fila = (t: string, v: string, c = '') => `<div class="${c}"><dt>${t}</dt><dd>${v}</dd></div>`;
+
+  const form = document.getElementById('calc-caucion') as HTMLFormElement;
+  const salida = document.getElementById('res-caucion')!;
+
+  function calcular() {
+    const f = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    const monto = leer(f.monto), dias = leer(f.dias), tna = leer(f.tna) / 100;
+    const arancel = leer(f.arancel || '0') / 100, derechos = leer(f.derechos || '0') / 100, iva = Number(f.iva);
+    if (![monto, dias, tna, arancel, derechos].every(Number.isFinite) || monto <= 0 || dias <= 0) {
+      salida.innerHTML = '<p class="error" role="alert">Revisá los valores: monto y plazo tienen que ser mayores a cero.</p>';
+      return;
+    }
+    const bruto = monto * tna * dias / 365;
+    const costos = monto * (arancel + derechos) * dias / 365 * (1 + iva);
+    const neto = bruto - costos;
+    const tnaNeta = (neto / monto) * 365 / dias;
+    const temNeta = temDesdeTna(tnaNeta, dias);
+    salida.innerHTML = `
+      <p class="grande">${pesos(neto)} <span>de ganancia neta en ${nf(0).format(dias)} días</span></p>
+      <dl>
+        ${fila('Intereses brutos', pesos(bruto))}
+        ${fila('Costos (arancel + derechos' + (iva ? ' + IVA' : '') + ')', pesos(-costos), costos > 0 ? 'baja' : '')}
+        ${fila('TNA neta', pct(tnaNeta))}
+        ${fila('TEM neta (reinvirtiendo cada vencimiento)', pct(temNeta))}
+      </dl>
+      ${costos > 0 && neto <= 0 ? '<p class="nota">Con estos costos y este plazo, la caución no deja ganancia.</p>' : ''}
+      <p class="nota">Supone que la tasa no cambia. Los costos reales dependen de cada broker.</p>`;
+  }
+  form.addEventListener('input', calcular);
+  form.addEventListener('change', calcular);
+  calcular();
+</script>
+
+<style>
+  .pagina { display: flex; flex-direction: column; gap: 36px; max-width: 900px; }
+  .intro { display: flex; flex-direction: column; gap: 12px; }
+  .bloque { display: flex; flex-direction: column; gap: 14px; }
+  .sub { color: var(--color-text-muted); line-height: 1.6; }
+
+  .pasos { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 760px) { .pasos { grid-template-columns: repeat(3, 1fr); } }
+  .pasos h3 { font-size: 17px; margin-bottom: 6px; }
+  .pasos p { color: var(--color-text-muted); font-size: 15px; line-height: 1.55; }
+  .riesgos { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--color-text-muted); line-height: 1.6; }
+
+  .calc { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 20px; }
+  .campos { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .campos { grid-template-columns: repeat(2, 1fr); } }
+  .campos label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+  .campos small { font-weight: 400; color: var(--color-text-muted); font-size: 12px; }
+  .campos input, .campos select {
+    min-height: 48px; border: 1px solid var(--color-input-border); border-radius: var(--radius-control); padding: 0 12px;
+    font-size: 17px; background: var(--color-surface); width: 100%; font-variant-numeric: tabular-nums;
+  }
+  .resultado { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: 16px 18px; }
+  .resultado :global(.grande) { font-size: 26px; font-weight: 700; }
+  .resultado :global(.grande span) { font-size: 15px; font-weight: 500; color: var(--color-text-muted); }
+  .resultado :global(dl) { margin: 10px 0 0; }
+  .resultado :global(dl div) { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--color-row-divider); }
+  .resultado :global(dl div:last-child) { border-bottom: 0; }
+  .resultado :global(dt) { color: var(--color-text-muted); }
+  .resultado :global(dd) { margin: 0; font-weight: 700; white-space: nowrap; }
+  .resultado :global(.baja dd) { color: var(--color-text-muted); }
+  .resultado :global(.error) { color: var(--color-error); font-weight: 600; }
+  .resultado :global(.nota) { font-size: 13px; color: var(--color-text-muted); margin-top: 8px; }
+
+  .ref-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; }
+  @media (min-width: 700px) { .ref-grid { grid-template-columns: 260px 1fr; } }
+  .r-nombre { font-size: 12px; font-weight: 500; color: var(--color-text-muted); }
+  .r-valor { font-size: 28px; font-weight: 700; }
+  .r-valor span { font-size: 14px; color: var(--color-text-muted); font-weight: 600; }
+</style>

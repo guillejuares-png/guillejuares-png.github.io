@@ -1,0 +1,348 @@
+---
+import '../styles/global.css';
+import Icono from '../components/Icono.astro';
+import { SITIO, SECCIONES, NAV_CELULAR, PLAZOS, PLAZO_POR_DEFECTO } from '../config';
+import { fechaHora } from '../lib/formato';
+import { actualizado } from '../lib/datos';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  activo: string; // slug de la sección actual ('' = Hoy)
+}
+const { titulo, descripcion = SITIO.bajada, activo } = Astro.props;
+const tituloPagina = titulo ? `${titulo} · ${SITIO.nombre}` : `${SITIO.nombre} · ${SITIO.bajada}`;
+
+// Celular: barra inferior con 5 accesos; el resto en "Más"
+const enCelular = new Set(NAV_CELULAR.flatMap((n) => n.activo));
+const enMas = SECCIONES.filter((s) => !enCelular.has(s.slug));
+const masActivo = enMas.some((s) => s.slug === activo);
+
+// Escritorio: menú lateral con todas las secciones (spec §4.1)
+---
+<!doctype html>
+<html lang="es-AR" data-moneda="ARS" data-plazo={PLAZO_POR_DEFECTO} data-modo="simple">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{tituloPagina}</title>
+  <meta name="description" content={descripcion} />
+  {!SITIO.indexable && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" />
+  <!-- Aplica las preferencias guardadas antes de pintar, para que no "salte" la página -->
+  <script is:inline>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('preferencias') || '{}');
+        var h = document.documentElement;
+        if (p.moneda === 'ARS' || p.moneda === 'USD') h.dataset.moneda = p.moneda;
+        if (['dia', '7', '30', 'mas'].indexOf(p.plazo) >= 0) h.dataset.plazo = p.plazo;
+        if (p.modo === 'simple' || p.modo === 'analisis') h.dataset.modo = p.modo;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="marco">
+  <!-- Menú lateral (escritorio) -->
+  <aside class="lateral" aria-label="Secciones">
+    <a class="marca" href="/">{SITIO.nombre}</a>
+    <nav>
+      <ul>
+        {SECCIONES.map((s) => (
+          <li>
+            <a href={`/${s.slug}`} aria-current={s.slug === activo ? 'page' : undefined}>
+              <Icono nombre={s.icono} size={19} />
+              {s.titulo}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <p class="lateral-pie">Datos oficiales · sin recomendaciones</p>
+  </aside>
+
+  <div class="columna">
+  <header class="superior">
+    <!-- Fila 1: logo (solo celular) y moneda -->
+    <div class="fila-menu">
+      <div class="contenedor fila-menu-int">
+        <a class="marca marca-celular" href="/">{SITIO.nombre}</a>
+        <fieldset class="pastillas moneda" aria-label="Moneda">
+          <legend class="visually-hidden">Moneda</legend>
+          <input type="radio" name="moneda" id="m-ars" value="ARS" /><label for="m-ars">Pesos</label>
+          <input type="radio" name="moneda" id="m-usd" value="USD" /><label for="m-usd">Dólares</label>
+        </fieldset>
+      </div>
+    </div>
+
+    <!-- Fila 2: controles que cambian el contenido de todo el sitio -->
+    <div class="fila-controles">
+      <div class="contenedor fila-controles-int">
+        <fieldset class="pastillas plazos" aria-label="Plazo">
+          <legend class="visually-hidden">¿Para cuándo necesitás la plata?</legend>
+          {PLAZOS.map((p) => (
+            <>
+              <input type="radio" name="plazo" id={`p-${p.id}`} value={p.id} />
+              <label for={`p-${p.id}`}>{p.titulo}</label>
+            </>
+          ))}
+        </fieldset>
+
+        <button type="button" class="modo" role="switch" aria-checked="false" id="modo">
+          <span class="modo-pista" aria-hidden="true"></span>
+          Modo análisis
+        </button>
+
+        <p class="actualizado">
+          Actualizado <time datetime={actualizado}>{fechaHora(actualizado)}</time>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor principal">
+    <slot />
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-int">
+      <p class="pie-marca">{SITIO.nombre}</p>
+      <p class="pie-legal">{SITIO.avisoLegal}</p>
+      <p>Fuentes: CAFCI, BCRA, INDEC y Secretaría de Finanzas. Cada dato indica su fuente y su fecha.</p>
+      <nav class="pie-enlaces" aria-label="Información del sitio">
+        <a href="/metodologia">Metodología</a>
+        <a href="/aviso-legal">Aviso legal</a>
+        <a href="/aviso-legal#privacidad">Privacidad</a>
+      </nav>
+      <p>© {new Date().getFullYear()} {SITIO.nombre}</p>
+    </div>
+  </footer>
+  </div>
+  </div>
+
+  <!-- Barra inferior (celular) -->
+  <nav class="inferior" aria-label="Secciones principales">
+    {NAV_CELULAR.map((n) => (
+      <a href={n.href} aria-current={n.activo.includes(activo) ? 'page' : undefined}>
+        <Icono nombre={n.icono} size={22} />
+        <span>{n.titulo}</span>
+      </a>
+    ))}
+    <button type="button" id="abrir-mas" aria-haspopup="dialog" aria-current={masActivo ? 'page' : undefined}>
+      <Icono nombre="mas" size={22} />
+      <span>Más</span>
+    </button>
+  </nav>
+
+  <dialog id="mas" class="hoja" aria-labelledby="mas-titulo">
+    <div class="hoja-cabeza">
+      <h2 id="mas-titulo">Más secciones</h2>
+      <button type="button" id="cerrar-mas" aria-label="Cerrar"><Icono nombre="cerrar" /></button>
+    </div>
+    <ul>
+      {enMas.map((s) => (
+        <li>
+          <a href={`/${s.slug}`} aria-current={s.slug === activo ? 'page' : undefined}>
+            <span class="hoja-icono"><Icono nombre={s.icono} /></span>
+            <span class="hoja-texto"><strong>{s.titulo}</strong><small>{s.descripcion}</small></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </dialog>
+
+  <script>
+    // Selectores globales: moneda, plazo y modo. Se guardan en el navegador
+    // y avisan al resto de la página con el evento "preferencias".
+    const html = document.documentElement;
+
+    function guardar() {
+      try {
+        localStorage.setItem(
+          'preferencias',
+          JSON.stringify({ moneda: html.dataset.moneda, plazo: html.dataset.plazo, modo: html.dataset.modo }),
+        );
+      } catch {}
+      document.dispatchEvent(new CustomEvent('preferencias'));
+    }
+
+    function sincronizar() {
+      document.querySelectorAll<HTMLInputElement>('input[name="moneda"]').forEach((i) => (i.checked = i.value === html.dataset.moneda));
+      document.querySelectorAll<HTMLInputElement>('input[name="plazo"]').forEach((i) => (i.checked = i.value === html.dataset.plazo));
+      document.getElementById('modo')?.setAttribute('aria-checked', String(html.dataset.modo === 'analisis'));
+    }
+
+    document.querySelectorAll<HTMLInputElement>('input[name="moneda"], input[name="plazo"]').forEach((i) =>
+      i.addEventListener('change', () => {
+        if (i.name === 'moneda') html.dataset.moneda = i.value;
+        else html.dataset.plazo = i.value;
+        guardar();
+      }),
+    );
+
+    document.getElementById('modo')?.addEventListener('click', () => {
+      html.dataset.modo = html.dataset.modo === 'analisis' ? 'simple' : 'analisis';
+      sincronizar();
+      guardar();
+    });
+
+    const hoja = document.getElementById('mas') as HTMLDialogElement | null;
+    document.getElementById('abrir-mas')?.addEventListener('click', () => hoja?.showModal());
+    document.getElementById('cerrar-mas')?.addEventListener('click', () => hoja?.close());
+    hoja?.addEventListener('click', (e) => { if (e.target === hoja) hoja.close(); });
+
+    sincronizar();
+    document.dispatchEvent(new CustomEvent('preferencias'));
+  </script>
+</body>
+</html>
+
+<style>
+  .saltar { position: absolute; left: -999px; top: 8px; z-index: 100; background: #fff; padding: 8px 12px; border-radius: var(--radius-control); }
+  .saltar:focus { left: 8px; }
+
+  .contenedor { width: 100%; max-width: var(--contenedor); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+
+  .marca {
+    font-family: var(--font-titulos); font-weight: 800; font-size: 22px; letter-spacing: -0.02em;
+    color: var(--color-accent); text-decoration: none; line-height: 1;
+  }
+  .marca:hover { color: var(--color-accent-hover); }
+
+  /* ----- Encabezado ----- */
+  .superior { position: sticky; top: 0; z-index: 20; }
+  .fila-menu { background: var(--color-surface); border-bottom: 1px solid var(--color-border); position: relative; z-index: 2; }
+  .fila-menu-int { display: flex; align-items: center; gap: 16px; min-height: 60px; }
+  .moneda { margin-left: auto; }
+
+  /* ----- Menú lateral (solo escritorio) ----- */
+  .lateral { display: none; }
+  .columna { min-width: 0; }
+
+  .fila-controles { background: rgba(248, 247, 244, 0.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--color-border); }
+  .fila-controles-int { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 8px; padding-bottom: 8px; }
+  fieldset { margin: 0; border: 0; min-width: 0; }
+  .plazos { flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; max-width: 100%; }
+  .plazos::-webkit-scrollbar { display: none; }
+  .plazos label { flex: 1 0 auto; }
+
+  .modo {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 0 8px; border: 0; background: none; border-radius: var(--radius-control);
+    font-size: 14px; font-weight: 600; cursor: pointer; color: var(--color-text-muted); white-space: nowrap;
+  }
+  .modo-pista {
+    width: 38px; height: 22px; border-radius: 999px; background: #c9c6cf;
+    position: relative; transition: background .15s;
+  }
+  .modo-pista::after {
+    content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+    border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: transform .15s;
+  }
+  .modo[aria-checked='true'] { color: var(--color-accent); }
+  .modo[aria-checked='true'] .modo-pista { background: var(--color-accent); }
+  .modo[aria-checked='true'] .modo-pista::after { transform: translateX(16px); }
+
+  .actualizado { display: none; font-size: 12px; color: var(--color-text-muted); }
+
+  main { padding-top: 24px; padding-bottom: 48px; }
+
+  /* ----- Pie ----- */
+  .pie { border-top: 1px solid var(--color-border); background: var(--color-surface); }
+  .pie-int {
+    padding-top: 24px; padding-bottom: calc(var(--barra-inf) + 28px);
+    font-size: 13px; line-height: 1.6; color: var(--color-text-muted);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .pie-marca { font-family: var(--font-titulos); font-weight: 800; font-size: 18px; color: var(--color-accent); }
+  .pie-legal { color: var(--color-text); font-weight: 500; }
+  .pie-enlaces { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .pie-enlaces a { color: var(--color-accent); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* ----- Barra inferior (celular) ----- */
+  .inferior {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    height: calc(var(--barra-inf) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--color-surface); border-top: 1px solid var(--color-border);
+  }
+  .inferior a, .inferior button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-height: 44px; border: 0; background: none; cursor: pointer; margin: 6px 4px; border-radius: 12px;
+    font-size: 11px; font-weight: 600; color: var(--color-text-muted); text-decoration: none;
+  }
+  .inferior [aria-current='page'] { color: var(--color-accent); background: var(--color-accent-tint); }
+
+  /* ----- Hoja "Más" (celular) ----- */
+  .hoja {
+    margin: auto 0 0; width: 100%; max-width: 100%; max-height: 85vh;
+    border: 0; border-radius: 20px 20px 0 0; padding: 16px var(--gutter) 24px; background: var(--color-surface);
+  }
+  .hoja::backdrop { background: rgba(20, 20, 40, 0.35); }
+  .hoja-cabeza { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .hoja-cabeza h2 { font-size: 20px; }
+  .hoja-cabeza button { width: 44px; height: 44px; border: 0; background: none; cursor: pointer; border-radius: var(--radius-control); }
+  .hoja ul { list-style: none; margin: 0; padding: 0; }
+  .hoja a {
+    display: flex; gap: 12px; align-items: flex-start; padding: 12px 6px; border-radius: 12px;
+    color: var(--color-text); text-decoration: none;
+  }
+  .hoja a[aria-current='page'] { background: var(--color-accent-tint); }
+  .hoja-icono { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--color-accent-tint); color: var(--color-accent); }
+  .hoja-texto { display: flex; flex-direction: column; }
+  .hoja small { color: var(--color-text-muted); font-size: 13px; }
+
+  /* ----- Escritorio ----- */
+  @media (min-width: 1024px) {
+    .marco { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+
+    /* Menú lateral: blanco, borde derecho, ítem activo en petróleo */
+    .lateral {
+      display: flex; flex-direction: column; gap: 24px;
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      padding: 22px 14px; background: var(--color-surface); border-right: 1px solid var(--color-border);
+    }
+    .lateral .marca { padding: 4px 12px; }
+    .lateral ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+    .lateral nav a {
+      display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px;
+      border-radius: var(--radius-control); color: var(--color-text-muted); text-decoration: none;
+      font-weight: 600; font-size: 15px;
+    }
+    .lateral nav a:hover { background: var(--color-bg); color: var(--color-text); }
+    .lateral nav a[aria-current='page'] { background: var(--color-accent-tint); color: var(--color-accent); }
+    .lateral-pie { margin-top: auto; padding: 0 12px; font-size: 12px; color: var(--color-text-muted); }
+
+    /* Barra superior: una sola fila con moneda, plazo, modo y actualización */
+    .superior {
+      display: flex; align-items: center; gap: 12px; padding: 10px 32px;
+      background: rgba(248, 247, 244, 0.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--color-border);
+    }
+    .superior .contenedor { max-width: none; margin: 0; padding: 0; }
+    .fila-menu, .fila-controles { background: none; border: 0; backdrop-filter: none; }
+    .fila-controles { flex: 1; min-width: 0; }
+    .fila-menu-int { min-height: 0; }
+    .marca-celular { display: none; }
+    .moneda { margin-left: 0; }
+    .fila-controles-int { padding: 0; flex-wrap: nowrap; }
+    .actualizado { display: block; margin-left: auto; white-space: nowrap; }
+    .plazos { flex: 0 1 auto; }
+
+    .principal, .pie .contenedor { padding-left: 32px; padding-right: 32px; margin-left: 0; }
+    .inferior { display: none; }
+    main { padding-top: 32px; }
+    .pie-int { padding-bottom: 32px; }
+  }
+  /* Escritorio chico: los plazos pasan a una segunda fila */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .superior { flex-wrap: wrap; }
+    .fila-controles-int { flex-wrap: wrap; }
+    .actualizado { display: none; }
+  }
+</style>

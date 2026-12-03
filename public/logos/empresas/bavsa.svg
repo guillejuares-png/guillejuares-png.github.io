@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 32 32">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill: url(#Degradado_sin_nombre_2);
+      }
+
+      .cls-3 {
+        fill: #000042;
+      }
+
+      .cls-4 {
+        fill: url(#Degradado_sin_nombre_2-2);
+      }
+    </style>
+    <linearGradient id="Degradado_sin_nombre_2" data-name="Degradado sin nombre 2" x1="18.41" y1="8.55" x2="9.71" y2="21.71" gradientTransform="translate(0 32.11) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0454f8" stop-opacity="0"/>
+      <stop offset=".07" stop-color="#0454f8" stop-opacity=".14"/>
+      <stop offset=".25" stop-color="#0454f8" stop-opacity=".5"/>
+      <stop offset=".4" stop-color="#0454f8" stop-opacity=".77"/>
+      <stop offset=".51" stop-color="#0454f8" stop-opacity=".94"/>
+      <stop offset=".57" stop-color="#0454f8"/>
+    </linearGradient>
+    <linearGradient id="Degradado_sin_nombre_2-2" data-name="Degradado sin nombre 2" x1="-459.81" y1="-270.54" x2="-468.5" y2="-257.38" gradientTransform="translate(-446.21 278.98) rotate(-180) scale(1 -1)" xlink:href="#Degradado_sin_nombre_2"/>
+  </defs>
+  <g id="Capa_1-2" data-name="Capa 1">
+    <rect class="cls-1" width="32" height="32" rx="6.17" ry="6.17"/>
+    <g>
+      <path class="cls-3" d="M2.33,24.74s-.06,0-.09-.01c-.13-.04-.22-.16-.22-.3v-3.89c0-.25.07-.5.21-.72l5.61-8.57c.27-.42.94-1.26,2.06-1.26,1.06,0,1.71.74,1.93,1.04l.2.29v.02c-.72,0-1.22.76-1.22.76L2.59,24.6c-.06.09-.16.14-.26.14Z"/>
+      <path class="cls-2" d="M15.91,17.15l-3.88-5.82c-.74,0-1.24.76-1.24.76l-.84,1.29,5.67,8.5c.07.1.19.15.31.11.12-.04.2-.14.2-.26v-3.86c0-.25-.07-.5-.21-.71h0Z"/>
+      <path class="cls-3" d="M29.67,7.26s.06,0,.09.01c.13.04.22.16.22.3v3.89c0,.25-.07.5-.21.72l-5.61,8.57c-.27.42-.94,1.26-2.06,1.26-1.06,0-1.71-.74-1.93-1.04l-.2-.29v-.02c.72,0,1.22-.76,1.22-.76l8.2-12.51c.06-.09.16-.14.26-.14h0Z"/>
+      <path class="cls-4" d="M16.09,14.85l3.88,5.82c.74,0,1.24-.76,1.24-.76l.84-1.29-5.67-8.5c-.07-.1-.19-.15-.31-.11-.12.04-.2.14-.2.26v3.86c0,.25.07.5.21.71h0Z"/>
+    </g>
+  </g>
+</svg>

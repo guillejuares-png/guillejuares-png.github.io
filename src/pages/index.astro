@@ -1,0 +1,386 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Termino from '../components/Termino.astro';
+import RefInflacion from '../components/RefInflacion.astro';
+import Logo from '../components/Logo.astro';
+import { SECCIONES, PLAZOS } from '../config';
+import { compararConReferencia } from '../lib/tasas';
+import { pct, pp, pesos, numero, fecha, fechaAR, fechaHora } from '../lib/formato';
+import {
+  opciones, referencias, indicadores, fechaIndicador, cambios, fondos, actualizado, notaMuestra, mes,
+  type Opcion, type Moneda,
+} from '../lib/datos';
+
+// Ranking: opciones de cada moneda + la línea de referencia (inflación o plazo fijo en dólares), por TEM. Spec §5.1
+type Fila =
+  | (Opcion & { kind: 'fila'; gana: boolean })
+  | { kind: 'marca'; moneda: Moneda; tem: number };
+const filas: Fila[] = (['ARS', 'USD'] as const).flatMap((moneda) => {
+  const ref = referencias[moneda].tem;
+  const propias: Fila[] = opciones
+    .filter((o) => o.moneda === moneda)
+    .map((o) => ({ ...o, kind: 'fila' as const, gana: compararConReferencia(o.tem, ref) === 'gana' }));
+  return [...propias, { kind: 'marca' as const, moneda, tem: ref }].sort((a, b) => b.tem - a.tem);
+});
+
+// Escala de la barra contra la inflación: la TEM más alta de cada moneda (con un poco de aire)
+const escala = Object.fromEntries((['ARS', 'USD'] as const).map((m) => [
+  m, Math.max(referencias[m].tem, ...opciones.filter((o) => o.moneda === m).map((o) => o.tem)) * 1.08,
+])) as Record<Moneda, number>;
+const anchoBarra = (tem: number, m: Moneda) => `${Math.max(1.5, Math.min(100, (tem / escala[m]) * 100)).toFixed(1)}%`;
+
+// La inflación se muestra por período ("octubre 2026"); el resto, por día
+const fechaReferencia = (m: Moneda) =>
+  referencias[m].periodo ? `${mes(referencias[m].fecha)} ${referencias[m].fecha.slice(0, 4)}` : fecha(referencias[m].fecha);
+const nombreRef = { ARS: 'la inflación', USD: 'el plazo fijo en dólares' } as const;
+
+function indicador(valor: number, formato: string) {
+  if (formato === 'pct1') return pct(valor, 1);
+  if (formato === 'pct2') return pct(valor, 2);
+  if (formato === 'pesos') return pesos(valor);
+  return numero(valor);
+}
+
+const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
+---
+<Base activo="">
+  <div class="hoy">
+    <section class="intro">
+      <p class="eyebrow">Hoy · {fechaAR(actualizado)}</p>
+      <h1>¿Dónde rinde más la plata hoy?</h1>
+      <p class="bajada">
+        Compará fondos, billeteras, plazos fijos, cauciones y letras con datos oficiales. En pesos o en dólares,
+        según tu plazo, y con la inflación como referencia. Información para decidir mejor, no recomendaciones.
+      </p>
+      {notaMuestra && (
+        <p class="aviso-muestra" role="note">
+          <Icono nombre="info" size={18} />
+          <span><strong>Versión en construcción.</strong> {notaMuestra}</span>
+        </p>
+      )}
+    </section>
+
+    <!-- 1. Indicadores del día -->
+    <section aria-labelledby="t-indicadores">
+      <h2 id="t-indicadores">Indicadores del día</h2>
+      <div class="indicadores">
+        {indicadores.map((i) => (
+          <div class="tarjeta indicador">
+            <p class="ind-nombre">{i.nombre}</p>
+            <p class:list={['ind-valor', { destacado: i.destacado }]}>{indicador(i.valor, i.formato)}</p>
+            <p class="ind-fuente">{i.detalle}</p>
+            <p class="ind-fuente">
+              Fuente: {i.fuente} · {fechaIndicador(i)}
+              {i.muestra && <span class="etiqueta-ejemplo">Ejemplo</span>}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 2. Ranking unificado -->
+    <section aria-labelledby="t-ranking" class="ranking">
+      <div class="ranking-cabeza">
+        <h2 id="t-ranking">Ranking de hoy</h2>
+        <p class="ranking-sub">
+          <span data-solo-moneda="ARS">En pesos</span><span data-solo-moneda="USD">En dólares</span>
+          · <span id="plazo-texto">{PLAZOS.find((p) => p.id === '30')?.titulo}</span>
+          · ordenado por <Termino id="tem" def="Tasa efectiva mensual: lo que efectivamente gana tu inversión en un mes. Es la forma correcta de compararla con la inflación mensual.">TEM</Termino>
+        </p>
+        <p class="leyenda" aria-hidden="true">
+          <span class="leyenda-marca"></span>
+          <span data-solo-moneda="ARS">La rayita es la inflación ({pct(referencias.ARS.tem, 1)})</span>
+          <span data-solo-moneda="USD">La rayita es el plazo fijo en dólares ({pct(referencias.USD.tem, 2)})</span>
+        </p>
+      </div>
+
+      <div class="caja tabla-caja">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="c-pos">#</th>
+              <th scope="col">Instrumento</th>
+              <th scope="col" class="num">
+                <Termino id="tna" def="Tasa nominal anual: la tasa que publican bancos y billeteras. No sirve para comparar sin pasarla a TEM.">TNA</Termino>
+              </th>
+              <th scope="col" class="num">TEM</th>
+              <th scope="col" class="num solo-analisis">TEA</th>
+              <th scope="col" class="num solo-analisis">Var. semana</th>
+              <th scope="col">Disponibilidad</th>
+              <th scope="col">Riesgo</th>
+              <th scope="col" class="c-ref-th">
+                <span data-solo-moneda="ARS">
+                  <Termino id="inflacion" def={`Inflación de ${mes(referencias.ARS.fecha)} (${fechaReferencia('ARS')}), último dato publicado. Fuente: INDEC.`}>vs. inflación ({pct(referencias.ARS.tem, 1)})</Termino>
+                </span>
+                <span data-solo-moneda="USD">vs. plazo fijo US$ ({pct(referencias.USD.tem, 2)})</span>
+              </th>
+              <th scope="col">Fuente</th>
+            </tr>
+          </thead>
+          <tbody id="ranking-filas">
+            {filas.map((f) =>
+              f.kind === 'marca' ? (
+                <tr class="marca" data-kind="marca" data-moneda={f.moneda}>
+                  <td colspan="10">
+                    <span class="marca-linea" aria-hidden="true"></span>
+                    <span class="marca-texto">
+                      {referencias[f.moneda].texto} <strong>{pct(f.tem, f.moneda === 'ARS' ? 1 : 2)}</strong>
+                      <span class="fuente"> · {referencias[f.moneda].fuente} · {fechaReferencia(f.moneda)}</span>
+                    </span>
+                  </td>
+                </tr>
+              ) : (
+                <tr data-kind="fila" data-moneda={f.moneda} data-plazo={f.plazo_dias}>
+                  <td class="c-pos"><span class="pos"></span></td>
+                  <td class="c-nombre">
+                    <div class="con-logo">
+                      <Logo src={f.logo ?? null} nombre={f.entidad ?? f.nombre} icono={f.icono} />
+                      <div>
+                        <a href={`/${f.seccion}`}>{f.nombre}</a>
+                        <span class="tipo">{f.tipo}{f.tope ? ` · ${f.tope}` : ''}</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="num c-tna"><span class="etq">TNA </span>{pct(f.tna)}</td>
+                  <td class="num c-tem">
+                    <strong>{pct(f.tem)}</strong><span class="etq"> por mes</span>
+                    <span class="barra-infl" aria-hidden="true">
+                      <span class:list={['relleno', { gana: f.gana }]} style={`width:${anchoBarra(f.tem, f.moneda)}`}></span>
+                      <span class="rayita" style={`left:${anchoBarra(referencias[f.moneda].tem, f.moneda)}`}></span>
+                    </span>
+                  </td>
+                  <td class="num solo-analisis c-tea"><span class="etq">TEA </span>{pct(f.tea)}</td>
+                  <td class:list={['num solo-analisis c-var', f.varSemana && f.varSemana > 0 ? 'sube' : '']}>
+                    <span class="etq">Semana </span>{f.varSemana === null ? 'sin historial aún' : f.varSemana === 0 ? 'sin cambios' : pp(f.varSemana)}
+                  </td>
+                  <td class="c-disp">{f.disponibilidad}</td>
+                  <td class="c-riesgo">Riesgo {f.riesgo.toLowerCase()}</td>
+                  <td class="c-ref">
+                    <RefInflacion tem={f.tem} referencia={referencias[f.moneda].tem} nombreRef={nombreRef[f.moneda]} />
+                  </td>
+                  <td class="c-fuente fuente">
+                    {f.fuente} · {fecha(f.fecha)}
+                    {f.muestra && <span class="etiqueta-ejemplo">Ejemplo</span>}
+                  </td>
+                </tr>
+              ),
+            )}
+          </tbody>
+        </table>
+        <p id="ranking-vacio" class="vacio" hidden>No hay opciones cargadas para esta moneda y este plazo.</p>
+      </div>
+      <p class="fuente nota-ranking">
+        Fuente: CAFCI, BCRA, INDEC y Secretaría de Finanzas · Actualizado {fechaHora(actualizado)}.
+        Letras: tasa de corte en su última licitación, no precio de mercado.
+        Fondos: mejor clase de cada categoría según la variación de la cuotaparte en los últimos {fondos.dias_mes} días
+        (del {fecha(fondos.base_mes)} al {fecha(fondos.fecha)}), neta de honorarios pero no de comisiones de ingreso o rescate.
+        Es rendimiento pasado: no garantiza el futuro. Resto: TEM calculada a partir de la TNA publicada.
+        <span data-solo-moneda="ARS">Empata si la diferencia con la inflación es de 0,10 pp o menos.</span>
+        <span data-solo-moneda="USD">Referencia: tasa promedio de plazo fijo en dólares.</span>
+        La inflación es la del último dato publicado. <a href="/metodologia">Ver metodología</a>
+      </p>
+    </section>
+
+    <!-- 3. Qué cambió -->
+    <section aria-labelledby="t-cambios">
+      <h2 id="t-cambios">Qué cambió</h2>
+      <ul class="cambios">
+        {cambios.map((c) => (
+          <li class="tarjeta">
+            <span class="cambio-tipo">{c.tipo === 'flujo' ? 'Flujos' : c.tipo === 'tasa' ? 'Tasas' : 'Licitación'}</span>
+            <p>{c.texto}</p>
+            <p class="fuente">
+              Fuente: {c.fuente} · {fecha(c.fecha)}
+              {c.muestra && <span class="etiqueta-ejemplo">Ejemplo</span>}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 4. Accesos -->
+    <section aria-labelledby="t-accesos">
+      <h2 id="t-accesos">Explorá por sección</h2>
+      <div class="accesos">
+        {accesos.map((s) => (
+          <a class="acceso tarjeta" href={`/${s.slug}`}>
+            <span class="acceso-icono"><Icono nombre={s.icono} /></span>
+            <span class="acceso-texto">
+              <strong>{s.titulo}</strong>
+              <small>{s.descripcion}</small>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 5. Newsletter -->
+    <section class="newsletter" aria-labelledby="t-news">
+      <div>
+        <h2 id="t-news">El resumen de la semana, en tu mail</h2>
+        <p>Qué pasó con las tasas, los fondos y la inflación, y qué opciones le ganaron. Un mail por semana.</p>
+      </div>
+      <form onsubmit="return false">
+        <label>
+          Tu email
+          <input type="email" name="email" autocomplete="email" placeholder="nombre@mail.com" disabled />
+        </label>
+        <button type="submit" class="btn" disabled>Próximamente</button>
+      </form>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { PLAZOS } from '../config';
+  const html = document.documentElement;
+  const filas = Array.from(document.querySelectorAll<HTMLTableRowElement>('#ranking-filas tr'));
+  const vacio = document.getElementById('ranking-vacio')!;
+  const plazoTexto = document.getElementById('plazo-texto')!;
+
+  function aplicar() {
+    const moneda = html.dataset.moneda ?? 'ARS';
+    const plazo = PLAZOS.find((p) => p.id === html.dataset.plazo) ?? PLAZOS[2];
+    plazoTexto.textContent = plazo.titulo;
+
+    let n = 0;
+    for (const tr of filas) {
+      const esMarca = tr.dataset.kind === 'marca';
+      const visible = tr.dataset.moneda === moneda && (esMarca || Number(tr.dataset.plazo) <= plazo.dias);
+      tr.hidden = !visible;
+      if (visible && !esMarca) tr.querySelector('.pos')!.textContent = String(++n);
+    }
+    vacio.hidden = n > 0;
+    // Sin opciones, la línea de referencia sola no tiene sentido
+    if (n === 0) filas.forEach((tr) => (tr.hidden = true));
+  }
+
+  document.addEventListener('preferencias', aplicar);
+  aplicar();
+</script>
+
+<style>
+  .hoy { display: flex; flex-direction: column; gap: 40px; }
+  section { display: flex; flex-direction: column; gap: 16px; }
+  .intro { gap: 12px; }
+
+  /* Indicadores */
+  .indicadores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .indicador { display: flex; flex-direction: column; gap: 2px; }
+  .ind-nombre { font-size: 12px; font-weight: 500; color: var(--color-text-muted); }
+  .ind-valor { font-size: 26px; font-weight: 700; line-height: 1.1; margin: 4px 0 2px; }
+  .ind-valor.destacado { color: var(--color-accent); }
+  .ind-fuente { font-size: 11px; line-height: 1.4; color: var(--color-text-muted); }
+  @media (min-width: 640px) { .indicadores { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .indicadores { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
+
+  /* Ranking */
+  .ranking-cabeza { display: flex; flex-direction: column; gap: 6px; }
+  .ranking-sub { color: var(--color-text-muted); font-size: 15px; }
+  .leyenda { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-text-muted); }
+  .leyenda-marca { width: 2px; height: 14px; background: var(--color-text); }
+  .tabla-caja { container: ranking / inline-size; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+  td { padding: 13px 10px; border-bottom: 1px solid var(--color-row-divider); vertical-align: middle; font-size: 15px; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; }
+  .c-pos { width: 36px; color: var(--color-text-muted); font-weight: 600; text-align: center; }
+  .c-nombre { min-width: 280px; }
+  .con-logo { display: flex; align-items: center; gap: 12px; }
+  .con-logo > div { min-width: 0; }
+  .c-nombre a { color: var(--color-text); font-weight: 600; text-decoration: none; }
+  .c-nombre a:hover { color: var(--color-accent); text-decoration: underline; }
+  .tipo { display: block; font-size: 13px; color: var(--color-text-muted); }
+  .c-tem strong { font-size: 18px; font-weight: 700; }
+  .c-tem .barra-infl { display: block; margin-top: 8px; margin-left: auto; width: 96px; }
+  .c-ref, .c-ref-th { text-align: right; }
+  .c-disp, .c-riesgo { font-size: 14px; color: var(--color-text-muted); }
+  .c-fuente { white-space: nowrap; }
+  .sube { color: var(--color-positive); }
+  .etq { display: none; }
+
+  .marca td { padding: 8px 10px; border-bottom: 0; position: relative; }
+  .marca-linea { position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--color-text); }
+  .marca-texto {
+    position: relative; display: inline-block; background: var(--color-surface); padding: 2px 10px 2px 0;
+    font-size: 13px; color: var(--color-text); margin-left: 36px;
+  }
+  .vacio { padding: 20px; color: var(--color-text-muted); }
+  .nota-ranking { line-height: 1.6; max-width: none; }
+
+  /* Ranking angosto (celular o escritorio chico): cada fila es una tarjeta */
+  @container ranking (max-width: 900px) {
+    thead { display: none; }
+    table, tbody { display: block; }
+    tr[data-kind='fila'] {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      grid-template-areas:
+        'pos nombre tem'
+        'pos barra barra'
+        'pos ref ref'
+        'pos meta meta'
+        'pos analisis analisis'
+        'pos fuente fuente';
+      gap: 6px 12px; padding: 16px; border-bottom: 1px solid var(--color-row-divider);
+    }
+    tr[data-kind='fila'] td { padding: 0; border: 0; }
+    .c-pos { grid-area: pos; padding-top: 2px !important; text-align: left; }
+    .c-nombre { grid-area: nombre; min-width: 0; }
+    .con-logo { align-items: flex-start; gap: 10px; }
+    .con-logo :global(.logo) { width: 32px; height: 32px; padding: 3px; border-radius: 8px; }
+    .c-tem { grid-area: tem; display: contents; }
+    .c-tem strong { grid-area: tem; justify-self: end; font-size: 20px; }
+    .c-tem .etq { display: none; }
+    .c-tem .barra-infl { grid-area: barra; width: 100%; margin: 4px 0 2px; }
+    .c-ref { grid-area: ref; text-align: left; }
+    .c-tna, .c-disp, .c-riesgo { grid-area: meta; }
+    .c-tna { display: none; }
+    .c-disp, .c-riesgo { display: inline; font-size: 13px; }
+    .c-riesgo { justify-self: end; }
+    .c-tea, .c-var { grid-area: analisis; font-size: 13px; text-align: left; }
+    .c-var { justify-self: end; }
+    .c-tea .etq, .c-var .etq { display: inline; color: var(--color-text-muted); }
+    .c-fuente { grid-area: fuente; white-space: normal; }
+    tr.marca { display: block; }
+    tr.marca td { display: block; padding: 12px 16px; }
+    .marca-texto { margin-left: 0; }
+  }
+
+  /* Qué cambió */
+  .cambios { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .cambios li { display: flex; flex-direction: column; gap: 6px; max-width: none; }
+  .cambio-tipo { font-size: 12px; font-weight: 600; color: var(--color-accent); }
+  @media (min-width: 760px) { .cambios { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Accesos */
+  .accesos { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .acceso { display: flex; gap: 14px; align-items: flex-start; color: var(--color-text); text-decoration: none; transition: border-color .12s, box-shadow .12s; }
+  .acceso:hover { border-color: var(--color-accent); color: var(--color-text); }
+  .acceso-texto { display: flex; flex-direction: column; gap: 2px; }
+  .acceso strong { font-family: var(--font-titulos); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+  .acceso small { font-size: 14px; line-height: 1.45; color: var(--color-text-muted); }
+  .acceso-icono {
+    flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--color-accent-tint); color: var(--color-accent);
+  }
+  @media (min-width: 640px) { .accesos { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .accesos { grid-template-columns: repeat(4, 1fr); } }
+
+  /* Newsletter */
+  .newsletter {
+    background: var(--color-accent-tint); border: 1px solid #cfe2e5; border-radius: var(--radius-card); padding: 24px;
+    display: grid; grid-template-columns: 1fr; gap: 18px;
+  }
+  .newsletter p { color: var(--color-text-muted); margin-top: 6px; }
+  .newsletter form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .newsletter label { display: flex; flex-direction: column; gap: 6px; flex: 1 1 220px; font-size: 13px; font-weight: 600; color: var(--color-text); }
+  .newsletter input {
+    min-height: 44px; border-radius: var(--radius-control); border: 1px solid var(--color-input-border);
+    background: var(--color-surface); padding: 0 12px;
+  }
+  .newsletter button:disabled { opacity: .75; cursor: not-allowed; }
+  @media (min-width: 860px) { .newsletter { grid-template-columns: 1.2fr 1fr; align-items: center; padding: 32px; } }
+</style>

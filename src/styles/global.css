@@ -1,0 +1,248 @@
+/* Guía de estilo · "Cálido y cercano · azul petróleo"
+   Accesibilidad WCAG 2.2 AA. Sin rojo en datos financieros: el rojo es solo para errores de formulario. */
+:root {
+  /* ---------- Tokens de la guía ---------- */
+  --color-bg: #f8f7f4;            /* fondo de página, blanco cálido */
+  --color-surface: #ffffff;       /* tarjetas, tablas, menú */
+  --color-border: #ece9e3;
+  --color-row-divider: #eceef1;
+  --color-text: #1a1a1a;
+  --color-text-muted: #5e5a66;    /* 6,3:1 sobre el fondo */
+  --color-accent: #0f5e6e;        /* azul petróleo: 7,4:1 sobre blanco */
+  --color-accent-hover: #0b4652;
+  --color-accent-tint: #e8f2f3;
+  --color-accent-soft: #5e8e97;   /* petróleo medio: barra "por debajo". 3,1:1 sobre la pista (la guía pedía #8fb5bc, 1,9:1) */
+  --color-positive: #1f7a3a;
+  --color-positive-tint: #e6f2ea;
+  --color-positive-text: #1f5e33;
+  --color-neutral-tint: #efedea;
+  --color-error: #b3261e;         /* SOLO errores de formulario */
+  --color-chip-border: #7f9094;   /* borde de filtros: 3,3:1 sobre blanco y 3,1:1 sobre el fondo (la guía pedía #d6dee0, 1,3:1) */
+  --color-input-border: #8c8a93;  /* bordes de campos: 3,4:1 sobre blanco */
+  --color-table-head: #f7fafa;
+
+  --font-titulos: 'Manrope', 'Inter', system-ui, sans-serif;
+  --font-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(20, 20, 40, .06), 0 4px 14px rgba(20, 20, 40, .05);
+
+  --contenedor: 1200px;
+  --barra-inf: 64px;
+  --gutter: 20px;
+
+  /* ---------- Nombres anteriores, apuntando a los tokens nuevos ----------
+     (las páginas los siguen usando; cambiar acá cambia todo el sitio) */
+  --texto: var(--color-text);
+  --texto-2: var(--color-text-muted);
+  --texto-3: var(--color-text-muted);
+  --acento: var(--color-accent);
+  --acento-osc: var(--color-accent-hover);
+  --fondo: var(--color-bg);
+  --tarjeta: var(--color-surface);
+  --borde: var(--color-border);
+  --borde-suave: var(--color-row-divider);
+  --positivo: var(--color-positive);
+  --positivo-fondo: var(--color-positive-tint);
+  --negativo: var(--color-text-muted);       /* sin rojo: lo que baja va en gris */
+  --negativo-fondo: var(--color-neutral-tint);
+  --neutro: var(--color-text-muted);
+  --neutro-fondo: var(--color-neutral-tint);
+  --serif: var(--font-titulos);              /* ya no se usan tipografías serif */
+  --sans: var(--font-texto);
+  --radio: var(--radius-card);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+h2[id], h3[id] { scroll-margin-top: 150px; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-texto);
+  font-size: 16px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3 { font-family: var(--font-titulos); letter-spacing: -0.02em; margin: 0; color: var(--color-text); }
+h1 { font-weight: 800; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; }
+h2 { font-weight: 700; font-size: 28px; line-height: 1.2; }
+h3 { font-weight: 700; font-size: 20px; line-height: 1.3; }
+@media (max-width: 640px) { h2 { font-size: 24px; } }
+p { margin: 0; }
+p, li, dd { max-width: 66ch; }
+
+a { color: var(--color-accent); text-underline-offset: 2px; }
+a:hover { color: var(--color-accent-hover); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+
+button, input, select { font: inherit; color: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Etiquetas que solo aparecen en modo análisis / solo en vista simple */
+html:not([data-modo='analisis']) .solo-analisis { display: none !important; }
+html[data-modo='analisis'] .solo-simple { display: none !important; }
+
+/* Contenido por moneda */
+html[data-moneda='USD'] [data-solo-moneda='ARS'],
+html:not([data-moneda='USD']) [data-solo-moneda='USD'] { display: none !important; }
+
+/* ---------- Piezas comunes ---------- */
+.eyebrow {
+  font-size: 13px; font-weight: 600; letter-spacing: 0;
+  color: var(--color-accent);
+}
+.bajada { font-size: 18px; line-height: 1.55; color: var(--color-text-muted); max-width: 66ch; }
+.fuente { font-size: 12px; line-height: 1.4; color: var(--color-text-muted); }
+
+.tarjeta {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 16px;
+}
+
+/* Caja de tabla: superficie blanca con borde y sombra, en vez de línea negra gruesa */
+.caja {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow-x: auto; /* tablas anchas (modo análisis): se desplazan dentro de la caja, no rompen la página */
+  position: relative; /* contiene los textos solo para lectores de pantalla, que van con position: absolute */
+}
+
+.aviso-muestra {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--color-accent-tint); color: var(--color-text);
+  border: 1px solid #cfe2e5; border-radius: var(--radius-control);
+  padding: 12px 14px; font-size: 14px; line-height: 1.5;
+}
+.aviso-muestra svg { flex: none; margin-top: 2px; color: var(--color-accent); }
+
+/* Marca de origen del dato mientras convivan datos reales y de ejemplo */
+.etiqueta-ejemplo, .etiqueta-real {
+  display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: var(--radius-pill);
+  font-size: 11px; font-weight: 600; vertical-align: 1px; white-space: nowrap;
+}
+.etiqueta-ejemplo { color: var(--color-text-muted); background: var(--color-neutral-tint); }
+.etiqueta-real { color: var(--color-positive-text); background: var(--color-positive-tint); }
+
+/* ---------- Indicador vs. inflación ----------
+   Vista simple: pastilla suave. Modo análisis: diferencia en pp. Nunca rojo, nunca "Pierde". */
+.ref {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 500; line-height: 1.4; white-space: nowrap;
+  padding: 3px 9px; border-radius: var(--radius-pill);
+}
+.ref svg { flex: none; }
+.ref-gana { color: var(--color-positive-text); background: var(--color-positive-tint); }
+.ref-empata, .ref-debajo { color: var(--color-text-muted); background: var(--color-neutral-tint); }
+
+.dif {
+  display: inline-flex; align-items: center; gap: 4px; justify-content: flex-end;
+  font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.dif-gana { color: var(--color-positive); }
+.dif-empata, .dif-debajo { color: var(--color-text-muted); }
+
+/* Barra contra la inflación (inicio y tarjetas en el celular) */
+.barra-infl { position: relative; height: 6px; border-radius: 3px; background: var(--color-neutral-tint); min-width: 80px; }
+.barra-infl .relleno { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--color-accent-soft); }
+.barra-infl .relleno.gana { background: var(--color-accent); }
+.barra-infl .rayita { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--color-text); transform: translateX(-1px); }
+
+/* ---------- Logos de empresas (componente Logo.astro y listas armadas en el navegador) ---------- */
+.logo {
+  flex: none; display: inline-grid; place-items: center; overflow: hidden; vertical-align: middle;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px;
+}
+.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+/* Cuadradas: se muestran solo isotipos (símbolos), sin el nombre escrito */
+.logo-chico { width: 36px; height: 36px; padding: 4px; border-radius: 10px; }
+.logo-medio { width: 40px; height: 40px; padding: 4px; }
+.logo-grande { width: 56px; height: 56px; padding: 6px; border-radius: 14px; }
+.logo-sin {
+  background: var(--color-accent-tint); border-color: transparent; color: var(--color-accent);
+  font-family: var(--font-titulos); font-weight: 800; letter-spacing: 0.02em;
+}
+.logo-chico.logo-sin { font-size: 12px; }
+.logo-medio.logo-sin { font-size: 14px; }
+.logo-grande.logo-sin { font-size: 18px; }
+
+/* ---------- Pastillas (selectores) ---------- */
+.pastillas {
+  display: inline-flex; gap: 2px; padding: 3px;
+  background: var(--color-surface); border: 1px solid var(--color-chip-border); border-radius: var(--radius-pill);
+}
+.pastillas input { position: absolute; opacity: 0; pointer-events: none; }
+.pastillas label {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 38px; padding: 0 14px; border-radius: var(--radius-pill);
+  font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; color: var(--color-text-muted);
+}
+.pastillas label:hover { color: var(--color-text); }
+.pastillas input:checked + label { background: var(--color-accent); color: #fff; }
+.pastillas input:focus-visible + label { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* Filtros tipo chip (44px) */
+.chip {
+  min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill);
+  border: 1px solid var(--color-chip-border); background: var(--color-surface);
+  font-size: 14px; font-weight: 600; color: var(--color-text); cursor: pointer;
+}
+.chip:hover { border-color: var(--color-accent); }
+.chip[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.chip:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 18px; border-radius: var(--radius-control);
+  font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer;
+  background: var(--color-accent); color: #fff; border: 1.5px solid var(--color-accent);
+}
+.btn:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); color: #fff; }
+.btn-sec { background: var(--color-surface); color: var(--color-accent); }
+.btn-sec:hover { background: var(--color-accent-tint); color: var(--color-accent-hover); }
+
+/* Campos de formulario */
+.campo, select, input[type='text'], input[type='email'], input[type='search'], input:not([type]) {
+  border-color: var(--color-input-border);
+}
+
+/* ---------- Tablas ---------- */
+table { font-variant-numeric: tabular-nums; }
+thead th {
+  background: var(--color-table-head);
+  font-size: 12px !important; font-weight: 600 !important; color: var(--color-text-muted) !important;
+  text-transform: none !important; letter-spacing: 0 !important;
+}
+
+/* ---------- Término con tooltip de glosario ---------- */
+.termino { position: relative; display: inline-block; }
+.termino > a { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+.termino-def {
+  position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
+  width: max-content; max-width: min(260px, calc(100vw - 32px)); z-index: 30;
+  background: var(--color-text); color: #fff; font: 400 13px/1.45 var(--font-texto);
+  text-transform: none; letter-spacing: 0; text-align: left; white-space: normal;
+  padding: 8px 10px; border-radius: 8px;
+  display: none; /* oculto sin ocupar lugar, para no ensanchar la página */
+}
+.termino:hover .termino-def, .termino:focus-within .termino-def { display: block; }
