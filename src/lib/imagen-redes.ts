@@ -24,6 +24,9 @@ const C = {
 };
 
 // ---------- Datos ----------
+// Fondos cuyo rendimiento depende del precio de los bonos (renta fija): no es una tasa, puede bajar o ser negativo
+export const esVariable = (o: Opcion) => o.seccion.startsWith('fondos/') && o.riesgo !== 'Bajo';
+
 export function rankingRedes(cantidad: number) {
   const ref = referencias.ARS;
   const filas = opciones
@@ -38,7 +41,9 @@ export function rankingRedes(cantidad: number) {
 // Texto sugerido para acompañar la publicación
 export function textoSugerido() {
   const { filas, ref, fuentes, fecha } = rankingRedes(MEDIDAS.posteo.filas);
-  const lineas = filas.map((f, i) => `${i + 1}. ${f.nombre}: ${pct(f.tem)} mensual (${TEXTO_REFERENCIA[f.comparacion].toLowerCase()} a la inflación)`);
+  const lineas = filas.map((f, i) =>
+    `${i + 1}. ${f.nombre}: ${pct(f.tem)} mensual (${TEXTO_REFERENCIA[f.comparacion].toLowerCase()} a la inflación)` +
+    (esVariable(f) ? '. Ojo: es un fondo de renta fija, su rendimiento varía con el mercado y puede bajar o ser negativo' : ''));
   return [
     `¿Dónde rinde más la plata hoy? (${fechaAR(fecha)})`,
     '',
@@ -88,6 +93,7 @@ const h = (type: string, style: Record<string, unknown>, ...children: (Nodo | st
 // "Money market clásico · en el día"; sin repetir el plazo si ya está en el nombre de la categoría
 function detalle(o: Opcion) {
   const tipo = o.tipo.split(' · ')[0];
+  if (esVariable(o)) return `${tipo.split(',')[0]} · varía con el mercado`;
   const disp = o.disponibilidad.replace(/^En el día$/, 'en el día');
   return tipo.toLowerCase().includes(disp.toLowerCase()) ? tipo : `${tipo} · ${disp}`;
 }
@@ -156,7 +162,10 @@ function plantilla(formato: Formato): Nodo {
     // Pie
     h('div', { flexGrow: 1 }),
     h('div', { flexDirection: 'column', gap: 8, fontSize: 24, color: C.suave, lineHeight: 1.35 },
-      h('div', {}, `Fuentes: ${fuentes.join(', ')}. En los fondos, lo que rindieron el último mes.`),
+      h('div', {}, filas.some(esVariable)
+        ? 'Fondos: lo que rindieron el último mes. Los de renta fija varían y pueden bajar.'
+        : 'Fondos: lo que rindieron el último mes, no lo que van a rendir.'),
+      h('div', {}, `Fuentes: ${fuentes.join(', ')}.`),
       h('div', {}, 'Información educativa. No es una recomendación de inversión.'),
     ),
    ),
