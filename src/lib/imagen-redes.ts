@@ -141,7 +141,7 @@ function plantilla(formato: Formato): Nodo {
    h('div', { flexDirection: 'column', width: ancho - 128, height: alto - arriba - abajo },
     // Encabezado
     h('div', { alignItems: 'center', justifyContent: 'space-between' },
-      h('div', { fontFamily: 'Manrope', fontWeight: 800, fontSize: 40, color: C.acento }, SITIO.nombre),
+      { type: 'img', props: { src: logoMarca(), height: 46, width: Math.round(46 * PROPORCION_MARCA), alt: SITIO.nombre } } as Nodo,
       h('div', { fontSize: 28, fontWeight: 500, color: C.suave }, fechaAR(fecha)),
     ),
     h('div', { fontFamily: 'Manrope', fontWeight: 800, fontSize: historia ? 76 : 62, lineHeight: 1.08, marginTop: historia ? 40 : 30, letterSpacing: -1.5 },
@@ -182,4 +182,11 @@ export async function generarImagen(formato: Formato): Promise<Buffer> {
 function nombreCorto(o: Opcion) {
   if (o.id === 'pf-mejor') return 'Plazo fijo, mejor tasa';
   return o.nombre.replace(/\s+Fondo (Común )?de Dinero\b/i, '').replace(/\s+-\s+Clase\s+/i, ' · Clase ');
+}
+
+// Logo de Rinde (public/marca/rinde.svg, generado por scripts/marca/logo.mjs)
+const vb = readFileSync(join(RAIZ, 'public/marca/rinde.svg'), 'utf8').match(/viewBox="[\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)"/)!;
+const PROPORCION_MARCA = Number(vb[1]) / Number(vb[2]);
+function logoMarca() {
+  return `data:image/svg+xml;base64,${readFileSync(join(RAIZ, 'public/marca/rinde.svg')).toString('base64')}`;
 }

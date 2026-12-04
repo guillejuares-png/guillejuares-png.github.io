@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Icono from '../components/Icono.astro';
+import Marca from '../components/Marca.astro';
 import { SITIO, SECCIONES, NAV_CELULAR, PLAZOS, PLAZO_POR_DEFECTO } from '../config';
 import { fechaHora } from '../lib/formato';
 import { actualizado } from '../lib/datos';
@@ -28,6 +29,9 @@ const masActivo = enMas.some((s) => s.slug === activo);
   <title>{tituloPagina}</title>
   <meta name="description" content={descripcion} />
   {!SITIO.indexable && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0f5e6e" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" />
@@ -50,7 +54,7 @@ const masActivo = enMas.some((s) => s.slug === activo);
   <div class="marco">
   <!-- Menú lateral (escritorio) -->
   <aside class="lateral" aria-label="Secciones">
-    <a class="marca" href="/">{SITIO.nombre}</a>
+    <a class="marca" href="/"><Marca /></a>
     <nav>
       <ul>
         {SECCIONES.map((s) => (
@@ -71,7 +75,7 @@ const masActivo = enMas.some((s) => s.slug === activo);
     <!-- Fila 1: logo (solo celular) y moneda -->
     <div class="fila-menu">
       <div class="contenedor fila-menu-int">
-        <a class="marca marca-celular" href="/">{SITIO.nombre}</a>
+        <a class="marca marca-celular" href="/"><Marca /></a>
         <fieldset class="pastillas moneda" aria-label="Moneda">
           <legend class="visually-hidden">Moneda</legend>
           <input type="radio" name="moneda" id="m-ars" value="ARS" /><label for="m-ars">Pesos</label>
@@ -111,7 +115,7 @@ const masActivo = enMas.some((s) => s.slug === activo);
 
   <footer class="pie">
     <div class="contenedor pie-int">
-      <p class="pie-marca">{SITIO.nombre}</p>
+      <p class="pie-marca"><Marca /></p>
       <p class="pie-legal">{SITIO.avisoLegal}</p>
       <p>Fuentes: CAFCI, BCRA, INDEC y Secretaría de Finanzas. Cada dato indica su fuente y su fecha.</p>
       <nav class="pie-enlaces" aria-label="Información del sitio">
@@ -209,7 +213,7 @@ const masActivo = enMas.some((s) => s.slug === activo);
   .contenedor { width: 100%; max-width: var(--contenedor); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 
   .marca {
-    font-family: var(--font-titulos); font-weight: 800; font-size: 22px; letter-spacing: -0.02em;
+    font-family: var(--font-titulos); font-weight: 800; font-size: 28px; letter-spacing: -0.02em; display: inline-flex;
     color: var(--color-accent); text-decoration: none; line-height: 1;
   }
   .marca:hover { color: var(--color-accent-hover); }
@@ -259,7 +263,7 @@ const masActivo = enMas.some((s) => s.slug === activo);
     font-size: 13px; line-height: 1.6; color: var(--color-text-muted);
     display: flex; flex-direction: column; gap: 8px;
   }
-  .pie-marca { font-family: var(--font-titulos); font-weight: 800; font-size: 18px; color: var(--color-accent); }
+  .pie-marca { font-size: 22px; color: var(--color-accent); }
   .pie-legal { color: var(--color-text); font-weight: 500; }
   .pie-enlaces { display: flex; flex-wrap: wrap; gap: 0 18px; }
   .pie-enlaces a { color: var(--color-accent); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }

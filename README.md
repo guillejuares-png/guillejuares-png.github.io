@@ -33,6 +33,13 @@ fondo (`"tipo": "fondo"` con su `codigo_cafci`), el rendimiento real se calcula 
   y sumala en `EMPRESAS` y en `GESTORA_A_EMPRESA` (o en el `id` de la billetera).
 - Si una empresa no tiene logo, el sitio muestra sus iniciales.
 
+## Logo
+
+`node scripts/marca/logo.mjs` dibuja el logo: "Rinde" en Manrope ExtraBold con una flecha que sale de la
+terminación de la "e". Genera `public/marca/rinde.svg`, `src/data/marca.json` (lo usa `src/components/Marca.astro`
+en el menú, el encabezado y el pie), el ícono de pestaña `public/favicon.svg` y `public/apple-touch-icon.png`.
+La forma de la flecha se ajusta con los puntos `ini`, `c1`, `c2` y `fin` del script.
+
 ## Imagen del día para redes
 
 `src/lib/imagen-redes.ts` arma dos imágenes con el ranking en pesos de la página Hoy (hasta 30 días):

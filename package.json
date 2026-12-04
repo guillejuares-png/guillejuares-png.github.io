@@ -21,6 +21,7 @@
     "satori": "^0.64.3"
   },
   "devDependencies": {
-    "exceljs": "^4.4.0"
+    "exceljs": "^4.4.0",
+    "opentype.js": "^2.0.0"
   }
 }
