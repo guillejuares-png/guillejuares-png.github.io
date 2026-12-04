@@ -36,3 +36,10 @@ La composición es la misma para todas las clases de un fondo, así que se carga
 ## Fondos sin dato al 30/11/2026
 
 No están en el comparador: MAF Liquidez, Transatlantica Liquidez Pesos e IAM Retorno Dólares.
+
+## Principales tenencias
+
+La misma ficha trae el gráfico "Principales tenencias" (los 9 activos más grandes y "Otros"). Se cargan en
+`tenencias` de cada fondo, con el nombre **tal cual** lo escribe CAFCI (por ejemplo `"Pzo Fi $ Bco Nacion": 11.96`).
+El sitio los pasa a un nombre legible ("Banco Nación · Plazo fijo en pesos") con las reglas de `src/lib/carteras.ts`;
+si aparece una abreviatura de banco nueva, se suma en `BANCOS`. Lo que no encaja en ninguna regla se muestra como viene.

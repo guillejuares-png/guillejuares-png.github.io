@@ -1,0 +1,63 @@
+---
+// Principales tenencias del fondo: una barra por activo, de mayor a menor, con "Resto de la cartera" al final.
+// El color de cada barra es el de su tipo de activo (el mismo del gráfico de composición) y el tipo también va escrito,
+// así que el color nunca es lo único que lo identifica. Al pasar el mouse se ve el nombre original de CAFCI.
+import type { Tenencia } from '../lib/carteras';
+import { numero } from '../lib/formato';
+
+interface Props { tenencias: Tenencia[] }
+const { tenencias } = Astro.props;
+
+const max = Math.max(...tenencias.map((t) => t.pct));
+const pct = (x: number) => `${numero(x, x < 10 ? 2 : 1)}%`;
+const principales = tenencias.filter((t) => !t.resto);
+const sumaPrincipales = principales.reduce((a, t) => a + t.pct, 0);
+const hayResto = tenencias.some((t) => t.resto);
+---
+<div class="tenencias">
+  <ol class="lista">
+    {tenencias.map((t) => (
+      <li class:list={{ resto: t.resto }} title={t.resto ? undefined : `En CAFCI: ${t.original}`}>
+        <span class="nombre">
+          {t.nombre}
+          <span class="detalle">{t.detalle}</span>
+        </span>
+        <span class="pista" aria-hidden="true">
+          <span class="barra" style={`width:${((t.pct / max) * 100).toFixed(1)}%;background:${t.tipo.color}`}></span>
+        </span>
+        <strong class="valor">{pct(t.pct)}</strong>
+      </li>
+    ))}
+  </ol>
+  <p class="resumen">
+    {hayResto
+      ? `Las ${principales.length} tenencias más grandes suman el ${pct(sumaPrincipales)} de la cartera.`
+      : `Estas ${principales.length} tenencias son toda la cartera.`}
+  </p>
+</div>
+
+<style>
+  .tenencias {
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card); padding: 8px 20px 14px;
+  }
+  .lista { list-style: none; margin: 0; padding: 0; }
+  .lista li {
+    display: grid; grid-template-columns: minmax(180px, 1.2fr) 2fr 64px; gap: 14px; align-items: center;
+    padding: 9px 0; border-bottom: 1px solid var(--color-row-divider); max-width: none;
+  }
+  .lista li:last-child { border-bottom: 0; }
+  .nombre { font-weight: 600; font-size: 15px; }
+  .detalle { display: block; font-weight: 400; font-size: 13px; color: var(--color-text-muted); }
+  .pista { display: block; height: 10px; }
+  .barra { display: block; height: 100%; min-width: 3px; border-radius: 0 4px 4px 0; }
+  .valor { text-align: right; font-variant-numeric: tabular-nums; font-size: 16px; }
+  .resto .nombre { font-weight: 500; color: var(--color-text-muted); }
+  .resto .barra { opacity: .45; }
+  .resumen { margin: 8px 0 0; font-size: 13px; color: var(--color-text-muted); }
+  @media (max-width: 560px) {
+    .tenencias { padding: 6px 16px 12px; }
+    .lista li { grid-template-columns: 1fr 64px; gap: 6px 12px; }
+    .nombre { grid-column: 1 / -1; }
+  }
+</style>

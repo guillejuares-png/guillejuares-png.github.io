@@ -30,7 +30,52 @@ const EQUIVALENCIAS: Record<string, Tipo['id']> = {
 const normalizar = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
 
 export type Parte = Tipo & { pct: number; incluye: string[] };
-export type Cartera = { fecha: string; idCafci: number; partes: Parte[]; fuente: string; url: string };
+export type Tenencia = { original: string; nombre: string; detalle: string; tipo: Tipo; pct: number; resto: boolean };
+export type Cartera = { fecha: string; idCafci: number; partes: Parte[]; tenencias: Tenencia[]; fuente: string; url: string };
+
+// --- Principales tenencias ---
+// CAFCI las publica con nombres abreviados ("Pzo Fi U$S Bco Nacion"). Se pasan a un nombre legible con reglas fijas;
+// el nombre original de CAFCI aparece al pasar el mouse. Lo que no encaja en ninguna regla se muestra tal cual.
+
+// Abreviaturas de bancos → nombre completo. Lo que no está acá se muestra como viene, con "Banco" adelante.
+const BANCOS: Record<string, string> = {
+  'nacion': 'Nación', 'cordoba': 'de Córdoba', 'santander ri': 'Santander', 'comaf': 'Comafi', 'de valo': 'de Valores',
+  'serv tr': 'de Servicios y Transacciones', 'de serv y transacciones (bst)': 'de Servicios y Transacciones',
+  'indus': 'Industrial', 'chaco': 'del Chaco',
+};
+const SIN_BANCO = new Set(['wilobank']); // marcas que ya son el nombre
+const MERCADOS = ['BYMA', 'Merval', 'MAE', 'MAV'];
+const tipoPorId = (id: Tipo['id']) => TIPOS.find((t) => t.id === id)!;
+
+function entidad(texto: string): string {
+  let r = texto.replace(/^\.\s*/, '').trim();
+  if (/^N\s+Banco de Santa Fe$/i.test(r)) return 'Nuevo Banco de Santa Fe';
+  const nuevo = /^Nvo\s+/i.test(r);
+  r = r.replace(/^Nvo\s+/i, '').replace(/^(Bco|Banco)\s+/i, '');
+  if (SIN_BANCO.has(r.toLowerCase())) return r;
+  return `${nuevo ? 'Nuevo ' : ''}Banco ${BANCOS[r.toLowerCase()] ?? r}`;
+}
+
+function leerTenencia(original: string, pct: number): Tenencia {
+  const base = { original, pct, resto: false };
+  if (original === 'Otros') {
+    return { ...base, nombre: 'Resto de la cartera', detalle: 'Las demás tenencias juntas', tipo: tipoPorId('otros'), resto: true };
+  }
+  const m = original.match(/^(Pzo Fi|Cta Cte|Caucion Colocadora|Pase Colocador)\s+(\$|ARS|U\$S|U\$|USD)\s+(Rem\s+)?(.*)$/i);
+  if (m) {
+    const [, clase, mon, rem, resto] = m;
+    const moneda = mon === '$' || mon === 'ARS' ? 'en pesos' : 'en dólares';
+    const k = clase.toLowerCase();
+    if (k.startsWith('pzo')) return { ...base, nombre: entidad(resto), detalle: `Plazo fijo ${moneda}`, tipo: tipoPorId('plazo-fijo') };
+    if (k.startsWith('cta')) return { ...base, nombre: entidad(resto), detalle: `${rem ? 'Cuenta remunerada' : 'Cuenta corriente'} ${moneda}`, tipo: tipoPorId('cuenta') };
+    const mercado = MERCADOS.find((x) => x.toLowerCase() === resto.trim().toLowerCase()) ?? resto.trim();
+    if (k.startsWith('caucion')) return { ...base, nombre: `Caución en ${mercado}`, detalle: `Caución ${moneda}`, tipo: tipoPorId('cauciones') };
+    return { ...base, nombre: `Pase en ${mercado}`, detalle: `Pase ${moneda}`, tipo: tipoPorId('pases') };
+  }
+  if (/^(Lecap|Bono|Letra|Boncap|Bonte)\b/i.test(original)) return { ...base, nombre: original, detalle: 'Título público', tipo: tipoPorId('titulos') };
+  if (/^Pagar[eé] Burs[aá]til/i.test(original)) return { ...base, nombre: 'Pagaré bursátil', detalle: 'Deuda de empresas, a más de 90 días', tipo: tipoPorId('empresas') };
+  return { ...base, nombre: original, detalle: 'Otro activo', tipo: tipoPorId('otros') };
+}
 
 const porFondo = new Map(carterasJson.fondos.map((f) => [f.fondo, f]));
 
@@ -49,7 +94,10 @@ export function carteraDe(fondo: string): Cartera | null {
   const partes = TIPOS.filter((t) => suma.has(t.id))
     .map((t) => ({ ...t, ...suma.get(t.id)! }))
     .sort((a, b) => (a.id === 'otros' ? 1 : b.id === 'otros' ? -1 : b.pct - a.pct)); // "Otros" siempre al final
-  return { fecha: carterasJson.fecha, idCafci: f.id_cafci, partes, fuente: carterasJson.fuente, url: carterasJson.url_fuente };
+  const tenencias = Object.entries((f as { tenencias?: Record<string, number> }).tenencias ?? {})
+    .map(([nombre, pct]) => leerTenencia(nombre, pct))
+    .sort((a, b) => (a.resto ? 1 : b.resto ? -1 : b.pct - a.pct)); // "Otros" siempre al final
+  return { fecha: carterasJson.fecha, idCafci: f.id_cafci, partes, tenencias, fuente: carterasJson.fuente, url: carterasJson.url_fuente };
 }
 
 export const fechaCarteras = carterasJson.fecha;

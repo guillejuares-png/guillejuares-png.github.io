@@ -4,19 +4,89 @@
   "url_fuente": "https://estadisticas.cafci.org.ar/v2/fondos-mercado-de-dinero",
   "cargado": "2026-12-03",
   "fondos": [
-    { "fondo": "Adcap Ahorro Pesos Fondo de Dinero", "id_cafci": 883, "composicion": { "Plazo Fijo": 89.53, "Cuenta Corriente": 9.71, "Otras subclases": 0.77 } },
-    { "fondo": "Unico Liquidez Pesos", "id_cafci": 1945, "composicion": { "Plazo Fijo": 66.77, "Cauciones": 21.28, "Cuenta Corriente": 11.95 } },
-    { "fondo": "Vinci Compass Liquidez", "id_cafci": 1212, "composicion": { "Plazo Fijo": 59.26, "Cauciones": 18.48, "Pases": 13.2, "Cuenta Corriente": 9.06 } },
-    { "fondo": "Valiant Ahorro", "id_cafci": 873, "composicion": { "Plazo Fijo": 59.01, "Cauciones": 19.28, "Pases": 18.29, "Cuenta Corriente": 3.43 } },
-    { "fondo": "IAM Ahorro Pesos", "id_cafci": 636, "composicion": { "Plazo Fijo": 71.54, "Cauciones": 19.49, "Cuenta Corriente": 8.96 } },
-    { "fondo": "Mercado Fondo", "id_cafci": 798, "composicion": { "Plazo Fijo": 58.68, "Cuenta Corriente": 28.61, "Cauciones": 12.71 } },
-    { "fondo": "Ualintec Ahorro Pesos", "id_cafci": 1307, "composicion": { "Plazo Fijo": 64.73, "Pases": 16.67, "Cuenta Corriente": 10.01, "Cauciones": 8.58 } },
-    { "fondo": "Adcap Ahorro Dinámico Fondo de Dinero", "id_cafci": 1391, "composicion": { "Plazo Fijo": 50.58, "Titulos Publicos": 44.39, "Cuenta Corriente": 5.03 } },
-    { "fondo": "Super Ahorro Plus", "id_cafci": 519, "composicion": { "Plazo Fijo": 32.78, "Titulos Publicos": 28.86, "Cauciones": 20.17, "Cuenta Corriente": 13.88, "Obligaciones Negociables": 4.31 } },
-    { "fondo": "Pionero Pesos", "id_cafci": 346, "composicion": { "Cuenta Corriente": 31.33, "Plazo Fijo": 30.89, "Cauciones": 20.01, "Titulos Publicos": 17.77 } },
-    { "fondo": "Adcap Ahorro Dólares", "id_cafci": 712, "composicion": { "Plazo Fijo": 38.94, "Cuenta Corriente": 29.86, "Cauciones": 26.13, "Bonos Corporativos": 5.07 } },
-    { "fondo": "Valiant Money Market Dolares", "id_cafci": 1718, "composicion": { "Pases": 33.07, "Plazo Fijo": 32.31, "Cauciones": 19.21, "Cuenta Corriente": 12.07, "Obligaciones Negociables Convertibles": 3.34 } },
-    { "fondo": "IAM Liquidez en Dólares", "id_cafci": 1522, "composicion": { "Plazo Fijo": 44.65, "Cuenta Corriente": 35.51, "Cauciones": 16.66, "Otras subclases": 3.18 } },
-    { "fondo": "1822 Raices Ahorro Dólares", "id_cafci": 1868, "composicion": { "Plazo Fijo": 42.72, "Cuenta Corriente": 22.35, "Obligaciones Negociables": 18.62, "Cauciones": 16.31 } }
+    {
+      "fondo": "Adcap Ahorro Pesos Fondo de Dinero",
+      "id_cafci": 883,
+      "composicion": { "Plazo Fijo": 89.53, "Cuenta Corriente": 9.71, "Otras subclases": 0.77 },
+      "tenencias": { "Pzo Fi $ Bco Nacion": 32.16, "Pzo Fi $ Bco Santander Ri": 21.67, "Pzo Fi $ Bco Patagonia": 5.66, "Cta Cte $ Rem Bco Comafi": 5.52, "Pzo Fi $ Nvo Bco Indus": 5.52, "Pzo Fi $ Nvo Bco Chaco": 3.75, "Pzo Fi $ Banco de Serv y Transacciones (BST)": 3.38, "Pzo Fi $ Bco Cordoba": 2.69, "Pzo Fi $ Bco Sol": 2.41, "Otros": 17.25 }
+    },
+    {
+      "fondo": "Unico Liquidez Pesos",
+      "id_cafci": 1945,
+      "composicion": { "Plazo Fijo": 66.77, "Cauciones": 21.28, "Cuenta Corriente": 11.95 },
+      "tenencias": { "Caucion Colocadora $ Merval": 21.28, "Pzo Fi $ Bco Supervielle": 16.5, "Cta Cte $ Rem Bco Comafi": 10.25, "Pzo Fi $ Bco BBVA": 9.8, "Pzo Fi $ Bco Cordoba": 9.71, "Pzo Fi $ Bco Galicia": 8.39, "Pzo Fi $ Bco Patagonia": 7.97, "Pzo Fi $ Bco Nacion": 6.03, "Pzo Fi $ Bco Sol": 3.57, "Otros": 6.49 }
+    },
+    {
+      "fondo": "Vinci Compass Liquidez",
+      "id_cafci": 1212,
+      "composicion": { "Plazo Fijo": 59.26, "Cauciones": 18.48, "Pases": 13.2, "Cuenta Corriente": 9.06 },
+      "tenencias": { "Caucion Colocadora $ Merval": 18.48, "Pzo Fi $ Banco de Serv y Transacciones (BST)": 17.28, "Pzo Fi $ Bco Coinag": 15.35, "Pzo Fi $ Bco Sol": 14.64, "Pase Colocador ARS BYMA": 13.2, "Cta Cte $ Rem Bco de Valo": 9.04, "Pzo Fi $ Bco Santander Ri": 6.66, "Pzo Fi $ Banco VOII": 5.32, "Cta Cte $ Rem Bco Serv Tr": 0.02 }
+    },
+    {
+      "fondo": "Valiant Ahorro",
+      "id_cafci": 873,
+      "composicion": { "Plazo Fijo": 59.01, "Cauciones": 19.28, "Pases": 18.29, "Cuenta Corriente": 3.43 },
+      "tenencias": { "Caucion Colocadora $ Merval": 19.28, "Pase Colocador ARS MAE": 15.24, "Pzo Fi $ Bco Provincia": 14.62, "Pzo Fi $ Banco de Serv y Transacciones (BST)": 12.37, "Pzo Fi $ Bco Cordoba": 11.31, "Pzo Fi $ Bco Bibank": 8.54, "Pzo Fi $ Bco Galicia": 7.72, "Pzo Fi $ Bco Patagonia": 4.44, "Pase Colocador ARS BYMA": 3.05, "Otros": 3.42 }
+    },
+    {
+      "fondo": "IAM Ahorro Pesos",
+      "id_cafci": 636,
+      "composicion": { "Plazo Fijo": 71.54, "Cauciones": 19.49, "Cuenta Corriente": 8.96 },
+      "tenencias": { "Pzo Fi $ Bco Nacion": 19.67, "Caucion Colocadora $ BYMA": 19.49, "Pzo Fi $ Bco BBVA": 15.15, "Pzo Fi $ Bco Supervielle": 11.05, "Pzo Fi $ Bco Galicia": 7.81, "Pzo Fi $ Bco Patagonia": 4.76, "Pzo Fi $ Bco Provincia": 3.14, "Cta Cte $ Rem Bco Comafi": 3.12, "Cta Cte $ Rem Bco Industrial": 2.88, "Otros": 12.93 }
+    },
+    {
+      "fondo": "Mercado Fondo",
+      "id_cafci": 798,
+      "composicion": { "Plazo Fijo": 58.68, "Cuenta Corriente": 28.61, "Cauciones": 12.71 },
+      "tenencias": { "Pzo Fi $ Bco Nacion": 15.38, "Caucion Colocadora $ Merval": 12.71, "Pzo Fi $ Bco Santander Ri": 12.69, "Cta Cte $ Rem Bco Industrial": 8.2, "Pzo Fi $ Bco Galicia": 6.23, "Pzo Fi $ Bco BBVA": 5.37, "Pzo Fi $ Bco Patagonia": 5.14, "Cta Cte $ Rem Bco Nacion": 4.89, "Cta Cte $ BBVA": 4.82, "Otros": 24.57 }
+    },
+    {
+      "fondo": "Ualintec Ahorro Pesos",
+      "id_cafci": 1307,
+      "composicion": { "Plazo Fijo": 64.73, "Pases": 16.67, "Cuenta Corriente": 10.01, "Cauciones": 8.58 },
+      "tenencias": { "Pzo Fi $ Bco Sol": 20.8, "Pzo Fi $ Bco Wilobank": 20.36, "Pase Colocador ARS MAE": 10.96, "Caucion Colocadora $ BYMA": 8.58, "Pzo Fi U$S Bco Coinag": 8.3, "Pase Colocador ARS BYMA": 5.72, "Cta Cte $ Rem Bco de Valo": 4.77, "Pzo Fi $ Bco Santander Ri": 3.36, "Pzo Fi $ Bco Comafi": 2.98, "Otros": 14.17 }
+    },
+    {
+      "fondo": "Adcap Ahorro Dinámico Fondo de Dinero",
+      "id_cafci": 1391,
+      "composicion": { "Plazo Fijo": 50.58, "Titulos Publicos": 44.39, "Cuenta Corriente": 5.03 },
+      "tenencias": { "Lecap S29E7": 27.68, "Pzo Fi $ Nvo Bco Chaco": 18.06, "Pzo Fi $ Bco Bibank": 16.25, "Bono del Tesoro Nacional T15E7": 13.12, "Pzo Fi $ Bco Sol": 10.86, "Pzo Fi $ Bco Meridian": 5.42, "Cta Cte $ Bco Comafi": 5.03, "Lecap S16F7": 3.59 }
+    },
+    {
+      "fondo": "Super Ahorro Plus",
+      "id_cafci": 519,
+      "composicion": { "Plazo Fijo": 32.78, "Titulos Publicos": 28.86, "Cauciones": 20.17, "Cuenta Corriente": 13.88, "Obligaciones Negociables": 4.31 },
+      "tenencias": { "Caucion Colocadora $ Merval": 20.17, "Bono Boncer TZXD6": 15.61, "Pzo Fi $ Bco Nacion": 11.96, "Bono del Tesoro Nacional T15E7": 6.78, "Letra Tamar TEM TMF27": 5, "Pzo Fi $ Bco Provincia": 4.34, "Pzo Fi $ Bco Patagonia": 3.94, "Pzo Fi $ Bco Supervielle": 3.01, "Pzo Fi $ ICBC": 3, "Otros": 26.22 }
+    },
+    {
+      "fondo": "Pionero Pesos",
+      "id_cafci": 346,
+      "composicion": { "Cuenta Corriente": 31.33, "Plazo Fijo": 30.89, "Cauciones": 20.01, "Titulos Publicos": 17.77 },
+      "tenencias": { "Caucion Colocadora $ BYMA": 20.01, "Lecap S16F7": 7.83, "Cta Cte $ Rem Bco Patagonia": 6.74, "Pzo Fi $ Bco Credicoop": 6.07, "Pzo Fi $ Bco Santander Ri": 5.62, "Cta Cte $ Rem N Banco de Santa Fe": 5.55, "Pzo Fi $ Bco Patagonia": 5.29, "Bono del Tesoro Nacional T15E7": 5.1, "Lecap S29E7": 4.84, "Otros": 32.96 }
+    },
+    {
+      "fondo": "Adcap Ahorro Dólares",
+      "id_cafci": 712,
+      "composicion": { "Plazo Fijo": 38.94, "Cuenta Corriente": 29.86, "Cauciones": 26.13, "Bonos Corporativos": 5.07 },
+      "tenencias": { "Caucion Colocadora $ Merval": 26.13, "Pzo Fi U$S Bco Coinag": 13.17, "Cta Cte U$S Bco Coinag": 12.33, "Cta Cte U$S . Bco Comaf": 11.51, "Pzo Fi U$S Bco Sol": 7.09, "Pzo Fi U$S Banco de Serv y Transacciones (BST)": 5.57, "Pzo Fi U$S Bco Nacion": 5.07, "Cta Cte U$ Rem Bco Piano": 5.06, "BC Banco BTG Pactual 091226": 2.54, "Otros": 11.51 }
+    },
+    {
+      "fondo": "Valiant Money Market Dolares",
+      "id_cafci": 1718,
+      "composicion": { "Pases": 33.07, "Plazo Fijo": 32.31, "Cauciones": 19.21, "Cuenta Corriente": 12.07, "Obligaciones Negociables Convertibles": 3.34 },
+      "tenencias": { "Caucion Colocadora U$S Merval": 17.55, "Pase Colocador USD BYMA": 16.54, "Pase Colocador USD MAV": 16.53, "Pzo Fi U$S Bco Supervielle": 9.95, "Pzo Fi U$S Banco de Serv y Transacciones (BST)": 6.62, "Pzo Fi U$S Bco Patagonia": 6.62, "Cta Cte U$S Rem Bco Nacion": 6.41, "Pzo Fi U$S Bco Coinag": 4.97, "Cta Cte $ Rem Bco Coinag": 4.9, "Otros": 9.92 }
+    },
+    {
+      "fondo": "IAM Liquidez en Dólares",
+      "id_cafci": 1522,
+      "composicion": { "Plazo Fijo": 44.65, "Cuenta Corriente": 35.51, "Cauciones": 16.66, "Otras subclases": 3.18 },
+      "tenencias": { "Cta Cte U$S Bco Industrial": 35.39, "Pzo Fi U$S Bco Nacion": 25.68, "Caucion Colocadora U$S BYMA": 16.66, "Pzo Fi U$S Bco Patagonia": 9.04, "Pzo Fi U$S Bco Hipotecario": 2.92, "Pzo Fi U$S Bco Supervielle": 2.34, "Pzo Fi U$S Bco Galicia": 2.33, "Pzo Fi U$S Bco Mariva": 1.75, "Pagare Bursatil a más de 90 días": 1.12, "Otros": 2.77 }
+    },
+    {
+      "fondo": "1822 Raices Ahorro Dólares",
+      "id_cafci": 1868,
+      "composicion": { "Plazo Fijo": 42.72, "Cuenta Corriente": 22.35, "Obligaciones Negociables": 18.62, "Cauciones": 16.31 },
+      "tenencias": { "Caucion Colocadora U$S BYMA": 16.31, "Cta Cte U$S Rem Bco Galicia": 13.72, "Pzo Fi U$S Bco Nacion": 9.8, "Pzo Fi U$S Bco Comafi": 8.71, "Pzo Fi U$S Bco Supervielle": 8.3, "Pzo Fi U$S Bco Hipotecario": 4.69, "Cta Cte U$S Rem Bco CMF": 4.02, "Pzo Fi U$S Bco CMF": 3.6, "Pzo Fi U$S Nvo Bco Indus": 3.49, "Otros": 27.39 }
+    }
   ]
 }
