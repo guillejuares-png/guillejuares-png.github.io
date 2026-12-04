@@ -141,3 +141,9 @@ buscadores que no lo muestren (etiqueta `noindex` y `robots.txt`). Para hacerlo 
 | `src/pages/plazo-fijo.astro` | Plazo fijo banco por banco |
 | `src/data/fondos-clases.json` | Todas las clases de las categorías, con motivo de exclusión (lo genera `procesar.mjs`) |
 | `src/pages/[seccion].astro` | Páginas provisorias de las secciones que faltan |
+
+## Composición de las carteras
+
+La ficha de cada fondo money market muestra en qué está invertido (gráfico de anillo con la lista de porcentajes).
+El dato es de fin de mes, sale de la ficha regulatoria de CAFCI y se carga a mano una vez por mes en
+`datos/carteras.json`: ver `datos/COMO-CARGAR-CARTERAS.md`. Los fondos sin dato muestran "Sin dato".

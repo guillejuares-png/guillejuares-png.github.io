@@ -10,6 +10,8 @@ import Logo from '../../components/Logo.astro';
 import { logoGestora } from '../../data/logos';
 import { compararConReferencia, temDesdeRendimiento } from '../../lib/tasas';
 import { pct, fecha, numero } from '../../lib/formato';
+import { carteraDe } from '../../lib/carteras';
+import CarteraTorta from '../../components/CarteraTorta.astro';
 
 type Clase = (typeof clasesJson.clases)[number];
 type Periodo = { nombre: string; desde: string; dias: number } | null;
@@ -51,6 +53,8 @@ const hermanas = datos.clases
   .sort((a: Clase, b: Clase) => String(a.clase).localeCompare(String(b.clase)));
 
 const sinDatoHoy = c.fecha !== datos.fecha;
+const cartera = carteraDe(c.fondo);
+const esMoneyMarket = c.categoria.startsWith('money_market');
 ---
 <Base titulo={c.nombre} descripcion={`${c.nombre}: rendimiento, costos y datos oficiales de CAFCI.`} activo="fondos">
   <article class="ficha">
@@ -120,6 +124,26 @@ const sinDatoHoy = c.fecha !== datos.fecha;
       </p>
     </section>
 
+    <section aria-labelledby="t-cartera">
+      <h2 id="t-cartera">Composición de la cartera</h2>
+      {cartera ? (
+        <>
+          <p class="sub">En qué está invertida la plata del fondo, a fin de mes. Es la misma para todas sus clases.</p>
+          <CarteraTorta cartera={cartera} />
+          <p class="fuente">
+            Fuente: <a href={`https://estadisticas.cafci.org.ar/v2/fondos/${cartera.idCafci}/ficha-regulatoria`} rel="noopener">CAFCI, ficha regulatoria al {fecha(cartera.fecha)}</a>.
+            Se actualiza una vez por mes.
+          </p>
+        </>
+      ) : (
+        <p class="sub sin-cartera">
+          {esMoneyMarket
+            ? 'Sin dato por ahora: la composición está cargada para los fondos money market que aparecen en los rankings.'
+            : 'Sin dato: CAFCI publica la composición de la cartera solo de los fondos money market.'}
+        </p>
+      )}
+    </section>
+
     <div class="dos-col">
       <section aria-labelledby="t-costos">
         <h2 id="t-costos">Costos</h2>
@@ -161,8 +185,8 @@ const sinDatoHoy = c.fecha !== datos.fecha;
     )}
 
     <p class="fuente pie-ficha">
-      Fuente: CAFCI, planilla diaria del {fecha(datos.fecha)} (valores sujetos a revisión). Composición de la cartera y
-      reglamento de gestión: próximamente.
+      Fuente: CAFCI, planilla diaria del {fecha(datos.fecha)} (valores sujetos a revisión).
+      {cartera && `Composición de la cartera: CAFCI, ficha regulatoria al ${fecha(cartera.fecha)}.`}
     </p>
   </article>
 </Base>

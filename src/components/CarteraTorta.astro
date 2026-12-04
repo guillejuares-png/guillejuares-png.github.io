@@ -1,0 +1,84 @@
+---
+// Gráfico de torta (anillo) con la composición de la cartera, y al lado cada tipo de activo con su porcentaje.
+// La lista lleva los números: el gráfico muestra la proporción de un vistazo.
+import type { Cartera } from '../lib/carteras';
+import { numero } from '../lib/formato';
+
+interface Props { cartera: Cartera }
+const { cartera } = Astro.props;
+
+const R = 80, GROSOR = 34, C = 100; // radio medio del anillo, grosor y centro (caja de 200 × 200)
+const total = cartera.partes.reduce((a, p) => a + p.pct, 0);
+const punto = (ang: number, r: number) => [C + r * Math.sin(ang), C - r * Math.cos(ang)].map((n) => n.toFixed(2)).join(' ');
+let inicio = 0;
+const porciones = cartera.partes.map((p) => {
+  const ang = (p.pct / total) * Math.PI * 2;
+  const a0 = inicio, a1 = inicio + ang;
+  inicio = a1;
+  const ext = R + GROSOR / 2, int = R - GROSOR / 2, grande = ang > Math.PI ? 1 : 0;
+  // Una porción que es todo el anillo se dibuja como dos mitades
+  const d = ang >= Math.PI * 2 - 1e-6
+    ? `M${punto(0, ext)} A${ext} ${ext} 0 1 1 ${punto(Math.PI, ext)} A${ext} ${ext} 0 1 1 ${punto(0, ext)} M${punto(0, int)} A${int} ${int} 0 1 0 ${punto(Math.PI, int)} A${int} ${int} 0 1 0 ${punto(0, int)} Z`
+    : `M${punto(a0, ext)} A${ext} ${ext} 0 ${grande} 1 ${punto(a1, ext)} L${punto(a1, int)} A${int} ${int} 0 ${grande} 0 ${punto(a0, int)} Z`;
+  return { ...p, d };
+});
+const pct = (x: number) => `${numero(x, x < 10 ? 2 : 1)}%`;
+const mayor = cartera.partes[0];
+---
+<figure class="torta">
+  <svg viewBox="0 0 200 200" role="img" aria-label={`Composición de la cartera: ${cartera.partes.map((p) => `${p.nombre} ${pct(p.pct)}`).join(', ')}`}>
+    {porciones.map((p) => (
+      <path d={p.d} fill={p.color} class="porcion" data-id={p.id}>
+        <title>{p.nombre}: {pct(p.pct)}</title>
+      </path>
+    ))}
+    <text x="100" y="96" text-anchor="middle" class="centro-num">{pct(mayor.pct)}</text>
+    <text x="100" y="116" text-anchor="middle" class="centro-txt">{mayor.nombre.toLowerCase()}</text>
+  </svg>
+  <ul class="leyenda">
+    {cartera.partes.map((p) => (
+      <li data-id={p.id}>
+        <span class="muestra" style={`background:${p.color}`} aria-hidden="true"></span>
+        <span class="nombre">
+          {p.nombre}
+          <span class="def">{p.def}{p.incluye.length > 1 ? ` (${p.incluye.join(', ').toLowerCase()})` : ''}</span>
+        </span>
+        <strong class="valor">{pct(p.pct)}</strong>
+      </li>
+    ))}
+  </ul>
+</figure>
+
+<script>
+  // Al pasar el mouse por una porción o un renglón, se resaltan los dos
+  document.querySelectorAll<HTMLElement>('.torta').forEach((fig) => {
+    const marcar = (id: string | null) => fig.querySelectorAll<HTMLElement | SVGElement>('[data-id]').forEach((el) =>
+      el.classList.toggle('apagado', id !== null && el.dataset.id !== id));
+    fig.querySelectorAll<HTMLElement | SVGElement>('[data-id]').forEach((el) => {
+      el.addEventListener('mouseenter', () => marcar(el.dataset.id ?? null));
+      el.addEventListener('mouseleave', () => marcar(null));
+    });
+  });
+</script>
+
+<style>
+  .torta {
+    margin: 0; display: grid; grid-template-columns: minmax(150px, 210px) 1fr; gap: 24px; align-items: center;
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card); padding: 20px;
+  }
+  @media (max-width: 560px) { .torta { grid-template-columns: 1fr; justify-items: center; padding: 16px; } }
+  svg { width: 100%; max-width: 210px; height: auto; display: block; }
+  /* 2 px del color de fondo entre porciones */
+  .porcion { stroke: var(--color-surface); stroke-width: 2; stroke-linejoin: round; transition: opacity .15s; }
+  .centro-num { font-family: var(--font-titulos); font-weight: 800; font-size: 26px; fill: var(--color-text); font-variant-numeric: tabular-nums; }
+  .centro-txt { font-size: 11px; fill: var(--color-text-muted); }
+  .leyenda { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; width: 100%; }
+  .leyenda li { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--color-row-divider); transition: opacity .15s; max-width: none; }
+  .leyenda li:last-child { border-bottom: 0; }
+  .muestra { width: 14px; height: 14px; border-radius: 4px; margin-top: 3px; }
+  .nombre { font-weight: 600; font-size: 15px; }
+  .def { display: block; font-weight: 400; font-size: 13px; color: var(--color-text-muted); }
+  .valor { font-variant-numeric: tabular-nums; font-size: 16px; }
+  .apagado { opacity: .35; }
+</style>

@@ -1,0 +1,22 @@
+{
+  "fecha": "2026-11-30",
+  "fuente": "CAFCI, ficha regulatoria (Comparador RG1121 de fondos money market)",
+  "url_fuente": "https://estadisticas.cafci.org.ar/v2/fondos-mercado-de-dinero",
+  "cargado": "2026-12-03",
+  "fondos": [
+    { "fondo": "Adcap Ahorro Pesos Fondo de Dinero", "id_cafci": 883, "composicion": { "Plazo Fijo": 89.53, "Cuenta Corriente": 9.71, "Otras subclases": 0.77 } },
+    { "fondo": "Unico Liquidez Pesos", "id_cafci": 1945, "composicion": { "Plazo Fijo": 66.77, "Cauciones": 21.28, "Cuenta Corriente": 11.95 } },
+    { "fondo": "Vinci Compass Liquidez", "id_cafci": 1212, "composicion": { "Plazo Fijo": 59.26, "Cauciones": 18.48, "Pases": 13.2, "Cuenta Corriente": 9.06 } },
+    { "fondo": "Valiant Ahorro", "id_cafci": 873, "composicion": { "Plazo Fijo": 59.01, "Cauciones": 19.28, "Pases": 18.29, "Cuenta Corriente": 3.43 } },
+    { "fondo": "IAM Ahorro Pesos", "id_cafci": 636, "composicion": { "Plazo Fijo": 71.54, "Cauciones": 19.49, "Cuenta Corriente": 8.96 } },
+    { "fondo": "Mercado Fondo", "id_cafci": 798, "composicion": { "Plazo Fijo": 58.68, "Cuenta Corriente": 28.61, "Cauciones": 12.71 } },
+    { "fondo": "Ualintec Ahorro Pesos", "id_cafci": 1307, "composicion": { "Plazo Fijo": 64.73, "Pases": 16.67, "Cuenta Corriente": 10.01, "Cauciones": 8.58 } },
+    { "fondo": "Adcap Ahorro Dinámico Fondo de Dinero", "id_cafci": 1391, "composicion": { "Plazo Fijo": 50.58, "Titulos Publicos": 44.39, "Cuenta Corriente": 5.03 } },
+    { "fondo": "Super Ahorro Plus", "id_cafci": 519, "composicion": { "Plazo Fijo": 32.78, "Titulos Publicos": 28.86, "Cauciones": 20.17, "Cuenta Corriente": 13.88, "Obligaciones Negociables": 4.31 } },
+    { "fondo": "Pionero Pesos", "id_cafci": 346, "composicion": { "Cuenta Corriente": 31.33, "Plazo Fijo": 30.89, "Cauciones": 20.01, "Titulos Publicos": 17.77 } },
+    { "fondo": "Adcap Ahorro Dólares", "id_cafci": 712, "composicion": { "Plazo Fijo": 38.94, "Cuenta Corriente": 29.86, "Cauciones": 26.13, "Bonos Corporativos": 5.07 } },
+    { "fondo": "Valiant Money Market Dolares", "id_cafci": 1718, "composicion": { "Pases": 33.07, "Plazo Fijo": 32.31, "Cauciones": 19.21, "Cuenta Corriente": 12.07, "Obligaciones Negociables Convertibles": 3.34 } },
+    { "fondo": "IAM Liquidez en Dólares", "id_cafci": 1522, "composicion": { "Plazo Fijo": 44.65, "Cuenta Corriente": 35.51, "Cauciones": 16.66, "Otras subclases": 3.18 } },
+    { "fondo": "1822 Raices Ahorro Dólares", "id_cafci": 1868, "composicion": { "Plazo Fijo": 42.72, "Cuenta Corriente": 22.35, "Obligaciones Negociables": 18.62, "Cauciones": 16.31 } }
+  ]
+}
