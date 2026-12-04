@@ -1,0 +1,237 @@
+{
+ "consultado": "2026-12-04",
+ "bancos": [
+  {
+   "codigo": 11,
+   "entidad": "BANCO DE LA NACION ARGENTINA",
+   "grupo": "top10",
+   "tna_clientes": 0.1925,
+   "tna_no_clientes": null,
+   "web": null
+  },
+  {
+   "codigo": 7,
+   "entidad": "BANCO DE GALICIA Y BUENOS AIRES S.A.",
+   "grupo": "top10",
+   "tna_clientes": 0.1825,
+   "tna_no_clientes": null,
+   "web": null
+  },
+  {
+   "codigo": 17,
+   "entidad": "BANCO BBVA ARGENTINA S.A.",
+   "grupo": "top10",
+   "tna_clientes": 0.17,
+   "tna_no_clientes": null,
+   "web": null
+  },
+  {
+   "codigo": 72,
+   "entidad": "BANCO SANTANDER ARGENTINA S.A.",
+   "grupo": "top10",
+   "tna_clientes": 0.18,
+   "tna_no_clientes": null,
+   "web": null
+  },
+  {
+   "codigo": 14,
+   "entidad": "BANCO DE LA PROVINCIA DE BUENOS AIRES",
+   "grupo": "top10",
+   "tna_clientes": 0.21,
+   "tna_no_clientes": 0.22,
+   "web": "https://www.bancoprovincia.com.ar/PlazoFijoWeb/login "
+  },
+  {
+   "codigo": 285,
+   "entidad": "BANCO MACRO S.A.",
+   "grupo": "top10",
+   "tna_clientes": 0.2,
+   "tna_no_clientes": null,
+   "web": null
+  },
+  {
+   "codigo": 15,
+   "entidad": "INDUSTRIAL AND COMMERCIAL BANK OF CHINA (ARGENTINA) S.A.U.",
+   "grupo": "top10",
+   "tna_clientes": 0.179,
+   "tna_no_clientes": null,
+   "web": null
+  },
+  {
+   "codigo": 29,
+   "entidad": "BANCO DE LA CIUDAD DE BUENOS AIRES",
+   "grupo": "top10",
+   "tna_clientes": 0.17,
+   "tna_no_clientes": null,
+   "web": null
+  },
+  {
+   "codigo": 34,
+   "entidad": "BANCO PATAGONIA S.A.",
+   "grupo": "top10",
+   "tna_clientes": 0.16,
+   "tna_no_clientes": null,
+   "web": null
+  },
+  {
+   "codigo": 191,
+   "entidad": "BANCO CREDICOOP COOPERATIVO LIMITADO",
+   "grupo": "top10",
+   "tna_clientes": 0.185,
+   "tna_no_clientes": 0.185,
+   "web": "https://www.bancocredicoop.coop/personas/solicitud-de-plazo-fijo"
+  },
+  {
+   "codigo": 426,
+   "entidad": "BANCO BICA S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.24,
+   "tna_no_clientes": 0.24,
+   "web": "https://plazofijo.bancobica.com.ar/"
+  },
+  {
+   "codigo": 319,
+   "entidad": "BANCO CMF S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.24,
+   "tna_no_clientes": 0.24,
+   "web": "https://www.bancocmf.com.ar/plazo-fijo-web-2/"
+  },
+  {
+   "codigo": 299,
+   "entidad": "BANCO COMAFI SOCIEDAD ANONIMA",
+   "grupo": "otros",
+   "tna_clientes": 0.19,
+   "tna_no_clientes": 0.19,
+   "web": "https://plazofijodigital.comafi.com.ar/#/simulator/form"
+  },
+  {
+   "codigo": 432,
+   "entidad": "BANCO DE COMERCIO S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.24,
+   "tna_no_clientes": 0.24,
+   "web": "https://bancodecomercio.com.ar/plazo-fijo-web"
+  },
+  {
+   "codigo": 315,
+   "entidad": "BANCO DE FORMOSA S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.195,
+   "tna_no_clientes": 0.195,
+   "web": "https://www.bancoformosa.com.ar/simulador-plazo-fijo.aspx"
+  },
+  {
+   "codigo": 20,
+   "entidad": "BANCO DE LA PROVINCIA DE CORDOBA S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.215,
+   "tna_no_clientes": 0.215,
+   "web": "https://www.bancor.com.ar/737_plazofijovirtual"
+  },
+  {
+   "codigo": 83,
+   "entidad": "BANCO DEL CHUBUT S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.205,
+   "tna_no_clientes": 0.205,
+   "web": "https://www.bancochubut.com.ar/webinstitucional/personas/inversiones/inversionesbch/plazo_fijo_noclientes"
+  },
+  {
+   "codigo": 310,
+   "entidad": "BANCO DEL SOL S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.23,
+   "tna_no_clientes": 0.23,
+   "web": "https://www.bancodelsol.com/"
+  },
+  {
+   "codigo": 448,
+   "entidad": "BANCO DINO S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.2,
+   "tna_no_clientes": 0.22,
+   "web": "https://bancodino.com/personas/plazo-fijo/"
+  },
+  {
+   "codigo": 44,
+   "entidad": "BANCO HIPOTECARIO S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.195,
+   "tna_no_clientes": 0.22,
+   "web": "https://buhobank.com/onboarding/"
+  },
+  {
+   "codigo": 305,
+   "entidad": "BANCO JULIO SOCIEDAD ANONIMA",
+   "grupo": "otros",
+   "tna_clientes": 0.19,
+   "tna_no_clientes": 0.19,
+   "web": "https://plazofijo.bancojulio.com.ar"
+  },
+  {
+   "codigo": 254,
+   "entidad": "BANCO MARIVA S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.24,
+   "tna_no_clientes": 0.24,
+   "web": "https://pfweb.mariva.com.ar/"
+  },
+  {
+   "codigo": 341,
+   "entidad": "BANCO MASVENTAS S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.21,
+   "tna_no_clientes": 0.19,
+   "web": "https://www.bancomasventas.com.ar/personas/inversiones/plazo-fijo-web"
+  },
+  {
+   "codigo": 281,
+   "entidad": "BANCO MERIDIAN S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.24,
+   "tna_no_clientes": 0.24,
+   "web": "https://www.bancomeridian.com.ar/OnlineTermDeposit/Simulation"
+  },
+  {
+   "codigo": 268,
+   "entidad": "BANCO PROVINCIA DE TIERRA DEL FUEGO",
+   "grupo": "otros",
+   "tna_clientes": 0.19,
+   "tna_no_clientes": 0.15,
+   "web": "https://www.btf.com.ar/contacto/solicitud_pf_web/"
+  },
+  {
+   "codigo": 312,
+   "entidad": "BANCO VOII S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.23,
+   "tna_no_clientes": 0.23,
+   "web": "https://www.voii.com.ar/plazo-fijo-web/"
+  },
+  {
+   "codigo": 147,
+   "entidad": "BIBANK S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.215,
+   "tna_no_clientes": 0.215,
+   "web": "https://bibank.com.ar/plazo-fijo-personas/"
+  },
+  {
+   "codigo": 65203,
+   "entidad": "CRÉDITO REGIONAL COMPAÑÍA FINANCIERA S.A.U.",
+   "grupo": "otros",
+   "tna_clientes": 0.2375,
+   "tna_no_clientes": 0.24,
+   "web": "https://www.creditoregional.com.ar/solplazofijoweb.html"
+  },
+  {
+   "codigo": 45072,
+   "entidad": "REBA COMPAÑIA FINANCIERA S.A.",
+   "grupo": "otros",
+   "tna_clientes": 0.23,
+   "tna_no_clientes": 0.23,
+   "web": "https://www.reba.com.ar/plazo-fijo/?utm_source=web&utm_medium=bcra&utm_campaign=cantidad-visitas-bcra&utm_id=plazo-fijo-bcra"
+  }
+ ]
+}
