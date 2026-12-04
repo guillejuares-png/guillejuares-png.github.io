@@ -1,17 +1,17 @@
 ---
-// Logo de Rinde (la palabra con la flecha que sale de la "e"), en línea y del color del texto que lo rodea.
+// Logo de Rinde ("Rind" + una "e" cuyo trazo se convierte en flecha), en línea y del color del texto que lo rodea.
 // El dibujo lo genera scripts/marca/logo.mjs. Mide lo mismo que el nombre escrito con el tamaño de letra del lugar.
 import marca from '../data/marca.json';
 import { SITIO } from '../config';
+
+// 1 em de la letra = 2000 unidades del dibujo
+const alto = `${(Number(marca.viewBox.split(' ')[3]) / 2000).toFixed(3)}em`;
 ---
-<svg class="logo-marca" viewBox={marca.viewBox} role="img" aria-label={SITIO.nombre} xmlns="http://www.w3.org/2000/svg">
+<svg class="logo-marca" viewBox={marca.viewBox} style={`height: ${alto}`} role="img" aria-label={SITIO.nombre} xmlns="http://www.w3.org/2000/svg">
   <title>{SITIO.nombre}</title>
-  <path d={marca.texto} fill="currentColor" />
-  <path d={marca.union} fill="currentColor" />
-  <path d={marca.flecha} fill="none" stroke="currentColor" stroke-width={marca.ancho} stroke-linecap="round" stroke-linejoin="round" />
+  <Fragment set:html={marca.interior} />
 </svg>
 
 <style>
-  /* 1 em de la letra = 2000 unidades del dibujo */
-  .logo-marca { height: 0.825em; width: auto; vertical-align: -0.035em; display: inline-block; overflow: visible; }
+  .logo-marca { width: auto; vertical-align: -0.035em; display: inline-block; overflow: visible; }
 </style>
