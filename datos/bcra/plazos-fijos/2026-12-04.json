@@ -77,8 +77,8 @@
    "codigo": 191,
    "entidad": "BANCO CREDICOOP COOPERATIVO LIMITADO",
    "grupo": "top10",
-   "tna_clientes": 0.185,
-   "tna_no_clientes": 0.185,
+   "tna_clientes": 0.2,
+   "tna_no_clientes": 0.2,
    "web": "https://www.bancocredicoop.coop/personas/solicitud-de-plazo-fijo"
   },
   {
@@ -213,8 +213,8 @@
    "codigo": 147,
    "entidad": "BIBANK S.A.",
    "grupo": "otros",
-   "tna_clientes": 0.215,
-   "tna_no_clientes": 0.215,
+   "tna_clientes": 0.2275,
+   "tna_no_clientes": 0.2275,
    "web": "https://bibank.com.ar/plazo-fijo-personas/"
   },
   {
