@@ -27,8 +27,8 @@ const SERIES = {
   badlar: { id: 7, nombre: 'BADLAR, bancos privados (TNA)', escala: 0.01, fuente: 'BCRA' },
   plazo_fijo_promedio: { id: 12, nombre: 'Tasa promedio de plazo fijo a 30 días (TNA)', escala: 0.01, fuente: 'BCRA' },
   plazo_fijo_usd_promedio: { id: 1193, nombre: 'Tasa promedio de plazo fijo en dólares (TNA)', escala: 0.01, fuente: 'BCRA' },
-  // RIX: pases a 1 día entre agentes del MAE (mayorista). Referencia del mercado de dinero; NO es la caución bursátil.
-  rix: { id: 150, nombre: 'Tasa de pases entre agentes a 1 día (RIX, TNA)', escala: 0.01, fuente: 'BCRA' },
+  // Pases entre terceros a 1 día (BCRA, serie 150). Referencia del mercado de dinero; NO es la caución bursátil.
+  rix: { id: 150, nombre: 'Tasa de pases entre terceros a 1 día (TNA)', escala: 0.01, fuente: 'BCRA' },
 };
 
 const iso = (d) => d.toISOString().slice(0, 10);

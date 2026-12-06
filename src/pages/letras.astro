@@ -34,7 +34,7 @@ const duales = grupo(['dual']);
 const nombreTipo: Record<string, string> = { lecap: 'LECAP', boncap: 'BONCAP', cer: 'Bono CER', tamar: 'TAMAR', dolar_linked: 'Dólar linked', dual: 'Dual TAMAR / dólar linked' };
 
 // ---------- Gráfico: TEM de corte por plazo (tasa fija) ----------
-const G = { w: 720, h: 300, izq: 74, der: 24, arr: 20, aba: 44 };
+const G = { w: 720, h: 316, izq: 74, der: 24, arr: 20, aba: 56 };
 const maxDias = Math.max(...tasaFija.map((i) => dias(i.vencimiento)!), 60);
 const temMax = Math.max(...tasaFija.map((i) => i.tem!), infl.tem) * 1.15;
 const temMin = Math.max(0, Math.min(...tasaFija.map((i) => i.tem!), infl.tem) * 0.8);
@@ -88,7 +88,7 @@ const etiquetados = new Set([puntos[0]?.ticker, puntos.at(-1)?.ticker, [...punto
             </g>
           ))}
           {ticksX.map((d) => <text class="eje-x" x={x(d)} y={G.h - G.aba + 20} text-anchor="middle">{d}</text>)}
-          <text class="eje-x" x={(G.izq + G.w - G.der) / 2} y={G.h - 6} text-anchor="middle">días al vencimiento</text>
+          <text class="eje-x" x={(G.izq + G.w - G.der) / 2} y={G.h - 4} text-anchor="middle">días al vencimiento</text>
           <line class="infl" x1={G.izq} x2={G.w - G.der} y1={y(infl.tem)} y2={y(infl.tem)} />
           <path class="curva" d={linea} />
           {puntos.map((p) => (
@@ -284,7 +284,7 @@ const etiquetados = new Set([puntos[0]?.ticker, puntos.at(-1)?.ticker, [...punto
   .punto .dot { fill: var(--color-accent); stroke: var(--color-surface); stroke-width: 2; }
   .punto.activo .dot, .punto:focus-visible .dot { r: 7; }
   .punto:focus-visible .hit { stroke: var(--color-accent); stroke-width: 2; }
-  .etq { font-size: 12px; font-weight: 600; fill: var(--color-text); }
+  .etq { font-size: 12px; font-weight: 600; fill: var(--color-text); paint-order: stroke; stroke: var(--color-surface); stroke-width: 4px; stroke-linejoin: round; }
   .tip {
     position: absolute; transform: translate(-50%, -100%); pointer-events: none; z-index: 5;
     background: var(--color-text); color: #fff; font-size: 13px; line-height: 1.4; padding: 8px 10px; border-radius: 8px;

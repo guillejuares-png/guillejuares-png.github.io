@@ -58,7 +58,7 @@
       "flujo_dia": 384342619604.01556,
       "flujos_gestoras": [
         {
-          "gestora": "Mercado Pago Asset Managemet",
+          "gestora": "Mercado Pago Asset Management",
           "flujo_dia": 346881823354.64935,
           "patrimonio": 10007145097778.121
         },
@@ -537,7 +537,7 @@
       "flujo_dia": 56181706053.16968,
       "flujos_gestoras": [
         {
-          "gestora": "Mercado Pago Asset Managemet",
+          "gestora": "Mercado Pago Asset Management",
           "flujo_dia": 21017168077.424904,
           "patrimonio": 427075655799.81
         },

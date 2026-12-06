@@ -297,7 +297,7 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
     $('chips-categoria').innerHTML = cats.map((c) => chip('categoria', c.id, c.nombre, c.id === estado.categoria)).join('');
     $('chips-periodo').innerHTML = Object.entries(cfg.periodos)
       .map(([k, p]) => p
-        ? chip('periodo', k, p.nombre, k === estado.periodo, false, `Desde el ${fechaCorta(p.desde)} (${p.dias} días)`)
+        ? chip('periodo', k, p.nombre, k === estado.periodo, false, `Desde el ${fechaCorta(p.desde)} (${p.dias} ${p.dias === 1 ? 'día' : 'días'})`)
         : chip('periodo', k, k === 'r7d' ? '7 días' : k, false, true, 'Disponible cuando haya una semana de historial'))
       .join('');
 
@@ -345,7 +345,7 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
     $('th-ref').textContent = cat.moneda === 'USD'
       ? `vs. plazo fijo US$ (${pct(ref.tem, 2)})`
       : `vs. inflación (${pct(ref.tem, 1)})`;
-    $('sub-ranking').textContent = `${cat.nombre} · ${l.length} ${l.length === 1 ? 'fondo' : 'fondos'} · rendimiento del ${fechaCorta(p.desde)} al ${fechaCorta(cfg.fecha)} (${p.dias} días) · ${conRef ? `referencia: ${ref.texto}` : 'sin referencia para períodos largos'}`;
+    $('sub-ranking').textContent = `${cat.nombre} · ${l.length} ${l.length === 1 ? 'fondo' : 'fondos'} · rendimiento del ${fechaCorta(p.desde)} al ${fechaCorta(cfg.fecha)} (${p.dias} ${p.dias === 1 ? 'día' : 'días'}) · ${conRef ? `referencia: ${ref.texto}` : 'sin referencia para períodos largos'}`;
 
     // Podio
     $('podio').innerHTML = l.slice(0, 3).map((c, i) => `

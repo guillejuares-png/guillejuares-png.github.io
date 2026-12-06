@@ -106,7 +106,7 @@ const esMoneyMarket = c.categoria.startsWith('money_market');
               <tr>
                 <th scope="row">
                   {r.nombre}
-                  <span class="desde">desde el {fecha(r.desde)} ({r.dias} días)</span>
+                  <span class="desde">desde el {fecha(r.desde)} ({r.dias} {r.dias === 1 ? 'día' : 'días'})</span>
                 </th>
                 <td class="num"><strong>{pct(r.r as number)}</strong></td>
                 <td class="num">{r.tem === null ? '—' : pct(r.tem)}</td>

@@ -60,7 +60,7 @@ const n = (x: number, d = 2) => (x * 100).toFixed(d).replace('.', ',');
         </label>
         <label>Tasa de la caución (TNA %)
           <input name="tna" inputmode="decimal" autocomplete="off" value={n(rix.valor)} />
-          <small>De partida, la tasa RIX del BCRA. Reemplazala por la que te muestra tu broker.</small>
+          <small>De partida, la tasa de pases entre terceros a 1 día que publica el BCRA. Reemplazala por la que te muestra tu broker.</small>
         </label>
         <label>Arancel del broker (% anual)
           <input name="arancel" inputmode="decimal" autocomplete="off" value="0" />
@@ -84,12 +84,12 @@ const n = (x: number, d = 2) => (x * 100).toFixed(d).replace('.', ',');
       <h2 id="t-ref">Una referencia oficial</h2>
       <div class="ref-grid">
         <div class="tarjeta">
-          <p class="r-nombre">Pases entre agentes a 1 día (RIX)</p>
+          <p class="r-nombre">Pases entre terceros a 1 día</p>
           <p class="r-valor">{pct(rix.valor)} <span>TNA</span></p>
           <p class="fuente">BCRA · {fecha(rix.fecha)}</p>
         </div>
         <p class="sub">
-          La RIX es la tasa promedio de los préstamos a 1 día entre bancos y agentes en el MAE, con títulos como garantía.
+          Es la tasa promedio, según el BCRA, de los préstamos a 1 día entre entidades con títulos como garantía (pases).
           Es una referencia del costo del dinero a muy corto plazo. <strong>No es la tasa de caución</strong> que ves en tu
           broker: esa se negocia en BYMA, varía durante el día y por plazo.
         </p>

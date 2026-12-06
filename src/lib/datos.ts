@@ -56,7 +56,10 @@ export const mes = (iso: string) => MESES[Number(iso.slice(5, 7)) - 1];
 export const nombreEntidad = (s: string) =>
   s.replace(/\s+(S\.\s?A\.?\s?U?\.?|SOCIEDAD ANONIMA|COOPERATIVO LIMITADO|COMPAÑ[IÍ]A FINANCIERA).*$/i, '')
     .toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase())
-    .replace(/\b(De|Del|La|Las|Los|Y)\b/g, (w) => w.toLowerCase()).replace(/\bBbva\b/, 'BBVA').replace(/\bCmf\b/, 'CMF').replace(/\bVoii\b/, 'VOII').replace(/\bReba\b/, 'Reba');
+    .replace(/\b(De|Del|La|Las|Los|Y)\b/g, (w) => w.toLowerCase()).replace(/\bBbva\b/, 'BBVA').replace(/\bCmf\b/, 'CMF').replace(/\bVoii\b/, 'VOII').replace(/\bReba\b/, 'Reba')
+    // El BCRA escribe los nombres sin tildes y en mayúsculas
+    .replace(/\bNacion\b/, 'Nación').replace(/\bCordoba\b/, 'Córdoba')
+    .replace(/\b(And|Of)\b/g, (w) => w.toLowerCase()).replace(/\(argentina\)/, '(Argentina)');
 
 // ---------- Fecha de actualización (la más reciente de las fuentes reales) ----------
 export const actualizado = bcra.actualizado;

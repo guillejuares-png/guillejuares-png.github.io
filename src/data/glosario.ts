@@ -17,7 +17,7 @@ export const GLOSARIO: Entrada[] = [
   },
   {
     id: 'tea', termino: 'TEA (tasa efectiva anual)',
-    def: 'Es lo que ganarías en un año si reinvirtieras los intereses cada vez que los cobrás, con la tasa sin cambios. Siempre es mayor que la TNA, y la diferencia crece cuanto más seguido se cobran los intereses.',
+    def: 'Es lo que ganarías en un año si reinvirtieras los intereses cada vez que los cobrás, con la tasa sin cambios. Con plazos menores a un año es mayor que la TNA, y la diferencia crece cuanto más seguido se cobran los intereses.',
     ver: ['tna', 'interes-compuesto'],
   },
   {
@@ -100,7 +100,7 @@ export const GLOSARIO: Entrada[] = [
   },
   {
     id: 'tamar', termino: 'TAMAR',
-    def: 'Es la tasa promedio que pagan los bancos por plazos fijos de $1.000 millones o más (depósitos mayoristas). La publica el BCRA todos los días y se usa como referencia para algunos bonos y préstamos.',
+    def: 'Es la tasa promedio que pagan los bancos privados por plazos fijos de $1.000 millones o más (depósitos mayoristas). La publica el BCRA todos los días y se usa como referencia para algunos bonos y préstamos.',
   },
   {
     id: 'tir', termino: 'TIR (tasa interna de retorno)',

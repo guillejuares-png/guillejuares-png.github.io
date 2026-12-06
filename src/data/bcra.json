@@ -102,7 +102,7 @@
     },
     "rix": {
       "id": 150,
-      "nombre": "Tasa de pases entre agentes a 1 día (RIX, TNA)",
+      "nombre": "Tasa de pases entre terceros a 1 día (TNA)",
       "fuente": "BCRA",
       "valor": 0.24239999999999998,
       "fecha": "2026-12-03",

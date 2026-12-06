@@ -22,7 +22,7 @@ export const SECCIONES: Seccion[] = [
   { slug: '', titulo: 'Hoy', descripcion: 'Ranking unificado de todas las opciones, indicadores del día y qué cambió.', etapa: 1, icono: 'hoy' },
   { slug: 'fondos', titulo: 'Fondos', descripcion: 'Ranking por categoría, comparador, ficha de cada fondo y flujos.', etapa: 1, icono: 'fondos' },
   { slug: 'billeteras', titulo: 'Billeteras', descripcion: 'Tasa, tope, condiciones y el fondo que hay detrás de cada billetera.', etapa: 1, icono: 'billetera' },
-  { slug: 'plazo-fijo', titulo: 'Plazo fijo', descripcion: 'Tasas banco por banco (comparador del BCRA), tradicional y UVA.', etapa: 1, icono: 'banco' },
+  { slug: 'plazo-fijo', titulo: 'Plazo fijo', descripcion: 'Tasas banco por banco (comparador del BCRA).', etapa: 1, icono: 'banco' },
   { slug: 'cauciones', titulo: 'Cauciones', descripcion: 'Tasas por plazo (1, 7, 14 y 30 días) y tasa neta estimada.', etapa: 2, icono: 'caucion' },
   { slug: 'letras', titulo: 'Letras y bonos', descripcion: 'Curvas de tasa fija (LECAP/BONCAP), CER, dólar linked y TAMAR.', etapa: 2, icono: 'curva' },
   { slug: 'perfil', titulo: 'Según tu perfil', descripcion: 'Test breve y qué tipos de instrumentos suele usar cada perfil. Educativo, no recomendaciones.', etapa: 2, icono: 'perfil' },

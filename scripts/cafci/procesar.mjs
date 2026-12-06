@@ -200,7 +200,8 @@ function motivoExclusion(f) {
 }
 
 /** "Santander Asset Management G.F.C.I.S.A." → "Santander Asset Management" */
-const gestoraCorta = (s) => String(s ?? '').replace(/\s+(S\.\s?A\.|S\.\s?G\.|G\.\s?F\.|S\.A\.U\.).*$/, '').trim();
+// CAFCI escribe "Mercado Pago Asset Managemet": se corrige al mostrarlo
+const gestoraCorta = (s) => String(s ?? '').replace(/\s+(S\.\s?A\.|S\.\s?G\.|G\.\s?F\.|S\.A\.U\.).*$/, '').replace(/\bManagemet\b/, 'Management').trim();
 /** Flujo neto del día ≈ (cuotapartes hoy − ayer) × VCP hoy (VCP por mil cuotapartes) */
 const flujoDia = (f) =>
   f.fecha === hoy && f.cuotapartes != null && f.cuotapartes_anterior != null
@@ -235,7 +236,7 @@ for (const [id, cat] of Object.entries(CATEGORIAS)) {
     const v7 = hace7?.vcp.get(f.codigo_cafci);
     clasesSalida.push({
       codigo: f.codigo_cafci, nombre: f.nombre, fondo: f.fondo, clase: f.clase, categoria: id,
-      gestora: gestoraCorta(f.sociedad_gerente), gestora_completa: f.sociedad_gerente, depositaria: f.sociedad_depositaria,
+      gestora: gestoraCorta(f.sociedad_gerente), gestora_completa: String(f.sociedad_gerente ?? '').replace(/\bManagemet\b/, 'Management'), depositaria: f.sociedad_depositaria,
       moneda: f.moneda, rescate: f.plazo_rescate_dias, minimo: f.minimo_inversion,
       fecha: f.fecha, vcp: f.vcp, patrimonio: f.patrimonio, flujo_dia: flujoDia(f),
       r1d: f.rend_dia, r7d: v7 && f.vcp ? f.vcp / v7 - 1 : null, rmes: f.rend_mes, rytd: f.rend_ytd, r12m: f.rend_12m,

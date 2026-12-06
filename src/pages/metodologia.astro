@@ -4,6 +4,10 @@
 import Base from '../layouts/Base.astro';
 import { bcra, fondos } from '../lib/datos';
 import { pct, numero, fecha } from '../lib/formato';
+import { readdirSync } from 'node:fs';
+
+// Primer día del historial propio de CAFCI (datos/cafci/historial/AAAA-MM-DD.json.gz)
+const inicioHistorial = readdirSync('datos/cafci/historial').filter((f) => /^\d{4}-\d{2}-\d{2}\.json\.gz$/.test(f)).sort()[0]?.slice(0, 10) ?? fondos.fecha;
 
 const reglas = fondos.reglas as {
   patrimonioMinimo: { ARS: number; USD: number };
@@ -164,7 +168,7 @@ const FORMULAS = [
         <li>Las tasas de bancos y billeteras pueden cambiar en cualquier momento.</li>
         <li>
           Los rendimientos a 7 días, la volatilidad y los gráficos de evolución necesitan historial propio, que
-          guardamos desde el {fecha(fondos.fecha)}. Se van a sumar a medida que se acumulen datos.
+          guardamos desde el {fecha(inicioHistorial)}. Se van a sumar a medida que se acumulen datos.
         </li>
       </ul>
     </section>

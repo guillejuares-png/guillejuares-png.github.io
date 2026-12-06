@@ -176,7 +176,7 @@ const valores = {
   const nf = (d: number) => new Intl.NumberFormat('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const pct = (x: number, d = 2) => `${nf(d).format(x * 100)}%`;
   const pesos = (x: number) => `${x < 0 ? '−' : ''}$${nf(0).format(Math.abs(x))}`;
-  const ppt = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${nf(2).format(Math.abs(x) * 100)} p.p.`;
+  const ppt = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${nf(2).format(Math.abs(x) * 100)}%`;
   const campos = (f: HTMLFormElement) => Object.fromEntries(new FormData(f).entries()) as Record<string, string>;
   const fila = (t: string, v: string, clase = '') => `<div class="${clase}"><dt>${t}</dt><dd>${v}</dd></div>`;
   const error = (msg: string) => `<p class="error" role="alert">${msg}</p>`;
