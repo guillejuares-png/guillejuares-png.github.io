@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo para anotar tus gastos en WhatsApp · @guillerminafinanzas</title>
+<meta name="description" content="Copiá este mensaje, mandáselo a Meta AI en WhatsApp y empezá a anotar tus gastos sin estresarte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f7f4;--card:#fff;--ink:#1f2937;--mute:#6b7280;--line:#ece9e3;--acc:#0f5e6e;--acc-soft:#e8f2f3;--wa:#d9fdd3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:28px 20px 48px}
+.handle{font-size:14px;color:var(--mute);font-weight:500}
+h1{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,7vw,38px);line-height:1.15;margin:14px 0 10px}
+.lead{font-size:17px;color:#3d4451}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(20,20,40,.06),0 4px 14px rgba(20,20,40,.05);padding:20px;margin-top:22px}
+h2{font-family:Manrope,sans-serif;font-weight:700;font-size:20px;margin-bottom:12px}
+ol{padding-left:0;list-style:none;counter-reset:n}
+ol li{counter-increment:n;position:relative;padding-left:40px;margin-bottom:12px}
+ol li::before{content:counter(n);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
+.ex{display:inline-block;background:var(--wa);border-radius:10px;padding:2px 10px;font-weight:500}
+pre{white-space:pre-wrap;word-wrap:break-word;font-family:Inter,system-ui,sans-serif;font-size:15px;background:#fafaf8;border:1px solid var(--line);border-radius:12px;padding:16px;max-height:340px;overflow:auto;margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:15px;border:none;border-radius:12px;background:var(--acc);color:#fff;font:600 17px Inter,sans-serif;cursor:pointer}
+.btn:active{transform:scale(.99)}
+.btn.ok{background:#1a8754}
+.cmds{display:grid;gap:10px}
+.cmd{display:flex;gap:12px;align-items:baseline}
+.cmd b{background:var(--wa);border-radius:999px;padding:3px 12px;white-space:nowrap;font-weight:600}
+.cmd span{color:var(--mute)}
+ul{padding-left:20px}ul li{margin-bottom:8px}
+.foot{margin-top:28px;font-size:13px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="handle">@guillerminafinanzas</div>
+  <h1>Anotá tus gastos desde WhatsApp</h1>
+  <p class="lead">No hace falta anotar todo: con que anotes algo, ya estás mejor que ayer. Este mensaje convierte a Meta AI en tu anotador de gastos.</p>
+
+  <div class="card">
+    <h2>Cómo usarlo</h2>
+    <ol>
+      <li>Copiá el mensaje de abajo con el botón.</li>
+      <li>Abrí el chat de <b>Meta AI</b> en WhatsApp y pegalo. Si querés, completá tus ingresos del mes.</li>
+      <li>Cada vez que gastes, escribile el monto y en qué: <span class="ex">18000 comida</span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>El mensaje</h2>
+<pre id="prompt">Hola, quiero que me ayudes a anotar mis gastos del mes. Hacelo bien simple.
+
+CÓMO ANOTO UN GASTO:
+Te escribo el número y en qué gasté. Así:
+18000 comida
+42000 nafta
+
+Cada vez que anote uno, respondeme solo con una línea:
+✓ $18.000 comida · Llevás gastado $XX.XXX
+Si una categoría se parece a otra que ya usé (por ejemplo "súper" y "supermercado"), juntalas en una sola.
+
+SI ME EQUIVOCO:
+Si escribo "borrar último", eliminá el último gasto que anoté.
+
+CUANDO ESCRIBA "RESUMEN":
+Mostrame una lista simple, sin tablas, ordenada de mayor a menor:
+Comida: $XX.XXX
+Nafta: $XX.XXX
+Total: $XX.XXX
+
+CUANDO ESCRIBA "CIERRE":
+Ingresos del mes: $...
+Gastado: $...
+Te queda: $...
+Si no te dije mis ingresos, preguntámelos.
+
+CUANDO ESCRIBA "NUEVO MES":
+Empezá de cero.
+
+Mis ingresos de este mes son: $______
+
+Respondé siempre corto, sin consejos ni explicaciones extra.</pre>
+    <button class="btn" id="copy" type="button">Copiar mensaje</button>
+  </div>
+
+  <div class="card">
+    <h2>Las 4 palabras</h2>
+    <div class="cmds">
+      <div class="cmd"><b>resumen</b><span>en qué gastaste y el total</span></div>
+      <div class="cmd"><b>cierre</b><span>ingresos, gastado y cuánto te queda</span></div>
+      <div class="cmd"><b>borrar último</b><span>si te equivocaste al anotar</span></div>
+      <div class="cmd"><b>nuevo mes</b><span>empieza de cero</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Antes de arrancar</h2>
+    <ul>
+      <li>Es una IA: puede equivocarse en alguna cuenta. Mirá los números de vez en cuando.</li>
+      <li>No le pases datos sensibles: números de tarjeta, claves ni tu CBU.</li>
+      <li>Si el chat se hace muy largo, pedí "resumen" y arrancá un "nuevo mes".</li>
+    </ul>
+  </div>
+
+  <p class="foot">Contenido educativo. No es recomendación de inversión.<br>Esta página no pide ni guarda ningún dato.</p>
+</div>
+<script>
+const btn=document.getElementById('copy'), txt=document.getElementById('prompt').innerText;
+function done(){btn.textContent='¡Copiado! Ahora pegalo en Meta AI';btn.classList.add('ok');setTimeout(()=>{btn.textContent='Copiar mensaje';btn.classList.remove('ok')},3000)}
+btn.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(txt);done();}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);
+    try{document.execCommand('copy');done();}catch(_){btn.textContent='Mantené apretado el texto para copiarlo';}}
+});
+</script>
+</body>
+</html>
