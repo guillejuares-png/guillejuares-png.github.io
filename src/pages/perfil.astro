@@ -1,0 +1,356 @@
+---
+// Según tu perfil · spec §5.7. Test educativo: el resultado muestra qué TIPOS de instrumentos suele usar cada perfil,
+// con sus riesgos y el enlace al ranking de esa categoría. Nunca fondos ni especies puntuales.
+// El test se resuelve en el navegador y no se guarda nada.
+import Base from '../layouts/Base.astro';
+import Termino from '../components/Termino.astro';
+import Icono from '../components/Icono.astro';
+
+// Cada respuesta suma 0, 1 o 2 puntos. Algunas además ponen un tope al perfil (ver "tope").
+const PREGUNTAS = [
+  {
+    id: 'horizonte', texto: '¿Para cuándo vas a necesitar esta plata?',
+    opciones: [
+      { texto: 'En menos de un mes', puntos: 0, tope: 'conservador', porque: 'vas a necesitar la plata en menos de un mes' },
+      { texto: 'Entre 1 y 6 meses', puntos: 1 },
+      { texto: 'En más de 6 meses', puntos: 2 },
+    ],
+  },
+  {
+    id: 'objetivo', texto: '¿Qué buscás con esta plata?',
+    opciones: [
+      { texto: 'Tenerla disponible y que pierda lo menos posible', puntos: 0 },
+      { texto: 'Ganarle a la inflación, aunque el valor varíe un poco', puntos: 1 },
+      { texto: 'Buscar más rendimiento, aceptando subas y bajas', puntos: 2 },
+    ],
+  },
+  {
+    id: 'tolerancia', texto: 'Si en un mes ves que tu inversión bajó 5%, ¿qué hacés?',
+    opciones: [
+      { texto: 'La saco: no quiero ver bajas', puntos: 0, tope: 'conservador', porque: 'preferís no ver bajas en el valor de tu inversión' },
+      { texto: 'Me preocupa, pero espero a ver qué pasa', puntos: 1 },
+      { texto: 'Espero sin problema: sé que puede pasar', puntos: 2 },
+    ],
+  },
+  {
+    id: 'imprevistos', texto: 'Si surge un gasto imprevisto, ¿tenés otra plata para cubrirlo?',
+    opciones: [
+      { texto: 'No, usaría esta', puntos: 0, tope: 'moderado', porque: 'esta plata también es tu reserva para imprevistos' },
+      { texto: 'Algo, pero no alcanza para todo', puntos: 1 },
+      { texto: 'Sí, tengo una reserva aparte', puntos: 2 },
+    ],
+  },
+  {
+    id: 'ingresos', texto: '¿Qué tan estables son tus ingresos?',
+    opciones: [
+      { texto: 'Varían mucho de un mes a otro', puntos: 0 },
+      { texto: 'Bastante estables', puntos: 1 },
+      { texto: 'Muy estables', puntos: 2 },
+    ],
+  },
+  {
+    id: 'experiencia', texto: '¿Qué usaste alguna vez para invertir?',
+    opciones: [
+      { texto: 'Nada, o solo billetera y plazo fijo', puntos: 0 },
+      { texto: 'Fondos comunes de inversión o cauciones', puntos: 1 },
+      { texto: 'Letras, bonos u otros títulos', puntos: 2 },
+    ],
+  },
+];
+
+type Instrumento = { nombre: string; glosario: string; que: string; riesgos: string; href: string; ver: string };
+const PERFILES: { id: string; nombre: string; resumen: string; instrumentos: Instrumento[] }[] = [
+  {
+    id: 'conservador', nombre: 'Conservador',
+    resumen: 'Prioriza tener la plata disponible y que su valor no baje. Acepta rendir menos a cambio de previsibilidad.',
+    instrumentos: [
+      { nombre: 'Fondos money market y billeteras', glosario: 'money-market',
+        que: 'Fondos que invierten en plazos fijos, cuentas bancarias y cauciones. Se retira en el día.',
+        riesgos: 'Su rendimiento cambia todos los días y no está garantizado. Suele quedar por debajo del plazo fijo y puede perder contra la inflación.',
+        href: '/fondos?categoria=money_market_clasico', ver: 'Ranking de money market' },
+      { nombre: 'Plazo fijo', glosario: 'plazo-fijo',
+        que: 'Depósito en un banco a una tasa fija, en general a 30 días.',
+        riesgos: 'La plata queda inmovilizada hasta el vencimiento. Si la inflación sube, la tasa fija puede quedar por debajo.',
+        href: '/plazo-fijo', ver: 'Tasas de plazo fijo' },
+      { nombre: 'Caución corta', glosario: 'caucion',
+        que: 'Préstamo de muy corto plazo (1 a 7 días) en la bolsa, a través de un broker, con títulos como garantía.',
+        riesgos: 'Hace falta una cuenta en un broker. Los costos del broker y del mercado pesan más en montos chicos.',
+        href: '/cauciones', ver: 'Tasas de caución' },
+    ],
+  },
+  {
+    id: 'moderado', nombre: 'Moderado',
+    resumen: 'Busca ganarle a la inflación y tolera algo de variación en el valor, sin perder de vista la liquidez.',
+    instrumentos: [
+      { nombre: 'Fondos de renta fija T+1', glosario: 't1',
+        que: 'Fondos que invierten en letras, bonos cortos y obligaciones negociables. Se retira al día hábil siguiente.',
+        riesgos: 'El valor de la cuotaparte puede bajar algunos días, por ejemplo si suben las tasas del mercado.',
+        href: '/fondos?categoria=renta_fija_t1', ver: 'Ranking de renta fija T+1' },
+      { nombre: 'LECAP cortas', glosario: 'lecap',
+        que: 'Letras del Tesoro a tasa fija, de pocos meses. Se compran en un broker.',
+        riesgos: 'Si se venden antes del vencimiento, el precio puede ser menor. Si la inflación sube más de lo esperado, pierden contra ella.',
+        href: '/letras#t-fija', ver: 'Curva de tasa fija' },
+      { nombre: 'Bonos CER cortos', glosario: 'cer',
+        que: 'Bonos del Tesoro que ajustan por inflación (CER) más una tasa.',
+        riesgos: 'El ajuste llega con unos dos meses de atraso, y en plazos cortos la tasa real puede ser negativa.',
+        href: '/letras#t-cer', ver: 'Curva CER' },
+    ],
+  },
+  {
+    id: 'agresivo', nombre: 'Agresivo',
+    resumen: 'Dentro de la renta fija, busca más rendimiento aceptando que el valor suba y baje, con plazos más largos.',
+    instrumentos: [
+      { nombre: 'Bonos CER largos', glosario: 'cer',
+        que: 'Bonos que ajustan por inflación, con vencimientos de más de un año.',
+        riesgos: 'Cuanto más largo el plazo, más se mueve el precio cuando cambian las tasas. Dependen de que el Estado pague.',
+        href: '/letras#t-cer', ver: 'Curva CER' },
+      { nombre: 'BONCAP', glosario: 'boncap',
+        que: 'Bonos del Tesoro a tasa fija, más largos que las LECAP.',
+        riesgos: 'Si la inflación o las tasas suben, el precio baja más que en una letra corta.',
+        href: '/letras#t-fija', ver: 'Curva de tasa fija' },
+      { nombre: 'Dólar linked', glosario: 'dolar-linked',
+        que: 'Bonos en pesos que ajustan por el dólar oficial.',
+        riesgos: 'Si el dólar oficial sube poco, rinden poco. Sirven para cubrirse de una devaluación, no para ganarle a la inflación.',
+        href: '/letras#t-dl', ver: 'Bonos dólar linked' },
+    ],
+  },
+];
+---
+<Base titulo="Según tu perfil" descripcion="Test breve para conocer tu perfil de inversor y qué tipos de instrumentos de corto plazo suele usar cada perfil. Educativo, no son recomendaciones." activo="perfil">
+  <div class="pagina">
+    <section class="intro">
+      <p class="eyebrow">Según tu perfil</p>
+      <h1>¿Qué tipo de inversor sos?</h1>
+      <p class="bajada">
+        Seis preguntas para conocer tu perfil y ver qué tipos de instrumentos suele usar cada uno, con sus riesgos.
+        Es educativo: no te vamos a decir en qué fondo o en qué bono invertir.
+      </p>
+      <p class="aviso-muestra" role="note">
+        <Icono nombre="info" size={18} />
+        <span>
+          El perfil es orientativo y no reemplaza la evaluación de un profesional registrado. Este sitio cubre solo
+          inversiones de liquidez y renta fija, así que los perfiles se arman dentro de ese marco.
+          Tus respuestas no se guardan ni se envían.
+        </span>
+      </p>
+    </section>
+
+    <form class="test" id="test" novalidate>
+      {PREGUNTAS.map((p, i) => (
+        <fieldset>
+          <legend><span class="num">{i + 1}</span>{p.texto}</legend>
+          <div class="opciones">
+            {p.opciones.map((o, j) => (
+              <label>
+                <input type="radio" name={p.id} value={j} required />
+                <span>{o.texto}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <button type="submit" class="boton">Ver mi perfil</button>
+      <p class="falta" id="falta" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="resultado" id="resultado" tabindex="-1" hidden aria-live="polite">
+      <p class="eyebrow">Tu perfil</p>
+      <h2 id="res-nombre"></h2>
+      <p id="res-resumen"></p>
+      <p class="res-tope" id="res-tope" hidden></p>
+      <p class="res-acciones">
+        <a class="boton" id="res-ver" href="#conservador">Ver qué instrumentos suele usar</a>
+        <button type="button" class="boton secundario" id="res-otra">Volver a hacer el test</button>
+      </p>
+    </section>
+
+    <section class="perfiles" aria-labelledby="t-perfiles">
+      <h2 id="t-perfiles">Los tres perfiles</h2>
+      <p class="que">
+        Podés leerlos aunque no hagas el test. El orden va de menos a más variación en el valor de la inversión.
+      </p>
+      {PERFILES.map((pf) => (
+        <article class="perfil" id={pf.id} tabindex="-1">
+          <header>
+            <h3>{pf.nombre}</h3>
+            <span class="tuyo" hidden>Tu perfil</span>
+          </header>
+          <p class="resumen">{pf.resumen}</p>
+          <p class="suele">Tipos de instrumentos que suele usar:</p>
+          <ul class="instrumentos">
+            {pf.instrumentos.map((ins) => (
+              <li>
+                <h4><Termino id={ins.glosario} def={ins.que}>{ins.nombre}</Termino></h4>
+                <p>{ins.que}</p>
+                <p class="riesgos"><strong>Riesgos:</strong> {ins.riesgos}</p>
+                <a class="ver" href={ins.href}>{ins.ver} <Icono nombre="flecha" size={16} /></a>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </section>
+
+    <p class="nota-final">
+      Los rankings muestran cómo rindió cada opción en el pasado, que no garantiza resultados futuros.
+      Antes de invertir, leé las condiciones de cada instrumento.
+    </p>
+  </div>
+</Base>
+
+<script is:inline define:vars={{ PREGUNTAS, PERFILES: PERFILES.map((p) => ({ id: p.id, nombre: p.nombre, resumen: p.resumen })) }}>
+  const ORDEN = ['conservador', 'moderado', 'agresivo'];
+  const form = document.getElementById('test');
+  const res = document.getElementById('resultado');
+  const $ = (id) => document.getElementById(id);
+
+  function calcular() {
+    let puntos = 0, tope = 2;
+    const motivos = [];
+    for (const p of PREGUNTAS) {
+      const sel = form.elements[p.id].value;
+      if (sel === '') return null;
+      const o = p.opciones[Number(sel)];
+      puntos += o.puntos;
+      if (o.tope) {
+        const t = ORDEN.indexOf(o.tope);
+        if (t < tope) tope = t;
+        motivos.push({ tope: t, porque: o.porque });
+      }
+    }
+    // 0 a 12 puntos: hasta 4 conservador, de 5 a 8 moderado, 9 o más agresivo
+    const porPuntos = puntos <= 4 ? 0 : puntos <= 8 ? 1 : 2;
+    const nivel = Math.min(porPuntos, tope);
+    const limitado = nivel < porPuntos;
+    const porque = limitado ? motivos.filter((m) => m.tope === nivel).map((m) => m.porque) : [];
+    return { nivel, porque };
+  }
+
+  function marcar(id) {
+    document.querySelectorAll('.perfil').forEach((a) => {
+      const es = a.id === id;
+      a.classList.toggle('es-tuyo', es);
+      a.querySelector('.tuyo').hidden = !es;
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const faltan = PREGUNTAS.map((p, i) => (form.elements[p.id].value === '' ? i + 1 : null)).filter(Boolean);
+    if (faltan.length) {
+      const lista = faltan.length === 1 ? String(faltan[0]) : `${faltan.slice(0, -1).join(', ')} y ${faltan[faltan.length - 1]}`;
+      $('falta').textContent = faltan.length === 1 ? `Falta responder la pregunta ${lista}.` : `Faltan responder las preguntas ${lista}.`;
+      ocultar();
+      return;
+    }
+    $('falta').textContent = '';
+    const r = calcular();
+    const pf = PERFILES[r.nivel];
+    $('res-nombre').textContent = pf.nombre;
+    $('res-resumen').textContent = pf.resumen;
+    const tope = $('res-tope');
+    tope.hidden = r.porque.length === 0;
+    tope.textContent = r.porque.length ? `Aunque otras respuestas apuntan a un perfil con más variación, quedó en ${pf.nombre.toLowerCase()} porque ${r.porque.join(' y ')}.` : '';
+    $('res-ver').href = `#${pf.id}`;
+    marcar(pf.id);
+    res.hidden = false;
+    res.focus({ preventScroll: true });
+    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  function ocultar() {
+    res.hidden = true;
+    marcar(null);
+  }
+  // Si cambia una respuesta, el resultado anterior deja de valer
+  form.addEventListener('change', () => { ocultar(); $('falta').textContent = ''; });
+
+  $('res-otra').addEventListener('click', () => {
+    form.reset();
+    ocultar();
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+<style>
+  .pagina { display: flex; flex-direction: column; gap: 32px; max-width: 820px; }
+  .intro { display: flex; flex-direction: column; gap: 12px; }
+  .bajada { font-size: 18px; line-height: 1.55; color: var(--texto-2); }
+  .que { color: var(--texto-2); line-height: 1.6; }
+
+  .test {
+    display: flex; flex-direction: column; gap: 18px;
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card); padding: 20px;
+  }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  legend { font-weight: 700; font-size: 17px; display: flex; gap: 10px; align-items: baseline; padding: 0; margin-bottom: 10px; }
+  .num {
+    flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--color-accent-tint); color: var(--color-accent);
+    font-size: 14px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .opciones { display: grid; gap: 8px; }
+  .opciones label {
+    display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 10px 14px; cursor: pointer;
+    border: 1px solid var(--color-chip-border); border-radius: var(--radius-control); background: var(--color-surface);
+  }
+  .opciones label:hover { border-color: var(--color-accent); }
+  .opciones label:has(input:checked) { border-color: var(--color-accent); background: var(--color-accent-tint); font-weight: 600; }
+  .opciones label:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .opciones input { accent-color: var(--color-accent); width: 18px; height: 18px; margin: 0; flex: none; }
+
+  .boton {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; line-height: 1.25; text-align: center;
+    border-radius: var(--radius-pill); border: 1px solid var(--color-accent); background: var(--color-accent); color: #fff;
+    font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; text-decoration: none;
+  }
+  .boton:hover { background: var(--color-accent-hover); }
+  .boton.secundario { background: var(--color-surface); color: var(--color-accent); }
+  .boton.secundario:hover { background: var(--color-accent-tint); }
+  .test > .boton { align-self: flex-start; }
+  .falta { min-height: 1em; color: var(--color-error); font-weight: 600; margin: 0; } /* error de formulario */
+  .falta:empty { display: none; }
+
+  .resultado {
+    display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 150px;
+    background: var(--color-accent-tint); border-radius: var(--radius-card); padding: 22px;
+  }
+  .resultado:focus { outline: none; }
+  .resultado h2 { font-size: 30px; color: var(--color-accent); }
+  .res-tope { color: var(--texto-2); font-size: 15px; }
+  .res-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
+  .perfiles { display: flex; flex-direction: column; gap: 16px; }
+  .perfil {
+    scroll-margin-top: 150px;
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card); padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .perfil:focus { outline: none; }
+  .perfil.es-tuyo { border: 2px solid var(--color-accent); }
+  .perfil header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .perfil h3 { font-size: 22px; margin: 0; }
+  .tuyo {
+    font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill);
+    background: var(--color-accent); color: #fff;
+  }
+  .resumen { line-height: 1.6; }
+  .suele { font-weight: 600; font-size: 14px; color: var(--texto-2); margin-top: 4px; }
+  .instrumentos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .instrumentos li {
+    border: 1px solid var(--color-row-divider); border-radius: var(--radius-control); padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 6px; max-width: none;
+  }
+  .instrumentos h4 { font-size: 16px; margin: 0; }
+  .instrumentos p { line-height: 1.55; color: var(--texto-2); font-size: 15px; }
+  .riesgos strong { color: var(--color-text); }
+  .ver {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+    color: var(--color-accent); font-weight: 600;
+  }
+  .nota-final { font-size: 14px; color: var(--texto-2); }
+  @media (max-width: 560px) {
+    .test, .perfil, .resultado { padding: 16px; }
+    .resultado h2 { font-size: 26px; }
+  }
+</style>

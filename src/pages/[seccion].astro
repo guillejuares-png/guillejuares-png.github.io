@@ -6,7 +6,7 @@ import { SECCIONES } from '../config';
 
 export function getStaticPaths() {
   // Secciones que ya tienen su propia página en src/pages/
-  const CONSTRUIDAS = ['', 'plazo-fijo', 'fondos', 'calculadoras', 'aprende', 'billeteras', 'letras', 'cauciones'];
+  const CONSTRUIDAS = ['', 'plazo-fijo', 'fondos', 'calculadoras', 'aprende', 'billeteras', 'letras', 'cauciones', 'perfil'];
   const secciones = SECCIONES.filter((s) => !CONSTRUIDAS.includes(s.slug)).map((s) => ({
     params: { seccion: s.slug },
     props: { titulo: s.titulo, descripcion: s.descripcion, etapa: s.etapa, hub: false },

@@ -270,6 +270,18 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
     todos: false,
     seleccion: [] as number[],
   };
+  // Enlace directo a una categoría: /fondos?categoria=renta_fija_t1 (lo usan, por ejemplo, los perfiles).
+  // Si la categoría es de la otra moneda, se muestra esa moneda (sin cambiar la preferencia guardada).
+  {
+    const pedida = cfg.categorias.find((c) => c.id === new URLSearchParams(location.search).get('categoria'));
+    if (pedida) {
+      estado.categoria = pedida.id;
+      if (html.dataset.moneda !== pedida.moneda) {
+        html.dataset.moneda = pedida.moneda;
+        document.querySelectorAll<HTMLInputElement>('input[name="moneda"]').forEach((i) => (i.checked = i.value === pedida.moneda));
+      }
+    }
+  }
   const LIMITE = 25;
   const PERIODOS_LARGOS = ['rytd', 'r12m'];
   const porCodigo = new Map(cfg.clases.map((c) => [c.codigo, c]));

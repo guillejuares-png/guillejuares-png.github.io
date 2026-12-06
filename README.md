@@ -160,3 +160,12 @@ La ficha de cada fondo money market muestra en qué está invertido (gráfico de
 Debajo van sus principales tenencias (los activos puntuales: qué bancos, qué títulos).
 El dato es de fin de mes, sale de la ficha regulatoria de CAFCI y se carga a mano una vez por mes en
 `datos/carteras.json`: ver `datos/COMO-CARGAR-CARTERAS.md`. Los fondos sin dato muestran "Sin dato".
+
+## Según tu perfil
+
+`src/pages/perfil.astro`: test educativo de 6 preguntas (horizonte, objetivo, tolerancia a bajas, reserva para
+imprevistos, estabilidad de ingresos y experiencia). Cada respuesta suma 0, 1 o 2 puntos: hasta 4 es conservador,
+de 5 a 8 moderado y 9 o más agresivo. Hay topes: si la plata se necesita en menos de un mes o no se aceptan bajas,
+el perfil queda en conservador; si es la única reserva para imprevistos, como máximo moderado (el resultado lo explica).
+Cada perfil muestra solo **tipos** de instrumentos, con sus riesgos y el enlace a su ranking; nunca fondos ni especies.
+El test corre en el navegador y no guarda nada. Fondos acepta `/fondos?categoria=<id>` para abrir una categoría.
