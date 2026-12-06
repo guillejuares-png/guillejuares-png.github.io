@@ -35,10 +35,22 @@ fondo (`"tipo": "fondo"` con su `codigo_cafci`), el rendimiento real se calcula 
 
 ## Logo
 
-`node scripts/marca/logo.mjs` dibuja el logo: "Rinde" en Manrope ExtraBold con una flecha que sale de la
-terminación de la "e". Genera `public/marca/rinde.svg`, `src/data/marca.json` (lo usa `src/components/Marca.astro`
-en el menú, el encabezado y el pie), el ícono de pestaña `public/favicon.svg` y `public/apple-touch-icon.png`.
-La forma de la flecha se ajusta con los puntos `ini`, `c1`, `c2` y `fin` del script.
+"Rinde" en Manrope ExtraBold, con un triángulo verde en lugar del punto de la "i". Archivos en `public/marca/`:
+
+- `rinde.svg`: para fondos claros (letras `#0f5e6e`, triángulo `#22a06b`).
+- `rinde-blanco.svg`: para fondos oscuros (letras blancas, triángulo `#7ee2b0`).
+- `rinde-mono.svg`: un solo color (`#0f5e6e`). Por ahora sin uso.
+
+`src/components/Marca.astro` los muestra en el menú, el encabezado y el pie: `<Marca />` usa `rinde.svg` y
+`<Marca fondo="oscuro" />` usa `rinde-blanco.svg`. Hoy los tres lugares tienen fondo claro. La imagen del día para
+redes también toma `rinde.svg`.
+
+**Fuente del logo:** `scripts/marca/generar_logo.py` (Python con `fontTools`). Lee la tipografía de
+`package/files/manrope-latin-800-normal.woff` (la del paquete `@fontsource/manrope`) y escribe los tres SVG en una
+carpeta `i1/`; después se copian a `public/marca/`. Esta compu no tiene Python: se corre donde lo haya.
+
+`scripts/marca/logo.mjs` ya no genera el logo: queda solo para el ícono de pestaña (`public/favicon.svg` y
+`public/apple-touch-icon.png`), que todavía es la "e" con flecha del logo anterior hasta que se defina el nuevo.
 
 ## Imagen del día para redes
 

@@ -1,7 +1,7 @@
-// Genera el logo de Rinde: "Rind" en Manrope ExtraBold y una "e" dibujada aparte, cuyo trazo sigue de largo y se
+// Dibujo del logo ANTERIOR de Rinde: "Rind" en Manrope ExtraBold y una "e" dibujada aparte, cuyo trazo sigue de largo y se
 // convierte en una flecha que sube. La "e" y la flecha son un solo trazo del mismo grosor: no se superponen.
-// Salida: public/marca/rinde.svg, src/data/marca.json (para usarlo en línea), public/favicon.svg y
-// public/apple-touch-icon.png.
+// Ya NO genera el logo (desde el 6/12/2026 el logo sale de scripts/marca/generar_logo.py). Solo genera el ícono
+// de pestaña, que todavía usa la "e" con flecha: public/favicon.svg y public/apple-touch-icon.png.
 // Uso: node scripts/marca/logo.mjs [--png carpeta]   (--png además guarda vistas previas)
 import opentype from 'opentype.js';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -72,8 +72,6 @@ const viewBox = `${Math.round(x0)} ${Math.round(y0)} ${Math.round(x1 - x0)} ${Ma
 const svg = (color) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-label="Rinde">${interior(color)}</svg>`;
 
 mkdirSync(join(RAIZ, 'public/marca'), { recursive: true });
-writeFileSync(join(RAIZ, 'public/marca/rinde.svg'), svg(COLOR));
-writeFileSync(join(RAIZ, 'src/data/marca.json'), JSON.stringify({ viewBox, interior: interior('currentColor') }, null, 2));
 
 // ---------- Ícono de pestaña: la "e" con la flecha, en blanco sobre un cuadrado petróleo ----------
 const ix0 = xE + 80, ix1 = xE + derecha, iy0 = -tope, iy1 = 30; // caja de la "e" con la flecha

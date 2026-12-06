@@ -1,17 +1,18 @@
 ---
-// Logo de Rinde ("Rind" + una "e" cuyo trazo se convierte en flecha), en línea y del color del texto que lo rodea.
-// El dibujo lo genera scripts/marca/logo.mjs. Mide lo mismo que el nombre escrito con el tamaño de letra del lugar.
-import marca from '../data/marca.json';
+// Logo de Rinde: "Rinde" con un triángulo verde en lugar del punto de la "i".
+// Los archivos están en public/marca/ y los genera scripts/marca/generar_logo.py.
+//   fondo="claro" (por defecto) → rinde.svg · fondo="oscuro" → rinde-blanco.svg
+// Mide lo mismo que el nombre escrito con el tamaño de letra del lugar (en el dibujo, 1 em = 100 unidades).
 import { SITIO } from '../config';
 
-// 1 em de la letra = 2000 unidades del dibujo
-const alto = `${(Number(marca.viewBox.split(' ')[3]) / 2000).toFixed(3)}em`;
+interface Props { fondo?: 'claro' | 'oscuro' }
+const { fondo = 'claro' } = Astro.props;
+
+const ANCHO = 302, ALTO = 106; // viewBox de los SVG
+const src = fondo === 'oscuro' ? '/marca/rinde-blanco.svg' : '/marca/rinde.svg';
 ---
-<svg class="logo-marca" viewBox={marca.viewBox} style={`height: ${alto}`} role="img" aria-label={SITIO.nombre} xmlns="http://www.w3.org/2000/svg">
-  <title>{SITIO.nombre}</title>
-  <Fragment set:html={marca.interior} />
-</svg>
+<img class="logo-marca" src={src} alt={SITIO.nombre} width={ANCHO} height={ALTO} style={`height: ${ALTO / 100}em`} decoding="async" />
 
 <style>
-  .logo-marca { width: auto; vertical-align: -0.035em; display: inline-block; overflow: visible; }
+  .logo-marca { width: auto; vertical-align: -0.2em; display: inline-block; }
 </style>

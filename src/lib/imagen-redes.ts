@@ -184,7 +184,7 @@ function nombreCorto(o: Opcion) {
   return o.nombre.replace(/\s+Fondo (Común )?de Dinero\b/i, '').replace(/\s+-\s+Clase\s+/i, ' · Clase ');
 }
 
-// Logo de Rinde (public/marca/rinde.svg, generado por scripts/marca/logo.mjs)
+// Logo de Rinde (public/marca/rinde.svg, generado por scripts/marca/generar_logo.py)
 const vb = readFileSync(join(RAIZ, 'public/marca/rinde.svg'), 'utf8').match(/viewBox="[\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)"/)!;
 const PROPORCION_MARCA = Number(vb[1]) / Number(vb[2]);
 function logoMarca() {
