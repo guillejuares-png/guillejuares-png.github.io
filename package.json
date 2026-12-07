@@ -12,7 +12,8 @@
     "datos:bcra": "node scripts/bcra/actualizar.mjs",
     "datos:billeteras": "node scripts/billeteras/validar.mjs",
     "datos": "node scripts/actualizar-todo.mjs",
-    "datos:historia": "node scripts/bcra/historia.mjs"
+    "datos:historia": "node scripts/bcra/historia.mjs",
+    "datos:contexto": "node scripts/contexto/historico.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

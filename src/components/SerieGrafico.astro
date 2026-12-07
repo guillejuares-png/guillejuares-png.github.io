@@ -2,6 +2,8 @@
 // Gráfico de línea para series de tiempo (sección Mercado).
 // - Un eje, sin doble escala. Una serie: el título la nombra (sin leyenda). Dos o más: leyenda + etiqueta al final de cada línea.
 // - Rangos (3 meses, 1 año, desde 2024): se dibujan los tres y el selector de la página muestra uno (sin recalcular en el navegador).
+//   Con `fijo`, una sola vista con todo el período de la serie (por ejemplo, la ventana alrededor de una elección).
+// - `guias`: líneas verticales con texto (por ejemplo, el día de la elección).
 // - Hover / teclado: línea vertical, puntos y tooltip con el valor de cada serie en esa fecha.
 // - Fechas del calendario (licitaciones, inflación, Reserva Federal) como marcas debajo del eje, cada una con su tooltip.
 // - Vista en tabla (un dato por mes) para quien no puede o no quiere leer el gráfico.
@@ -10,7 +12,8 @@ import { fecha as fFecha, numero } from '../lib/formato';
 type Punto = [string, number];
 export type SerieG = { id: string; nombre: string; color?: string; puntos: Punto[] };
 export type EventoG = { fecha: string; titulo: string; detalle?: string; tipo: string };
-export type Formato = 'pesos' | 'musd' | 'tna';
+export type Formato = 'pesos' | 'musd' | 'tna' | 'tasa2';
+export type GuiaG = { fecha: string; texto: string };
 
 interface Props {
   id: string;
@@ -19,13 +22,16 @@ interface Props {
   formato: Formato;
   eventos?: EventoG[];
   coloresEventos?: Record<string, string>;
+  fijo?: boolean;
+  guias?: GuiaG[];
 }
-const { id, titulo, series, formato, eventos = [], coloresEventos = {} } = Astro.props;
+const { id, titulo, series, formato, eventos = [], coloresEventos = {}, fijo = false, guias = [] } = Astro.props;
 
 const fmt = (v: number) =>
   formato === 'pesos' ? `$${numero(v, v < 100 ? 2 : 0)}`
     : formato === 'musd' ? `US$ ${numero(v, 0)} M`
-      : `${numero(v * 100, 1)}%`;
+      : formato === 'tasa2' ? `${numero(v * 100, 2)}%`
+        : `${numero(v * 100, 1)}%`;
 const fmtEje = (v: number) =>
   formato === 'pesos' ? `$${numero(v, 0)}`
     : formato === 'musd' ? `${numero(v / 1000, v % 1000 === 0 ? 0 : 1)} mil M`
@@ -36,11 +42,14 @@ const G = { w: 720, h: 300, izq: 78, der: multi ? 96 : 24, arr: 16, aba: 64 };
 const t = (f: string) => Date.parse(`${f}T12:00:00Z`);
 const ultimaFecha = series.map((s) => s.puntos.at(-1)![0]).sort().at(-1)!;
 const restar = (dias: number) => new Date(t(ultimaFecha) - dias * 86_400_000).toISOString().slice(0, 10);
-const RANGOS = [
+const primeraFecha = series.map((s) => s.puntos[0][0]).sort()[0];
+const RANGOS = fijo ? [{ id: 'fijo', desde: primeraFecha }] : [
   { id: '3m', desde: restar(92) },
   { id: '1a', desde: restar(365) },
-  { id: 'todo', desde: series.map((s) => s.puntos[0][0]).sort()[0] },
+  { id: 'todo', desde: primeraFecha },
 ];
+const diasTotal = (t(ultimaFecha) - t(primeraFecha)) / 86_400_000;
+const corto = fijo && diasTotal <= 120;
 
 // Paso "lindo" para las marcas del eje Y (1, 2, 2,5 o 5 × 10^n)
 const pasoLindo = (rango: number, n = 4) => {
@@ -62,19 +71,31 @@ const vistas = RANGOS.map((r) => {
   lo -= margen; hi += margen;
   const paso = pasoLindo(hi - lo);
   lo = Math.floor(lo / paso) * paso;
+  if (Math.min(...vals) >= 0 && lo < 0) lo = 0; // sin eje negativo para series que no lo son
   hi = Math.ceil(hi / paso) * paso;
   const ticksY: number[] = [];
   for (let v = lo; v <= hi + paso / 2; v += paso) ticksY.push(+v.toFixed(10));
   const x = (f: string) => G.izq + ((t(f) - t0) / (t1 - t0 || 1)) * (G.w - G.izq - G.der);
   const y = (v: number) => G.arr + (1 - (v - lo) / (hi - lo || 1)) * (G.h - G.arr - G.aba);
-  // Marcas del eje X: primer día de mes (cada 1, 2 o 6 meses según el rango)
-  const cada = r.id === '3m' ? 1 : r.id === '1a' ? 2 : 6;
+  // Marcas del eje X: primer día de mes (cada 1, 2 o 6 meses según el rango; cada año en períodos largos fijos)
+  const cada = r.id === '3m' ? 1 : r.id === '1a' ? 2 : r.id === 'fijo' && diasTotal > 1500 ? 12 : 6;
   const ticksX: { f: string; txt: string }[] = [];
+  if (corto) {
+    // Ventanas cortas: el 1 y el 15 de cada mes
+    const c = new Date(t0); c.setUTCDate(1);
+    while (c.getTime() <= t1) {
+      for (const dd of [1, 15]) {
+        c.setUTCDate(dd);
+        if (c.getTime() >= t0 && c.getTime() <= t1) ticksX.push({ f: c.toISOString().slice(0, 10), txt: `${dd} ${MESES[c.getUTCMonth()]}` });
+      }
+      c.setUTCDate(1); c.setUTCMonth(c.getUTCMonth() + 1);
+    }
+  }
   const d = new Date(t0); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + 1);
-  while (d.getTime() <= t1) {
+  while (!corto && d.getTime() <= t1) {
     if (d.getUTCMonth() % cada === 0) {
       const f = d.toISOString().slice(0, 10);
-      ticksX.push({ f, txt: `${MESES[d.getUTCMonth()]}${d.getUTCMonth() === 0 || r.id !== '3m' ? ` ${String(d.getUTCFullYear()).slice(2)}` : ''}` });
+      ticksX.push({ f, txt: cada === 12 ? String(d.getUTCFullYear()) : `${MESES[d.getUTCMonth()]}${d.getUTCMonth() === 0 || r.id !== '3m' ? ` ${String(d.getUTCFullYear()).slice(2)}` : ''}` });
     }
     d.setUTCMonth(d.getUTCMonth() + 1);
   }
@@ -98,10 +119,10 @@ const vistas = RANGOS.map((r) => {
   return { ...r, lineas, ticksY, ticksX, x, y, evs, hover, baseY: G.h - G.aba };
 });
 
-// Tabla: último dato de cada mes, desde el más reciente
+// Tabla: último dato de cada mes (o cada día en ventanas cortas), desde el más reciente
 const meses = new Map<string, Record<string, number>>();
 for (const s of series) for (const [f, v] of s.puntos) {
-  const m = f.slice(0, 7);
+  const m = corto ? f : f.slice(0, 7);
   meses.set(m, { ...(meses.get(m) ?? {}), [s.id]: v, _f: t(f) } as Record<string, number>);
 }
 const filasTabla = [...meses.entries()].sort((a, b) => b[0].localeCompare(a[0]));
@@ -117,7 +138,7 @@ const descripcion = series.map((s) => `${s.nombre}: ${fmt(s.puntos.at(-1)![1])} 
     )}
   </figcaption>
   {vistas.map((v) => (
-    <div class="sg-vista" data-rango={v.id} hidden={v.id !== '1a'}>
+    <div class="sg-vista" data-rango={v.id} hidden={v.id !== '1a' && v.id !== 'fijo'}>
       <svg viewBox={`0 0 ${G.w} ${G.h}`} role="img" aria-label={`${titulo}. ${descripcion}.`} data-hover={JSON.stringify(v.hover)} data-izq={G.izq} data-der={G.w - G.der} data-arr={G.arr} data-base={v.baseY}>
         {v.ticksY.map((ty) => (
           <g class="sg-eje">
@@ -126,6 +147,12 @@ const descripcion = series.map((s) => `${s.nombre}: ${fmt(s.puntos.at(-1)![1])} 
           </g>
         ))}
         {v.ticksX.map((tx) => <text class="sg-ejex" x={v.x(tx.f)} y={v.baseY + 18} text-anchor="middle">{tx.txt}</text>)}
+        {guias.filter((g) => g.fecha >= v.desde && g.fecha <= ultimaFecha).map((g) => (
+          <g class="sg-guia">
+            <line x1={v.x(g.fecha)} x2={v.x(g.fecha)} y1={G.arr} y2={v.baseY} />
+            <text x={v.x(g.fecha) + 6} y={G.arr + 12}>{g.texto}</text>
+          </g>
+        ))}
         {v.lineas.map((l) => <path class="sg-linea" d={l.d} style={`stroke:${l.color}`} />)}
         {multi && v.lineas.map((l) => (
           <text class="sg-fin" x={l.fin.x + 8} y={l.fin.y + 4}>{fmt(l.fin.v)}</text>
@@ -151,18 +178,18 @@ const descripcion = series.map((s) => `${s.nombre}: ${fmt(s.puntos.at(-1)![1])} 
     <summary>Ver los datos en una tabla</summary>
     <div class="sg-tabla-caja">
       <table>
-        <thead><tr><th scope="col">Mes</th>{series.map((s) => <th scope="col" class="num">{s.nombre}</th>)}</tr></thead>
+        <thead><tr><th scope="col">{corto ? 'Día' : 'Mes'}</th>{series.map((s) => <th scope="col" class="num">{s.nombre}</th>)}</tr></thead>
         <tbody>
           {filasTabla.map(([m, vals]) => (
             <tr>
-              <td>{MESES[Number(m.slice(5, 7)) - 1]} {m.slice(0, 4)}</td>
+              <td>{corto ? fFecha(m) : `${MESES[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`}</td>
               {series.map((s) => <td class="num">{vals[s.id] !== undefined ? fmt(vals[s.id]) : '—'}</td>)}
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p class="sg-nota">Último dato disponible de cada mes.</p>
+    <p class="sg-nota">{corto ? 'Días hábiles con dato.' : 'Último dato disponible de cada mes.'}</p>
   </details>
 </figure>
 
@@ -243,6 +270,8 @@ const descripcion = series.map((s) => `${s.nombre}: ${fmt(s.puntos.at(-1)![1])} 
   .sg-ev-hit { fill: transparent; }
   .sg-ev-dot { stroke: var(--color-surface); stroke-width: 2; }
   .sg-ev:focus-visible .sg-ev-hit { stroke: var(--color-accent); stroke-width: 2; }
+  .sg-guia line { stroke: var(--color-text-muted); stroke-width: 1; stroke-dasharray: 4 4; }
+  .sg-guia text { font-size: 12px; font-weight: 600; fill: var(--color-text-muted); }
   .sg-cursor-l { stroke: var(--color-text-muted); stroke-width: 1; }
   .sg-cursor circle { stroke: var(--color-surface); stroke-width: 2; }
   .sg-zona { fill: transparent; cursor: crosshair; }
@@ -260,7 +289,7 @@ const descripcion = series.map((s) => `${s.nombre}: ${fmt(s.puntos.at(-1)![1])} 
   .sg-nota { font-size: 12px; color: var(--color-text-muted); margin-top: 6px; }
   @media (max-width: 640px) {
     .sg { padding: 12px 8px; }
-    .sg-eje text, .sg-ejex, .sg-fin { font-size: 22px; }
+    .sg-eje text, .sg-ejex, .sg-fin, .sg-guia text { font-size: 22px; }
     .sg-linea { stroke-width: 4; }
     .sg-ult { r: 8; }
     .sg-ev-dot { r: 7; }

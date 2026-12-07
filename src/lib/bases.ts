@@ -4,7 +4,7 @@
 // Lo que no se puede saber con certeza queda "Sin clasificar": no se adivina.
 import basesJson from '../../datos/bases-fondos.json';
 
-export type BaseId = 'money_market' | 'tasa_fija' | 'cer' | 'dolar_linked' | 'tamar' | 'privada' | 'mixta' | 'dolares' | 'sin_clasificar';
+export type BaseId = 'money_market' | 'tasa_fija' | 'cer' | 'dolar_linked' | 'tamar' | 'privada' | 'bonos_usd' | 'mixta' | 'dolares' | 'sin_clasificar';
 
 export const BASES: Record<BaseId, { nombre: string; def: string }> = {
   money_market: { nombre: 'Money market', def: 'Cuentas remuneradas, plazos fijos y cauciones a muy corto plazo.' },
@@ -13,6 +13,7 @@ export const BASES: Record<BaseId, { nombre: string; def: string }> = {
   dolar_linked: { nombre: 'Dólar linked', def: 'Busca seguir al dólar oficial: bonos dólar linked o futuros de dólar.' },
   tamar: { nombre: 'TAMAR', def: 'Mayormente bonos a tasa variable TAMAR.' },
   privada: { nombre: 'Deuda de empresas', def: 'Mayormente deuda privada: obligaciones negociables, fideicomisos financieros, cheques y pagarés.' },
+  bonos_usd: { nombre: 'Bonos en dólares', def: 'Fondo en pesos con la cartera mayormente en bonos en dólares (del Tesoro, provincias o empresas): su valor sigue sobre todo al dólar financiero.' },
   mixta: { nombre: 'Varias bases', def: 'Combina tasa fija, CER, TAMAR y otros activos sin uno que predomine.' },
   dolares: { nombre: 'En dólares', def: 'Fondo en dólares.' },
   sin_clasificar: { nombre: 'Sin clasificar', def: 'Todavía no hay una composición de cartera que permita definir su base.' },

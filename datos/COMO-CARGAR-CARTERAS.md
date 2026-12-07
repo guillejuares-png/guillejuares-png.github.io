@@ -79,16 +79,19 @@ contra la TAMAR, y el resto contra la inflación. En el ranking aparece como fil
 etiqueta debajo del nombre del fondo.
 
 - Los money market y los fondos en dólares se clasifican solos, por su categoría.
-- Los renta fija en pesos T+1 están todos cargados desde la **composición semanal de cartera de la CNV**:
+- Los renta fija en pesos (corto plazo T+1 y mediano plazo) están todos cargados desde la **composición semanal de cartera de la CNV**:
   https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion → elegís el fondo → «Composición Semanal Cartera».
   Es oficial, está para todos los fondos y no hay que descargar nada.
 - Si el nombre dice «Dólar linked», «CER» o «TAMAR», se clasifica solo. «Cobertura» no alcanza (Adcap Cobertura es CER).
 - Lo que no está cargado queda **Sin clasificar**. No se adivina.
 
 Cómo se lee la composición de la CNV. Cada activo va a un grupo: tasa fija (LECAP, BONCAP), CER (BONCER, LECER),
-TAMAR, duales tasa fija/TAMAR (cuentan mitad y mitad), dólar linked, provincias y municipios, deuda de empresas (ONs,
+TAMAR, duales tasa fija/TAMAR (cuentan mitad y mitad), duales TAMAR/dólar linked como el TMVE8 (mitad y mitad,
+según la descripción oficial de la Secretaría de Finanzas), dólar linked, provincias y municipios, deuda de empresas (ONs,
 fideicomisos, cheques, pagarés), plazos fijos/cauciones/cuentas, bonos en dólares y otros. La base es el grupo que
-pesa **60% o más** (50% para dólar linked); si ninguno llega, «Varias bases». Si la parte visible de la cartera no
+pesa **60% o más** (50% para dólar linked); si ninguno llega, «Varias bases». Si 60% o más son bonos en dólares,
+«Bonos en dólares». Queda Sin clasificar si la cartera informada es solo efectivo, si más de la mitad son acciones o
+Cedears, o si la última composición publicada es vieja. Si la parte visible de la cartera no
 alcanza para decidir (por ejemplo, mucho en pasivos o futuros que la CNV no detalla), queda Sin clasificar o se usa la
 ficha de la gestora (caso Delta Patrimonio I).
 
@@ -102,5 +105,5 @@ Para cargar o corregir uno, agregá una entrada con el nombre del fondo tal como
 }
 ```
 
-Bases posibles: `money_market`, `tasa_fija`, `cer`, `dolar_linked`, `tamar`, `privada` (deuda de empresas),
+Bases posibles: `money_market`, `tasa_fija`, `cer`, `dolar_linked`, `tamar`, `privada` (deuda de empresas), `bonos_usd` (bonos en dólares),
 `mixta` (varias bases sin una que predomine), `sin_clasificar`. Conviene revisarlas cada uno o dos meses: las carteras cambian.

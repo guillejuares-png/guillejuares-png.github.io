@@ -195,5 +195,15 @@ con historia desde 2024; flujos de todos los fondos por tipo y moneda; y la agen
 ## Base de comparación de los fondos
 
 `datos/bases-fondos.json` + `src/lib/bases.ts`: cada fondo tiene una base (money market, tasa fija, CER, dólar linked,
-TAMAR, deuda de empresas, varias), tomada de la composición semanal de cartera de la CNV. Los dólar linked se comparan con la suba del dólar oficial en el mismo período y los TAMAR con la TAMAR;
+TAMAR, deuda de empresas, bonos en dólares, varias), tomada de la composición semanal de cartera de la CNV. En el
+ranking es el filtro «Tipo de fondo». Los dólar linked se comparan con la suba del dólar oficial en el mismo período y los TAMAR con la TAMAR;
 el resto, con la inflación. Lo que no está cargado queda «Sin clasificar». Cómo cargar: `datos/COMO-CARGAR-CARTERAS.md`.
+
+## Mercado: contexto local y externo
+
+`scripts/contexto/historico.mjs` (`npm run datos:contexto`, corre dentro de `npm run datos`) genera `src/data/contexto.json`:
+- Externo: cada cambio de la tasa de la Reserva Federal (https://www.federalreserve.gov/monetarypolicy/openmarket.htm)
+  y la BADLAR semanal desde 2015 (BCRA).
+- Local: dólar oficial (BCRA, serie 5), BADLAR (serie 7) y dólar MEP (ArgentinaDatos, **fuente no oficial**, desde
+  oct-2018) 30 días antes y después de cada elección nacional desde 2011 (fechas: Dirección Nacional Electoral).
+  Para sumar una elección, agregala a la lista `ELECCIONES` del script.

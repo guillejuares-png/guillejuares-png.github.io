@@ -65,16 +65,16 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-texto);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 
 h1, h2, h3 { font-family: var(--font-titulos); letter-spacing: -0.02em; margin: 0; color: var(--color-text); }
-h1 { font-weight: 800; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; }
-h2 { font-weight: 700; font-size: 28px; line-height: 1.2; }
-h3 { font-weight: 700; font-size: 20px; line-height: 1.3; }
-@media (max-width: 640px) { h2 { font-size: 24px; } }
+h1 { font-weight: 800; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; }
+h2 { font-weight: 700; font-size: 25px; line-height: 1.2; }
+h3 { font-weight: 700; font-size: 18px; line-height: 1.3; }
+@media (max-width: 640px) { h2 { font-size: 21px; } }
 p { margin: 0; }
 p, li, dd { max-width: 66ch; }
 
@@ -83,6 +83,8 @@ a:hover { color: var(--color-accent-hover); }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
 
 button, input, select { font: inherit; color: inherit; }
+/* En celulares los campos van a 16px: con menos, iOS agranda la página al tocarlos */
+@media (max-width: 640px) { input, select, textarea { font-size: 16px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
@@ -106,7 +108,7 @@ html:not([data-moneda='USD']) [data-solo-moneda='USD'] { display: none !importan
   font-size: 13px; font-weight: 600; letter-spacing: 0;
   color: var(--color-accent);
 }
-.bajada { font-size: 18px; line-height: 1.55; color: var(--color-text-muted); max-width: 66ch; }
+.bajada { font-size: 16px; line-height: 1.55; color: var(--color-text-muted); max-width: 66ch; }
 .fuente { font-size: 12px; line-height: 1.4; color: var(--color-text-muted); }
 
 .tarjeta {
@@ -187,7 +189,7 @@ html[data-modo='analisis'] .barra-infl .relleno.gana { background: var(--color-a
 }
 .logo-chico.logo-sin { font-size: 12px; }
 .logo-medio.logo-sin { font-size: 14px; }
-.logo-grande.logo-sin { font-size: 18px; }
+.logo-grande.logo-sin { font-size: 16px; }
 
 /* ---------- Pastillas (selectores) ---------- */
 .pastillas {

@@ -156,7 +156,7 @@ const n = (x: number, d = 2) => (x * 100).toFixed(d).replace('.', ',');
 
   .pasos { display: grid; grid-template-columns: 1fr; gap: 12px; }
   @media (min-width: 760px) { .pasos { grid-template-columns: repeat(3, 1fr); } }
-  .pasos h3 { font-size: 17px; margin-bottom: 6px; }
+  .pasos h3 { font-size: 16px; margin-bottom: 6px; }
   .pasos p { color: var(--color-text-muted); font-size: 15px; line-height: 1.55; }
   .riesgos { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--color-text-muted); line-height: 1.6; }
 
@@ -167,10 +167,10 @@ const n = (x: number, d = 2) => (x * 100).toFixed(d).replace('.', ',');
   .campos small { font-weight: 400; color: var(--color-text-muted); font-size: 12px; }
   .campos input, .campos select {
     min-height: 48px; border: 1px solid var(--color-input-border); border-radius: var(--radius-control); padding: 0 12px;
-    font-size: 17px; background: var(--color-surface); width: 100%; font-variant-numeric: tabular-nums;
+    font-size: 16px; background: var(--color-surface); width: 100%; font-variant-numeric: tabular-nums;
   }
   .resultado { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: 16px 18px; }
-  .resultado :global(.grande) { font-size: 26px; font-weight: 700; }
+  .resultado :global(.grande) { font-size: 23px; font-weight: 700; }
   .resultado :global(.grande span) { font-size: 15px; font-weight: 500; color: var(--color-text-muted); }
   .resultado :global(dl) { margin: 10px 0 0; }
   .resultado :global(dl div) { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--color-row-divider); }
@@ -184,6 +184,6 @@ const n = (x: number, d = 2) => (x * 100).toFixed(d).replace('.', ',');
   .ref-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; }
   @media (min-width: 700px) { .ref-grid { grid-template-columns: 260px 1fr; } }
   .r-nombre { font-size: 12px; font-weight: 500; color: var(--color-text-muted); }
-  .r-valor { font-size: 28px; font-weight: 700; }
+  .r-valor { font-size: 25px; font-weight: 700; }
   .r-valor span { font-size: 14px; color: var(--color-text-muted); font-weight: 600; }
 </style>
