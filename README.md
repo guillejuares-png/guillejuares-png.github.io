@@ -156,10 +156,11 @@ buscadores que no lo muestren (etiqueta `noindex` y `robots.txt`). Para hacerlo 
 
 ## Composición de las carteras
 
-La ficha de cada fondo money market muestra en qué está invertido (gráfico de anillo con la lista de porcentajes).
-Debajo van sus principales tenencias (los activos puntuales: qué bancos, qué títulos).
-El dato es de fin de mes, sale de la ficha regulatoria de CAFCI y se carga a mano una vez por mes en
-`datos/carteras.json`: ver `datos/COMO-CARGAR-CARTERAS.md`. Los fondos sin dato muestran "Sin dato".
+La ficha de cada fondo de los rankings muestra en qué está invertido (gráfico de anillo con la lista de porcentajes).
+En los money market, debajo van sus principales tenencias (los activos puntuales: qué bancos, qué títulos).
+Los money market salen de la ficha regulatoria de CAFCI; el resto, de la ficha técnica en el sitio de cada gestora
+(cada fondo cita su fuente y fecha). Se carga a mano una vez por mes en `datos/carteras.json`: ver
+`datos/COMO-CARGAR-CARTERAS.md`. Los fondos sin dato muestran "Sin dato".
 
 ## Según tu perfil
 

@@ -10,9 +10,10 @@ export const TIPOS = [
   { id: 'cuenta', nombre: 'Cuentas a la vista', color: '#f47230', def: 'Plata en cuentas corrientes o remuneradas de bancos, disponible en el momento.' },
   { id: 'cauciones', nombre: 'Cauciones', color: '#00b894', def: 'Préstamos de muy corto plazo en la bolsa, con títulos como garantía.' },
   { id: 'pases', nombre: 'Pases', color: '#f2a600', def: 'Préstamos de muy corto plazo entre entidades, con títulos como garantía.' },
-  { id: 'titulos', nombre: 'Títulos públicos', color: '#ee7fac', def: 'Letras y bonos del Estado.' },
-  { id: 'empresas', nombre: 'Deuda de empresas', color: '#008a17', def: 'Obligaciones negociables y bonos de empresas.' },
-  { id: 'otros', nombre: 'Otros', color: '#8c8a93', def: 'Otros activos que CAFCI no detalla.' },
+  { id: 'titulos', nombre: 'Títulos públicos', color: '#ee7fac', def: 'Letras y bonos de un Estado.' },
+  { id: 'empresas', nombre: 'Deuda de empresas', color: '#008a17', def: 'Obligaciones negociables, cheques y pagarés de empresas.' },
+  { id: 'fondos', nombre: 'Otros fondos', color: '#6a4ce2', def: 'Cuotapartes de otros fondos comunes de inversión.' },
+  { id: 'otros', nombre: 'Otros', color: '#8c8a93', def: 'Otros activos que la ficha no detalla.' },
 ] as const;
 type Tipo = (typeof TIPOS)[number];
 
@@ -26,12 +27,30 @@ const EQUIVALENCIAS: Record<string, Tipo['id']> = {
   'obligaciones negociables': 'empresas',
   'obligaciones negociables convertibles': 'empresas',
   'bonos corporativos': 'empresas',
+  // Fichas técnicas de las gestoras (fondos que no están en el comparador de CAFCI)
+  'plazos fijos': 'plazo-fijo', 'plazos fijos en pesos': 'plazo-fijo', 'plazos fijos usb': 'plazo-fijo',
+  'cuentas remuneradas en pesos': 'cuenta', 'cuentas remuneradas en dolares mep': 'cuenta',
+  'caja y equivalentes': 'cuenta', 'disponibilidades': 'cuenta',
+  'caucion': 'cauciones', 'pases y cauciones': 'cauciones',
+  'titulos publicos - cer': 'titulos', 'soberano': 'titulos', 'tesoro ee.uu.': 'titulos',
+  'bonos soberano ars fija': 'titulos', 'letras soberano en pesos ars fija': 'titulos',
+  'bonos soberano dual (fija/tamar) fija': 'titulos', 'bonos soberano ars tamar': 'titulos',
+  'cheques de pago diferido': 'empresas', 'cheques de pago diferido - no garantizados': 'empresas',
+  'pagare bursatil': 'empresas', 'corporativos': 'empresas', 'bonos corporativo usb fija': 'empresas',
+  'bonos corporativo usd': 'empresas', 'obligaciones negociables corporativas argentinas': 'empresas',
+  'fci money market': 'fondos', 'money market': 'fondos', 'fondos comunes de inversion': 'fondos',
 };
 const normalizar = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
 
 export type Parte = Tipo & { pct: number; incluye: string[] };
 export type Tenencia = { original: string; nombre: string; detalle: string; tipo: Tipo; pct: number; resto: boolean };
-export type Cartera = { fecha: string; idCafci: number; partes: Parte[]; tenencias: Tenencia[]; fuente: string; url: string };
+export type Cartera = { fecha: string; partes: Parte[]; tenencias: Tenencia[]; fuente: string; url: string; nota: string | null };
+
+// Cada fondo puede traer su propia fuente (ficha técnica de la gestora); si no, es la ficha regulatoria de CAFCI.
+type FondoCarga = {
+  fondo: string; id_cafci?: number | null; composicion: Record<string, number>; tenencias?: Record<string, number>;
+  fecha?: string; fuente?: string; url_fuente?: string; nota?: string;
+};
 
 // --- Principales tenencias ---
 // CAFCI las publica con nombres abreviados ("Pzo Fi U$S Bco Nacion"). Se pasan a un nombre legible con reglas fijas;
@@ -77,7 +96,7 @@ function leerTenencia(original: string, pct: number): Tenencia {
   return { ...base, nombre: original, detalle: 'Otro activo', tipo: tipoPorId('otros') };
 }
 
-const porFondo = new Map(carterasJson.fondos.map((f) => [f.fondo, f]));
+const porFondo = new Map((carterasJson.fondos as FondoCarga[]).map((f) => [f.fondo, f]));
 
 /** Composición agrupada por tipo de activo, de mayor a menor. null si no hay dato para ese fondo. */
 export function carteraDe(fondo: string): Cartera | null {
@@ -91,13 +110,20 @@ export function carteraDe(fondo: string): Cartera | null {
     s.incluye.push(nombre);
     suma.set(id, s);
   }
+  // "Otros activos netos" puede venir negativo (operaciones pendientes): no se puede dibujar, se saca y se aclara en la nota
+  for (const [id, s] of suma) if (s.pct <= 0) suma.delete(id);
   const partes = TIPOS.filter((t) => suma.has(t.id))
     .map((t) => ({ ...t, ...suma.get(t.id)! }))
     .sort((a, b) => (a.id === 'otros' ? 1 : b.id === 'otros' ? -1 : b.pct - a.pct)); // "Otros" siempre al final
   const tenencias = Object.entries((f as { tenencias?: Record<string, number> }).tenencias ?? {})
     .map(([nombre, pct]) => leerTenencia(nombre, pct))
     .sort((a, b) => (a.resto ? 1 : b.resto ? -1 : b.pct - a.pct)); // "Otros" siempre al final
-  return { fecha: carterasJson.fecha, idCafci: f.id_cafci, partes, tenencias, fuente: carterasJson.fuente, url: carterasJson.url_fuente };
+  return {
+    fecha: f.fecha ?? carterasJson.fecha, partes, tenencias,
+    fuente: f.fuente ?? 'CAFCI, ficha regulatoria',
+    url: f.url_fuente ?? (f.id_cafci ? `https://estadisticas.cafci.org.ar/v2/fondos/${f.id_cafci}/ficha-regulatoria` : carterasJson.url_fuente),
+    nota: f.nota ?? null,
+  };
 }
 
 export const fechaCarteras = carterasJson.fecha;

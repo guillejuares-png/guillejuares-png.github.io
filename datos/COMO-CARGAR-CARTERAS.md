@@ -9,7 +9,9 @@ Para pedirlo, alcanza con decir: **"actualizá las carteras"**.
 
 ## Qué fondos se cargan
 
-Solo los fondos money market que aparecen en los rankings del sitio. El resto muestra "Sin dato".
+Los fondos que aparecen en los rankings del sitio. Los money market salen de CAFCI; el resto (renta fija T+1, dólares)
+y los money market que no están en el comparador salen de la **ficha técnica de la gestora** (ver más abajo).
+Lo que no se encuentra queda en "Sin dato".
 La composición es la misma para todas las clases de un fondo, así que se carga una vez por fondo.
 
 ## Pasos
@@ -33,9 +35,35 @@ La composición es la misma para todas las clases de un fondo, así que se carga
 - Los nombres de los activos se agrupan en `src/lib/carteras.ts` (`EQUIVALENCIAS`). Si aparece un nombre nuevo,
   se suma ahí; si no, queda en "Otros".
 
-## Fondos sin dato al 30/11/2026
+## Fondos que no están en CAFCI: ficha técnica de la gestora
 
-No están en el comparador: MAF Liquidez, Transatlantica Liquidez Pesos e IAM Retorno Dólares.
+Se entra al sitio oficial de la gestora, se busca el fondo por su nombre y se abre su ficha técnica (factsheet, a veces
+en PDF). Se copia la tabla de composición **tal cual**. En `datos/carteras.json`, cada uno de estos fondos lleva además:
+
+- `id_cafci`: `null`.
+- `fecha`: la fecha de la ficha (no siempre es fin de mes).
+- `fuente`: gestora y tipo de documento, por ejemplo `"Delta Asset Management, ficha del fondo"`.
+- `url_fuente`: la página del fondo en el sitio de la gestora.
+- `nota` (opcional): aclaraciones que se muestran debajo del gráfico (por ejemplo, porcentajes negativos o redondeados).
+
+Si la ficha trae un porcentaje negativo ("otros activos netos"), se carga igual: el sitio lo descuenta de "Otros" o,
+si queda negativo, no lo dibuja. Hay que aclararlo en `nota`.
+
+Dónde está cada ficha (al 07/12/2026):
+
+| Fondo | Dónde |
+|---|---|
+| MAF Liquidez | marivafondos.com.ar → MAF Liquidez → "fact sheet" (PDF) |
+| Delta Patrimonio I, Delta Ahorro Dólares | deltaam.com.ar → página del fondo → "Principales tenencias" |
+| Allaria Dólar Ahorro Plus | allariafondos.com.ar → el fondo → "Factsheet" (PDF) |
+| Cocos Ahorro Dólares | cocos.capital → el fondo → "Factsheet" |
+| MEGAQM Renta Dólares | megaqm.com.ar → el fondo → "Ficha de Producto" (PDF) |
+| Argenfunds Renta Capital | argenfunds.com.ar → el fondo → "Composición" |
+
+Sin ficha con composición (07/12/2026): Transatlantica Liquidez Pesos y MAF Gestión Activa III (no figuran en el sitio
+de Mariva), Optimum Total Return (no figura en el sitio de Santander), Quiron Fixed Income (no se encontró el sitio de
+la gestora), Parakeet Dinámico (la página del fondo no muestra la cartera) e IAM Retorno Dólares (BIND publica
+reglamento y calificación, pero no ficha técnica).
 
 ## Principales tenencias
 

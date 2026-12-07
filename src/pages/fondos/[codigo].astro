@@ -55,7 +55,6 @@ const hermanas = datos.clases
 
 const sinDatoHoy = c.fecha !== datos.fecha;
 const cartera = carteraDe(c.fondo);
-const esMoneyMarket = c.categoria.startsWith('money_market');
 ---
 <Base titulo={c.nombre} descripcion={`${c.nombre}: rendimiento, costos y datos oficiales de CAFCI.`} activo="fondos">
   <article class="ficha">
@@ -129,7 +128,7 @@ const esMoneyMarket = c.categoria.startsWith('money_market');
       <h2 id="t-cartera">Composición de la cartera</h2>
       {cartera ? (
         <>
-          <p class="sub">En qué está invertida la plata del fondo, a fin de mes. Es la misma para todas sus clases.</p>
+          <p class="sub">En qué está invertida la plata del fondo, según su última ficha. Es la misma para todas sus clases.</p>
           <CarteraTorta cartera={cartera} />
           {cartera.tenencias.length > 0 && (
             <>
@@ -138,16 +137,16 @@ const esMoneyMarket = c.categoria.startsWith('money_market');
               <CarteraTenencias tenencias={cartera.tenencias} />
             </>
           )}
+          {cartera.nota && <p class="fuente">{cartera.nota}</p>}
           <p class="fuente">
-            Fuente: <a href={`https://estadisticas.cafci.org.ar/v2/fondos/${cartera.idCafci}/ficha-regulatoria`} rel="noopener">CAFCI, ficha regulatoria al {fecha(cartera.fecha)}</a>.
+            Fuente: <a href={cartera.url} rel="noopener">{cartera.fuente} al {fecha(cartera.fecha)}</a>.
             Se actualiza una vez por mes.
           </p>
         </>
       ) : (
         <p class="sub sin-cartera">
-          {esMoneyMarket
-            ? 'Sin dato por ahora: la composición está cargada para los fondos money market que aparecen en los rankings.'
-            : 'Sin dato: CAFCI publica la composición de la cartera solo de los fondos money market.'}
+          Sin dato: la composición se carga para los fondos que aparecen en los rankings, cuando CAFCI o la gestora
+          la publican en una ficha.
         </p>
       )}
     </section>
