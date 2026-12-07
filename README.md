@@ -148,7 +148,7 @@ buscadores que no lo muestren (etiqueta `noindex` y `robots.txt`). Para hacerlo 
 | `src/styles/global.css` | Colores, tipografías y piezas comunes |
 | `src/layouts/Base.astro` | Menú lateral, barra superior con selectores, barra inferior del celular, pie legal |
 | `src/pages/index.astro` | Página Hoy |
-| `src/pages/fondos/index.astro` | Ranking de fondos (filtros, períodos, podio), comparador y flujos |
+| `src/pages/fondos/index.astro` | Ranking de fondos (filtros, períodos), comparador y flujos |
 | `src/pages/fondos/[codigo].astro` | Ficha de cada clase de fondo (una página por código CAFCI) |
 | `src/pages/plazo-fijo.astro` | Plazo fijo banco por banco |
 | `src/data/fondos-clases.json` | Todas las clases de las categorías, con motivo de exclusión (lo genera `procesar.mjs`) |
@@ -170,3 +170,11 @@ de 5 a 8 moderado y 9 o más agresivo. Hay topes: si la plata se necesita en men
 el perfil queda en conservador; si es la única reserva para imprevistos, como máximo moderado (el resultado lo explica).
 Cada perfil muestra solo **tipos** de instrumentos, con sus riesgos y el enlace a su ranking; nunca fondos ni especies.
 El test corre en el navegador y no guarda nada. Fondos acepta `/fondos?categoria=<id>` para abrir una categoría.
+
+## Vista común y modo análisis
+
+El sitio **informa, no califica**. En la vista común, la comparación con la inflación (o con el plazo fijo en dólares)
+es solo el dato: la diferencia en puntos porcentuales, en gris (`RefInflacion.astro` y `etiquetaRef` en
+`fondos/index.astro`). Las etiquetas "Le gana / Empata / Por debajo", el resaltado de la barrita y las columnas
+técnicas aparecen en **modo análisis** (clases `solo-simple` / `solo-analisis` de `global.css`). No hay podio: las
+listas van ordenadas con el criterio a la vista. La imagen para redes sigue el mismo criterio.

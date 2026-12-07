@@ -48,7 +48,7 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
   <div class="hoy">
     <section class="intro">
       <p class="eyebrow">Hoy · {fechaAR(actualizado)}</p>
-      <h1>¿Dónde rinde más la plata hoy?</h1>
+      <h1>¿Cuánto rinde la plata hoy?</h1>
       <p class="bajada">
         Compará fondos, billeteras, plazos fijos, cauciones y letras con datos oficiales. En pesos o en dólares,
         según tu plazo, y con la inflación como referencia. Información para decidir mejor, no recomendaciones.
@@ -176,7 +176,7 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
         Fondos: mejor clase de cada categoría según la variación de la cuotaparte en los últimos {fondos.dias_mes} días
         (del {fecha(fondos.base_mes)} al {fecha(fondos.fecha)}), neta de honorarios pero no de comisiones de ingreso o rescate.
         Es rendimiento pasado: no garantiza el futuro. Resto: TEM calculada a partir de la TNA publicada.
-        <span data-solo-moneda="ARS">Empata si la diferencia con la inflación es de 0,10 pp o menos.</span>
+        <span data-solo-moneda="ARS">La última columna es la diferencia con la inflación, en puntos porcentuales (pp).</span>
         <span data-solo-moneda="USD">Referencia: tasa promedio de plazo fijo en dólares.</span>
         La inflación es la del último dato publicado. <a href="/metodologia">Ver metodología</a>
       </p>
@@ -219,7 +219,7 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
     <section class="newsletter" aria-labelledby="t-news">
       <div>
         <h2 id="t-news">El resumen de la semana, en tu mail</h2>
-        <p>Qué pasó con las tasas, los fondos y la inflación, y qué opciones le ganaron. Un mail por semana.</p>
+        <p>Qué pasó con las tasas, los fondos y la inflación, y cómo se movieron frente a la inflación. Un mail por semana.</p>
       </div>
       <form onsubmit="return false">
         <label>

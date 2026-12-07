@@ -1,7 +1,8 @@
 ---
-// Indicador "vs. inflación" de la guía de estilo:
-//  - vista simple: pastilla suave (Le gana / Empata / Por debajo), sin rojo
-//  - modo análisis: diferencia en puntos porcentuales con caret (▲ +0,26 pp / ▼ −0,54 pp / = 0,00 pp)
+// Comparación con la referencia (inflación en pesos, plazo fijo en dólares):
+//  - vista simple: solo el dato, sin juicio: la diferencia en puntos porcentuales, en gris (+0,26 pp / −0,54 pp)
+//  - modo análisis: la etiqueta (Le gana / Empata / Por debajo) y la diferencia con caret. Nunca rojo, nunca "Pierde".
+// La web informa: el veredicto queda para quien elige ver el análisis.
 // Los íconos son decorativos; el significado va en el texto y en aria-label.
 import Icono from './Icono.astro';
 import { compararConReferencia, TEXTO_REFERENCIA } from '../lib/tasas';
@@ -11,13 +12,15 @@ interface Props {
   tem: number;
   referencia: number;
   nombreRef?: string; // "la inflación", "el plazo fijo en dólares"
-  modo?: 'auto' | 'pastilla' | 'pp';
 }
-const { tem, referencia, nombreRef = 'la inflación', modo = 'auto' } = Astro.props;
+const { tem, referencia, nombreRef = 'la inflación' } = Astro.props;
 const estado = compararConReferencia(tem, referencia);
 const dif = tem - referencia;
 const difTxt = `${dif > 0.00005 ? '+' : dif < -0.00005 ? '−' : ''}${numero(Math.abs(dif) * 100, 2)} pp`;
 const ppTexto = `${numero(Math.abs(dif) * 100, 2)} puntos porcentuales`;
+const neutro = Math.abs(dif) <= 0.00005
+  ? `Igual que ${nombreRef}`
+  : `${ppTexto} ${dif > 0 ? 'más' : 'menos'} que ${nombreRef}`;
 const aria = estado === 'gana'
   ? `Le gana a ${nombreRef} por ${ppTexto}`
   : estado === 'debajo'
@@ -26,15 +29,14 @@ const aria = estado === 'gana'
 const iconoPastilla = estado === 'gana' ? 'gana' : estado === 'empata' ? 'empata' : null;
 const iconoDif = estado === 'gana' ? 'caret-up' : estado === 'debajo' ? 'caret-down' : 'empata';
 ---
-{modo !== 'pp' && (
-  <span class:list={['ref', `ref-${estado}`, { 'solo-simple': modo === 'auto' }]} aria-label={aria} role="img">
+<span class="dif dif-neutro solo-simple" aria-label={neutro} role="img">{difTxt}</span>
+<span class="ref-analisis solo-analisis">
+  <span class:list={['ref', `ref-${estado}`]} aria-label={aria} role="img">
     {iconoPastilla && <Icono nombre={iconoPastilla} size={13} />}
     {TEXTO_REFERENCIA[estado]}
   </span>
-)}
-{modo !== 'pastilla' && (
-  <span class:list={['dif', `dif-${estado}`, { 'solo-analisis': modo === 'auto' }]} aria-label={aria} role="img">
+  <span class:list={['dif', `dif-${estado}`]} aria-hidden="true">
     <Icono nombre={iconoDif} size={14} />
     {difTxt}
   </span>
-)}
+</span>

@@ -1,5 +1,5 @@
 ---
-// Fondos · spec §5.2: ranking por categoría, podio, comparador y flujos. Datos: CAFCI (planilla diaria).
+// Fondos · spec §5.2: ranking por categoría (sin podio: la web informa, no corona), comparador y flujos. Datos: CAFCI (planilla diaria).
 import Base from '../../layouts/Base.astro';
 import Icono from '../../components/Icono.astro';
 import Termino from '../../components/Termino.astro';
@@ -97,18 +97,12 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
       </p>
     </section>
 
-    <!-- Podio -->
-    <section aria-labelledby="t-podio" class="podio-sec">
-      <h2 id="t-podio" class="visually-hidden">Podio</h2>
-      <ol class="podio" id="podio"></ol>
-      <p class="fuente">Rendimiento pasado: no garantiza resultados futuros. Neto de honorarios, no de comisiones de ingreso o rescate.</p>
-    </section>
-
     <!-- Ranking -->
     <section aria-labelledby="t-ranking" class="ranking">
       <div class="cabeza">
         <h2 id="t-ranking">Ranking</h2>
         <p class="sub" id="sub-ranking" aria-live="polite"></p>
+        <p class="fuente">Ordenados de mayor a menor rendimiento en el período elegido. Rendimiento pasado: no garantiza resultados futuros. Neto de honorarios, no de comisiones de ingreso o rescate.</p>
       </div>
       <div class="tabla-caja">
         <table>
@@ -255,8 +249,11 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
     const aria = k === 'gana' ? `Le gana a ${nombreRef} por ${ppAbs} puntos porcentuales`
       : k === 'debajo' ? `Por debajo de ${nombreRef} por ${ppAbs} puntos porcentuales` : `Empata con ${nombreRef}`;
     const difTxt = `${dif > 0.00005 ? '+' : dif < -0.00005 ? '−' : ''}${ppAbs} pp`;
-    return `<span class="ref ref-${k} solo-simple" role="img" aria-label="${aria}">${ICONO_PASTILLA[k]}${txt}</span>`
-      + `<span class="dif dif-${k} solo-analisis" role="img" aria-label="${aria}">${ICONO_DIF[k]}${difTxt}</span>`;
+    const neutro = Math.abs(dif) <= 0.00005 ? `Igual que ${nombreRef}` : `${ppAbs} puntos porcentuales ${dif > 0 ? 'más' : 'menos'} que ${nombreRef}`;
+    // Vista simple: solo el dato. Modo análisis: la etiqueta y la diferencia con caret (como RefInflacion.astro)
+    return `<span class="dif dif-neutro solo-simple" role="img" aria-label="${neutro}">${difTxt}</span>`
+      + `<span class="ref-analisis solo-analisis"><span class="ref ref-${k}" role="img" aria-label="${aria}">${ICONO_PASTILLA[k]}${txt}</span>`
+      + `<span class="dif dif-${k}" aria-hidden="true">${ICONO_DIF[k]}${difTxt}</span></span>`;
   };
 
   // ---------- Estado ----------
@@ -346,16 +343,6 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
       ? `vs. plazo fijo US$ (${pct(ref.tem, 2)})`
       : `vs. inflación (${pct(ref.tem, 1)})`;
     $('sub-ranking').textContent = `${cat.nombre} · ${l.length} ${l.length === 1 ? 'fondo' : 'fondos'} · rendimiento del ${fechaCorta(p.desde)} al ${fechaCorta(cfg.fecha)} (${p.dias} ${p.dias === 1 ? 'día' : 'días'}) · ${conRef ? `referencia: ${ref.texto}` : 'sin referencia para períodos largos'}`;
-
-    // Podio
-    $('podio').innerHTML = l.slice(0, 3).map((c, i) => `
-      <li class="podio-item p${i + 1}">
-        <span class="podio-arriba"><span class="podio-pos" aria-hidden="true">${i + 1}</span>${logoHtml(c.gestora)}</span>
-        <a href="/fondos/${c.codigo}" class="podio-nombre">${esc(c.nombre)}</a>
-        <span class="podio-gestora">${esc(c.gestora)}</span>
-        <span class="podio-valor">${pct(c[k] as number)}</span>
-        <span class="podio-det">en ${p.dias} días · ${pct(temDe(c[k] as number, p.dias))} por mes</span>
-      </li>`).join('');
 
     const visibles = estado.todos ? l : l.slice(0, LIMITE);
     $('filas').innerHTML = visibles.map((c, i) => {
@@ -513,28 +500,8 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
   .filtros .check input { width: 20px; height: 20px; accent-color: var(--color-accent); }
   .nota-plazo { font-size: 13px; color: var(--texto-2); }
 
-  /* Podio */
-  .podio-sec { display: flex; flex-direction: column; gap: 8px; }
-  .podio { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
-  @media (min-width: 760px) { .podio { grid-template-columns: repeat(3, 1fr); } }
-  .podio :global(.podio-item) {
-    display: flex; flex-direction: column; gap: 2px; padding: 18px; border-radius: var(--radius-card);
-    border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-card); position: relative;
-  }
-  .podio :global(.p1) { border-color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-accent), var(--shadow-card); }
-  .podio :global(.podio-pos) {
-    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
-    font-family: var(--font-titulos); font-weight: 800; font-size: 16px; background: var(--color-accent-tint); color: var(--color-accent);
-  }
-  .podio :global(.p1 .podio-pos) { background: var(--color-accent); color: #fff; }
-  .podio :global(.podio-arriba) { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .tabla-caja :global(.con-logo) { display: flex; align-items: center; gap: 12px; }
   .tabla-caja :global(.con-logo > div) { min-width: 0; }
-  .podio :global(.podio-nombre) { font-weight: 700; color: var(--texto); text-decoration: none; margin-top: 6px; }
-  .podio :global(.podio-nombre:hover) { text-decoration: underline; }
-  .podio :global(.podio-gestora) { font-size: 13px; color: var(--texto-3); }
-  .podio :global(.podio-valor) { font-size: 26px; font-weight: 700; margin-top: 6px; }
-  .podio :global(.podio-det) { font-size: 13px; color: var(--texto-2); }
 
   /* Ranking */
   .tabla-caja {

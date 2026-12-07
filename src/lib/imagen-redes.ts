@@ -7,8 +7,9 @@ import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { SITIO } from '../config';
 import { opciones, referencias, actualizado, mes, type Opcion } from './datos';
-import { compararConReferencia, TEXTO_REFERENCIA } from './tasas';
-import { pct, fechaAR } from './formato';
+import { pct, fechaAR, numero } from './formato';
+// Diferencia con la referencia, en puntos porcentuales, con signo: "+0,26 pp"
+const difPp = (d: number) => `${d > 0.00005 ? '+' : d < -0.00005 ? '−' : ''}${numero(Math.abs(d) * 100, 2)} pp`;
 
 export type Formato = 'posteo' | 'historia';
 export const MEDIDAS: Record<Formato, { ancho: number; alto: number; filas: number }> = {
@@ -20,7 +21,7 @@ export const PLAZO_MAX_DIAS = 30;
 
 const C = {
   fondo: '#f8f7f4', tarjeta: '#ffffff', borde: '#ece9e3', texto: '#1a1a1a', suave: '#5e5a66',
-  acento: '#0f5e6e', acentoTinte: '#e8f2f3', gana: '#1f5e33', ganaTinte: '#e6f2ea', neutroTinte: '#efedea',
+  acento: '#0f5e6e', acentoTinte: '#e8f2f3',
 };
 
 // ---------- Datos ----------
@@ -32,8 +33,7 @@ export function rankingRedes(cantidad: number) {
   const filas = opciones
     .filter((o) => o.moneda === 'ARS' && !o.muestra && o.plazo_dias <= PLAZO_MAX_DIAS)
     .sort((a, b) => b.tem - a.tem)
-    .slice(0, cantidad)
-    .map((o) => ({ ...o, comparacion: compararConReferencia(o.tem, ref.tem) }));
+    .slice(0, cantidad);
   const fuentes = [...new Set(['INDEC', ...filas.map((f) => f.fuente)])];
   return { filas, ref, fuentes, fecha: actualizado };
 }
@@ -42,10 +42,10 @@ export function rankingRedes(cantidad: number) {
 export function textoSugerido() {
   const { filas, ref, fuentes, fecha } = rankingRedes(MEDIDAS.posteo.filas);
   const lineas = filas.map((f, i) =>
-    `${i + 1}. ${f.nombre}: ${pct(f.tem)} mensual (${TEXTO_REFERENCIA[f.comparacion].toLowerCase()} a la inflación)` +
+    `${i + 1}. ${f.nombre}: ${pct(f.tem)} mensual` +
     (esVariable(f) ? '. Ojo: es un fondo de renta fija, su rendimiento varía con el mercado y puede bajar o ser negativo' : ''));
   return [
-    `¿Dónde rinde más la plata hoy? (${fechaAR(fecha)})`,
+    `¿Cuánto rinde la plata hoy? (${fechaAR(fecha)})`,
     '',
     `Para plata que vas a necesitar en hasta ${PLAZO_MAX_DIAS} días, en pesos:`,
     ...lineas,
@@ -98,13 +98,12 @@ function detalle(o: Opcion) {
   return tipo.toLowerCase().includes(disp.toLowerCase()) ? tipo : `${tipo} · ${disp}`;
 }
 
-function fila(o: Opcion & { comparacion: 'gana' | 'empata' | 'debajo' }, puesto: number, alto: number): Nodo {
+function fila(o: Opcion, puesto: number, alto: number, ref: number): Nodo {
   const logo = logoComoDato(o.logo);
   const lado = Math.round(alto * 0.56);
   const caja = logo
     ? { type: 'img', props: { src: logo, width: lado - 16, height: lado - 16, style: { objectFit: 'contain' } } }
     : h('div', { fontFamily: 'Manrope', fontWeight: 800, fontSize: lado * 0.36, color: C.acento }, iniciales(o.entidad ?? o.nombre));
-  const gana = o.comparacion === 'gana';
   return h('div', {
     alignItems: 'center', height: alto, padding: '0 36px', gap: 28,
     background: C.tarjeta, borderRadius: 28, border: `2px solid ${C.borde}`,
@@ -120,10 +119,8 @@ function fila(o: Opcion & { comparacion: 'gana' | 'empata' | 'debajo' }, puesto:
     ),
     h('div', { flexDirection: 'column', alignItems: 'flex-end', gap: 8, flexShrink: 0 },
       h('div', { fontFamily: 'Manrope', fontWeight: 800, fontSize: 48, color: C.texto }, pct(o.tem)),
-      h('div', {
-        fontSize: 24, fontWeight: 600, padding: '6px 16px', borderRadius: 999,
-        color: gana ? C.gana : C.suave, background: gana ? C.ganaTinte : C.neutroTinte,
-      }, TEXTO_REFERENCIA[o.comparacion]),
+      // Solo el dato, sin veredicto: diferencia con la inflación en puntos porcentuales
+      h('div', { fontSize: 24, fontWeight: 500, color: C.suave }, `${difPp(o.tem - ref)} vs. inflación`),
     ),
   );
 }
@@ -145,7 +142,7 @@ function plantilla(formato: Formato): Nodo {
       h('div', { fontSize: 28, fontWeight: 500, color: C.suave }, fechaAR(fecha)),
     ),
     h('div', { fontFamily: 'Manrope', fontWeight: 800, fontSize: historia ? 76 : 62, lineHeight: 1.08, marginTop: historia ? 40 : 30, letterSpacing: -1.5 },
-      '¿Dónde rinde más la plata hoy?'),
+      '¿Cuánto rinde la plata hoy?'),
     h('div', { fontSize: historia ? 34 : 30, color: C.suave, marginTop: 14, lineHeight: 1.35 },
       `En pesos, para plata que necesitás en hasta ${PLAZO_MAX_DIAS} días. Rendimiento mensual (TEM).`),
     // Referencia: inflación
@@ -158,7 +155,7 @@ function plantilla(formato: Formato): Nodo {
     ),
     // Ranking
     h('div', { flexDirection: 'column', gap: historia ? 18 : 14, marginTop: historia ? 32 : 24 },
-      ...filas.map((o, i) => fila(o, i + 1, altoFila))),
+      ...filas.map((o, i) => fila(o, i + 1, altoFila, ref.tem))),
     // Pie
     h('div', { flexGrow: 1 }),
     h('div', { flexDirection: 'column', gap: 8, fontSize: 24, color: C.suave, lineHeight: 1.35 },

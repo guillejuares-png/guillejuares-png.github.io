@@ -147,23 +147,24 @@ const FAQ = [
           <h3>El ranking de Hoy</h3>
           <p>
             Pone todas las opciones en la misma medida, la TEM, y las ordena de mayor a menor. La línea punteada es la
-            inflación del último mes publicado: lo que está arriba le gana y lo que está abajo queda por debajo. La
-            barrita de cada opción muestra cuánto rinde, y la rayita vertical, dónde está la inflación. En dólares, la
+            inflación del último mes publicado: sirve de punto de referencia para ver qué rindió más y qué rindió menos
+            que los precios. La barrita de cada opción muestra cuánto rinde, y la rayita vertical, dónde está la inflación. En dólares, la
             referencia es la tasa promedio del plazo fijo en dólares.
           </p>
         </article>
         <article>
-          <h3>Las etiquetas</h3>
+          <h3>La comparación con la inflación</h3>
+          <p>
+            La columna «vs. inflación» muestra la diferencia entre la TEM y la inflación, en puntos porcentuales (pp):
+            <span class="dif dif-neutro">+0,26 pp</span> quiere decir que rindió 0,26 puntos más que la inflación del mes.
+            Es un dato, no una recomendación.
+          </p>
+          <p class="nota-modo">En modo análisis, además, cada opción lleva una etiqueta:</p>
           <ul class="etiquetas">
             <li><span class="ref ref-gana"><Icono nombre="gana" size={13} />Le gana</span> rinde más que la referencia por más de 0,10 pp.</li>
             <li><span class="ref ref-empata"><Icono nombre="empata" size={13} />Empata</span> la diferencia es de 0,10 pp o menos.</li>
             <li><span class="ref ref-debajo">Por debajo</span> rinde menos que la referencia.</li>
           </ul>
-          <p class="nota-modo">
-            En modo análisis, en lugar de la etiqueta se ve la diferencia exacta en puntos porcentuales (pp), por ejemplo
-            <span class="dif dif-gana"><Icono nombre="caret-up" size={14} />+0,26 pp</span> o
-            <span class="dif dif-debajo"><Icono nombre="caret-down" size={14} />−0,54 pp</span>.
-          </p>
         </article>
         <article>
           <h3>Fuente y fecha</h3>
