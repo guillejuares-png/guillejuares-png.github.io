@@ -1,10 +1,10 @@
 // Base de comparación de cada fondo: contra qué referencia tiene sentido mirarlo.
 // Un fondo dólar linked no se compara con la inflación sino con la suba del dólar oficial; uno TAMAR, con la TAMAR.
-// Fuente: datos/bases-fondos.json (carga manual desde la ficha de cada gestora) + reglas por categoría y nombre.
+// Fuente: datos/bases-fondos.json (composición semanal de cartera de la CNV; ficha de la gestora cuando hace falta) + reglas por categoría.
 // Lo que no se puede saber con certeza queda "Sin clasificar": no se adivina.
 import basesJson from '../../datos/bases-fondos.json';
 
-export type BaseId = 'money_market' | 'tasa_fija' | 'cer' | 'dolar_linked' | 'tamar' | 'mixta' | 'dolares' | 'sin_clasificar';
+export type BaseId = 'money_market' | 'tasa_fija' | 'cer' | 'dolar_linked' | 'tamar' | 'privada' | 'mixta' | 'dolares' | 'sin_clasificar';
 
 export const BASES: Record<BaseId, { nombre: string; def: string }> = {
   money_market: { nombre: 'Money market', def: 'Cuentas remuneradas, plazos fijos y cauciones a muy corto plazo.' },
@@ -12,9 +12,10 @@ export const BASES: Record<BaseId, { nombre: string; def: string }> = {
   cer: { nombre: 'CER', def: 'Mayormente bonos que ajustan por inflación (CER).' },
   dolar_linked: { nombre: 'Dólar linked', def: 'Busca seguir al dólar oficial: bonos dólar linked o futuros de dólar.' },
   tamar: { nombre: 'TAMAR', def: 'Mayormente bonos a tasa variable TAMAR.' },
+  privada: { nombre: 'Deuda de empresas', def: 'Mayormente deuda privada: obligaciones negociables, fideicomisos financieros, cheques y pagarés.' },
   mixta: { nombre: 'Varias bases', def: 'Combina tasa fija, CER, TAMAR y otros activos sin uno que predomine.' },
   dolares: { nombre: 'En dólares', def: 'Fondo en dólares.' },
-  sin_clasificar: { nombre: 'Sin clasificar', def: 'Todavía no se cargó la composición de este fondo desde la ficha de la gestora.' },
+  sin_clasificar: { nombre: 'Sin clasificar', def: 'Todavía no hay una composición de cartera que permita definir su base.' },
 };
 
 type Carga = { base: BaseId; fuente: string; url?: string };
@@ -25,8 +26,8 @@ export function baseDeFondo(fondo: string, categoria: string): { base: BaseId; f
   if (m) return { base: m.base, fuente: m.fuente, url: m.url ?? null };
   if (categoria.startsWith('money_market_') && categoria !== 'money_market_usd') return { base: 'money_market', fuente: null, url: null };
   if (categoria.endsWith('_usd') || categoria.includes('_usd_')) return { base: 'dolares', fuente: null, url: null };
-  // Por el nombre, solo cuando lo dice explícitamente
-  if (/\b(d[oó]lar linked|cobertura)\b/i.test(fondo)) return { base: 'dolar_linked', fuente: 'Por el nombre del fondo', url: null };
+  // Por el nombre, solo cuando lo dice explícitamente ("cobertura" no alcanza: Adcap Cobertura es CER)
+  if (/\bd[oó]lar linked\b/i.test(fondo)) return { base: 'dolar_linked', fuente: 'Por el nombre del fondo', url: null };
   if (/\bCER\b/.test(fondo)) return { base: 'cer', fuente: 'Por el nombre del fondo', url: null };
   if (/\bTAMAR\b/i.test(fondo)) return { base: 'tamar', fuente: 'Por el nombre del fondo', url: null };
   return { base: 'sin_clasificar', fuente: null, url: null };

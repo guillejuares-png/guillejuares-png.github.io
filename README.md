@@ -195,5 +195,5 @@ con historia desde 2024; flujos de todos los fondos por tipo y moneda; y la agen
 ## Base de comparación de los fondos
 
 `datos/bases-fondos.json` + `src/lib/bases.ts`: cada fondo tiene una base (money market, tasa fija, CER, dólar linked,
-TAMAR, varias). Los dólar linked se comparan con la suba del dólar oficial en el mismo período y los TAMAR con la TAMAR;
+TAMAR, deuda de empresas, varias), tomada de la composición semanal de cartera de la CNV. Los dólar linked se comparan con la suba del dólar oficial en el mismo período y los TAMAR con la TAMAR;
 el resto, con la inflación. Lo que no está cargado queda «Sin clasificar». Cómo cargar: `datos/COMO-CARGAR-CARTERAS.md`.

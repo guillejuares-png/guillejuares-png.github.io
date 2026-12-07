@@ -1,11 +1,441 @@
 {
  "cargado": "2026-12-07",
- "nota": "Base de comparación de los fondos de renta fija en pesos. Carga manual desde la ficha o el reglamento de cada gestora. Los money market y los fondos en dólares se clasifican solos por su categoría; el resto, si no está acá, queda como Sin clasificar.",
+ "nota": "Base de comparación de los fondos de renta fija en pesos (T+1). Fuente: composición semanal de cartera que publica la CNV para cada fondo. Regla: si un tipo de activo pesa 60% o más (50% para dólar linked), esa es la base; si no, Varias bases. Los bonos duales tasa fija/TAMAR cuentan mitad y mitad. Los money market y los fondos en dólares se clasifican solos por su categoría. Excepción: Delta Patrimonio I se toma de la ficha de la gestora (futuros de dólar que la CNV no muestra).",
  "fondos": {
   "Delta Patrimonio I": {
    "base": "dolar_linked",
-   "fuente": "Delta Asset Management, ficha del fondo al 30/11/2026: futuros de dólar comprados sobre una cartera de bonos en pesos (busca seguir al dólar oficial)",
+   "fuente": "Delta Asset Management, ficha del fondo al 30/11/2026: futuros de dólar comprados sobre una cartera de bonos en pesos (busca seguir al dólar oficial). La composición semanal de la CNV no muestra los futuros, por eso manda la ficha de la gestora.",
    "url": "https://deltaam.com.ar/fondos_de_inversion/delta-patrimonio-i-clases-a-y-b/"
+  },
+  "Wise Capital Hedge": {
+   "base": "sin_clasificar",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: casi el 70% figura como pasivos (probablemente futuros), así que la parte visible no alcanza para definir la base.",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/87159"
+  },
+  "1810 Mas Ahorro": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 48%, CER 18%, provincias y municipios 16%, plazos fijos, cauciones y cuentas 13%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63918"
+  },
+  "1822 Raices Valores Fiduciarios": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 79%, plazos fijos, cauciones y cuentas 13%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63490"
+  },
+  "Adcap Balanceado I": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 43%, deuda de empresas 41%, CER 15%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63641"
+  },
+  "Adcap Balanceado VI": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 54%, deuda de empresas 26%, otros 11%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63777"
+  },
+  "Adcap Cobertura": {
+   "base": "cer",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 76%, TAMAR 11%, otros 10%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/81712"
+  },
+  "Adcap Financiamiento Megra": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 63%, tasa fija 34%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/86580"
+  },
+  "Adcap Moneda": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 46%, dólar linked 30%, otros 22%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63621"
+  },
+  "Adcap Pesos Plus": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: TAMAR 31%, tasa fija 26%, deuda de empresas 22%, CER 6%, otros 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63643"
+  },
+  "Allaria Ahorro Plus": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 78%, CER 19%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63553"
+  },
+  "Argenfunds Ahorro Pesos": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 26%, tasa fija 24%, TAMAR 20%, duales tasa fija/TAMAR 18%, deuda de empresas 7%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63613"
+  },
+  "Argenfunds Renta Flexible": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 27%, duales tasa fija/TAMAR 27%, plazos fijos, cauciones y cuentas 24%, TAMAR 22%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63803"
+  },
+  "Balanz Capital Ahorro": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 26%, plazos fijos, cauciones y cuentas 21%, deuda de empresas 21%, tasa fija 18%, TAMAR 15%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63639"
+  },
+  "Balanz Credito Privado": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 90%, tasa fija 5%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/85312"
+  },
+  "BAVSA Ahorro Plus": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 58%, CER 26%, plazos fijos, cauciones y cuentas 12%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/86479"
+  },
+  "BAVSA Pesos Plus": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: TAMAR 38%, CER 27%, deuda de empresas 16%, tasa fija 13%, otros 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/86165"
+  },
+  "Blacktoro Ahorro": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: plazos fijos, cauciones y cuentas 41%, tasa fija 36%, TAMAR 9%, deuda de empresas 7%, CER 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63266"
+  },
+  "Chaco Abierto Ahorro": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 20%, otros 20%, CER 19%, deuda de empresas 17%, TAMAR 15%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63927"
+  },
+  "Champaquí Ahorro Mixto": {
+   "base": "cer",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 72%, dólar linked 16%, otros 12%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/81846"
+  },
+  "Champaquí Ahorro Pesos": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 54%, plazos fijos, cauciones y cuentas 19%, provincias y municipios 14%, tasa fija 12%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/81844"
+  },
+  "Champaquí Renta Pesos": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 30%, CER 27%, tasa fija 17%, TAMAR 16%, provincias y municipios 5%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/86526"
+  },
+  "Chimpay Pesos Conservador": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 34%, tasa fija 34%, TAMAR 21%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/88236"
+  },
+  "CMA Proteccion": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 41%, deuda de empresas 25%, TAMAR 16%, plazos fijos, cauciones y cuentas 11%, CER 7%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63277"
+  },
+  "Compass Ahorro": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 58%, tasa fija 30%, TAMAR 5%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63512"
+  },
+  "Compass Renta Fija V": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 87%, plazos fijos, cauciones y cuentas 13%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/85628"
+  },
+  "ConoSur Ahorro": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 53%, TAMAR 27%, CER 12%, deuda de empresas 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/87562"
+  },
+  "ConoSur Financiamiento": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 61%, tasa fija 23%, TAMAR 11%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/87560"
+  },
+  "Consultatio Ahorro Plus Argentina F.C.I.": {
+   "base": "tasa_fija",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 52%, duales tasa fija/TAMAR 25%, plazos fijos, cauciones y cuentas 15%, CER 5%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63582"
+  },
+  "Consultatio Diamante Plus": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 25%, tasa fija 23%, CER 17%, plazos fijos, cauciones y cuentas 15%, duales tasa fija/TAMAR 12%, provincias y municipios 9%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63658"
+  },
+  "Consultatio Renta Local": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 46%, CER 40%, plazos fijos, cauciones y cuentas 6%, provincias y municipios 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63623"
+  },
+  "Consultatio Renta Nacional": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 36%, tasa fija 33%, plazos fijos, cauciones y cuentas 12%, deuda de empresas 9%, duales tasa fija/TAMAR 8%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63625"
+  },
+  "Supergestion Mix VI": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 35%, TAMAR 31%, plazos fijos, cauciones y cuentas 18%, tasa fija 7%, deuda de empresas 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63445"
+  },
+  "Consultatio SMSV Renta en Pesos": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 43%, tasa fija 36%, otros 17%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63946"
+  },
+  "Delta Multimercado II": {
+   "base": "cer",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 63%, tasa fija 20%, TAMAR 11%, duales tasa fija/TAMAR 5%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63973"
+  },
+  "Delta Ahorro": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 63%, plazos fijos, cauciones y cuentas 26%, provincias y municipios 11%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63417"
+  },
+  "Zofingen Pesos 24": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 74%, CER 10%, plazos fijos, cauciones y cuentas 8%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63976"
+  },
+  "Delta Ahorro Plus": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 44%, TAMAR 26%, provincias y municipios 15%, duales tasa fija/TAMAR 7%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63558"
+  },
+  "Ualintec Renta Fija Pesos": {
+   "base": "cer",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 65%, bonos en dólares 21%, tasa fija 7%, deuda de empresas 5%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/84093"
+  },
+  "Delta Gestion X": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 57%, provincias y municipios 17%, deuda de empresas 17%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/81508"
+  },
+  "Ualintec Pesos Plus": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 52%, plazos fijos, cauciones y cuentas 37%, deuda de empresas 11%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/86939"
+  },
+  "Toronto Trust Global Capital": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: dólar linked 31%, deuda de empresas 31%, otros 18%, bonos en dólares 11%, plazos fijos, cauciones y cuentas 9%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63679"
+  },
+  "Toronto Trust Renta Fija": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: TAMAR 34%, CER 22%, deuda de empresas 21%, plazos fijos, cauciones y cuentas 10%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63680"
+  },
+  "Dracma Lantia Pesos": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: TAMAR 34%, CER 30%, tasa fija 29%, deuda de empresas 7%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/88568"
+  },
+  "Stonex FF": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 80%, plazos fijos, cauciones y cuentas 19%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63276"
+  },
+  "Schroder Renta Plus": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 29%, CER 27%, duales tasa fija/TAMAR 16%, TAMAR 15%, plazos fijos, cauciones y cuentas 7%, provincias y municipios 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63663"
+  },
+  "FBA Renta Fija Pesos I": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 40%, plazos fijos, cauciones y cuentas 23%, CER 19%, deuda de empresas 14%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63439"
+  },
+  "SBS Gestion Renta Fija": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 55%, tasa fija 25%, plazos fijos, cauciones y cuentas 7%, CER 7%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63563"
+  },
+  "Quiron Fixed Income": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 72%, otros 12%, duales tasa fija/TAMAR 5%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63583"
+  },
+  "FBA Renta Fija Pesos II": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 53%, tasa fija 22%, duales tasa fija/TAMAR 11%, plazos fijos, cauciones y cuentas 8%, TAMAR 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63272"
+  },
+  "Premier Renta Fija Ahorro": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 39%, TAMAR 20%, deuda de empresas 19%, plazos fijos, cauciones y cuentas 13%, tasa fija 7%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63464"
+  },
+  "Pionero Renta Balanceado": {
+   "base": "cer",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 64%, tasa fija 32%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/83512"
+  },
+  "Fima Ahorro Pesos": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 50%, plazos fijos, cauciones y cuentas 20%, TAMAR 15%, deuda de empresas 13%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63257"
+  },
+  "Pionero Renta Ahorro": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 54%, TAMAR 30%, plazos fijos, cauciones y cuentas 16%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63480"
+  },
+  "Pionero Integral": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: dólar linked 33%, CER 32%, TAMAR 29%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/86265"
+  },
+  "Fima Ahorro Plus": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 34%, TAMAR 23%, tasa fija 18%, plazos fijos, cauciones y cuentas 12%, deuda de empresas 12%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63592"
+  },
+  "Gainvest Renta Fija": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 27%, TAMAR 23%, CER 22%, plazos fijos, cauciones y cuentas 21%, deuda de empresas 7%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63375"
+  },
+  "Pionero FF": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 66%, plazos fijos, cauciones y cuentas 33%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63497"
+  },
+  "Galileo Ahorro": {
+   "base": "tasa_fija",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 98%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63578"
+  },
+  "Pionero Abierto": {
+   "base": "money_market",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: plazos fijos, cauciones y cuentas 100%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/86267"
+  },
+  "Galileo Multimercado II": {
+   "base": "cer",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 92%, duales tasa fija/TAMAR 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/80536"
+  },
+  "Pellegrini Renta Fija II": {
+   "base": "cer",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 68%, TAMAR 16%, duales tasa fija/TAMAR 6%, otros 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/83648"
+  },
+  "GSS I": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 40%, tasa fija 31%, plazos fijos, cauciones y cuentas 29%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63450"
+  },
+  "Pellegrini Renta Fija": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 38%, deuda de empresas 35%, TAMAR 16%, plazos fijos, cauciones y cuentas 8%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63308"
+  },
+  "IAM Renta Capital": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 69%, provincias y municipios 16%, bonos en dólares 11%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63776"
+  },
+  "Parakeet Renta Pesos": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: TAMAR 46%, tasa fija 24%, provincias y municipios 20%, otros 5%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/86916"
+  },
+  "IAM Renta Plus": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 43%, otros 26%, bonos en dólares 20%, tasa fija 5%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63727"
+  },
+  "Lombard Capital": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 39%, plazos fijos, cauciones y cuentas 21%, CER 18%, tasa fija 13%, duales tasa fija/TAMAR 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63500"
+  },
+  "Parakeet Premium": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: provincias y municipios 59%, bonos en dólares 25%, otros 9%, deuda de empresas 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/87282"
+  },
+  "Parakeet Multimercado": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: otros 33%, deuda de empresas 24%, tasa fija 14%, TAMAR 13%, provincias y municipios 8%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/87284"
+  },
+  "MAF Ahorro Pesos": {
+   "base": "cer",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 90%, tasa fija 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63630"
+  },
+  "Parakeet Dinámico": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 36%, bonos en dólares 26%, provincias y municipios 18%, plazos fijos, cauciones y cuentas 8%, CER 7%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/87285"
+  },
+  "Optimum Total Return": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 94%, plazos fijos, cauciones y cuentas 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63714"
+  },
+  "MAF Ahorro Plus": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 39%, plazos fijos, cauciones y cuentas 29%, tasa fija 20%, CER 13%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63769"
+  },
+  "Optimum Multi Asset Fund": {
+   "base": "cer",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 95%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63749"
+  },
+  "MAF Estrategia": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 23%, deuda de empresas 20%, plazos fijos, cauciones y cuentas 16%, dólar linked 13%, tasa fija 9%, otros 8%, bonos en dólares 7%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63806"
+  },
+  "Novus Liquidez Plus": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: TAMAR 36%, provincias y municipios 30%, tasa fija 23%, deuda de empresas 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/83449"
+  },
+  "MAF Gestión Activa III": {
+   "base": "dolar_linked",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: dólar linked 74%, otros 15%, CER 12%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/64020"
+  },
+  "MAF Pesos Plus": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 44%, tasa fija 20%, plazos fijos, cauciones y cuentas 13%, CER 13%, TAMAR 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63588"
+  },
+  "MP Ahorro": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: tasa fija 46%, duales tasa fija/TAMAR 20%, plazos fijos, cauciones y cuentas 19%, TAMAR 6%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/87359"
+  },
+  "Max Ahorro Pesos": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 58%, TAMAR 27%, deuda de empresas 15%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/85371"
+  },
+  "Mills Renta Fija Pesos": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 29%, provincias y municipios 21%, TAMAR 17%, tasa fija 16%, duales tasa fija/TAMAR 10%, plazos fijos, cauciones y cuentas 7%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/88281"
+  },
+  "MEGAQM Ahorro": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 29%, tasa fija 27%, CER 18%, provincias y municipios 11%, plazos fijos, cauciones y cuentas 10%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63431"
+  },
+  "MEGAQM Estrategia 2": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 31%, TAMAR 21%, bonos en dólares 18%, dólar linked 15%, tasa fija 8%, deuda de empresas 7%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/81645"
+  },
+  "Mills M1000 Balanceado Pesos": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: TAMAR 32%, CER 19%, tasa fija 17%, provincias y municipios 17%, duales tasa fija/TAMAR 10%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/88278"
+  },
+  "MEGAQM Estrategia 4": {
+   "base": "mixta",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 51%, tasa fija 27%, TAMAR 21%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63708"
+  },
+  "MEGAQM Estrategia 6": {
+   "base": "privada",
+   "fuente": "CNV, composición semanal de cartera al 20/11/2026: deuda de empresas 100%",
+   "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/63736"
   }
  }
 }

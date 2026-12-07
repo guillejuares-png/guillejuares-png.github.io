@@ -79,18 +79,28 @@ contra la TAMAR, y el resto contra la inflación. En el ranking aparece como fil
 etiqueta debajo del nombre del fondo.
 
 - Los money market y los fondos en dólares se clasifican solos, por su categoría.
-- Si el nombre lo dice («Cobertura», «Dólar linked», «CER», «TAMAR»), también.
-- El resto queda **Sin clasificar** hasta que se cargue a mano. No se adivina.
+- Los renta fija en pesos T+1 están todos cargados desde la **composición semanal de cartera de la CNV**:
+  https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion → elegís el fondo → «Composición Semanal Cartera».
+  Es oficial, está para todos los fondos y no hay que descargar nada.
+- Si el nombre dice «Dólar linked», «CER» o «TAMAR», se clasifica solo. «Cobertura» no alcanza (Adcap Cobertura es CER).
+- Lo que no está cargado queda **Sin clasificar**. No se adivina.
 
-Para cargar uno, con la ficha de la gestora a la vista, agregá una entrada con el nombre del fondo tal como figura en CAFCI:
+Cómo se lee la composición de la CNV. Cada activo va a un grupo: tasa fija (LECAP, BONCAP), CER (BONCER, LECER),
+TAMAR, duales tasa fija/TAMAR (cuentan mitad y mitad), dólar linked, provincias y municipios, deuda de empresas (ONs,
+fideicomisos, cheques, pagarés), plazos fijos/cauciones/cuentas, bonos en dólares y otros. La base es el grupo que
+pesa **60% o más** (50% para dólar linked); si ninguno llega, «Varias bases». Si la parte visible de la cartera no
+alcanza para decidir (por ejemplo, mucho en pasivos o futuros que la CNV no detalla), queda Sin clasificar o se usa la
+ficha de la gestora (caso Delta Patrimonio I).
+
+Para cargar o corregir uno, agregá una entrada con el nombre del fondo tal como figura en CAFCI:
 
 ```json
 "Nombre del fondo": {
-  "base": "dolar_linked",
-  "fuente": "Gestora, ficha del fondo al 30/11/2026: lo que justifica la base",
-  "url": "https://…"
+  "base": "cer",
+  "fuente": "CNV, composición semanal de cartera al 20/11/2026: CER 76%, TAMAR 11%, otros 10%",
+  "url": "https://www.cnv.gov.ar/SitioWeb/FondosComunesInversion/DetallesFCI/81712"
 }
 ```
 
-Bases posibles: `tasa_fija`, `cer`, `dolar_linked`, `tamar`, `mixta` (varias bases sin una que predomine).
-Regla práctica: si una base pesa más del 60% de la cartera, esa es la base; si no, `mixta`.
+Bases posibles: `money_market`, `tasa_fija`, `cer`, `dolar_linked`, `tamar`, `privada` (deuda de empresas),
+`mixta` (varias bases sin una que predomine), `sin_clasificar`. Conviene revisarlas cada uno o dos meses: las carteras cambian.
