@@ -71,3 +71,26 @@ La misma ficha trae el gráfico "Principales tenencias" (los 9 activos más gran
 `tenencias` de cada fondo, con el nombre **tal cual** lo escribe CAFCI (por ejemplo `"Pzo Fi $ Bco Nacion": 11.96`).
 El sitio los pasa a un nombre legible ("Banco Nación · Plazo fijo en pesos") con las reglas de `src/lib/carteras.ts`;
 si aparece una abreviatura de banco nueva, se suma en `BANCOS`. Lo que no encaja en ninguna regla se muestra como viene.
+
+## Base de comparación de cada fondo (`datos/bases-fondos.json`)
+
+Sirve para no comparar peras con manzanas: un fondo dólar linked se mide contra la suba del dólar oficial, uno TAMAR
+contra la TAMAR, y el resto contra la inflación. En el ranking aparece como filtro («Base de comparación») y como
+etiqueta debajo del nombre del fondo.
+
+- Los money market y los fondos en dólares se clasifican solos, por su categoría.
+- Si el nombre lo dice («Cobertura», «Dólar linked», «CER», «TAMAR»), también.
+- El resto queda **Sin clasificar** hasta que se cargue a mano. No se adivina.
+
+Para cargar uno, con la ficha de la gestora a la vista, agregá una entrada con el nombre del fondo tal como figura en CAFCI:
+
+```json
+"Nombre del fondo": {
+  "base": "dolar_linked",
+  "fuente": "Gestora, ficha del fondo al 30/11/2026: lo que justifica la base",
+  "url": "https://…"
+}
+```
+
+Bases posibles: `tasa_fija`, `cer`, `dolar_linked`, `tamar`, `mixta` (varias bases sin una que predomine).
+Regla práctica: si una base pesa más del 60% de la cartera, esa es la base; si no, `mixta`.

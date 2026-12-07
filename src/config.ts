@@ -25,6 +25,7 @@ export const SECCIONES: Seccion[] = [
   { slug: 'plazo-fijo', titulo: 'Plazo fijo', descripcion: 'Tasas banco por banco (comparador del BCRA).', etapa: 1, icono: 'banco' },
   { slug: 'cauciones', titulo: 'Cauciones', descripcion: 'Tasas por plazo (1, 7, 14 y 30 días) y tasa neta estimada.', etapa: 2, icono: 'caucion' },
   { slug: 'letras', titulo: 'Letras y bonos', descripcion: 'Curvas de tasa fija (LECAP/BONCAP), CER, dólar linked y TAMAR.', etapa: 2, icono: 'curva' },
+  { slug: 'mercado', titulo: 'Mercado', descripcion: 'Dólar oficial, reservas, depósitos en dólares, tasas, flujos de los fondos y agenda económica.', etapa: 2, icono: 'mercado' },
   { slug: 'perfil', titulo: 'Según tu perfil', descripcion: 'Test breve y qué tipos de instrumentos suele usar cada perfil. Educativo, no recomendaciones.', etapa: 2, icono: 'perfil' },
   { slug: 'calculadoras', titulo: 'Calculadoras', descripcion: 'TNA a TEM y TEA, si le gana a la inflación, interés compuesto y tasa neta.', etapa: 1, icono: 'calculadora' },
   { slug: 'aprende', titulo: 'Aprendé', descripcion: 'Guía por plazo, glosario, cómo leer cada dato y preguntas frecuentes.', etapa: 1, icono: 'aprende' },

@@ -1,0 +1,270 @@
+---
+// Gráfico de línea para series de tiempo (sección Mercado).
+// - Un eje, sin doble escala. Una serie: el título la nombra (sin leyenda). Dos o más: leyenda + etiqueta al final de cada línea.
+// - Rangos (3 meses, 1 año, desde 2024): se dibujan los tres y el selector de la página muestra uno (sin recalcular en el navegador).
+// - Hover / teclado: línea vertical, puntos y tooltip con el valor de cada serie en esa fecha.
+// - Fechas del calendario (licitaciones, inflación, Reserva Federal) como marcas debajo del eje, cada una con su tooltip.
+// - Vista en tabla (un dato por mes) para quien no puede o no quiere leer el gráfico.
+import { fecha as fFecha, numero } from '../lib/formato';
+
+type Punto = [string, number];
+export type SerieG = { id: string; nombre: string; color?: string; puntos: Punto[] };
+export type EventoG = { fecha: string; titulo: string; detalle?: string; tipo: string };
+export type Formato = 'pesos' | 'musd' | 'tna';
+
+interface Props {
+  id: string;
+  titulo: string;
+  series: SerieG[];
+  formato: Formato;
+  eventos?: EventoG[];
+  coloresEventos?: Record<string, string>;
+}
+const { id, titulo, series, formato, eventos = [], coloresEventos = {} } = Astro.props;
+
+const fmt = (v: number) =>
+  formato === 'pesos' ? `$${numero(v, v < 100 ? 2 : 0)}`
+    : formato === 'musd' ? `US$ ${numero(v, 0)} M`
+      : `${numero(v * 100, 1)}%`;
+const fmtEje = (v: number) =>
+  formato === 'pesos' ? `$${numero(v, 0)}`
+    : formato === 'musd' ? `${numero(v / 1000, v % 1000 === 0 ? 0 : 1)} mil M`
+      : `${numero(v * 100, 0)}%`;
+
+const multi = series.length > 1;
+const G = { w: 720, h: 300, izq: 78, der: multi ? 96 : 24, arr: 16, aba: 64 };
+const t = (f: string) => Date.parse(`${f}T12:00:00Z`);
+const ultimaFecha = series.map((s) => s.puntos.at(-1)![0]).sort().at(-1)!;
+const restar = (dias: number) => new Date(t(ultimaFecha) - dias * 86_400_000).toISOString().slice(0, 10);
+const RANGOS = [
+  { id: '3m', desde: restar(92) },
+  { id: '1a', desde: restar(365) },
+  { id: 'todo', desde: series.map((s) => s.puntos[0][0]).sort()[0] },
+];
+
+// Paso "lindo" para las marcas del eje Y (1, 2, 2,5 o 5 × 10^n)
+const pasoLindo = (rango: number, n = 4) => {
+  const crudo = rango / n;
+  const p = 10 ** Math.floor(Math.log10(crudo));
+  const m = crudo / p;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+};
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+const vistas = RANGOS.map((r) => {
+  const ss = series.map((s) => ({ ...s, pts: s.puntos.filter(([f]) => f >= r.desde) })).filter((s) => s.pts.length > 1);
+  const t0 = t(r.desde);
+  const t1 = t(ultimaFecha);
+  const vals = ss.flatMap((s) => s.pts.map((p) => p[1]));
+  let lo = Math.min(...vals);
+  let hi = Math.max(...vals);
+  const margen = (hi - lo || Math.abs(hi) || 1) * 0.08;
+  lo -= margen; hi += margen;
+  const paso = pasoLindo(hi - lo);
+  lo = Math.floor(lo / paso) * paso;
+  hi = Math.ceil(hi / paso) * paso;
+  const ticksY: number[] = [];
+  for (let v = lo; v <= hi + paso / 2; v += paso) ticksY.push(+v.toFixed(10));
+  const x = (f: string) => G.izq + ((t(f) - t0) / (t1 - t0 || 1)) * (G.w - G.izq - G.der);
+  const y = (v: number) => G.arr + (1 - (v - lo) / (hi - lo || 1)) * (G.h - G.arr - G.aba);
+  // Marcas del eje X: primer día de mes (cada 1, 2 o 6 meses según el rango)
+  const cada = r.id === '3m' ? 1 : r.id === '1a' ? 2 : 6;
+  const ticksX: { f: string; txt: string }[] = [];
+  const d = new Date(t0); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + 1);
+  while (d.getTime() <= t1) {
+    if (d.getUTCMonth() % cada === 0) {
+      const f = d.toISOString().slice(0, 10);
+      ticksX.push({ f, txt: `${MESES[d.getUTCMonth()]}${d.getUTCMonth() === 0 || r.id !== '3m' ? ` ${String(d.getUTCFullYear()).slice(2)}` : ''}` });
+    }
+    d.setUTCMonth(d.getUTCMonth() + 1);
+  }
+  const lineas = ss.map((s, k) => ({
+    ...s,
+    color: s.color ?? 'var(--color-accent)',
+    d: s.pts.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' '),
+    fin: { x: x(s.pts.at(-1)![0]), y: y(s.pts.at(-1)![1]), v: s.pts.at(-1)![1] },
+    k,
+  }));
+  // Etiquetas finales sin pisarse: se separan al menos 16 px
+  const finales = [...lineas].sort((a, b) => a.fin.y - b.fin.y);
+  for (let i = 1; i < finales.length; i++) {
+    if (finales[i].fin.y - finales[i - 1].fin.y < 16) finales[i].fin = { ...finales[i].fin, y: finales[i - 1].fin.y + 16 };
+  }
+  const evs = eventos.filter((e) => e.fecha >= r.desde && e.fecha <= ultimaFecha);
+  // Datos para el hover: posición en píxeles de cada punto
+  const hover = {
+    series: lineas.map((l) => ({ n: l.nombre, c: l.color, p: l.pts.map((p) => [+x(p[0]).toFixed(1), +y(p[1]).toFixed(1), p[0], fmt(p[1])]) })),
+  };
+  return { ...r, lineas, ticksY, ticksX, x, y, evs, hover, baseY: G.h - G.aba };
+});
+
+// Tabla: último dato de cada mes, desde el más reciente
+const meses = new Map<string, Record<string, number>>();
+for (const s of series) for (const [f, v] of s.puntos) {
+  const m = f.slice(0, 7);
+  meses.set(m, { ...(meses.get(m) ?? {}), [s.id]: v, _f: t(f) } as Record<string, number>);
+}
+const filasTabla = [...meses.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+const descripcion = series.map((s) => `${s.nombre}: ${fmt(s.puntos.at(-1)![1])} al ${fFecha(s.puntos.at(-1)![0])}`).join('; ');
+---
+<figure class="sg caja" id={id} aria-labelledby={`${id}-t`}>
+  <figcaption id={`${id}-t`} class="sg-titulo">
+    <span>{titulo}</span>
+    {multi && (
+      <span class="sg-leyenda">
+        {series.map((s) => <span class="sg-ley"><span class="sg-sw" style={`background:${s.color}`} aria-hidden="true"></span>{s.nombre}</span>)}
+      </span>
+    )}
+  </figcaption>
+  {vistas.map((v) => (
+    <div class="sg-vista" data-rango={v.id} hidden={v.id !== '1a'}>
+      <svg viewBox={`0 0 ${G.w} ${G.h}`} role="img" aria-label={`${titulo}. ${descripcion}.`} data-hover={JSON.stringify(v.hover)} data-izq={G.izq} data-der={G.w - G.der} data-arr={G.arr} data-base={v.baseY}>
+        {v.ticksY.map((ty) => (
+          <g class="sg-eje">
+            <line x1={G.izq} x2={G.w - G.der} y1={v.y(ty)} y2={v.y(ty)} />
+            <text x={G.izq - 8} y={v.y(ty) + 4} text-anchor="end">{fmtEje(ty)}</text>
+          </g>
+        ))}
+        {v.ticksX.map((tx) => <text class="sg-ejex" x={v.x(tx.f)} y={v.baseY + 18} text-anchor="middle">{tx.txt}</text>)}
+        {v.lineas.map((l) => <path class="sg-linea" d={l.d} style={`stroke:${l.color}`} />)}
+        {multi && v.lineas.map((l) => (
+          <text class="sg-fin" x={l.fin.x + 8} y={l.fin.y + 4}>{fmt(l.fin.v)}</text>
+        ))}
+        {!multi && v.lineas.map((l) => <circle class="sg-ult" cx={l.fin.x} cy={l.fin.y} r="4" style={`fill:${l.color}`} />)}
+        {v.evs.map((e) => (
+          <g class="sg-ev" tabindex="0" data-tip={`${fFecha(e.fecha)} · ${e.titulo}${e.detalle ? `. ${e.detalle}` : ''}`}>
+            <line x1={v.x(e.fecha)} x2={v.x(e.fecha)} y1={G.arr} y2={v.baseY} class="sg-ev-guia" />
+            <circle class="sg-ev-hit" cx={v.x(e.fecha)} cy={v.baseY + 36} r="9" />
+            <circle class="sg-ev-dot" cx={v.x(e.fecha)} cy={v.baseY + 36} r="4" style={`fill:${coloresEventos[e.tipo] ?? 'var(--color-text-muted)'}`} />
+          </g>
+        ))}
+        <g class="sg-cursor" visibility="hidden">
+          <line class="sg-cursor-l" y1={G.arr} y2={v.baseY} />
+          {v.lineas.map((l) => <circle r="5" style={`fill:${l.color}`} />)}
+        </g>
+        <rect class="sg-zona" x={G.izq} y={G.arr} width={G.w - G.izq - G.der} height={v.baseY - G.arr} />
+      </svg>
+    </div>
+  ))}
+  <div class="sg-tip" role="status" aria-live="polite" hidden></div>
+  <details class="sg-tabla">
+    <summary>Ver los datos en una tabla</summary>
+    <div class="sg-tabla-caja">
+      <table>
+        <thead><tr><th scope="col">Mes</th>{series.map((s) => <th scope="col" class="num">{s.nombre}</th>)}</tr></thead>
+        <tbody>
+          {filasTabla.map(([m, vals]) => (
+            <tr>
+              <td>{MESES[Number(m.slice(5, 7)) - 1]} {m.slice(0, 4)}</td>
+              {series.map((s) => <td class="num">{vals[s.id] !== undefined ? fmt(vals[s.id]) : '—'}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="sg-nota">Último dato disponible de cada mes.</p>
+  </details>
+</figure>
+
+<script>
+  // Hover con el mouse o el dedo: línea vertical en la fecha más cercana y el valor de cada serie.
+  // Las marcas del calendario muestran su propio tooltip (también con Tab).
+  type Hover = { series: { n: string; c: string; p: [number, number, string, string][] }[] };
+  document.querySelectorAll<HTMLElement>('.sg').forEach((fig) => {
+    const tip = fig.querySelector<HTMLElement>('.sg-tip')!;
+    const ubicar = (xPant: number, yPant: number) => {
+      const f = fig.getBoundingClientRect();
+      tip.style.left = `${Math.min(Math.max(xPant - f.left, 130), f.width - 130)}px`;
+      tip.style.top = `${yPant - f.top - 10}px`;
+    };
+    fig.querySelectorAll<SVGSVGElement>('svg').forEach((svg) => {
+      const datos = JSON.parse(svg.dataset.hover ?? '{"series":[]}') as Hover;
+      const cursor = svg.querySelector<SVGGElement>('.sg-cursor')!;
+      const linea = cursor.querySelector('line')!;
+      const puntos = [...cursor.querySelectorAll('circle')];
+      const zona = svg.querySelector<SVGRectElement>('.sg-zona')!;
+      const mover = (ev: PointerEvent) => {
+        const pt = svg.createSVGPoint();
+        pt.x = ev.clientX; pt.y = ev.clientY;
+        const local = pt.matrixTransform(svg.getScreenCTM()!.inverse());
+        const filas: string[] = [];
+        let fechaTxt = '';
+        let xRef = local.x;
+        let yMin = Infinity;
+        datos.series.forEach((s, i) => {
+          let mejor = s.p[0];
+          for (const p of s.p) if (Math.abs(p[0] - local.x) < Math.abs(mejor[0] - local.x)) mejor = p;
+          if (i === 0) { xRef = mejor[0]; fechaTxt = mejor[2].split('-').reverse().join('/'); }
+          puntos[i]?.setAttribute('cx', String(mejor[0]));
+          puntos[i]?.setAttribute('cy', String(mejor[1]));
+          yMin = Math.min(yMin, mejor[1]);
+          filas.push(datos.series.length > 1 ? `${s.n}: ${mejor[3]}` : mejor[3]);
+        });
+        linea.setAttribute('x1', String(xRef)); linea.setAttribute('x2', String(xRef));
+        cursor.setAttribute('visibility', 'visible');
+        tip.textContent = `${fechaTxt} · ${filas.join(' · ')}`;
+        tip.hidden = false;
+        const ctm = svg.getScreenCTM()!;
+        ubicar(ctm.a * xRef + ctm.e, ctm.d * yMin + ctm.f);
+      };
+      const salir = () => { cursor.setAttribute('visibility', 'hidden'); tip.hidden = true; };
+      zona.addEventListener('pointermove', mover);
+      zona.addEventListener('pointerdown', mover);
+      zona.addEventListener('pointerleave', salir);
+      svg.querySelectorAll<SVGGElement>('.sg-ev').forEach((e) => {
+        const mostrar = () => {
+          const r = e.querySelector('.sg-ev-dot')!.getBoundingClientRect();
+          tip.textContent = e.dataset.tip ?? '';
+          tip.hidden = false;
+          ubicar(r.left + r.width / 2, r.top);
+        };
+        e.addEventListener('pointerenter', mostrar); e.addEventListener('focus', mostrar);
+        e.addEventListener('pointerleave', salir); e.addEventListener('blur', salir);
+      });
+    });
+  });
+</script>
+
+<style>
+  .sg { margin: 0; padding: 16px; position: relative; display: flex; flex-direction: column; gap: 8px; }
+  .sg-titulo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 14px; font-weight: 600; }
+  .sg-leyenda { display: inline-flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; font-weight: 500; color: var(--color-text-muted); }
+  .sg-ley { display: inline-flex; align-items: center; gap: 6px; }
+  .sg-sw { width: 14px; height: 3px; border-radius: 2px; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; touch-action: pan-y; }
+  .sg-eje line { stroke: var(--color-row-divider); stroke-width: 1; }
+  .sg-eje text, .sg-ejex { font-size: 12px; fill: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+  .sg-linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .sg-ult { stroke: var(--color-surface); stroke-width: 2; }
+  .sg-fin { font-size: 12px; font-weight: 600; fill: var(--color-text); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--color-surface); stroke-width: 4px; stroke-linejoin: round; }
+  .sg-ev { cursor: pointer; outline: none; }
+  .sg-ev-guia { stroke: var(--color-border); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0; }
+  .sg-ev:hover .sg-ev-guia, .sg-ev:focus-visible .sg-ev-guia { opacity: 1; }
+  .sg-ev-hit { fill: transparent; }
+  .sg-ev-dot { stroke: var(--color-surface); stroke-width: 2; }
+  .sg-ev:focus-visible .sg-ev-hit { stroke: var(--color-accent); stroke-width: 2; }
+  .sg-cursor-l { stroke: var(--color-text-muted); stroke-width: 1; }
+  .sg-cursor circle { stroke: var(--color-surface); stroke-width: 2; }
+  .sg-zona { fill: transparent; cursor: crosshair; }
+  .sg-tip {
+    position: absolute; transform: translate(-50%, -100%); pointer-events: none; z-index: 5;
+    background: var(--color-text); color: #fff; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 8px;
+    max-width: 260px; box-shadow: var(--shadow-card); white-space: normal;
+  }
+  .sg-tabla summary { cursor: pointer; font-size: 13px; color: var(--color-accent); font-weight: 600; width: fit-content; }
+  .sg-tabla-caja { max-height: 320px; overflow: auto; margin-top: 8px; border: 1px solid var(--color-border); border-radius: var(--radius-md, 10px); }
+  .sg-tabla table { width: 100%; border-collapse: collapse; }
+  .sg-tabla th, .sg-tabla td { padding: 8px 12px; border-bottom: 1px solid var(--color-row-divider); font-size: 13px; text-align: left; }
+  .sg-tabla th { position: sticky; top: 0; background: var(--color-surface); }
+  .sg-tabla .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sg-nota { font-size: 12px; color: var(--color-text-muted); margin-top: 6px; }
+  @media (max-width: 640px) {
+    .sg { padding: 12px 8px; }
+    .sg-eje text, .sg-ejex, .sg-fin { font-size: 22px; }
+    .sg-linea { stroke-width: 4; }
+    .sg-ult { r: 8; }
+    .sg-ev-dot { r: 7; }
+    .sg-ev-hit { r: 16; }
+    .sg-cursor circle { r: 9; }
+  }
+</style>

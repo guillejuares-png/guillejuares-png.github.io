@@ -178,3 +178,22 @@ es solo el dato: la diferencia en puntos porcentuales, en gris (`RefInflacion.as
 `fondos/index.astro`). Las etiquetas "Le gana / Empata / Por debajo", el resaltado de la barrita y las columnas
 técnicas aparecen en **modo análisis** (clases `solo-simple` / `solo-analisis` de `global.css`). No hay podio: las
 listas van ordenadas con el criterio a la vista. La imagen para redes sigue el mismo criterio.
+
+## Mercado (contexto)
+
+Página `/mercado`: dólar oficial, reservas, depósitos en dólares del sector privado, TAMAR/BADLAR/plazo fijo e inflación,
+con historia desde 2024; flujos de todos los fondos por tipo y moneda; y la agenda económica.
+
+- `scripts/bcra/historia.mjs` → `src/data/bcra-historia.json` (API del BCRA, un dato por semana; el dólar también día por
+  día, para las referencias de los fondos dólar linked). Corre con `npm run datos`.
+- `scripts/cafci/flujos.mjs` → `src/data/flujos.json`: suma los flujos de todo `datos/cafci/historial`. El historial empieza
+  el 30/11/2026, así que la tendencia se va a ver a medida que se acumulen días.
+- `datos/calendario.json`: **carga manual** de fechas oficiales (INDEC, Secretaría de Finanzas, Reserva Federal, feriados),
+  cada una con su fuente. Hay que sumar el cronograma de licitaciones 2027, los feriados 2027 y el calendario del INDEC del
+  segundo semestre de 2027 cuando se publiquen.
+
+## Base de comparación de los fondos
+
+`datos/bases-fondos.json` + `src/lib/bases.ts`: cada fondo tiene una base (money market, tasa fija, CER, dólar linked,
+TAMAR, varias). Los dólar linked se comparan con la suba del dólar oficial en el mismo período y los TAMAR con la TAMAR;
+el resto, con la inflación. Lo que no está cargado queda «Sin clasificar». Cómo cargar: `datos/COMO-CARGAR-CARTERAS.md`.

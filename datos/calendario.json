@@ -1,0 +1,690 @@
+{
+ "cargado": "2026-12-07",
+ "nota": "Carga manual desde fuentes oficiales. Cada evento cita su fuente. Actualizar cuando INDEC publique el 2° semestre de 2027, Finanzas el cronograma 2027 y el Gobierno los feriados 2027.",
+ "eventos": [
+  {
+   "fecha": "2026-01-14",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-01-28",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-02-11",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-02-25",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-03-12",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-03-27",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-04-15",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-04-28",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-05-13",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-05-27",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-06-10",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-06-26",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-07-14",
+   "tipo": "inflacion",
+   "titulo": "Inflación (IPC)",
+   "detalle": "Dato de junio de 2026. También se publican las canastas básicas.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": true
+  },
+  {
+   "fecha": "2026-07-15",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-07-22",
+   "tipo": "indec",
+   "titulo": "EMAE (actividad mensual)",
+   "detalle": "Dato de mayo de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-07-29",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-08-12",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-08-13",
+   "tipo": "inflacion",
+   "titulo": "Inflación (IPC)",
+   "detalle": "Dato de julio de 2026. También se publican las canastas básicas.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": true
+  },
+  {
+   "fecha": "2026-08-20",
+   "tipo": "indec",
+   "titulo": "EMAE (actividad mensual)",
+   "detalle": "Dato de junio de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-08-27",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-09-10",
+   "tipo": "inflacion",
+   "titulo": "Inflación (IPC)",
+   "detalle": "Dato de agosto de 2026. También se publican las canastas básicas.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": true
+  },
+  {
+   "fecha": "2026-09-11",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-09-24",
+   "tipo": "indec",
+   "titulo": "EMAE (actividad mensual)",
+   "detalle": "Dato de julio de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-09-28",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-10-13",
+   "tipo": "inflacion",
+   "titulo": "Inflación (IPC)",
+   "detalle": "Dato de septiembre de 2026. También se publican las canastas básicas.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": true
+  },
+  {
+   "fecha": "2026-10-14",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-10-21",
+   "tipo": "indec",
+   "titulo": "EMAE (actividad mensual)",
+   "detalle": "Dato de agosto de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-10-28",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-11-11",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-11-12",
+   "tipo": "inflacion",
+   "titulo": "Inflación (IPC)",
+   "detalle": "Dato de octubre de 2026. También se publican las canastas básicas.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": true
+  },
+  {
+   "fecha": "2026-11-24",
+   "tipo": "indec",
+   "titulo": "EMAE (actividad mensual)",
+   "detalle": "Dato de septiembre de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-11-26",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "tipo": "feriado",
+   "titulo": "Día no laborable con fines turísticos",
+   "detalle": "No operan bancos ni mercados.",
+   "fuente": "Argentina.gob.ar, feriados 2026",
+   "url": "https://www.argentina.gob.ar/feriados",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-12-08",
+   "tipo": "feriado",
+   "titulo": "Feriado: Inmaculada Concepción de María",
+   "detalle": "No operan bancos ni mercados.",
+   "fuente": "Argentina.gob.ar, feriados 2026",
+   "url": "https://www.argentina.gob.ar/feriados",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "tipo": "fed",
+   "titulo": "Reserva Federal (EE.UU.): decisión de tasas",
+   "detalle": "Con proyecciones económicas. Mueve la tasa de referencia en dólares.",
+   "fuente": "Reserva Federal, calendario FOMC",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-12-11",
+   "tipo": "tesoro",
+   "titulo": "Licitación del Tesoro",
+   "detalle": "Licitación de letras y bonos en pesos y dólares.",
+   "fuente": "Secretaría de Finanzas, cronograma 2026",
+   "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-12-15",
+   "tipo": "inflacion",
+   "titulo": "Inflación (IPC)",
+   "detalle": "Dato de noviembre de 2026. También se publican las canastas básicas.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": true
+  },
+  {
+   "fecha": "2026-12-16",
+   "tipo": "indec",
+   "titulo": "PIB trimestral (avance)",
+   "detalle": "Dato de tercer trimestre de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-12-18",
+   "tipo": "indec",
+   "titulo": "Comercio exterior (ICA)",
+   "detalle": "Dato de noviembre de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-12-18",
+   "tipo": "indec",
+   "titulo": "Mercado de trabajo (desempleo)",
+   "detalle": "Dato de tercer trimestre de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-12-21",
+   "tipo": "indec",
+   "titulo": "EMAE (actividad mensual)",
+   "detalle": "Dato de octubre de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-12-22",
+   "tipo": "indec",
+   "titulo": "Balanza de pagos y deuda externa",
+   "detalle": "Dato de tercer trimestre de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2026-12-25",
+   "tipo": "feriado",
+   "titulo": "Feriado: Navidad",
+   "detalle": "No operan bancos ni mercados.",
+   "fuente": "Argentina.gob.ar, feriados 2026",
+   "url": "https://www.argentina.gob.ar/feriados",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-01-14",
+   "tipo": "inflacion",
+   "titulo": "Inflación (IPC)",
+   "detalle": "Dato de diciembre de 2026. También se publican las canastas básicas.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": true
+  },
+  {
+   "fecha": "2027-01-20",
+   "tipo": "indec",
+   "titulo": "Comercio exterior (ICA)",
+   "detalle": "Dato de diciembre de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-01-21",
+   "tipo": "indec",
+   "titulo": "EMAE (actividad mensual)",
+   "detalle": "Dato de noviembre de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-01-27",
+   "tipo": "fed",
+   "titulo": "Reserva Federal (EE.UU.): decisión de tasas",
+   "detalle": "Mueve la tasa de referencia en dólares. Fecha tentativa hasta la reunión anterior.",
+   "fuente": "Reserva Federal, calendario FOMC",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-02-12",
+   "tipo": "inflacion",
+   "titulo": "Inflación (IPC)",
+   "detalle": "Dato de enero de 2027. También se publican las canastas básicas.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": true
+  },
+  {
+   "fecha": "2027-02-19",
+   "tipo": "indec",
+   "titulo": "Comercio exterior (ICA)",
+   "detalle": "Dato de enero de 2027.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-02-23",
+   "tipo": "indec",
+   "titulo": "EMAE (actividad mensual)",
+   "detalle": "Dato de diciembre de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-03-12",
+   "tipo": "inflacion",
+   "titulo": "Inflación (IPC)",
+   "detalle": "Dato de febrero de 2027. También se publican las canastas básicas.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": true
+  },
+  {
+   "fecha": "2027-03-17",
+   "tipo": "fed",
+   "titulo": "Reserva Federal (EE.UU.): decisión de tasas",
+   "detalle": "Mueve la tasa de referencia en dólares. Fecha tentativa hasta la reunión anterior.",
+   "fuente": "Reserva Federal, calendario FOMC",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-03-18",
+   "tipo": "indec",
+   "titulo": "PIB trimestral (avance)",
+   "detalle": "Dato de cuarto trimestre de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-03-18",
+   "tipo": "indec",
+   "titulo": "Mercado de trabajo (desempleo)",
+   "detalle": "Dato de cuarto trimestre de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-03-19",
+   "tipo": "indec",
+   "titulo": "Comercio exterior (ICA)",
+   "detalle": "Dato de febrero de 2027.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-03-23",
+   "tipo": "indec",
+   "titulo": "EMAE (actividad mensual)",
+   "detalle": "Dato de enero de 2027.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-03-23",
+   "tipo": "indec",
+   "titulo": "Balanza de pagos y deuda externa",
+   "detalle": "Dato de cuarto trimestre de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-03-31",
+   "tipo": "indec",
+   "titulo": "Pobreza e indigencia",
+   "detalle": "Dato de segundo semestre de 2026.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-04-15",
+   "tipo": "inflacion",
+   "titulo": "Inflación (IPC)",
+   "detalle": "Dato de marzo de 2027. También se publican las canastas básicas.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": true
+  },
+  {
+   "fecha": "2027-04-20",
+   "tipo": "indec",
+   "titulo": "Comercio exterior (ICA)",
+   "detalle": "Dato de marzo de 2027.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-04-22",
+   "tipo": "indec",
+   "titulo": "EMAE (actividad mensual)",
+   "detalle": "Dato de febrero de 2027.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-04-28",
+   "tipo": "fed",
+   "titulo": "Reserva Federal (EE.UU.): decisión de tasas",
+   "detalle": "Mueve la tasa de referencia en dólares. Fecha tentativa hasta la reunión anterior.",
+   "fuente": "Reserva Federal, calendario FOMC",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-05-13",
+   "tipo": "inflacion",
+   "titulo": "Inflación (IPC)",
+   "detalle": "Dato de abril de 2027. También se publican las canastas básicas.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": true
+  },
+  {
+   "fecha": "2027-05-19",
+   "tipo": "indec",
+   "titulo": "Comercio exterior (ICA)",
+   "detalle": "Dato de abril de 2027.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-05-20",
+   "tipo": "indec",
+   "titulo": "EMAE (actividad mensual)",
+   "detalle": "Dato de marzo de 2027.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-06-09",
+   "tipo": "fed",
+   "titulo": "Reserva Federal (EE.UU.): decisión de tasas",
+   "detalle": "Mueve la tasa de referencia en dólares. Fecha tentativa hasta la reunión anterior.",
+   "fuente": "Reserva Federal, calendario FOMC",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-06-11",
+   "tipo": "inflacion",
+   "titulo": "Inflación (IPC)",
+   "detalle": "Dato de mayo de 2027. También se publican las canastas básicas.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": true
+  },
+  {
+   "fecha": "2027-06-22",
+   "tipo": "indec",
+   "titulo": "Comercio exterior (ICA)",
+   "detalle": "Dato de mayo de 2027.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-06-22",
+   "tipo": "indec",
+   "titulo": "PIB trimestral (avance)",
+   "detalle": "Dato de primer trimestre de 2027.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-06-24",
+   "tipo": "indec",
+   "titulo": "Mercado de trabajo (desempleo)",
+   "detalle": "Dato de primer trimestre de 2027.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-06-25",
+   "tipo": "indec",
+   "titulo": "Balanza de pagos y deuda externa",
+   "detalle": "Dato de primer trimestre de 2027.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-06-29",
+   "tipo": "indec",
+   "titulo": "EMAE (actividad mensual)",
+   "detalle": "Dato de abril de 2027.",
+   "fuente": "INDEC, calendario de difusión",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-07-28",
+   "tipo": "fed",
+   "titulo": "Reserva Federal (EE.UU.): decisión de tasas",
+   "detalle": "Mueve la tasa de referencia en dólares. Fecha tentativa hasta la reunión anterior.",
+   "fuente": "Reserva Federal, calendario FOMC",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-09-15",
+   "tipo": "fed",
+   "titulo": "Reserva Federal (EE.UU.): decisión de tasas",
+   "detalle": "Mueve la tasa de referencia en dólares. Fecha tentativa hasta la reunión anterior.",
+   "fuente": "Reserva Federal, calendario FOMC",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-10-27",
+   "tipo": "fed",
+   "titulo": "Reserva Federal (EE.UU.): decisión de tasas",
+   "detalle": "Mueve la tasa de referencia en dólares. Fecha tentativa hasta la reunión anterior.",
+   "fuente": "Reserva Federal, calendario FOMC",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "destacado": false
+  },
+  {
+   "fecha": "2027-11-17",
+   "tipo": "fed",
+   "titulo": "Reserva Federal (EE.UU.): decisión de tasas",
+   "detalle": "Mueve la tasa de referencia en dólares. Fecha tentativa hasta la reunión anterior.",
+   "fuente": "Reserva Federal, calendario FOMC",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "destacado": false
+  }
+ ]
+}

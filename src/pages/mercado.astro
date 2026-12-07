@@ -1,0 +1,431 @@
+---
+// Mercado: el contexto local para leer las tasas. Dólar oficial, reservas, depósitos en dólares, tasas e inflación con
+// historia desde 2024 (API del BCRA), flujos de los fondos (historial propio de CAFCI) y la agenda económica oficial.
+// Informativo: muestra datos y fechas, no interpreta ni recomienda. Las variaciones detalladas van en el modo análisis.
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Termino from '../components/Termino.astro';
+import SerieGrafico from '../components/SerieGrafico.astro';
+import historiaJson from '../data/bcra-historia.json';
+import flujosJson from '../data/flujos.json';
+import calendarioJson from '../../datos/calendario.json';
+import { fecha, numero, pct } from '../lib/formato';
+
+type Punto = [string, number];
+type SerieH = { id: number; nombre: string; unidad: string; ultimo: { f: string; v: number }; puntos: Punto[] };
+const H = historiaJson as unknown as { actualizado: string; desde: string; fuente: string; series: Record<string, SerieH> };
+const S = H.series;
+type Evento = { fecha: string; tipo: string; titulo: string; detalle: string; fuente: string; url: string; destacado: boolean };
+const C = calendarioJson as unknown as { cargado: string; nota: string; eventos: Evento[] };
+type Montos = Record<string, number>;
+type DiaFlujo = { fecha: string; anterior: string; clases: number; flujo: { ARS: Montos; USD: Montos }; patrimonio: { ARS: Montos; USD: Montos } };
+const F = flujosJson as unknown as { actualizado: string; inicio_historial: string; tipos: Record<string, string>; dias: DiaFlujo[] };
+
+// ---------- Valores y variaciones ----------
+const enFecha = (s: SerieH, f: string) => {
+  let v: Punto | null = null;
+  for (const p of s.puntos) { if (p[0] <= f) v = p; else break; }
+  return v;
+};
+const haceDias = (f: string, d: number) => new Date(Date.parse(`${f}T12:00:00Z`) - d * 86_400_000).toISOString().slice(0, 10);
+const variacion = (s: SerieH, dias: number) => {
+  const antes = enFecha(s, haceDias(s.ultimo.f, dias));
+  return antes ? s.ultimo.v / antes[1] - 1 : null;
+};
+const enElAnio = (s: SerieH) => {
+  const antes = enFecha(s, `${Number(s.ultimo.f.slice(0, 4)) - 1}-12-31`);
+  return antes ? s.ultimo.v / antes[1] - 1 : null;
+};
+const conSigno = (x: number | null, d = 1) => (x === null ? '—' : `${x > 0.00005 ? '+' : x < -0.00005 ? '−' : ''}${numero(Math.abs(x) * 100, d)}%`);
+const difPp = (x: number | null) => (x === null ? '—' : `${x > 0.00005 ? '+' : x < -0.00005 ? '−' : ''}${numero(Math.abs(x) * 100, 1)} pp`);
+const difTasa = (s: SerieH, dias: number) => {
+  const antes = enFecha(s, haceDias(s.ultimo.f, dias));
+  return antes ? s.ultimo.v - antes[1] : null;
+};
+
+const pesos = (v: number) => `$${numero(v, 2)}`;
+const musd = (v: number) => `US$ ${numero(v, 0)} M`;
+
+const resumen: { id: string; nombre: string; valor: string; unidad?: string; fecha: string; cambio: string; def: string }[] = [
+  { id: 'dolar', nombre: 'Dólar oficial mayorista', valor: pesos(S.dolar_a3500.ultimo.v), fecha: S.dolar_a3500.ultimo.f, cambio: `${conSigno(variacion(S.dolar_a3500, 30))} en 30 días`, def: 'Tipo de cambio de referencia del BCRA (Comunicación A 3500). Es el que usan los bonos dólar linked.' },
+  { id: 'reservas', nombre: 'Reservas del BCRA', valor: numero(S.reservas.ultimo.v, 0), unidad: 'millones de US$', fecha: S.reservas.ultimo.f, cambio: `${conSigno(variacion(S.reservas, 30))} en 30 días`, def: 'Reservas internacionales brutas del Banco Central, en millones de dólares.' },
+  { id: 'depositos', nombre: 'Depósitos en dólares (privados)', valor: numero(S.depositos_usd_privados.ultimo.v, 0), unidad: 'millones de US$', fecha: S.depositos_usd_privados.ultimo.f, cambio: `${conSigno(variacion(S.depositos_usd_privados, 30))} en 30 días`, def: 'Dólares que personas y empresas tienen depositados en los bancos. Si suben, más ahorro se está pasando a dólares dentro del sistema.' },
+  { id: 'inflacion', nombre: 'Inflación del último mes', valor: pct(S.inflacion_mensual.ultimo.v, 1), fecha: S.inflacion_mensual.ultimo.f, cambio: `Esperada a 12 meses: ${pct(S.inflacion_esperada_12m.ultimo.v, 1)} (REM)`, def: 'IPC del INDEC. La esperada sale del Relevamiento de Expectativas de Mercado (REM) del BCRA.' },
+];
+const mesTitulo = (f: string) => { const t = mesDe(f).replace(' de ', ' '); return t[0].toUpperCase() + t.slice(1); };
+const mesDe = (f: string) => new Intl.DateTimeFormat('es-AR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${f}T12:00:00Z`));
+
+// Detalle para el modo análisis
+const detalle = [
+  { s: S.dolar_a3500, tipo: 'nivel' }, { s: S.reservas, tipo: 'nivel' }, { s: S.depositos_usd_privados, tipo: 'nivel' },
+  { s: S.tamar, tipo: 'tasa' }, { s: S.badlar, tipo: 'tasa' }, { s: S.plazo_fijo_promedio, tipo: 'tasa' },
+].map(({ s, tipo }) => ({
+  nombre: s.nombre, id: s.id, ultimo: tipo === 'nivel' ? (s.unidad === 'pesos' ? pesos(s.ultimo.v) : musd(s.ultimo.v)) : pct(s.ultimo.v, 1),
+  fecha: s.ultimo.f,
+  v30: tipo === 'nivel' ? conSigno(variacion(s, 30)) : difPp(difTasa(s, 30)),
+  v90: tipo === 'nivel' ? conSigno(variacion(s, 91)) : difPp(difTasa(s, 91)),
+  v365: tipo === 'nivel' ? conSigno(variacion(s, 365)) : difPp(difTasa(s, 365)),
+  anio: tipo === 'nivel' ? conSigno(enElAnio(s)) : '—',
+}));
+const infl12 = S.inflacion_mensual.puntos.slice(-12).reduce((a, [, v]) => a * (1 + v), 1) - 1;
+const dolar12 = variacion(S.dolar_a3500, 365);
+
+// ---------- Calendario ----------
+const hoy = H.actualizado;
+const COLORES_EV: Record<string, string> = { inflacion: '#257de0', tesoro: '#f47230', fed: '#00b894', indec: '#f2a600', feriado: '#8a94a0' };
+const NOMBRE_TIPO: Record<string, string> = { inflacion: 'Inflación', tesoro: 'Licitación del Tesoro', fed: 'Reserva Federal', indec: 'Otros datos INDEC', feriado: 'Feriado' };
+const marcas = C.eventos.filter((e) => ['inflacion', 'tesoro', 'fed'].includes(e.tipo)).map((e) => ({ fecha: e.fecha, titulo: e.titulo, detalle: e.detalle, tipo: e.tipo }));
+const proximos = C.eventos.filter((e) => e.fecha >= hoy);
+const pronto = proximos.filter((e) => e.fecha <= haceDias(hoy, -45));
+const masAdelante = proximos.filter((e) => e.fecha > haceDias(hoy, -45));
+const porMes = (evs: Evento[]) => {
+  const m = new Map<string, Evento[]>();
+  for (const e of evs) m.set(e.fecha.slice(0, 7), [...(m.get(e.fecha.slice(0, 7)) ?? []), e]);
+  return [...m.entries()];
+};
+const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const diaSemana = (f: string) => DIAS[new Date(`${f}T12:00:00Z`).getUTCDay()];
+
+// ---------- Flujos de los fondos ----------
+const montoArs = (v: number) => {
+  const a = Math.abs(v);
+  const s = v > 0 ? '+' : v < 0 ? '−' : '';
+  return a >= 1e12 ? `${s}$${numero(a / 1e12, 2)} billones` : `${s}$${numero(a / 1e9, 0)} mil M`;
+};
+const montoUsd = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}US$ ${numero(Math.abs(v) / 1e6, 1)} M`;
+const diasF = F.dias;
+const maxArs = Math.max(...diasF.map((d) => Math.abs(d.flujo.ARS.total)), 1);
+const maxUsd = Math.max(...diasF.map((d) => Math.abs(d.flujo.USD.total)), 1);
+const tiposF = Object.keys(F.tipos);
+const acum = (m: 'ARS' | 'USD') => Object.fromEntries([...tiposF, 'total'].map((t) => [t, diasF.reduce((s, d) => s + d.flujo[m][t], 0)]));
+const acumArs = acum('ARS');
+const acumUsd = acum('USD');
+const ultimoF = diasF.at(-1)!;
+const barra = (v: number, max: number) => `${(Math.abs(v) / max) * 50}%`;
+---
+<Base titulo="Mercado" descripcion="Dólar oficial, reservas, depósitos en dólares, tasas, inflación, flujos de los fondos y la agenda económica, con datos oficiales." activo="mercado">
+  <div class="pagina">
+    <section class="intro">
+      <p class="eyebrow">Mercado · datos al {fecha(H.actualizado)}</p>
+      <h1>El contexto, en datos</h1>
+      <p class="bajada">
+        Cómo se movieron el dólar oficial, las reservas, los depósitos en dólares y las tasas, cuánta plata entra y sale
+        de los fondos, y qué datos se publican en los próximos días.
+      </p>
+    </section>
+
+    <!-- Resumen: un número por tarjeta -->
+    <section aria-label="Resumen" class="resumen">
+      {resumen.map((r) => (
+        <article class="tarjeta-dato caja">
+          <h2 class="td-nombre"><Termino id={`m-${r.id}`} def={r.def}>{r.nombre}</Termino></h2>
+          <p class="td-valor">{r.valor}{r.unidad && <span class="td-unidad"> {r.unidad}</span>}</p>
+          <p class="td-cambio">{r.cambio}</p>
+          <p class="fuente">{r.id === 'inflacion' ? mesDe(r.fecha) : `Al ${fecha(r.fecha)}`}</p>
+        </article>
+      ))}
+    </section>
+
+    <!-- Modo análisis: tabla de variaciones -->
+    <section class="solo-analisis bloque" aria-labelledby="t-var">
+      <h2 id="t-var">Variaciones</h2>
+      <p class="sub">
+        Niveles: variación porcentual. Tasas: diferencia en puntos porcentuales (pp). En los últimos 12 meses el dólar
+        oficial varió {conSigno(dolar12)} y la inflación acumulada fue {pct(infl12, 1)} (12 meses hasta {mesDe(S.inflacion_mensual.ultimo.f)}).
+      </p>
+      <div class="caja tabla-caja">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Serie</th><th scope="col" class="num">Último</th><th scope="col" class="num">30 días</th>
+              <th scope="col" class="num">90 días</th><th scope="col" class="num">12 meses</th><th scope="col" class="num">En el año</th>
+            </tr>
+          </thead>
+          <tbody>
+            {detalle.map((d) => (
+              <tr>
+                <td><strong>{d.nombre}</strong><span class="det">Serie {d.id} del BCRA · {fecha(d.fecha)}</span></td>
+                <td class="num">{d.ultimo}</td><td class="num">{d.v30}</td><td class="num">{d.v90}</td><td class="num">{d.v365}</td><td class="num">{d.anio}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Gráficos -->
+    <section aria-labelledby="t-graf" class="bloque">
+      <div class="cabecera-graf">
+        <h2 id="t-graf">Evolución</h2>
+        <div class="rangos" role="group" aria-label="Período de los gráficos">
+          <button type="button" class="chip" data-rango="3m" aria-pressed="false">3 meses</button>
+          <button type="button" class="chip" data-rango="1a" aria-pressed="true">1 año</button>
+          <button type="button" class="chip" data-rango="todo" aria-pressed="false">Desde 2024</button>
+        </div>
+      </div>
+      <p class="sub marcas-ley">
+        Los puntos debajo de cada gráfico son fechas de la agenda:
+        {['inflacion', 'tesoro', 'fed'].map((t) => <span class="ley-ev"><span class="ley-dot" style={`background:${COLORES_EV[t]}`} aria-hidden="true"></span>{NOMBRE_TIPO[t]}</span>)}
+        <span class="fuente">(registradas desde {fecha(C.eventos[0].fecha)})</span>
+      </p>
+
+      <div class="graficos">
+        <SerieGrafico id="g-dolar" titulo="Dólar oficial mayorista, en pesos" formato="pesos" eventos={marcas} coloresEventos={COLORES_EV}
+          series={[{ id: 'd', nombre: 'Dólar A 3500', puntos: S.dolar_a3500.puntos }]} />
+        <SerieGrafico id="g-reservas" titulo="Reservas del BCRA, en millones de dólares" formato="musd" eventos={marcas} coloresEventos={COLORES_EV}
+          series={[{ id: 'r', nombre: 'Reservas', puntos: S.reservas.puntos }]} />
+        <SerieGrafico id="g-depositos" titulo="Depósitos en dólares del sector privado, en millones de dólares" formato="musd" eventos={marcas} coloresEventos={COLORES_EV}
+          series={[{ id: 'p', nombre: 'Depósitos US$', puntos: S.depositos_usd_privados.puntos }]} />
+        <SerieGrafico id="g-tasas" titulo="Tasas de los bancos (TNA)" formato="tna" eventos={marcas} coloresEventos={COLORES_EV}
+          series={[
+            { id: 't', nombre: 'TAMAR', color: '#257de0', puntos: S.tamar.puntos },
+            { id: 'b', nombre: 'BADLAR', color: '#f47230', puntos: S.badlar.puntos },
+            { id: 'pf', nombre: 'Plazo fijo 30 días', color: '#00b894', puntos: S.plazo_fijo_promedio.puntos },
+          ]} />
+      </div>
+      <p class="fuente">
+        Fuente: <a href="https://www.bcra.gob.ar/Catalogo/apis.asp?fileName=principales-variables-v4" target="_blank" rel="noopener noreferrer">{H.fuente}</a>.
+        Un dato por semana (el último hábil). TAMAR y BADLAR: bancos privados. Plazo fijo: promedio de 30 a 35 días, personas.
+      </p>
+    </section>
+
+    <!-- Inflación mensual -->
+    <section aria-labelledby="t-infl" class="bloque">
+      <h2 id="t-infl">Inflación mes a mes</h2>
+      <div class="caja barras-mes" role="img" aria-label={`Inflación mensual: ${S.inflacion_mensual.puntos.slice(-12).map(([f, v]) => `${mesDe(f)} ${pct(v, 1)}`).join('; ')}`}>
+        {S.inflacion_mensual.puntos.slice(-12).map(([f, v]) => {
+          const max = Math.max(...S.inflacion_mensual.puntos.slice(-12).map((p) => p[1]));
+          return (
+            <div class="bm" title={`${mesDe(f)}: ${pct(v, 1)}`}>
+              <span class="bm-val">{numero(v * 100, 1)}</span>
+              <span class="bm-barra" style={`height:${(v / max) * 100}%`}></span>
+              <span class="bm-mes">{mesDe(f).slice(0, 3)}</span>
+            </div>
+          );
+        })}
+      </div>
+      <p class="fuente">Variación mensual del IPC, en %. Últimos 12 meses. Fuente: INDEC, vía BCRA (serie 27).</p>
+    </section>
+
+    <!-- Flujos -->
+    <section aria-labelledby="t-flujos" class="bloque">
+      <h2 id="t-flujos">Cuánta plata entra y sale de los fondos</h2>
+      <p class="sub">
+        Suscripciones menos rescates de todos los fondos comunes de inversión, día por día. Los fondos en pesos y en
+        dólares se muestran por separado, cada uno en su moneda.
+      </p>
+      <p class="aviso-muestra" role="note">
+        <Icono nombre="info" size={18} />
+        <span>
+          <strong>El historial empieza el {fecha(F.inicio_historial)}.</strong> CAFCI solo deja descargar el día, así
+          que la serie se arma acá día a día: con el tiempo se va a ver la tendencia (por ejemplo, si la plata pasa de
+          pesos a dólares). Hoy hay {diasF.length} días.
+        </span>
+      </p>
+
+      <div class="flujos-grid">
+        {([['ARS', 'Fondos en pesos', maxArs, montoArs], ['USD', 'Fondos en dólares', maxUsd, montoUsd]] as const).map(([m, tit, max, fmt]) => (
+          <div class="caja flujo-caja">
+            <h3>{tit}</h3>
+            <ul class="flujo-dias" aria-label={`${tit}: flujo neto por día`}>
+              {diasF.map((d) => (
+                <li>
+                  <span class="fd-fecha">{diaSemana(d.fecha)} {fecha(d.fecha).slice(0, 5)}</span>
+                  <span class="fd-pista" aria-hidden="true">
+                    <span class:list={['fd-barra', d.flujo[m].total >= 0 ? 'entra' : 'sale']} style={`width:${barra(d.flujo[m].total, max)}`}></span>
+                  </span>
+                  <span class="fd-monto">{fmt(d.flujo[m].total)}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="fd-acum">Acumulado del período: <strong>{fmt(m === 'ARS' ? acumArs.total : acumUsd.total)}</strong></p>
+          </div>
+        ))}
+      </div>
+      <p class="sub ley-flujo">
+        <span class="ley-ev"><span class="ley-dot entra" aria-hidden="true"></span>Entró más de lo que salió</span>
+        <span class="ley-ev"><span class="ley-dot sale" aria-hidden="true"></span>Salió más de lo que entró</span>
+      </p>
+
+      <div class="caja tabla-caja">
+        <table>
+          <caption class="cap-tabla">Por tipo de fondo: acumulado desde el {fecha(diasF[0].fecha)} y patrimonio al {fecha(ultimoF.fecha)}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tipo</th>
+              <th scope="col" class="num">En pesos</th><th scope="col" class="num secundaria">Patrimonio</th>
+              <th scope="col" class="num">En dólares</th><th scope="col" class="num secundaria">Patrimonio</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tiposF.map((t) => (
+              <tr>
+                <td>{F.tipos[t]}</td>
+                <td class="num">{montoArs(acumArs[t])}</td>
+                <td class="num secundaria">{montoArs(ultimoF.patrimonio.ARS[t]).replace('+', '')}</td>
+                <td class="num">{montoUsd(acumUsd[t])}</td>
+                <td class="num secundaria">{montoUsd(ultimoF.patrimonio.USD[t]).replace('+', '')}</td>
+              </tr>
+            ))}
+            <tr class="total">
+              <td><strong>Total</strong></td>
+              <td class="num"><strong>{montoArs(acumArs.total)}</strong></td>
+              <td class="num secundaria">{montoArs(ultimoF.patrimonio.ARS.total).replace('+', '')}</td>
+              <td class="num"><strong>{montoUsd(acumUsd.total)}</strong></td>
+              <td class="num secundaria">{montoUsd(ultimoF.patrimonio.USD.total).replace('+', '')}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fuente">
+        Fuente: CAFCI, planilla diaria (historial propio, {ultimoF.clases} clases el último día). Flujo neto ≈ variación de
+        cuotapartes × valor de la cuotaparte. Es una estimación: no separa suscripciones de rescates.
+        <span class="solo-analisis">Los tipos siguen la sección de CAFCI (mercado de dinero, renta fija, mixta, variable y el resto). La moneda es la del fondo según CAFCI, no la de cada clase.</span>
+      </p>
+    </section>
+
+    <!-- Agenda -->
+    <section aria-labelledby="t-agenda" class="bloque">
+      <h2 id="t-agenda">Agenda económica</h2>
+      <p class="sub">Fechas oficiales de publicación de datos y decisiones que suelen mover las tasas y el dólar.</p>
+      <div class="agenda">
+        {porMes(pronto).map(([m, evs]) => (
+          <div class="ag-mes">
+            <h3>{mesTitulo(`${m}-01`)}</h3>
+            <ul>
+              {evs.map((e) => (
+                <li class:list={['ag-ev', { destacado: e.destacado }]}>
+                  <span class="ag-dia"><span class="ag-num">{Number(e.fecha.slice(8))}</span><span class="ag-sem">{diaSemana(e.fecha)}</span></span>
+                  <span class="ag-txt">
+                    <span class="ag-tipo"><span class="ley-dot" style={`background:${COLORES_EV[e.tipo]}`} aria-hidden="true"></span>{NOMBRE_TIPO[e.tipo]}</span>
+                    <strong>{e.titulo}</strong>
+                    <span class="det">{e.detalle} <a href={e.url} target="_blank" rel="noopener noreferrer">{e.fuente}</a></span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {masAdelante.length > 0 && (
+        <details class="ag-mas">
+          <summary>Ver {masAdelante.length} fechas más, hasta {mesDe(masAdelante.at(-1)!.fecha)}</summary>
+          <div class="agenda">
+            {porMes(masAdelante).map(([m, evs]) => (
+              <div class="ag-mes">
+                <h3>{mesTitulo(`${m}-01`)}</h3>
+                <ul>
+                  {evs.map((e) => (
+                    <li class:list={['ag-ev', { destacado: e.destacado }]}>
+                      <span class="ag-dia"><span class="ag-num">{Number(e.fecha.slice(8))}</span><span class="ag-sem">{diaSemana(e.fecha)}</span></span>
+                      <span class="ag-txt">
+                        <span class="ag-tipo"><span class="ley-dot" style={`background:${COLORES_EV[e.tipo]}`} aria-hidden="true"></span>{NOMBRE_TIPO[e.tipo]}</span>
+                        <strong>{e.titulo}</strong>
+                        <span class="det">{e.detalle} <a href={e.url} target="_blank" rel="noopener noreferrer">{e.fuente}</a></span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+      <p class="fuente">
+        Fuentes: INDEC (calendario de difusión), Secretaría de Finanzas (cronograma de licitaciones 2026), Reserva Federal de
+        EE.UU. (calendario de reuniones) y Argentina.gob.ar (feriados). Carga del {fecha(C.cargado)}. Todavía no están
+        publicados el cronograma de licitaciones 2027 ni los feriados 2027: se suman cuando salgan.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Selector de período: muestra la misma ventana en todos los gráficos. Se recuerda en el navegador.
+  const botones = document.querySelectorAll<HTMLButtonElement>('.rangos .chip');
+  const elegir = (r: string) => {
+    botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.rango === r)));
+    document.querySelectorAll<HTMLElement>('.sg-vista').forEach((v) => { v.hidden = v.dataset.rango !== r; });
+    try { localStorage.setItem('rinde-rango', r); } catch { /* sin almacenamiento */ }
+  };
+  botones.forEach((b) => b.addEventListener('click', () => elegir(b.dataset.rango!)));
+  try { const r = localStorage.getItem('rinde-rango'); if (r && ['3m', '1a', 'todo'].includes(r)) elegir(r); } catch { /* nada */ }
+</script>
+
+<style>
+  .pagina { display: flex; flex-direction: column; gap: 36px; max-width: 980px; }
+  .intro { display: flex; flex-direction: column; gap: 12px; }
+  .bloque { display: flex; flex-direction: column; gap: 12px; }
+  .sub { color: var(--color-text-muted); line-height: 1.6; }
+
+  .resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .tarjeta-dato { padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+  .td-nombre { font-size: 13px; font-weight: 600; color: var(--color-text-muted); margin: 0; line-height: 1.35; }
+  .td-valor { font-family: 'Manrope', system-ui, sans-serif; font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 4px 0 0; }
+  .td-unidad { display: block; font-family: 'Inter', system-ui, sans-serif; font-size: 12px; font-weight: 500; color: var(--color-text-muted); }
+  .td-cambio { font-size: 13px; color: var(--color-text-muted); }
+
+  .cabecera-graf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .rangos { display: flex; gap: 8px; flex-wrap: wrap; }
+  .marcas-ley, .ley-flujo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; }
+  .ley-ev { display: inline-flex; align-items: center; gap: 6px; }
+  .ley-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+  .ley-dot.entra { background: var(--color-accent); }
+  .ley-dot.sale { background: var(--color-text-muted); }
+  .graficos { display: flex; flex-direction: column; gap: 16px; }
+
+  .barras-mes { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; align-items: end; height: 200px; padding: 16px 16px 12px; }
+  .bm { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+  .bm-val { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bm-barra { width: 70%; max-width: 32px; background: var(--color-accent); border-radius: 4px 4px 0 0; min-height: 2px; }
+  .bm-mes { font-size: 12px; color: var(--color-text-muted); }
+
+  .flujos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .flujo-caja { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .flujo-caja h3 { font-size: 15px; margin: 0; }
+  .flujo-dias { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .flujo-dias li { display: grid; grid-template-columns: 74px 1fr 128px; align-items: center; gap: 10px; font-size: 13px; max-width: none; }
+  .fd-fecha { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+  .fd-pista { position: relative; height: 14px; }
+  .fd-pista::before { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--color-border); }
+  .fd-barra { position: absolute; top: 0; height: 100%; border-radius: 4px; }
+  .fd-barra.entra { left: 50%; background: var(--color-accent); border-radius: 0 4px 4px 0; }
+  .fd-barra.sale { right: 50%; background: var(--color-text-muted); border-radius: 4px 0 0 4px; }
+  .fd-monto { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .fd-acum { font-size: 13px; color: var(--color-text-muted); border-top: 1px solid var(--color-row-divider); padding-top: 10px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  .cap-tabla { text-align: left; font-size: 14px; font-weight: 600; padding: 12px 12px 4px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--color-row-divider); font-size: 14px; vertical-align: middle; }
+  th { border-bottom-color: var(--color-border); white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .total td { border-top: 1px solid var(--color-border); }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .det { display: block; font-size: 12px; color: var(--color-text-muted); font-weight: 400; line-height: 1.45; }
+
+  .agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .ag-mes h3 { font-size: 15px; margin: 0 0 8px; }
+  .ag-mes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .ag-ev { display: flex; gap: 12px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); max-width: none; }
+  .ag-ev.destacado { border-color: var(--color-accent); }
+  .ag-dia { display: flex; flex-direction: column; align-items: center; min-width: 34px; }
+  .ag-num { font-family: 'Manrope', system-ui, sans-serif; font-size: 20px; font-weight: 800; line-height: 1.1; }
+  .ag-sem { font-size: 12px; color: var(--color-text-muted); }
+  .ag-txt { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+  .ag-tipo { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-muted); }
+  .ag-mas summary { cursor: pointer; font-weight: 600; color: var(--color-accent); margin-bottom: 12px; width: fit-content; }
+
+  @media (max-width: 900px) {
+    .resumen { grid-template-columns: 1fr 1fr; }
+    .flujos-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .td-valor { font-size: 20px; }
+    th, td { padding: 10px 8px; font-size: 13px; }
+    .secundaria { display: none; }
+    .barras-mes { gap: 3px; padding: 12px 8px; }
+    .bm-val { font-size: 10px; }
+    .bm-mes { font-size: 11px; }
+    .flujo-dias li { grid-template-columns: 62px 1fr 112px; gap: 8px; font-size: 12px; }
+  }
+</style>

@@ -7,6 +7,7 @@ import clasesJson from '../../data/fondos-clases.json';
 import { fondos, referencias, mes } from '../../lib/datos';
 import { mapaLogosGestoras } from '../../data/logos';
 import { fecha } from '../../lib/formato';
+import { baseDeFondo, BASES, temDolar, tamarTem } from '../../lib/bases';
 
 type Clase = (typeof clasesJson.clases)[number];
 const datos = clasesJson as typeof clasesJson & { periodos: Record<string, { nombre: string; desde: string; dias: number } | null> };
@@ -19,7 +20,13 @@ const validas = datos.clases
     depositaria: c.depositaria, moneda: c.moneda, rescate: c.rescate, minimo: c.minimo, patrimonio: c.patrimonio,
     flujo_dia: c.flujo_dia, r1d: c.r1d, r7d: c.r7d, rmes: c.rmes, rytd: c.rytd, r12m: c.r12m,
     hon: (c.hon_sg ?? 0) + (c.hon_sd ?? 0), gastos: c.gastos, com_ing: c.com_ing, com_res: c.com_res, calificacion: c.calificacion,
+    base: baseDeFondo(c.fondo, c.categoria).base,
   }));
+
+// Referencias según la base del fondo (no todo se compara con la inflación):
+//  - dólar linked: suba del dólar oficial mayorista (A 3500) en el mismo período, llevada a 30 días
+//  - TAMAR: la TAMAR de bancos privados, llevada a tasa efectiva mensual
+const dolarPorPeriodo = Object.fromEntries(Object.entries(datos.periodos).map(([k, p]) => [k, p ? temDolar(p.desde, datos.fecha, p.dias) : null]));
 
 const categorias = Object.entries(datos.categorias).map(([id, c]) => ({
   id, nombre: c.nombre, moneda: c.moneda,
@@ -38,6 +45,11 @@ const config = {
   referencias: {
     ARS: { tem: referencias.ARS.tem, texto: `inflación de ${mes(referencias.ARS.fecha)}` },
     USD: { tem: referencias.USD.tem, texto: 'plazo fijo en dólares promedio' },
+  },
+  bases: Object.fromEntries(Object.entries(BASES).map(([k, b]) => [k, b.nombre])),
+  refBase: {
+    dolar_linked: { porPeriodo: dolarPorPeriodo, nombre: 'el dólar oficial', corto: 'vs. dólar oficial' },
+    tamar: { tem: tamarTem, nombre: 'la TAMAR', corto: 'vs. TAMAR' },
   },
 };
 const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).sort((a, b) => b[1] - a[1]);
@@ -72,6 +84,10 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
             <option value="1">Hasta T+1</option>
             <option value="2">Hasta T+2</option>
           </select>
+        </label>
+        <label id="l-base">
+          Base de comparación
+          <select id="f-base"><option value="">Todas</option></select>
         </label>
         <label>
           Gestora
@@ -155,7 +171,7 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
       <p class="fuente">
         Flujo neto del último día hábil ({fecha(datos.fecha_anterior)} al {fecha(datos.fecha)}), estimado como la variación de
         cuotapartes por el valor de la cuotaparte. Incluye todas las clases de la categoría. Los flujos semanales y mensuales
-        se van a poder calcular cuando haya más días de historial.
+        se van a poder calcular cuando haya más días de historial. <a href="/mercado#t-flujos">Ver los flujos de todos los fondos, día por día</a>.
       </p>
     </section>
 
@@ -190,6 +206,7 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
     moneda: string; rescate: number; minimo: number | null; patrimonio: number; flujo_dia: number | null;
     r1d: number | null; r7d: number | null; rmes: number | null; rytd: number | null; r12m: number | null;
     hon: number; gastos: number | null; com_ing: number | null; com_res: number | null; calificacion: string | null;
+    base: string;
   };
   type Periodo = { nombre: string; desde: string; dias: number } | null;
   type Categoria = { id: string; nombre: string; moneda: string; clases: number; flujo_dia: number; patrimonio: number; flujos_gestoras: { gestora: string; flujo_dia: number }[] };
@@ -198,6 +215,11 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
     logos: Record<string, string>;
     clases: Clase[]; categorias: Categoria[]; periodos: Record<string, Periodo>;
     referencias: Record<'ARS' | 'USD', { tem: number; texto: string }>;
+    bases: Record<string, string>;
+    refBase: {
+      dolar_linked: { porPeriodo: Record<string, number | null>; nombre: string; corto: string };
+      tamar: { tem: number; nombre: string; corto: string };
+    };
   };
 
   const cfg: Config = JSON.parse(document.getElementById('datos-fondos')!.textContent!);
@@ -256,12 +278,26 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
       + `<span class="dif dif-${k}" aria-hidden="true">${ICONO_DIF[k]}${difTxt}</span></span>`;
   };
 
+  // Referencia de cada fondo según su base: dólar linked contra el dólar oficial, TAMAR contra la TAMAR, el resto contra
+  // la referencia de la categoría (inflación en pesos, plazo fijo en dólares).
+  const refDe = (c: Clase, periodo: string) => {
+    const m = monedaWeb(c.moneda) as 'ARS' | 'USD';
+    if (c.base === 'dolar_linked') {
+      const t = cfg.refBase.dolar_linked.porPeriodo[periodo];
+      return t === null || t === undefined ? null : { tem: t, nombre: cfg.refBase.dolar_linked.nombre, corto: cfg.refBase.dolar_linked.corto };
+    }
+    if (c.base === 'tamar') return { tem: cfg.refBase.tamar.tem, nombre: cfg.refBase.tamar.nombre, corto: cfg.refBase.tamar.corto };
+    return { tem: cfg.referencias[m].tem, nombre: m === 'USD' ? 'el plazo fijo en dólares' : 'la inflación', corto: '' };
+  };
+  const BASES_OBVIAS = ['money_market', 'dolares'];
+
   // ---------- Estado ----------
   const estado = {
     categoria: 'money_market_clasico',
     periodo: 'rmes',
     rescate: '',
     gestora: '',
+    base: '',
     minimo: '',
     unaClase: true,
     todos: false,
@@ -303,6 +339,16 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
     $<HTMLSelectElement>('f-gestora').innerHTML = `<option value="">Todas (${gestoras.length})</option>` +
       gestoras.map((g) => `<option value="${esc(g)}" ${g === estado.gestora ? 'selected' : ''}>${esc(g)}</option>`).join('');
 
+    const enCat = cfg.clases.filter((c) => c.categoria === estado.categoria);
+    const conteo = new Map<string, number>();
+    for (const c of enCat) conteo.set(c.base, (conteo.get(c.base) ?? 0) + 1);
+    const bases = [...conteo.keys()].filter((b) => !BASES_OBVIAS.includes(b));
+    $('l-base').hidden = bases.length === 0;
+    if (estado.base && !conteo.has(estado.base)) estado.base = '';
+    $<HTMLSelectElement>('f-base').innerHTML = '<option value="">Todas</option>' + Object.keys(cfg.bases)
+      .filter((b) => conteo.has(b))
+      .map((b) => `<option value="${b}" ${b === estado.base ? 'selected' : ''}>${esc(cfg.bases[b])}</option>`).join('');
+
     const minimo = $<HTMLSelectElement>('f-minimo');
     for (const o of Array.from(minimo.options)) o.hidden = !!o.dataset.moneda && o.dataset.moneda !== moneda;
     if (minimo.selectedOptions[0]?.hidden) { minimo.value = ''; estado.minimo = ''; }
@@ -319,6 +365,7 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
       (estado.rescate === '' || c.rescate <= Number(estado.rescate)) &&
       (!soloDia || c.rescate === 0) &&
       (estado.gestora === '' || c.gestora === estado.gestora) &&
+      (estado.base === '' || c.base === estado.base) &&
       (estado.minimo === '' || (c.minimo ?? 0) <= Number(estado.minimo)));
     l.sort((a, b) => (b[k] as number) - (a[k] as number));
     if (estado.unaClase) {
@@ -353,10 +400,15 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
       const com = [c.com_ing ? `Ingreso ${nf(2).format(c.com_ing)}%` : '', c.com_res ? `Rescate ${nf(2).format(c.com_res)}%` : ''].filter(Boolean).join(' · ') || 'Sin comisiones';
       return `<tr>
         <td class="c-pos">${i + 1}</td>
-        <td class="c-nombre"><div class="con-logo">${logoHtml(c.gestora)}<div><a href="/fondos/${c.codigo}">${esc(c.nombre)}</a><span class="gestora">${esc(c.gestora)}</span></div></div></td>
+        <td class="c-nombre"><div class="con-logo">${logoHtml(c.gestora)}<div><a href="/fondos/${c.codigo}">${esc(c.nombre)}</a><span class="gestora">${esc(c.gestora)}</span>${BASES_OBVIAS.includes(c.base) ? '' : `<span class="base-tag base-${c.base}${c.base === 'sin_clasificar' ? ' solo-analisis' : ''}" title="Base de comparación">${esc(cfg.bases[c.base])}</span>`}</div></div></td>
         <td class="num c-rend"><strong>${pct(r)}</strong><span class="etq"> en ${p.dias} días</span></td>
         <td class="num c-tem">${pct(tem)}<span class="etq"> por mes</span></td>
-        <td class="c-ref">${conRef ? etiquetaRef(tem, ref.tem, cat.moneda === 'USD' ? 'el plazo fijo en dólares' : 'la inflación') : ''}</td>
+        <td class="c-ref">${(() => {
+          if (!conRef) return '';
+          const rf = refDe(c, estado.periodo);
+          if (!rf) return '';
+          return etiquetaRef(tem, rf.tem, rf.nombre) + (rf.corto ? `<span class="ref-otra">${rf.corto} (${pct(rf.tem, 1)})</span>` : '');
+        })()}</td>
         <td class="c-resc">${rescateTxt(c.rescate)}</td>
         <td class="num c-min"><span class="etq">Mínimo </span>${dinero(c.minimo, c.moneda)}</td>
         <td class="num solo-analisis c-a"><span class="etq">Patrimonio </span>${dinero(c.patrimonio, c.moneda)}</td>
@@ -398,7 +450,8 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
           return `${pct(r)} <small>(${pct(tem)}/mes)</small>`;
         },
       ] as [string, (c: Clase) => string]),
-      ['vs. referencia (30 días)', (c) => etiquetaRef(temDe(c.rmes, cfg.periodos.rmes!.dias), cfg.referencias[monedaWeb(c.moneda) as 'ARS' | 'USD'].tem)],
+      ['Base de comparación', (c) => esc(cfg.bases[c.base])],
+      ['vs. referencia (30 días)', (c) => { const rf = refDe(c, 'rmes'); return rf ? `${etiquetaRef(temDe(c.rmes, cfg.periodos.rmes!.dias), rf.tem, rf.nombre)} <small>vs. ${rf.nombre.replace(/^(el|la) /, '')}</small>` : '—'; }],
       ['Rescate', (c) => rescateTxt(c.rescate)],
       ['Mínimo', (c) => dinero(c.minimo, c.moneda)],
       ['Patrimonio', (c) => dinero(c.patrimonio, c.moneda)],
@@ -455,6 +508,7 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
     todo();
   });
   $('f-rescate').addEventListener('change', (e) => { estado.rescate = (e.target as HTMLSelectElement).value; pintarRanking(); });
+  $('f-base').addEventListener('change', (e) => { estado.base = (e.target as HTMLSelectElement).value; pintarRanking(); });
   $('f-gestora').addEventListener('change', (e) => { estado.gestora = (e.target as HTMLSelectElement).value; pintarRanking(); });
   $('f-minimo').addEventListener('change', (e) => { estado.minimo = (e.target as HTMLSelectElement).value; pintarRanking(); });
   $('f-una').addEventListener('change', (e) => { estado.unaClase = (e.target as HTMLInputElement).checked; pintarRanking(); });
@@ -515,6 +569,12 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
   tbody :global(td) { padding: 12px 10px; border-bottom: 1px solid var(--color-row-divider); vertical-align: middle; font-size: 14px; }
   .num, tbody :global(.num) { text-align: right; white-space: nowrap; }
   .c-ref, tbody :global(.c-ref) { text-align: right; }
+  tbody :global(.ref-otra) { display: block; font-size: 12px; color: var(--color-text-muted); margin-top: 2px; white-space: nowrap; }
+  tbody :global(.base-tag) {
+    display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 600; line-height: 1.6; padding: 0 8px;
+    border-radius: var(--radius-pill); border: 1px solid var(--color-border); color: var(--color-text-muted); background: var(--color-bg);
+  }
+  tbody :global(.base-tag.base-sin_clasificar) { font-weight: 500; border-style: dashed; }
   .c-pos, tbody :global(.c-pos) { width: 36px; color: var(--texto-3); font-weight: 600; text-align: center; }
   tbody :global(.c-nombre a) { color: var(--texto); font-weight: 600; text-decoration: none; }
   tbody :global(.c-nombre a:hover) { text-decoration: underline; }

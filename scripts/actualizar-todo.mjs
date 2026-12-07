@@ -11,6 +11,8 @@ const PASOS = [
   ['CAFCI: descarga', 'scripts/cafci/descargar.mjs'],
   ['CAFCI: proceso', 'scripts/cafci/procesar.mjs'],
   ['BCRA e INDEC', 'scripts/bcra/actualizar.mjs'],
+  ['BCRA: historia para Mercado', 'scripts/bcra/historia.mjs'],
+  ['CAFCI: flujos agregados', 'scripts/cafci/flujos.mjs'],
   ['Licitaciones del Tesoro', 'scripts/finanzas/licitaciones.mjs'],
   ['Billeteras (carga manual)', 'scripts/billeteras/validar.mjs'],
 ];

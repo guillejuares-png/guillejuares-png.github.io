@@ -11,6 +11,8 @@ import {
   opciones, referencias, indicadores, fechaIndicador, cambios, fondos, actualizado, notaMuestra, mes,
   type Opcion, type Moneda,
 } from '../lib/datos';
+import historiaJson from '../data/bcra-historia.json';
+import calendarioJson from '../../datos/calendario.json';
 
 // Ranking: opciones de cada moneda + la línea de referencia (inflación o plazo fijo en dólares), por TEM. Spec §5.1
 type Fila =
@@ -42,6 +44,20 @@ function indicador(valor: number, formato: string) {
   return numero(valor);
 }
 
+// ---------- En tres líneas (solo datos, sin juicio) ----------
+const temsArs = opciones.filter((o) => o.moneda === 'ARS').map((o) => o.tem);
+const H = historiaJson as unknown as { series: Record<string, { ultimo: { f: string; v: number }; puntos: [string, number][] }> };
+const dolarH = H.series.dolar_a3500;
+const hace30 = new Date(Date.parse(`${dolarH.ultimo.f}T12:00:00Z`) - 30 * 86_400_000).toISOString().slice(0, 10);
+const dolarAntes = [...dolarH.puntos].reverse().find(([f]) => f <= hace30);
+const dolarVar = dolarAntes ? dolarH.ultimo.v / dolarAntes[1] - 1 : null;
+const hoyIso = actualizado.slice(0, 10);
+const proximo = (calendarioJson as unknown as { eventos: { fecha: string; tipo: string; titulo: string; detalle: string; fuente: string }[] }).eventos
+  .find((e) => e.fecha > hoyIso && e.tipo !== 'feriado');
+const DIAS_SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const diaSem = (f: string) => DIAS_SEM[new Date(`${f}T12:00:00Z`).getUTCDay()];
+const conSigno = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${numero(Math.abs(x) * 100, 1)}%`;
+
 const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
 ---
 <Base activo="">
@@ -59,6 +75,29 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
           <span><strong>Versión en construcción.</strong> {notaMuestra}</span>
         </p>
       )}
+    </section>
+
+    <!-- 0. En tres líneas -->
+    <section aria-labelledby="t-resumen" class="resumen-dia caja">
+      <h2 id="t-resumen" class="visually-hidden">En tres líneas</h2>
+      <ul>
+        <li>
+          <span class="rd-dato">{pct(Math.min(...temsArs), 2)} a {pct(Math.max(...temsArs), 2)} por mes</span>
+          rinden las opciones en pesos de esta página. La inflación de {mes(referencias.ARS.fecha)} fue {pct(referencias.ARS.tem, 1)}.
+        </li>
+        <li>
+          <span class="rd-dato">{pesos(dolarH.ultimo.v)}</span>
+          el dólar oficial mayorista al {fecha(dolarH.ultimo.f)}{dolarVar !== null && <>, {conSigno(dolarVar)} en 30 días</>}.{' '}
+          <a href="/mercado">Ver el contexto</a>
+        </li>
+        {proximo && (
+          <li>
+            <span class="rd-dato">{diaSem(proximo.fecha)} {fecha(proximo.fecha).slice(0, 5)}</span>
+            en la agenda: {proximo.titulo}{proximo.titulo.includes(proximo.fuente.split(',')[0]) ? '' : ` (${proximo.fuente.split(',')[0]})`}.{' '}
+            <a href="/mercado#t-agenda">Ver la agenda</a>
+          </li>
+        )}
+      </ul>
     </section>
 
     <!-- 1. Indicadores del día -->
@@ -261,6 +300,12 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
 </script>
 
 <style>
+  .resumen-dia { padding: 16px 20px; }
+  .resumen-dia ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .resumen-dia li { font-size: 15px; line-height: 1.5; color: var(--color-text-muted); max-width: none; }
+  .rd-dato { font-weight: 700; color: var(--color-text); font-variant-numeric: tabular-nums; margin-right: 4px; }
+  .resumen-dia a { font-weight: 600; white-space: nowrap; }
+
   .hoy { display: flex; flex-direction: column; gap: 40px; }
   section { display: flex; flex-direction: column; gap: 16px; }
   .intro { gap: 12px; }

@@ -1,0 +1,11 @@
+{
+ "cargado": "2026-12-07",
+ "nota": "Base de comparación de los fondos de renta fija en pesos. Carga manual desde la ficha o el reglamento de cada gestora. Los money market y los fondos en dólares se clasifican solos por su categoría; el resto, si no está acá, queda como Sin clasificar.",
+ "fondos": {
+  "Delta Patrimonio I": {
+   "base": "dolar_linked",
+   "fuente": "Delta Asset Management, ficha del fondo al 30/11/2026: futuros de dólar comprados sobre una cartera de bonos en pesos (busca seguir al dólar oficial)",
+   "url": "https://deltaam.com.ar/fondos_de_inversion/delta-patrimonio-i-clases-a-y-b/"
+  }
+ }
+}

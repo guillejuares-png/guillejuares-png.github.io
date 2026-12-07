@@ -13,6 +13,7 @@ import { pct, fecha, numero } from '../../lib/formato';
 import { carteraDe } from '../../lib/carteras';
 import CarteraTorta from '../../components/CarteraTorta.astro';
 import CarteraTenencias from '../../components/CarteraTenencias.astro';
+import { baseDeFondo, BASES, referenciaDe } from '../../lib/bases';
 
 type Clase = (typeof clasesJson.clases)[number];
 type Periodo = { nombre: string; desde: string; dias: number } | null;
@@ -24,6 +25,7 @@ export function getStaticPaths() {
 
 const { codigo } = Astro.props;
 const c = datos.clases.find((x: Clase) => x.codigo === codigo)!;
+const base = baseDeFondo(c.fondo, c.categoria);
 const categoria = (datos.categorias as Record<string, { nombre: string; moneda: string }>)[c.categoria];
 const enDolares = c.moneda === 'USD' || c.moneda === 'USB';
 const ref = enDolares ? referencias.USD : referencias.ARS;
@@ -46,8 +48,12 @@ const rendimientos = Object.entries(datos.periodos)
     const tem = r === null ? null : temDesdeRendimiento(r, p!.dias);
     // La referencia es de un mes: no se usa para el año ni 12 meses (haría falta la inflación acumulada)
     const largo = k === 'rytd' || k === 'r12m';
-    return { nombre: p!.nombre, desde: p!.desde, dias: p!.dias, r, tem, ref: tem === null || largo ? null : compararConReferencia(tem, ref.tem) };
+    // Dólar linked y TAMAR se comparan con su propia referencia, no con la inflación
+    const rb = referenciaDe(base.base, p!, datos.fecha, { tem: ref.tem, nombre: enDolares ? 'el plazo fijo en dólares' : 'la inflación', texto: refTexto });
+    return { nombre: p!.nombre, desde: p!.desde, dias: p!.dias, r, tem, rb, ref: tem === null || largo || !rb ? null : compararConReferencia(tem, rb.tem) };
   });
+
+const otraRef = base.base === 'dolar_linked' ? 'suba del dólar oficial en el mismo período' : base.base === 'tamar' ? 'TAMAR de bancos privados' : null;
 
 const hermanas = datos.clases
   .filter((x: Clase) => x.fondo === c.fondo && x.gestora === c.gestora && x.codigo !== c.codigo)
@@ -97,7 +103,7 @@ const cartera = carteraDe(c.fondo);
               <th scope="col">Período</th>
               <th scope="col" class="num">Rendimiento</th>
               <th scope="col" class="num"><Termino id="tem" def="Tasa efectiva mensual equivalente: el rendimiento del período llevado a 30 días.">TEM</Termino></th>
-              <th scope="col" class="c-ref">vs. {refTexto} ({pct(ref.tem, enDolares ? 2 : 1)})</th>
+              <th scope="col" class="c-ref">{otraRef ? `vs. ${otraRef}` : `vs. ${refTexto} (${pct(ref.tem, enDolares ? 2 : 1)})`}</th>
             </tr>
           </thead>
           <tbody>
@@ -110,7 +116,8 @@ const cartera = carteraDe(c.fondo);
                 <td class="num"><strong>{pct(r.r as number)}</strong></td>
                 <td class="num">{r.tem === null ? '—' : pct(r.tem)}</td>
                 <td class="c-ref">
-                  {r.ref && r.tem !== null && <RefInflacion tem={r.tem} referencia={ref.tem} nombreRef={enDolares ? 'el plazo fijo en dólares' : 'la inflación'} />}
+                  {r.ref && r.tem !== null && r.rb && <RefInflacion tem={r.tem} referencia={r.rb.tem} nombreRef={r.rb.nombre} />}
+                  {r.ref && otraRef && r.rb && <span class="det-base">{pct(r.rb.tem, 1)} por mes</span>}
                 </td>
               </tr>
             ))}
@@ -119,7 +126,7 @@ const cartera = carteraDe(c.fondo);
       </div>
       <p class="fuente">
         Variación del valor de la cuotaparte, neta de honorarios y gastos pero no de comisiones de ingreso o rescate.
-        Rendimiento pasado: no garantiza resultados futuros. La comparación con la inflación se muestra solo para períodos
+        Rendimiento pasado: no garantiza resultados futuros. {otraRef && <>Por ser un fondo {BASES[base.base].nombre.toLowerCase()}, se compara con la {otraRef} (BCRA), no con la inflación. </>}La comparación se muestra solo para períodos
         de hasta un mes. El gráfico de evolución se va a sumar cuando haya historial propio.
       </p>
     </section>
@@ -169,6 +176,7 @@ const cartera = carteraDe(c.fondo);
           <div><dt>Patrimonio de la clase</dt><dd>{dinero(c.patrimonio)}</dd></div>
           <div><dt>Flujo del último día</dt><dd class={c.flujo_dia && c.flujo_dia > 0 ? 'sube' : c.flujo_dia && c.flujo_dia < 0 ? 'baja' : ''}>{dineroConSigno(c.flujo_dia)}</dd></div>
           <div><dt><Termino id="cuotaparte" def="El valor de cada parte del fondo. CAFCI lo informa cada mil cuotapartes.">Valor de cuotaparte</Termino> (cada mil)</dt><dd>{signo}{numero(c.vcp ?? 0, 3)}</dd></div>
+          <div><dt>Base de comparación</dt><dd>{BASES[base.base].nombre}{base.url ? <> · <a href={base.url} target="_blank" rel="noopener noreferrer">fuente</a></> : base.fuente ? <span class="det-base"> ({base.fuente.toLowerCase()})</span> : null}</dd></div>
           <div><dt>Sociedad gerente</dt><dd>{c.gestora_completa}</dd></div>
           <div><dt>Sociedad depositaria</dt><dd>{c.depositaria ?? '—'}</dd></div>
           <div><dt>Código CAFCI</dt><dd>{c.codigo}</dd></div>
@@ -193,7 +201,7 @@ const cartera = carteraDe(c.fondo);
 
     <p class="fuente pie-ficha">
       Fuente: CAFCI, planilla diaria del {fecha(datos.fecha)} (valores sujetos a revisión).
-      {cartera && `Composición de la cartera: CAFCI, ficha regulatoria al ${fecha(cartera.fecha)}.`}
+      {cartera && `Composición de la cartera: ${cartera.fuente} al ${fecha(cartera.fecha)}.`}
     </p>
   </article>
 </Base>
@@ -243,4 +251,5 @@ const cartera = carteraDe(c.fondo);
   .hermanas a { font-weight: 700; }
   .hermanas span { color: var(--texto-2); }
   .pie-ficha { line-height: 1.6; }
+  .det-base { display: block; font-size: 12px; color: var(--color-text-muted); }
 </style>
