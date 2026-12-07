@@ -4,7 +4,7 @@ export const SITIO = {
   // false = el sitio está online pero oculto a los buscadores (Google, etc.). Cambiar a true para hacerlo público.
   indexable: false,
   nombre: 'Rinde',
-  bajada: 'Corto plazo en pesos y dólares, con datos oficiales',
+  bajada: 'Corto y mediano plazo en pesos y dólares, con datos oficiales',
   avisoLegal:
     'Información general con fines educativos. No constituye recomendación ni asesoramiento de inversión. Rendimientos pasados no garantizan resultados futuros.',
 };

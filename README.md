@@ -1,4 +1,4 @@
-# Web de inversiones de corto plazo
+# Web de inversiones de corto y mediano plazo
 
 Sitio en [Astro](https://astro.build). Especificación: `../especificacion-web-corto-plazo.md`.
 
