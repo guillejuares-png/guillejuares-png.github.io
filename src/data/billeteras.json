@@ -17,6 +17,22 @@
       "verificado": "2026-12-08"
     },
     {
+      "id": "personal-pay",
+      "nombre": "Personal Pay",
+      "activa": true,
+      "moneda": "ARS",
+      "tipo": "fondo",
+      "codigo_cafci": 3919,
+      "tna_publicada": 0.193,
+      "tna_hasta": null,
+      "tope": null,
+      "sin_tope": true,
+      "condiciones": "Hay que activar «Rendimientos» en la app. Desde $1 y sin tope. La TNA de 19,3% es la que muestra la app (se calcula con los últimos 7 días del fondo); la página no la publica. El fondo cobra 1,56% anual de honorarios, ya descontados.",
+      "nota": "",
+      "fuente_url": "https://www.personal.com.ar/pay/cuentas-remuneradas",
+      "verificado": "2026-12-08"
+    },
+    {
       "id": "naranja-x",
       "nombre": "Naranja X",
       "activa": true,

@@ -29,6 +29,7 @@ Los datos están en `datos/billeteras.json`. Se puede abrir con el Bloc de notas
 | `condiciones` | Texto corto con lo importante. | `"Rinde hasta $1.000.000"` |
 | `tna_hasta` | Opcional. Si la billetera solo publica una tasa máxima con condiciones (ej. «hasta 24%»), va acá como decimal y `tna_publicada` queda en `null`. | `0.24` |
 | `nota` | Opcional. Por qué no entra en el ranking (se muestra tal cual). | `"No publica la tasa base."` |
+| `sin_tope` | Opcional. `true` solo si la billetera dice explícitamente que no hay tope: así se muestra «Sin tope» en vez de «Sin dato». | `true` |
 | `fuente_url` | La dirección de la página de donde sacaste el dato. | `"https://..."` |
 | `verificado` | Fecha en que lo revisaste, como `"AAAA-MM-DD"`. | `"2026-12-07"` |
 

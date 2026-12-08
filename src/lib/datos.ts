@@ -142,6 +142,7 @@ type BilleteraCarga = {
   tna_publicada: number | null; tope: number | null; condiciones: string; fuente_url: string; verificado: string | null;
   tna_hasta?: number | null; // tasa máxima con condiciones, cuando la billetera no publica la base
   nota?: string; // por qué queda fuera del ranking
+  sin_tope?: boolean; // la billetera dice explícitamente que no hay tope
 };
 type ClaseFondo = (typeof clasesJson.clases)[number];
 const clasesPorCodigo = new Map<number, ClaseFondo>(clasesJson.clases.map((c) => [c.codigo, c]));

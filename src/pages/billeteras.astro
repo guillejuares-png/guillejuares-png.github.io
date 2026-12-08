@@ -79,7 +79,7 @@ const dm = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
                 </div>
                 <div>
                   <p class="c-nombre">Tope que rinde</p>
-                  <p class="c-valor chico">{b.tope ? `$${numero(b.tope)}` : 'Sin dato'}</p>
+                  <p class="c-valor chico">{b.tope ? `$${numero(b.tope)}` : b.sin_tope ? 'Sin tope' : 'Sin dato'}</p>
                 </div>
               </div>
 
