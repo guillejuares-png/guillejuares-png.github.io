@@ -31,7 +31,7 @@ const X = contextoJson as unknown as {
   actualizado: string; ventana_dias: number;
   fuentes: Record<string, { nombre: string; url: string; desde?: string }>;
   fed: { cambios: CambioFed[]; serie: Punto[]; ultimo: CambioFed };
-  badlar_semanal: Punto[]; badlar_diaria: Punto[]; elecciones: Eleccion[];
+  badlar_semanal: Punto[]; badlar_diaria: Punto[]; oficial_diaria: Punto[]; mep_diaria: Punto[]; elecciones: Eleccion[];
 };
 
 // ---------- Valores y variaciones ----------
@@ -119,6 +119,10 @@ const barra = (v: number, max: number) => `${(Math.abs(v) / max) * 50}%`;
 const elecciones = X.elecciones;
 const eleccionInicial = elecciones.length - 1;
 const anios = [...new Set(elecciones.map((e) => e.fecha.slice(0, 4)))];
+const guiasElec = elecciones.map((e) => ({
+  fecha: e.fecha, texto: e.nombre,
+  corto: `${e.tipo === 'paso' ? 'PASO' : e.tipo === 'balotaje' ? 'Bal.' : 'Gen.'} ${e.fecha.slice(2, 4)}`,
+}));
 // Cepo cambiario para personas (BCRA): oct-2011 a dic-2015 y sep-2019 a abr-2025. Con cepo, el oficial casi no reacciona.
 const CEPOS = [['2011-10-28', '2015-12-16'], ['2019-09-01', '2025-04-13']];
 const conCepo = (f: string) => CEPOS.some(([a, b]) => f >= a && f <= b);
@@ -241,8 +245,8 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
     <section aria-labelledby="t-elec" class="bloque">
       <h2 id="t-elec">El dólar y las tasas en las elecciones</h2>
       <p class="sub">
-        Cómo se movieron el dólar oficial y el dólar MEP en los {X.ventana_dias} días antes y después de cada elección
-        nacional desde 2011, y la tasa BADLAR en todo el período. Es un panorama: cada elección tuvo su propio contexto.
+        El dólar oficial, el dólar MEP y la tasa BADLAR desde 2011, con cada elección nacional marcada. Elegí una elección
+        para ver los meses de alrededor, o el período que quieras. Es un panorama: cada elección tuvo su propio contexto.
       </p>
       <label class="elec-sel">
         <span>Elección</span>
@@ -255,35 +259,32 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
         </select>
       </label>
       {elecciones.map((e, i) => (
-        <div class="elec-graf graficos" data-eleccion={i} hidden={i !== eleccionInicial}>
-          <SerieGrafico id={`g-el-d-${i}`} fijo formato="pesos" guias={[{ fecha: e.fecha, texto: 'Elección' }]}
-            titulo={e.series.mep ? `Dólar oficial y MEP, ${e.nombre}, en pesos` : `Dólar oficial mayorista, ${e.nombre}, en pesos`}
-            series={[
-              { id: 'o', nombre: 'Oficial', color: '#257de0', puntos: e.series.oficial },
-              ...(e.series.mep ? [{ id: 'm', nombre: 'MEP', color: '#f47230', puntos: e.series.mep }] : []),
-            ]} />
+        <div class="elec-graf" data-eleccion={i} hidden={i !== eleccionInicial}>
           <p class="fuente">
             {e.cargo === 'Presidente' ? 'Elección presidencial' : 'Elección legislativa'} del {fecha(e.fecha)}{conCepo(e.fecha) ? ', con cepo cambiario' : ''}.
             {!e.series.mep && ' Sin dato del dólar MEP: la serie disponible empieza en octubre de 2018.'}
+            {' '}<a href="#t-elec-tabla">Ver cuánto se movieron</a>.
           </p>
         </div>
       ))}
 
-      <h3 class="elec-sub">La BADLAR en todo el período</h3>
-      <p class="sub">
-        La tasa que pagan los bancos privados por depósitos grandes, desde 2011, con cada elección marcada. Elegí el
-        período que quieras ver o agrandá el gráfico.
-      </p>
-      <SerieInteractiva id="g-badlar-hist" titulo="BADLAR de bancos privados (TNA)" puntos={X.badlar_diaria}
-        selectorGuia="f-eleccion"
-        guias={elecciones.map((e) => ({
-          fecha: e.fecha, texto: e.nombre,
-          corto: `${e.tipo === 'paso' ? 'PASO' : e.tipo === 'balotaje' ? 'Bal.' : 'Gen.'} ${e.fecha.slice(2, 4)}`,
-        }))} />
+      <h3 class="elec-sub">El dólar</h3>
+      <SerieInteractiva id="g-dolar-hist" titulo="Dólar oficial mayorista y MEP, en pesos" formato="pesos"
+        selectorGuia="f-eleccion" guias={guiasElec} permitirLog logInicial
+        series={[
+          { id: 'o', nombre: 'Oficial', color: '#257de0', puntos: X.oficial_diaria },
+          { id: 'm', nombre: 'MEP', color: '#f47230', puntos: X.mep_diaria },
+        ]} />
+
+      <h3 class="elec-sub">La BADLAR</h3>
+      <p class="sub">La tasa que pagan los bancos privados por depósitos grandes.</p>
+      <SerieInteractiva id="g-badlar-hist" titulo="BADLAR de bancos privados (TNA)" formato="tna"
+        selectorGuia="f-eleccion" guias={guiasElec}
+        series={[{ id: 'b', nombre: 'BADLAR', color: 'var(--color-accent)', puntos: X.badlar_diaria }]} />
 
       <div class="caja tabla-caja tabla-ancha">
         <table>
-          <caption class="cap-tabla">Todas las elecciones: variación desde el último día hábil antes de la elección</caption>
+          <caption class="cap-tabla" id="t-elec-tabla">Todas las elecciones: variación desde el último día hábil antes de la elección</caption>
           <thead>
             <tr>
               <th scope="col" rowspan="2">Elección</th>

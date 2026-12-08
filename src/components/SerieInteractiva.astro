@@ -1,25 +1,37 @@
 ---
-// Gráfico de línea interactivo (por ahora, la BADLAR histórica en Mercado › Elecciones).
+// Gráfico de línea interactivo (Mercado › Elecciones: dólar oficial y MEP, y BADLAR, desde 2011).
 // A diferencia de SerieGrafico (que dibuja todo al compilar), este se dibuja en el navegador para poder:
 //  - elegir el período: atajos (Todo, 5 años, 1 año, 6 meses, alrededor de la elección elegida) o «desde / hasta» por mes;
 //  - arrastrar con el mouse sobre el gráfico para acercarse a un tramo;
 //  - agrandarlo a pantalla completa (Esc o el botón para volver).
-// Un eje, una serie (el título la nombra). Las fechas marcadas (`guias`) son líneas punteadas con su tooltip.
+// Un eje. Una serie: el título la nombra. Dos o más: leyenda y etiqueta con el último valor de cada línea.
+// `permitirLog`: casilla para ver el eje en escala logarítmica (útil para el dólar, que se multiplicó muchas veces).
+// Las fechas marcadas (`guias`) son líneas punteadas con su tooltip.
 // Hover / dedo: línea vertical y tooltip con el valor. Tabla con el último dato de cada mes del período elegido.
 import { numero } from '../lib/formato';
 
 type Punto = [string, number];
+export type SerieI = { id: string; nombre: string; color: string; puntos: Punto[] };
 export type GuiaI = { fecha: string; texto: string; corto: string };
 interface Props {
   id: string;
   titulo: string;
-  puntos: Punto[];
+  series: SerieI[];
+  formato: 'tna' | 'pesos';
   guias?: GuiaI[];
+  permitirLog?: boolean;
+  /** empezar mostrando la elección elegida en `selectorGuia` (±3 meses) en vez de todo el período */
+  inicioGuia?: boolean;
+  /** empezar con la escala logarítmica marcada */
+  logInicial?: boolean;
   /** id de un <select> cuyas opciones tienen data-fecha: el atajo «Elección elegida» muestra ±3 meses alrededor */
   selectorGuia?: string;
   desdeInicial?: string;
 }
-const { id, titulo, puntos, guias = [], selectorGuia, desdeInicial } = Astro.props;
+const { id, titulo, series, formato, guias = [], selectorGuia, desdeInicial, permitirLog = false, inicioGuia = false, logInicial = false } = Astro.props;
+const todas = series.flatMap((x) => x.puntos.map((q) => q[0])).sort();
+const puntos: Punto[] = [[todas[0], 0], [todas.at(-1)!, 0]];
+const multi = series.length > 1;
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const primero = puntos[0][0].slice(0, 7);
 const ultimo = puntos.at(-1)![0].slice(0, 7);
@@ -29,12 +41,20 @@ for (let a = Number(primero.slice(0, 4)), m = Number(primero.slice(5, 7)); `${a}
 }
 const anios = [...new Set(meses.map((m) => m.slice(0, 4)))];
 const opcion = (m: string) => `${MESES[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`;
-const datos = { f: puntos.map((p) => p[0]), v: puntos.map((p) => p[1]), g: guias };
-const ultimoTxt = `${numero(puntos.at(-1)![1] * 100, 1)}% al ${puntos.at(-1)![0].split('-').reverse().join('/')}`;
+const datos = { fmt: formato, s: series.map((x) => ({ n: x.nombre, c: x.color, f: x.puntos.map((q) => q[0]), v: x.puntos.map((q) => q[1]) })), g: guias };
+const valorTxt = (v: number) => (formato === 'pesos' ? `$${numero(v, v < 100 ? 2 : 0)}` : `${numero(v * 100, 1)}%`);
+const ultimoTxt = series.map((x) => `${x.nombre}: ${valorTxt(x.puntos.at(-1)![1])} al ${x.puntos.at(-1)![0].split('-').reverse().join('/')}`).join('; ');
 ---
-<figure class="si caja" id={id} aria-labelledby={`${id}-t`} data-desde-inicial={desdeInicial ?? ''} data-selector-guia={selectorGuia ?? ''}>
+<figure class="si caja" id={id} aria-labelledby={`${id}-t`} data-desde-inicial={desdeInicial ?? ''} data-selector-guia={selectorGuia ?? ''} data-inicio-guia={String(inicioGuia)}>
   <div class="si-cab">
-    <figcaption id={`${id}-t`} class="si-titulo">{titulo}</figcaption>
+    <figcaption id={`${id}-t`} class="si-titulo">
+      <span>{titulo}</span>
+      {multi && (
+        <span class="si-leyenda">
+          {series.map((x) => <span class="si-ley"><span class="si-sw" style={`background:${x.color}`} aria-hidden="true"></span>{x.nombre}</span>)}
+        </span>
+      )}
+    </figcaption>
     <button type="button" class="si-agrandar" aria-pressed="false">
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
       <span>Agrandar</span>
@@ -62,6 +82,12 @@ const ultimoTxt = `${numero(puntos.at(-1)![1] * 100, 1)}% al ${puntos.at(-1)![0]
           {anios.map((a) => <optgroup label={a}>{meses.filter((m) => m.startsWith(a)).map((m) => <option value={m}>{opcion(m)}</option>)}</optgroup>)}
         </select>
       </label>
+      {permitirLog && (
+        <label class="si-log">
+          <input type="checkbox" class="si-log-ck" checked={logInicial} />
+          <span>Escala logarítmica</span>
+        </label>
+      )}
     </div>
   </div>
 
@@ -70,14 +96,14 @@ const ultimoTxt = `${numero(puntos.at(-1)![1] * 100, 1)}% al ${puntos.at(-1)![0]
     <div class="si-tip" role="status" aria-live="polite" hidden></div>
   </div>
   <p class="si-ayuda">
-    <span class="si-ayuda-mouse">Arrastrá sobre el gráfico para acercarte a un tramo. </span>Las líneas punteadas son las elecciones: pasá el mouse o tocá cerca para ver cuál es.
+    <span class="si-ayuda-mouse">Arrastrá sobre el gráfico para acercarte a un tramo. </span>Las líneas punteadas son las elecciones: pasá el mouse o tocá cerca para ver cuál es.{permitirLog && ' Con escala logarítmica, la misma distancia vertical es la misma suba en %, sin importar el nivel.'}
   </p>
 
   <details class="si-tabla">
     <summary>Ver los datos en una tabla</summary>
     <div class="si-tabla-caja">
       <table>
-        <thead><tr><th scope="col">Mes</th><th scope="col" class="num">{titulo.split(' (')[0]}</th></tr></thead>
+        <thead><tr><th scope="col">Mes</th>{series.map((x) => <th scope="col" class="num">{x.nombre}</th>)}</tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -87,14 +113,16 @@ const ultimoTxt = `${numero(puntos.at(-1)![1] * 100, 1)}% al ${puntos.at(-1)![0]
 </figure>
 
 <script>
-  type Datos = { f: string[]; v: number[]; g: { fecha: string; texto: string; corto: string }[] };
+  type Serie = { n: string; c: string; f: string[]; v: number[] };
+  type Datos = { fmt: 'tna' | 'pesos'; s: Serie[]; g: { fecha: string; texto: string; corto: string }[] };
   const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const NS = 'http://www.w3.org/2000/svg';
+  const DIA = 86_400_000;
   const t = (f: string) => Date.parse(`${f}T12:00:00Z`);
-  const pctTxt = (v: number, dec = 1) => `${(v * 100).toLocaleString('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec })}%`;
+  const num = (v: number, dec: number) => v.toLocaleString('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
   const fechaTxt = (f: string) => f.split('-').reverse().join('/');
-  const finDeMes = (m: string) => { const d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)); return d.toISOString().slice(0, 10); };
-  const sumarMeses = (m: string, n: number) => { const d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1)); return d.toISOString().slice(0, 7); };
+  const finDeMes = (m: string) => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)).toISOString().slice(0, 10);
+  const sumarMeses = (m: string, n: number) => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1)).toISOString().slice(0, 7);
   const pasoLindo = (rango: number, n: number) => {
     const crudo = rango / n; const p = 10 ** Math.floor(Math.log10(crudo)); const m = crudo / p;
     return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
@@ -106,19 +134,26 @@ const ultimoTxt = `${numero(puntos.at(-1)![1] * 100, 1)}% al ${puntos.at(-1)![0]
     padre?.appendChild(e);
     return e;
   };
+  // Índice del primer elemento >= f (búsqueda binaria sobre fechas ordenadas)
+  const desdeIdx = (arr: string[], f: string) => { let a = 0; let b = arr.length; while (a < b) { const m = (a + b) >> 1; if (arr[m] < f) a = m + 1; else b = m; } return a; };
 
   document.querySelectorAll<HTMLElement>('.si').forEach((fig) => {
     const D = JSON.parse(fig.querySelector('.si-datos')!.textContent!) as Datos;
+    const multi = D.s.length > 1;
+    const fmt = (v: number) => (D.fmt === 'pesos' ? `$${num(v, v < 100 ? 2 : 0)}` : `${num(v * 100, 2)}%`);
+    const fmtEje = (v: number, paso: number) => (D.fmt === 'pesos' ? `$${num(v, Number.isInteger(v) ? 0 : 1)}` : `${num(v * 100, paso < 0.01 ? 1 : 0)}%`);
     const svg = fig.querySelector<SVGSVGElement>('svg[role="img"]')!;
     const lienzo = fig.querySelector<HTMLElement>('.si-lienzo')!;
     const tip = fig.querySelector<HTMLElement>('.si-tip')!;
     const selDesde = fig.querySelector<HTMLSelectElement>('.si-desde')!;
     const selHasta = fig.querySelector<HTMLSelectElement>('.si-hasta')!;
     const botonGrande = fig.querySelector<HTMLButtonElement>('.si-agrandar')!;
+    const ckLog = fig.querySelector<HTMLInputElement>('.si-log-ck');
     const atajos = [...fig.querySelectorAll<HTMLButtonElement>('[data-atajo]')];
     const tbody = fig.querySelector('tbody')!;
-    const primerMes = D.f[0].slice(0, 7);
-    const ultimoMes = D.f.at(-1)!.slice(0, 7);
+    const todasF = D.s.flatMap((s) => [s.f[0], s.f.at(-1)!]).sort();
+    const primerMes = todasF[0].slice(0, 7);
+    const ultimoMes = todasF.at(-1)!.slice(0, 7);
     const selGuia = fig.dataset.selectorGuia ? document.getElementById(fig.dataset.selectorGuia) as HTMLSelectElement | null : null;
     let desde = fig.dataset.desdeInicial || primerMes;
     let hasta = ultimoMes;
@@ -131,10 +166,6 @@ const ultimoTxt = `${numero(puntos.at(-1)![1] * 100, 1)}% al ${puntos.at(-1)![0]
       atajo = a;
       dibujar();
     };
-    const guiaElegida = () => {
-      const o = selGuia?.selectedOptions[0];
-      return o?.dataset.fecha ?? null;
-    };
 
     function dibujar() {
       selDesde.value = desde; selHasta.value = hasta;
@@ -143,116 +174,158 @@ const ultimoTxt = `${numero(puntos.at(-1)![1] * 100, 1)}% al ${puntos.at(-1)![0]
       const grande = fig.classList.contains('si-grande');
       const alto = grande ? Math.max(lienzo.clientHeight, 300) : Math.round(Math.min(Math.max(ancho * 0.45, 240), 380));
       const chico = ancho < 520;
-      const M = { izq: chico ? 44 : 54, der: 16, arr: 26, aba: 30 };
+      const M = { izq: D.fmt === 'pesos' ? (chico ? 52 : 62) : (chico ? 44 : 54), der: multi ? (chico ? 58 : 70) : 16, arr: 26, aba: 30 };
       svg.setAttribute('viewBox', `0 0 ${ancho} ${alto}`);
       svg.setAttribute('width', String(ancho)); svg.setAttribute('height', String(alto));
       svg.replaceChildren();
+      tip.hidden = true;
 
       const fIni = `${desde}-01`; const fFin = finDeMes(hasta);
-      let idx: number[] = [];
-      D.f.forEach((f, i) => { if (f >= fIni && f <= fFin) idx.push(i); });
-      if (idx.length < 2) return;
-      // Muchos puntos para el ancho: uno cada tanto (siempre el último)
+      const log = !!ckLog?.checked;
+      // Puntos de cada serie dentro del período; si son muchos para el ancho, uno cada tanto (siempre el último)
       const maxPts = Math.round(ancho * 1.2);
-      if (idx.length > maxPts) {
-        const paso = idx.length / maxPts;
-        const muestra: number[] = [];
-        for (let k = 0; k < maxPts; k++) muestra.push(idx[Math.floor(k * paso)]);
-        if (muestra.at(-1) !== idx.at(-1)) muestra.push(idx.at(-1)!);
-        idx = muestra;
-      }
-      const t0 = t(D.f[idx[0]]); const t1 = t(D.f[idx.at(-1)!]);
-      const vals = idx.map((i) => D.v[i]);
-      let lo = Math.min(...vals); let hi = Math.max(...vals);
-      const margen = (hi - lo || hi || 1) * 0.08;
-      lo -= margen; hi += margen;
-      const paso = pasoLindo(hi - lo, alto > 340 ? 6 : 4);
-      lo = Math.max(0, Math.floor(lo / paso) * paso); hi = Math.ceil(hi / paso) * paso;
+      const visibles = D.s.map((s) => {
+        let idx: number[] = [];
+        for (let i = desdeIdx(s.f, fIni); i < s.f.length && s.f[i] <= fFin; i++) idx.push(i);
+        if (idx.length > maxPts) {
+          const paso = idx.length / maxPts; const m: number[] = [];
+          for (let k = 0; k < maxPts; k++) m.push(idx[Math.floor(k * paso)]);
+          if (m.at(-1) !== idx.at(-1)) m.push(idx.at(-1)!);
+          idx = m;
+        }
+        return { s, idx };
+      }).filter((x) => x.idx.length > 1);
+      if (!visibles.length) return;
+      const t0 = Math.min(...visibles.map((x) => t(x.s.f[x.idx[0]])));
+      const t1 = Math.max(...visibles.map((x) => t(x.s.f[x.idx.at(-1)!])));
+      const vals = visibles.flatMap((x) => x.idx.map((i) => x.s.v[i]));
+      const vMin = Math.min(...vals); const vMax = Math.max(...vals);
       const x = (ms: number) => M.izq + ((ms - t0) / (t1 - t0 || 1)) * (ancho - M.izq - M.der);
-      const y = (v: number) => M.arr + (1 - (v - lo) / (hi - lo || 1)) * (alto - M.arr - M.aba);
       const base = alto - M.aba;
-
-      // Eje Y
-      for (let v = lo; v <= hi + paso / 2; v += paso) {
+      let y: (v: number) => number;
+      const ticks: number[] = [];
+      let paso = 0;
+      if (log && vMin > 0) {
+        const l0 = Math.log10(vMin) - 0.03; const l1 = Math.log10(vMax) + 0.03;
+        y = (v) => M.arr + (1 - (Math.log10(v) - l0) / (l1 - l0 || 1)) * (base - M.arr);
+        // Marcas 1, 2, 5 × 10^n dentro del rango (si son pocas, también 3)
+        if (l1 - l0 < 0.6) {
+          // Tramo corto: marcas «lindas» comunes, ubicadas en la escala logarítmica
+          paso = pasoLindo(vMax - vMin || vMax, 4);
+          for (let v = Math.ceil(10 ** l0 / paso) * paso; v <= 10 ** l1; v += paso) ticks.push(+v.toFixed(10));
+        } else {
+          const mult = (l1 - l0) < 0.9 ? [1, 1.5, 2, 3, 5, 7] : [1, 2, 5];
+          for (let e = Math.floor(l0); e <= Math.ceil(l1); e++) for (const m of mult) {
+            const v = m * 10 ** e; const lv = Math.log10(v);
+            if (lv >= l0 && lv <= l1) ticks.push(v);
+          }
+        }
+      } else {
+        let lo = vMin; let hi = vMax;
+        const margen = (hi - lo || hi || 1) * 0.08;
+        lo -= margen; hi += margen;
+        paso = pasoLindo(hi - lo, alto > 340 ? 6 : 4);
+        lo = Math.max(0, Math.floor(lo / paso) * paso); hi = Math.ceil(hi / paso) * paso;
+        y = (v) => M.arr + (1 - (v - lo) / (hi - lo || 1)) * (base - M.arr);
+        for (let v = lo; v <= hi + paso / 2; v += paso) ticks.push(+v.toFixed(10));
+      }
+      for (const v of ticks) {
         const g = el('g', { class: 'si-eje' }, svg);
         el('line', { x1: M.izq, x2: ancho - M.der, y1: y(v), y2: y(v) }, g);
-        el('text', { x: M.izq - 6, y: y(v) + 4, 'text-anchor': 'end' }, g, pctTxt(v, paso < 0.01 ? 1 : 0));
+        el('text', { x: M.izq - 6, y: y(v) + 4, 'text-anchor': 'end' }, g, fmtEje(v, paso));
       }
       // Eje X: el paso depende del largo del período y del ancho
-      const mesesTot = (t1 - t0) / (30.44 * 86_400_000);
+      const mesesTot = (t1 - t0) / (30.44 * DIA);
       const caben = Math.max(2, Math.floor((ancho - M.izq - M.der) / (chico ? 62 : 74)));
-      const opciones = [1, 2, 3, 6, 12, 24, 36, 60];
-      const cada = opciones.find((o) => mesesTot / o <= caben) ?? 60;
+      const cada = [1, 2, 3, 6, 12, 24, 36, 60].find((o) => mesesTot / o <= caben) ?? 60;
       const d = new Date(t0); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + 1);
       while (d.getTime() <= t1) {
         const mes = d.getUTCMonth();
         const ok = cada >= 12 ? mes === 0 && d.getUTCFullYear() % (cada / 12) === 0 : mes % cada === 0;
-        if (ok) {
-          const txt = cada >= 12 ? String(d.getUTCFullYear()) : `${MESES[mes]} ${String(d.getUTCFullYear()).slice(2)}`;
-          el('text', { class: 'si-ejex', x: x(d.getTime()), y: base + 20, 'text-anchor': 'middle' }, svg, txt);
-        }
+        if (ok) el('text', { class: 'si-ejex', x: x(d.getTime()), y: base + 20, 'text-anchor': 'middle' }, svg,
+          cada >= 12 ? String(d.getUTCFullYear()) : `${MESES[mes]} ${String(d.getUTCFullYear()).slice(2)}`);
         d.setUTCMonth(d.getUTCMonth() + 1);
       }
       // Elecciones: línea punteada; etiqueta corta solo si hay lugar
-      const guias = D.g.filter((g) => t(g.fecha) >= t0 && t(g.fecha) <= t1);
       let ultimaEtiqueta = -Infinity;
       const zonasGuia: { x: number; txt: string }[] = [];
-      for (const g of guias) {
+      for (const g of D.g.filter((g) => t(g.fecha) >= t0 && t(g.fecha) <= t1)) {
         const gx = x(t(g.fecha));
         const gg = el('g', { class: 'si-guia' }, svg);
         el('line', { x1: gx, x2: gx, y1: M.arr - 4, y2: base }, gg);
-        if (gx - ultimaEtiqueta > (chico ? 54 : 64) && gx < ancho - M.der - 20) {
+        if (gx - ultimaEtiqueta > (chico ? 54 : 64) && gx < ancho - M.der - 10) {
           el('text', { x: gx, y: M.arr - 10, 'text-anchor': 'middle' }, gg, g.corto);
           ultimaEtiqueta = gx;
         }
         zonasGuia.push({ x: gx, txt: `${g.texto} · ${fechaTxt(g.fecha)}` });
       }
-      // Línea
-      const dLinea = idx.map((i, k) => `${k ? 'L' : 'M'}${x(t(D.f[i])).toFixed(1)},${y(D.v[i]).toFixed(1)}`).join(' ');
-      el('path', { class: 'si-linea', d: dLinea }, svg);
-      const iu = idx.at(-1)!;
-      el('circle', { class: 'si-ult', cx: x(t(D.f[iu])), cy: y(D.v[iu]), r: 4 }, svg);
+      // Líneas y último valor
+      const finales: { y: number; v: number; c: string }[] = [];
+      for (const { s, idx } of visibles) {
+        el('path', { class: 'si-linea', style: `stroke:${s.c}`, d: idx.map((i, k) => `${k ? 'L' : 'M'}${x(t(s.f[i])).toFixed(1)},${y(s.v[i]).toFixed(1)}`).join(' ') }, svg);
+        const iu = idx.at(-1)!;
+        el('circle', { class: 'si-ult', style: `fill:${s.c}`, cx: x(t(s.f[iu])), cy: y(s.v[iu]), r: 4 }, svg);
+        finales.push({ y: y(s.v[iu]), v: s.v[iu], c: s.c });
+      }
+      if (multi) {
+        finales.sort((a, b) => a.y - b.y);
+        for (let i = 1; i < finales.length; i++) if (finales[i].y - finales[i - 1].y < 16) finales[i].y = finales[i - 1].y + 16;
+        for (const f of finales) el('text', { class: 'si-fin', x: ancho - M.der + 8, y: f.y + 4 }, svg, fmt(f.v));
+      }
       // Cursor, banda de selección y zona de interacción
       const cursor = el('g', { class: 'si-cursor', visibility: 'hidden' }, svg);
       const cl = el('line', { y1: M.arr, y2: base }, cursor);
-      const cp = el('circle', { r: 5 }, cursor);
+      const cps = visibles.map(({ s }) => el('circle', { r: 5, style: `fill:${s.c}` }, cursor));
       const banda = el('rect', { class: 'si-banda', y: M.arr, height: base - M.arr, width: 0, visibility: 'hidden' }, svg);
       const zona = el('rect', { class: 'si-zona', x: M.izq, y: 0, width: ancho - M.izq - M.der, height: base }, svg) as SVGRectElement;
 
-      const xs = idx.map((i) => x(t(D.f[i])));
-      const cercano = (px: number) => {
-        let lo2 = 0; let hi2 = xs.length - 1;
-        while (hi2 - lo2 > 1) { const m = (lo2 + hi2) >> 1; if (xs[m] < px) lo2 = m; else hi2 = m; }
-        return Math.abs(xs[lo2] - px) <= Math.abs(xs[hi2] - px) ? lo2 : hi2;
+      const msDe = (px: number) => t0 + ((px - M.izq) / (ancho - M.izq - M.der)) * (t1 - t0);
+      // Dato de una serie en la fecha más cercana (si está a menos de 5 días)
+      const datoEn = (s: Serie, ms: number) => {
+        const f = new Date(ms).toISOString().slice(0, 10);
+        const i = desdeIdx(s.f, f);
+        const cands = [i - 1, i].filter((k) => k >= 0 && k < s.f.length);
+        if (!cands.length) return null;
+        const k = cands.reduce((a, b) => (Math.abs(t(s.f[a]) - ms) <= Math.abs(t(s.f[b]) - ms) ? a : b));
+        return Math.abs(t(s.f[k]) - ms) <= 5 * DIA ? k : null;
       };
       const local = (ev: PointerEvent) => {
         const r = svg.getBoundingClientRect();
         return { x: ((ev.clientX - r.left) / r.width) * ancho, y: ((ev.clientY - r.top) / r.height) * alto };
       };
-      const ubicar = (px: number, py: number) => {
-        tip.style.left = `${Math.min(Math.max(px, 120), ancho - 120)}px`;
-        tip.style.top = `${py - 10}px`;
-      };
       let arrastre: number | null = null;
       const mover = (ev: PointerEvent) => {
         const p = local(ev);
-        const k = cercano(p.x);
-        const i = idx[k];
-        cl.setAttribute('x1', String(xs[k])); cl.setAttribute('x2', String(xs[k]));
-        cp.setAttribute('cx', String(xs[k])); cp.setAttribute('cy', String(y(D.v[i])));
+        const ms = msDe(Math.max(M.izq, Math.min(p.x, ancho - M.der)));
+        const filas: string[] = [];
+        let fRef = ''; let xRef = p.x; let yMin = Infinity;
+        visibles.forEach(({ s }, j) => {
+          const k = datoEn(s, ms);
+          if (k === null || s.f[k] < fIni || s.f[k] > fFin) { cps[j].setAttribute('visibility', 'hidden'); return; }
+          if (!fRef) { fRef = s.f[k]; xRef = x(t(s.f[k])); }
+          const cy = y(s.v[k]);
+          cps[j].setAttribute('visibility', 'visible');
+          cps[j].setAttribute('cx', String(x(t(s.f[k])))); cps[j].setAttribute('cy', String(cy));
+          yMin = Math.min(yMin, cy);
+          filas.push(multi ? `${s.n}: ${fmt(s.v[k])}` : fmt(s.v[k]));
+        });
+        if (!fRef) { cursor.setAttribute('visibility', 'hidden'); tip.hidden = true; return; }
+        cl.setAttribute('x1', String(xRef)); cl.setAttribute('x2', String(xRef));
         cursor.setAttribute('visibility', 'visible');
         const g = zonasGuia.find((z) => Math.abs(z.x - p.x) <= 6);
-        tip.textContent = `${fechaTxt(D.f[i])} · ${pctTxt(D.v[i], 2)}${g ? ` · ${g.txt}` : ''}`;
+        tip.textContent = `${fechaTxt(fRef)} · ${filas.join(' · ')}${g ? ` · ${g.txt}` : ''}`;
         tip.hidden = false;
-        ubicar(xs[k], y(D.v[i]));
+        tip.style.left = `${Math.min(Math.max(xRef, 120), ancho - 120)}px`;
+        tip.style.top = `${yMin - 10}px`;
         if (arrastre !== null) {
           const a = Math.max(M.izq, Math.min(arrastre, p.x)); const b = Math.min(ancho - M.der, Math.max(arrastre, p.x));
           banda.setAttribute('x', String(a)); banda.setAttribute('width', String(b - a)); banda.setAttribute('visibility', 'visible');
         }
       };
-      const salir = () => { cursor.setAttribute('visibility', 'hidden'); tip.hidden = true; };
       zona.addEventListener('pointermove', mover);
-      zona.addEventListener('pointerleave', () => { salir(); arrastre = null; banda.setAttribute('visibility', 'hidden'); });
+      zona.addEventListener('pointerleave', () => {
+        cursor.setAttribute('visibility', 'hidden'); tip.hidden = true; arrastre = null; banda.setAttribute('visibility', 'hidden');
+      });
       zona.addEventListener('pointerdown', (ev) => {
         mover(ev);
         if (ev.pointerType === 'mouse') { arrastre = local(ev).x; zona.setPointerCapture(ev.pointerId); }
@@ -262,34 +335,43 @@ const ultimoTxt = `${numero(puntos.at(-1)![1] * 100, 1)}% al ${puntos.at(-1)![0]
         const p = local(ev).x; const a = Math.min(arrastre, p); const b = Math.max(arrastre, p);
         arrastre = null; banda.setAttribute('visibility', 'hidden');
         if (b - a < 12) return; // fue un clic, no un arrastre
-        const aMs = t0 + ((a - M.izq) / (ancho - M.izq - M.der)) * (t1 - t0);
-        const bMs = t0 + ((b - M.izq) / (ancho - M.izq - M.der)) * (t1 - t0);
-        fijar(new Date(aMs).toISOString().slice(0, 7), new Date(bMs).toISOString().slice(0, 7));
+        fijar(new Date(msDe(a)).toISOString().slice(0, 7), new Date(msDe(b)).toISOString().slice(0, 7));
       });
 
       // Tabla: último dato de cada mes del período, del más reciente al más viejo
-      const porMes = new Map<string, number>();
-      D.f.forEach((f, i) => { if (f >= fIni && f <= fFin) porMes.set(f.slice(0, 7), D.v[i]); });
-      tbody.replaceChildren(...[...porMes.entries()].reverse().map(([m, v]) => {
+      const porMes = new Map<string, (number | undefined)[]>();
+      D.s.forEach((s, j) => {
+        for (let i = desdeIdx(s.f, fIni); i < s.f.length && s.f[i] <= fFin; i++) {
+          const m = s.f[i].slice(0, 7);
+          const fila = porMes.get(m) ?? new Array(D.s.length).fill(undefined);
+          fila[j] = s.v[i];
+          porMes.set(m, fila);
+        }
+      });
+      tbody.replaceChildren(...[...porMes.entries()].sort((a, b) => b[0].localeCompare(a[0])).map(([m, vs]) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${MESES[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}</td><td class="num">${pctTxt(v, 2)}</td>`;
+        tr.innerHTML = `<td>${MESES[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}</td>` + vs.map((v) => `<td class="num">${v === undefined ? '—' : fmt(v)}</td>`).join('');
         return tr;
       }));
     }
 
     selDesde.addEventListener('change', () => fijar(selDesde.value, hasta));
     selHasta.addEventListener('change', () => fijar(desde, selHasta.value));
+    ckLog?.addEventListener('change', () => dibujar());
+    const irAGuia = () => {
+      const f = selGuia?.selectedOptions[0]?.dataset.fecha;
+      if (f) fijar(sumarMeses(f.slice(0, 7), -3), sumarMeses(f.slice(0, 7), 3), 'guia');
+    };
     atajos.forEach((b) => b.addEventListener('click', () => {
       const a = b.dataset.atajo!;
       if (a === 'todo') fijar(primerMes, ultimoMes, a);
-      else if (a === 'guia') {
-        const f = guiaElegida();
-        if (f) fijar(sumarMeses(f.slice(0, 7), -3), sumarMeses(f.slice(0, 7), 3), a);
-      } else fijar(sumarMeses(ultimoMes, -(+a - 1)), ultimoMes, a);
+      else if (a === 'guia') irAGuia();
+      else fijar(sumarMeses(ultimoMes, -(+a - 1)), ultimoMes, a);
     }));
-    selGuia?.addEventListener('change', () => { if (atajo === 'guia') atajos.find((b) => b.dataset.atajo === 'guia')?.click(); });
+    // Al elegir otra elección arriba, el gráfico va a esa elección
+    selGuia?.addEventListener('change', irAGuia);
 
-    const cerrarGrande = () => alternarGrande(false);
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') alternarGrande(false); };
     const alternarGrande = (on: boolean) => {
       fig.classList.toggle('si-grande', on);
       document.documentElement.classList.toggle('si-bloqueo', on);
@@ -299,18 +381,22 @@ const ultimoTxt = `${numero(puntos.at(-1)![1] * 100, 1)}% al ${puntos.at(-1)![0]
       dibujar();
       if (!on) fig.scrollIntoView({ block: 'nearest' });
     };
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') cerrarGrande(); };
     botonGrande.addEventListener('click', () => alternarGrande(!fig.classList.contains('si-grande')));
 
     new ResizeObserver(() => dibujar()).observe(lienzo);
-    dibujar();
+    if (fig.dataset.inicioGuia === 'true') irAGuia(); else dibujar();
   });
 </script>
 
 <style>
   .si { margin: 0; padding: 16px; position: relative; display: flex; flex-direction: column; gap: 10px; background: var(--color-surface); }
   .si-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-  .si-titulo { font-size: 14px; font-weight: 600; }
+  .si-titulo { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+  .si-leyenda { display: inline-flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; font-weight: 500; color: var(--color-text-muted); }
+  .si-ley { display: inline-flex; align-items: center; gap: 6px; }
+  .si-sw { width: 14px; height: 3px; border-radius: 2px; }
+  .si-log { flex-direction: row !important; align-items: center; gap: 6px !important; align-self: flex-end; padding-bottom: 6px; font-size: 13px !important; color: var(--color-text) !important; cursor: pointer; }
+  .si-log input { width: 16px; height: 16px; accent-color: var(--color-accent); }
   .si-agrandar {
     display: inline-flex; align-items: center; gap: 6px; flex: none; font: inherit; font-size: 13px; font-weight: 600;
     color: var(--color-accent); background: none; border: 1px solid var(--color-border); border-radius: var(--radius-pill, 999px);
@@ -324,19 +410,20 @@ const ultimoTxt = `${numero(puntos.at(-1)![1] * 100, 1)}% al ${puntos.at(-1)![0]
     border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text);
   }
   .si-atajos button[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
-  .si-rango { display: flex; gap: 10px; }
+  .si-rango { display: flex; flex-wrap: wrap; gap: 10px; }
   .si-rango label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--color-text-muted); }
   .si-rango select { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); color: var(--color-text); }
   .si-lienzo { position: relative; width: 100%; }
   .si-lienzo svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; user-select: none; }
   .si :global(.si-eje line) { stroke: var(--color-row-divider); stroke-width: 1; }
   .si :global(.si-eje text), .si :global(.si-ejex) { font-size: 12px; fill: var(--color-text-muted); font-variant-numeric: tabular-nums; }
-  .si :global(.si-linea) { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-  .si :global(.si-ult) { fill: var(--color-accent); stroke: var(--color-surface); stroke-width: 2; }
+  .si :global(.si-linea) { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .si :global(.si-ult) { stroke: var(--color-surface); stroke-width: 2; }
+  .si :global(.si-fin) { font-size: 12px; font-weight: 600; fill: var(--color-text); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--color-surface); stroke-width: 4px; stroke-linejoin: round; }
   .si :global(.si-guia line) { stroke: var(--color-text-muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
   .si :global(.si-guia text) { font-size: 11px; font-weight: 600; fill: var(--color-text-muted); }
   .si :global(.si-cursor line) { stroke: var(--color-text-muted); stroke-width: 1; }
-  .si :global(.si-cursor circle) { fill: var(--color-accent); stroke: var(--color-surface); stroke-width: 2; }
+  .si :global(.si-cursor circle) { stroke: var(--color-surface); stroke-width: 2; }
   .si :global(.si-banda) { fill: var(--color-accent); opacity: .12; }
   .si :global(.si-zona) { fill: transparent; cursor: crosshair; }
   .si-tip {
@@ -364,5 +451,6 @@ const ultimoTxt = `${numero(puntos.at(-1)![1] * 100, 1)}% al ${puntos.at(-1)![0]
     .si-rango { width: 100%; }
     .si-rango label { flex: 1; }
     .si-rango select { width: 100%; }
+    .si-rango .si-log { flex: 0 0 100%; padding-bottom: 0; }
   }
 </style>

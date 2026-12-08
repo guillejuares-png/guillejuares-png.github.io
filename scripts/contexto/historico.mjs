@@ -166,6 +166,9 @@ await writeFile(SALIDA, JSON.stringify({
   badlar_semanal: badlarSemanal,
   // BADLAR diaria desde 2011, para el histórico interactivo de la sección Elecciones
   badlar_diaria: badlar.map(([f, v]) => [f, redondear(v / 100, 5)]),
+  // Dólar oficial (A 3500) desde 2011 y MEP desde oct-2018, para el histórico interactivo
+  oficial_diaria: oficial.map(([f, v]) => [f, redondear(v, 2)]),
+  mep_diaria: mepSerie.map(([f, v]) => [f, redondear(v, 2)]),
   elecciones,
 }));
 console.log(`Listo: ${SALIDA} · ${elecciones.length} elecciones`);
