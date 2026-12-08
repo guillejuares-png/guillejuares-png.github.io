@@ -10,6 +10,8 @@
 //    (public/logos/bancos/ guarda los logos completos del BCRA, con el nombre; hoy no se muestran.)
 //  - Gestoras y billeteras: ícono oficial publicado en el sitio de cada empresa (public/logos/empresas/)
 //  - Ualá: imagen enviada por la autora
+//  - Naranja X y Prex: ícono de su app oficial en Google Play (512 px), porque en sus sitios el logo es solo
+//    el nombre escrito. Naranja X recortado al símbolo «NX». Originales: datos/logos-originales/billeteras/
 // Las gestoras que pertenecen a un banco usan el símbolo de su banco.
 // Si una empresa no tiene logo cargado, el sitio muestra sus iniciales.
 import { existsSync } from 'node:fs';
@@ -35,6 +37,8 @@ const EMPRESAS: Record<string, string> = {
   allaria: 'logos/empresas/allaria.svg',
   cocos: 'logos/empresas/cocos.png',
   'personal-pay': 'logos/empresas/personal-pay.svg',
+  'naranja-x': 'logos/empresas/naranja-x.png',
+  prex: 'logos/empresas/prex.png',
   'bull-market': 'logos/empresas/bull-market.png',
   consultatio: 'logos/empresas/consultatio.png',
   parakeet: 'logos/empresas/parakeet.png',
