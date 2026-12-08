@@ -121,7 +121,7 @@ const elecciones = X.elecciones;
 const eleccionInicial = elecciones.length - 1;
 const anios = [...new Set(elecciones.map((e) => e.fecha.slice(0, 4)))];
 // Quién ganó (presidenciales) o la más votada (PASO presidenciales). Legislativas: sin total nacional oficial.
-type Resultado = { tipo: 'presidencial' | 'legislativa'; primero?: [string, number]; segundo?: [string, number]; electo?: string; balotaje?: string; nota?: string };
+type Resultado = { tipo: 'presidencial' | 'legislativa'; recuento?: 'definitivo' | 'provisorio'; primero?: [string, number]; segundo?: [string, number]; electo?: string; balotaje?: string; nota?: string };
 const resultados = resultadosJson.resultados as Record<string, Resultado>;
 const pct1 = (v: number) => `${numero(v * 100, 1)}%`;
 const guiasElec = elecciones.map((e) => ({
@@ -302,7 +302,10 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
                   </p>
                 )}
                 <p class="fuente">
-                  {r?.primero && <>Escrutinio provisorio de la <a href={resultadosJson.url} target="_blank" rel="noopener noreferrer">Dirección Nacional Electoral</a>{e.tipo === 'paso' ? ', % sobre votos válidos' : ', % sobre votos afirmativos'}. </>}
+                  {r?.primero && (r.recuento === 'definitivo'
+                    ? <>Escrutinio definitivo publicado por la <a href={resultadosJson.url_definitivo} target="_blank" rel="noopener noreferrer">Dirección Nacional Electoral</a></>
+                    : <>Escrutinio provisorio de la <a href={resultadosJson.url_provisorio} target="_blank" rel="noopener noreferrer">Dirección Nacional Electoral</a> (el definitivo de 2023 no está publicado en planilla)</>)}
+                  {r?.primero && <>{e.tipo === 'paso' ? ', % sobre votos válidos' : ', % sobre votos afirmativos'}. </>}
                   {!e.series.mep && 'Sin dato del dólar MEP: la serie empieza en octubre de 2018. '}
                   <a href="#t-elec-tabla">Ver cuánto se movieron el dólar y la tasa</a>.
                 </p>
