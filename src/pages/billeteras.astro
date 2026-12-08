@@ -8,73 +8,86 @@ import Logo from '../components/Logo.astro';
 import { logoBilletera } from '../data/logos';
 import { billeteras, referencias, fondos, mes } from '../lib/datos';
 import { compararConReferencia } from '../lib/tasas';
-import { pct, pp, fecha, numero } from '../lib/formato';
+import { pct, fecha, numero } from '../lib/formato';
 
 const infl = referencias.ARS;
-const visibles = billeteras
+// Ranking: solo las que tienen un número comparable (rendimiento real de CAFCI o tasa publicada verificada)
+const ranking = billeteras
   .filter((b) => b.tem !== null)
   .sort((a, b) => (b.tem ?? 0) - (a.tem ?? 0));
-const enPesos = visibles.filter((b) => b.moneda === 'ARS');
-const enDolares = visibles.filter((b) => b.moneda === 'USD');
+const enPesos = ranking.filter((b) => b.moneda === 'ARS');
+const enDolares = ranking.filter((b) => b.moneda === 'USD');
+// Las que miramos pero no publican un dato comparable: se muestran aparte, con el motivo
+const fuera = billeteras.filter((b) => b.tem === null);
+const dm = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 ---
-<Base titulo="Billeteras" descripcion="Cuánto rinde cada billetera virtual y qué hay detrás: el fondo en el que invierte y su rendimiento oficial en CAFCI." activo="billeteras">
+<Base titulo="Billeteras" descripcion="Ranking de billeteras virtuales por lo que rinde tu saldo, comparado con la inflación: rendimiento real del fondo según CAFCI o tasa publicada por la billetera." activo="billeteras">
   <div class="pagina">
     <section class="intro">
       <p class="eyebrow">Billeteras</p>
       <h1>¿Cuánto rinde tu billetera?</h1>
       <p class="bajada">
-        Muchas billeteras invierten tu saldo en un fondo money market. En ese caso mostramos lo que ese fondo
-        efectivamente rindió según CAFCI, no solo la tasa que publica la billetera.
+        Ordenamos las billeteras por cuánto rinde el saldo por mes. Si la billetera invierte en un fondo,
+        usamos lo que ese fondo efectivamente rindió según CAFCI. Si es una cuenta remunerada, usamos la tasa
+        que publica la billetera.
       </p>
     </section>
 
     <div class="aclaraciones" role="note">
-      <p><Icono nombre="info" size={18} /><span><strong>Un fondo no es un depósito bancario</strong> y no tiene seguro de depósitos. Una cuenta remunerada sí es un depósito en un banco.</span></p>
+      <p><Icono nombre="info" size={18} /><span><strong>Un fondo no es un depósito bancario</strong> y no tiene seguro de depósitos. Una cuenta remunerada sí es un depósito.</span></p>
       <p><Icono nombre="info" size={18} /><span>La tasa de una billetera puede cambiar sin aviso, incluso de un día para el otro.</span></p>
     </div>
 
     {[{ m: 'ARS', lista: enPesos }, { m: 'USD', lista: enDolares }].map(({ m, lista }) => (
-      <section data-solo-moneda={m} class="lista" aria-label={m === 'ARS' ? 'Billeteras en pesos' : 'Billeteras en dólares'}>
+      <section data-solo-moneda={m} class="lista" aria-label={m === 'ARS' ? 'Ranking de billeteras en pesos' : 'Ranking de billeteras en dólares'}>
         {lista.length === 0 && (
           <p class="vacio">
             {m === 'USD' ? 'Todavía no cargamos billeteras en dólares. Cambiá a «Pesos» arriba.' : 'Todavía no hay billeteras cargadas.'}
           </p>
         )}
-        {lista.map((b) => {
-          const ref = m === 'ARS' ? compararConReferencia(b.tem!, infl.tem) : null;
+        <ol class="ranking">
+        {lista.map((b, i) => {
           const dif = b.temFondo !== null && b.temPublicada !== null ? b.temFondo - b.temPublicada : null;
           return (
-            <article class="tarjeta billetera" id={b.id}>
+            <li class="tarjeta billetera" id={b.id}>
               <header>
+                <span class="puesto" aria-label={`Puesto ${i + 1}`}>{i + 1}</span>
                 <div class="titulo-billetera">
                   <Logo src={logoBilletera(b.id)} nombre={b.nombre} tam="grande" />
                   <h2>{b.nombre}</h2>
                 </div>
                 <span class:list={['tipo', b.tipo]}>
-                  {b.tipo === 'fondo' ? 'Invierte en un fondo money market' : 'Cuenta remunerada (depósito bancario)'}
+                  {b.tipo === 'fondo' ? 'Invierte en un fondo money market' : 'Cuenta remunerada'}
                 </span>
               </header>
 
               <div class="cifras">
                 <div>
-                  <p class="c-nombre">{b.origen === 'cafci' ? 'Rindió por mes (fondo, CAFCI)' : 'Rinde por mes (TEM)'}</p>
+                  <p class="c-nombre">Rinde por mes (<Termino id="tem" def="Tasa efectiva mensual: cuánto crece la plata en un mes.">TEM</Termino>)</p>
                   <p class="c-valor">{pct(b.tem!)}</p>
-                  {ref && <RefInflacion tem={b.tem!} referencia={infl.tem} />}
+                  {m === 'ARS' && <RefInflacion tem={b.tem!} referencia={infl.tem} />}
+                  <p class="origen">
+                    {b.origen === 'cafci'
+                      ? <>Rindió {pct(b.fondo!.rmes!)} en los últimos {fondos.dias_mes} días (CAFCI, al {dm(fondos.fecha)})</>
+                      : <>Paga {pct(b.tna_publicada!)} TNA hoy según {b.nombre}, al {dm(b.verificado!)}</>}
+                  </p>
                 </div>
                 <div>
                   <p class="c-nombre">Tasa publicada (<Termino id="tna" def="Tasa nominal anual: la que publica la billetera.">TNA</Termino>)</p>
-                  <p class="c-valor chico">{b.tna_publicada !== null ? pct(b.tna_publicada) : 'Sin cargar'}</p>
+                  <p class="c-valor chico">{b.tna_publicada !== null ? pct(b.tna_publicada) : 'Sin dato'}</p>
                   {b.temPublicada !== null && <p class="c-det">{pct(b.temPublicada)} por mes</p>}
                 </div>
                 <div>
                   <p class="c-nombre">Tope que rinde</p>
-                  <p class="c-valor chico">{b.tope ? `$${numero(b.tope)}` : b.verificado ? 'Sin tope' : 'Sin cargar'}</p>
+                  <p class="c-valor chico">{b.tope ? `$${numero(b.tope)}` : 'Sin dato'}</p>
                 </div>
               </div>
 
-              {dif !== null && Math.abs(dif) >= 0.0005 && (
-                <p class:list={['diferencia', dif > 0 ? 'sube' : 'baja']}>
-                  El fondo rindió {pp(dif)} por mes {dif > 0 ? 'más' : 'menos'} que la tasa que publica la billetera.
+              {dif !== null && (
+                <p class="diferencia solo-analisis">
+                  {Math.abs(dif) < 0.0005
+                    ? <>El fondo rindió lo mismo que la tasa que publica la billetera.</>
+                    : <>El fondo rindió {numero(Math.abs(dif) * 100, 2)} puntos por mes {dif > 0 ? 'más' : 'menos'} que la tasa que publica la billetera.</>}
                 </p>
               )}
 
@@ -83,24 +96,49 @@ const enDolares = visibles.filter((b) => b.moneda === 'USD');
                   <p class="d-titulo">Qué hay detrás</p>
                   <p>
                     Invierte en <a href={`/fondos/${b.fondo.codigo}`}>{b.fondo.nombre}</a>, de {b.fondo.gestora}.
-                    {b.fondo.rmes !== null && <> Rindió {pct(b.fondo.rmes)} en los últimos {fondos.dias_mes} días.</>}
                     {' '}Rescate {b.fondo.rescate === 0 ? 'en el día' : `T+${b.fondo.rescate}`}.
                   </p>
                 </div>
               )}
 
-              {b.condiciones && <p class="condiciones">{b.condiciones}</p>}
+              {b.condiciones && <p class="condiciones"><strong>Condiciones:</strong> {b.condiciones}</p>}
 
               <p class="fuente">
                 {b.origen === 'cafci' && <>Rendimiento: CAFCI, {fecha(fondos.fecha)}. </>}
                 {b.verificado
                   ? <>Tasa y condiciones: {b.fuente_url ? <a href={b.fuente_url} target="_blank" rel="noopener noreferrer">sitio de {b.nombre}</a> : `sitio de ${b.nombre}`}, verificado el {fecha(b.verificado)}.</>
-                  : <>Tasa publicada y condiciones: pendientes de carga.</>}
+                  : <>Tasa publicada y condiciones: sin dato.</>}
                 {b.viejo && <span class="etiqueta-ejemplo">Dato de hace {b.diasDesdeVerificado} días</span>}
               </p>
-            </article>
+            </li>
           );
         })}
+        </ol>
+        {fuera.filter((b) => b.moneda === m).length > 0 && (
+          <section class="fuera" aria-labelledby={`fuera-${m}`}>
+            <h2 id={`fuera-${m}`}>Las revisamos, pero no entran en el ranking</h2>
+            <p class="fuera-bajada">No publican un número que se pueda comparar con el resto. Te contamos qué dicen en su sitio.</p>
+            {fuera.filter((b) => b.moneda === m).map((b) => (
+              <article class="tarjeta fuera-item" id={b.id}>
+                <header>
+                  <div class="titulo-billetera">
+                    <Logo src={logoBilletera(b.id)} nombre={b.nombre} />
+                    <h3>{b.nombre}</h3>
+                  </div>
+                  {b.tna_hasta ? <span class="tipo cuenta_remunerada">Hasta {pct(b.tna_hasta)} TNA, con condiciones</span> : null}
+                </header>
+                {b.nota && <p class="nota">{b.nota}</p>}
+                {b.condiciones && <p class="condiciones">{b.condiciones}</p>}
+                <p class="fuente">
+                  {b.fuente_url
+                    ? <>Fuente: <a href={b.fuente_url} target="_blank" rel="noopener noreferrer">sitio de {b.nombre}</a></>
+                    : <>Fuente: sitio de {b.nombre}</>}
+                  {b.verificado && <>, verificado el {fecha(b.verificado)}</>}.
+                </p>
+              </article>
+            ))}
+          </section>
+        )}
       </section>
     ))}
 
@@ -110,10 +148,11 @@ const enDolares = visibles.filter((b) => b.moneda === 'USD');
         puede invertir en ellos, muchas veces desde el home banking o desde una app de inversiones.
       </p>
       <p class="fuente">
-        Para las billeteras que invierten en un fondo, el rendimiento sale de la variación de la cuotaparte informada
-        por CAFCI ({fecha(fondos.base_mes)} al {fecha(fondos.fecha)}), ya descontados los honorarios. La comparación es
-        con la inflación de {mes(infl.fecha)} (INDEC). Las tasas publicadas, los topes y las condiciones los revisamos
-        una vez por semana en el sitio de cada billetera.
+        Cómo armamos el ranking: para las billeteras que invierten en un fondo, el rendimiento sale de la variación de la
+        cuotaparte informada por CAFCI ({fecha(fondos.base_mes)} al {fecha(fondos.fecha)}), ya descontados los honorarios.
+        Para las cuentas remuneradas usamos la TNA que publica la billetera, pasada a tasa mensual. Una es lo que ya rindió y
+        la otra lo que prometen pagar hoy: no son exactamente lo mismo. La comparación es con la inflación de {mes(infl.fecha)} (INDEC).
+        Las tasas, los topes y las condiciones los revisamos en el sitio de cada billetera; si no lo publican, no lo inventamos.
       </p>
     </section>
   </div>
@@ -150,8 +189,21 @@ const enDolares = visibles.filter((b) => b.moneda === 'USD');
   .c-det { font-size: 13px; color: var(--texto-3); }
 
   .diferencia { font-size: 14px; font-weight: 600; }
-  .diferencia.sube { color: var(--positivo); }
-  .diferencia.baja { color: var(--negativo); }
+  .ranking { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .puesto {
+    flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: 15px; background: var(--color-accent-tint); color: var(--color-accent);
+  }
+  .billetera header { justify-content: flex-start; }
+  .billetera header .tipo { margin-left: auto; }
+  .origen { font-size: 13px; color: var(--texto-2); margin-top: 4px; }
+  .fuera { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .fuera h2 { font-size: 20px; }
+  .fuera-bajada { color: var(--texto-2); font-size: 14px; }
+  .fuera-item { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+  .fuera-item header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .fuera-item h3 { font-size: 18px; }
+  .nota { font-size: 14px; font-weight: 600; }
   .detras { border-top: 1px solid var(--borde); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
   .d-titulo { font-size: 12px; font-weight: 600; color: var(--color-accent); }
   .condiciones { font-size: 14px; color: var(--texto-2); }

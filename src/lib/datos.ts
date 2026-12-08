@@ -140,6 +140,8 @@ const opcionesPf: Opcion[] = mejorPf > 0 ? [{
 type BilleteraCarga = {
   id: string; nombre: string; moneda: string; tipo: 'fondo' | 'cuenta_remunerada'; codigo_cafci: number | null;
   tna_publicada: number | null; tope: number | null; condiciones: string; fuente_url: string; verificado: string | null;
+  tna_hasta?: number | null; // tasa máxima con condiciones, cuando la billetera no publica la base
+  nota?: string; // por qué queda fuera del ranking
 };
 type ClaseFondo = (typeof clasesJson.clases)[number];
 const clasesPorCodigo = new Map<number, ClaseFondo>(clasesJson.clases.map((c) => [c.codigo, c]));

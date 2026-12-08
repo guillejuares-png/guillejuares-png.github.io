@@ -27,6 +27,8 @@ Los datos están en `datos/billeteras.json`. Se puede abrir con el Bloc de notas
 | `tna_publicada` | La TNA que publica la billetera, **como decimal**: 24% se escribe `0.24`. Si no la publica: `null`. | `0.24` |
 | `tope` | Monto máximo que rinde, en pesos y sin puntos. Sin tope: `null`. | `1000000` |
 | `condiciones` | Texto corto con lo importante. | `"Rinde hasta $1.000.000"` |
+| `tna_hasta` | Opcional. Si la billetera solo publica una tasa máxima con condiciones (ej. «hasta 24%»), va acá como decimal y `tna_publicada` queda en `null`. | `0.24` |
+| `nota` | Opcional. Por qué no entra en el ranking (se muestra tal cual). | `"No publica la tasa base."` |
 | `fuente_url` | La dirección de la página de donde sacaste el dato. | `"https://..."` |
 | `verificado` | Fecha en que lo revisaste, como `"AAAA-MM-DD"`. | `"2026-12-07"` |
 
@@ -36,7 +38,7 @@ Los datos están en `datos/billeteras.json`. Se puede abrir con el Bloc de notas
 - Los decimales van con **punto** (`0.24`), no con coma.
 - Entre un campo y el siguiente va una coma, pero **no** después del último.
 - **Billeteras que son un fondo:** la web calcula el rendimiento real con los datos de CAFCI todos los días, aunque no cargues la tasa. La tasa publicada sirve para mostrar la diferencia entre lo que la billetera dice y lo que efectivamente rindió.
-- **Cuentas remuneradas:** solo aparecen si tienen `tna_publicada` y `verificado`.
+- **Ranking:** entran los fondos con `codigo_cafci` válido (manda lo que rindió según CAFCI) y las cuentas remuneradas con `tna_publicada` y `verificado`. Las demás billeteras activas se muestran aparte, en «no entran en el ranking», con su `nota` y `condiciones`. Si un fondo no tiene clase confirmada en el sitio oficial, dejá `codigo_cafci` en `null`: no lo adivines.
 - **Datos viejos:** si un dato tiene más de 7 días, la web lo marca como posiblemente desactualizado.
 
 ## Para agregar una billetera nueva

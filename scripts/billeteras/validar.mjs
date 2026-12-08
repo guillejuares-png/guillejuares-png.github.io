@@ -51,13 +51,18 @@ for (const [i, b] of (datos.billeteras ?? []).entries()) {
   if (b.verificado !== null && !esFecha(b.verificado)) err('"verificado" tiene que ser una fecha como "2026-12-07" o null.');
   if (b.verificado && b.verificado > hoy) err(`"verificado" (${b.verificado}) es una fecha futura.`);
 
-  if (b.tipo === 'fondo') {
+  if (b.tna_hasta != null && (typeof b.tna_hasta !== 'number' || b.tna_hasta <= 0 || b.tna_hasta > 2)) {
+    err(`"tna_hasta" va como decimal: 24% se escribe 0.24 (encontré ${JSON.stringify(b.tna_hasta)}).`);
+  }
+  if (b.tipo === 'fondo' && b.codigo_cafci === null) {
+    avisos.push(`${quien}: no tiene "codigo_cafci": se muestra aparte, fuera del ranking.`);
+  } else if (b.tipo === 'fondo') {
     const c = clases.get(b.codigo_cafci);
     if (!c) err(`no encontré el código CAFCI ${b.codigo_cafci} entre los fondos money market. Revisalo en la ficha del fondo.`);
     else if (!c.categoria.startsWith('money_market')) avisos.push(`${quien}: el fondo ${c.nombre} no es money market.`);
   }
   if (b.tipo === 'cuenta_remunerada' && b.activa && (b.tna_publicada === null || !b.verificado)) {
-    avisos.push(`${quien}: es cuenta remunerada pero le falta "tna_publicada" o "verificado": no se va a mostrar.`);
+    avisos.push(`${quien}: es cuenta remunerada pero le falta "tna_publicada" o "verificado": se muestra aparte, fuera del ranking.`);
   }
   if (b.activa && b.verificado) {
     const dias = Math.round((Date.parse(hoy) - Date.parse(b.verificado)) / 86_400_000);
