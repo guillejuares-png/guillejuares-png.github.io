@@ -164,6 +164,8 @@ await writeFile(SALIDA, JSON.stringify({
     ultimo: cambios.at(-1),
   },
   badlar_semanal: badlarSemanal,
+  // BADLAR diaria desde 2011, para el histórico interactivo de la sección Elecciones
+  badlar_diaria: badlar.map(([f, v]) => [f, redondear(v / 100, 5)]),
   elecciones,
 }));
 console.log(`Listo: ${SALIDA} · ${elecciones.length} elecciones`);

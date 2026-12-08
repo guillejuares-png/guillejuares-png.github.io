@@ -8,6 +8,7 @@ import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Termino from '../components/Termino.astro';
 import SerieGrafico from '../components/SerieGrafico.astro';
+import SerieInteractiva from '../components/SerieInteractiva.astro';
 import historiaJson from '../data/bcra-historia.json';
 import flujosJson from '../data/flujos.json';
 import calendarioJson from '../../datos/calendario.json';
@@ -30,7 +31,7 @@ const X = contextoJson as unknown as {
   actualizado: string; ventana_dias: number;
   fuentes: Record<string, { nombre: string; url: string; desde?: string }>;
   fed: { cambios: CambioFed[]; serie: Punto[]; ultimo: CambioFed };
-  badlar_semanal: Punto[]; elecciones: Eleccion[];
+  badlar_semanal: Punto[]; badlar_diaria: Punto[]; elecciones: Eleccion[];
 };
 
 // ---------- Valores y variaciones ----------
@@ -240,15 +241,15 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
     <section aria-labelledby="t-elec" class="bloque">
       <h2 id="t-elec">El dólar y las tasas en las elecciones</h2>
       <p class="sub">
-        Cómo se movieron el dólar oficial, el dólar MEP y la tasa BADLAR en los {X.ventana_dias} días antes y después de
-        cada elección nacional desde 2011. Es un panorama: cada elección tuvo su propio contexto.
+        Cómo se movieron el dólar oficial y el dólar MEP en los {X.ventana_dias} días antes y después de cada elección
+        nacional desde 2011, y la tasa BADLAR en todo el período. Es un panorama: cada elección tuvo su propio contexto.
       </p>
       <label class="elec-sel">
         <span>Elección</span>
         <select id="f-eleccion">
           {anios.map((a) => (
             <optgroup label={a}>
-              {elecciones.map((e, i) => e.fecha.startsWith(a) && <option value={i} selected={i === eleccionInicial}>{e.nombre} · {fecha(e.fecha)}</option>)}
+              {elecciones.map((e, i) => e.fecha.startsWith(a) && <option value={i} data-fecha={e.fecha} selected={i === eleccionInicial}>{e.nombre} · {fecha(e.fecha)}</option>)}
             </optgroup>
           ))}
         </select>
@@ -261,15 +262,24 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
               { id: 'o', nombre: 'Oficial', color: '#257de0', puntos: e.series.oficial },
               ...(e.series.mep ? [{ id: 'm', nombre: 'MEP', color: '#f47230', puntos: e.series.mep }] : []),
             ]} />
-          <SerieGrafico id={`g-el-t-${i}`} fijo formato="tna" guias={[{ fecha: e.fecha, texto: 'Elección' }]}
-            titulo={`BADLAR de bancos privados (TNA), ${e.nombre}`}
-            series={[{ id: 'b', nombre: 'BADLAR', puntos: e.series.badlar }]} />
           <p class="fuente">
             {e.cargo === 'Presidente' ? 'Elección presidencial' : 'Elección legislativa'} del {fecha(e.fecha)}{conCepo(e.fecha) ? ', con cepo cambiario' : ''}.
             {!e.series.mep && ' Sin dato del dólar MEP: la serie disponible empieza en octubre de 2018.'}
           </p>
         </div>
       ))}
+
+      <h3 class="elec-sub">La BADLAR en todo el período</h3>
+      <p class="sub">
+        La tasa que pagan los bancos privados por depósitos grandes, desde 2011, con cada elección marcada. Elegí el
+        período que quieras ver o agrandá el gráfico.
+      </p>
+      <SerieInteractiva id="g-badlar-hist" titulo="BADLAR de bancos privados (TNA)" puntos={X.badlar_diaria}
+        selectorGuia="f-eleccion"
+        guias={elecciones.map((e) => ({
+          fecha: e.fecha, texto: e.nombre,
+          corto: `${e.tipo === 'paso' ? 'PASO' : e.tipo === 'balotaje' ? 'Bal.' : 'Gen.'} ${e.fecha.slice(2, 4)}`,
+        }))} />
 
       <div class="caja tabla-caja tabla-ancha">
         <table>
@@ -561,6 +571,7 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
   .elec-sel { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--color-text-muted); max-width: 340px; }
   .elec-sel select { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--color-chip-border); background: var(--color-surface); font: inherit; color: var(--color-text); }
   .elec-graf[hidden] { display: none; }
+  .elec-sub { font-size: 18px; margin-top: 8px; }
   .tabla-ancha { overflow-x: auto; }
   th.grupo { text-align: center; border-bottom: 1px solid var(--color-row-divider); }
   .tarjeta-dato { padding: 16px; display: flex; flex-direction: column; gap: 4px; }

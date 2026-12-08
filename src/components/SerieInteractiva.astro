@@ -1,0 +1,368 @@
+---
+// Gráfico de línea interactivo (por ahora, la BADLAR histórica en Mercado › Elecciones).
+// A diferencia de SerieGrafico (que dibuja todo al compilar), este se dibuja en el navegador para poder:
+//  - elegir el período: atajos (Todo, 5 años, 1 año, 6 meses, alrededor de la elección elegida) o «desde / hasta» por mes;
+//  - arrastrar con el mouse sobre el gráfico para acercarse a un tramo;
+//  - agrandarlo a pantalla completa (Esc o el botón para volver).
+// Un eje, una serie (el título la nombra). Las fechas marcadas (`guias`) son líneas punteadas con su tooltip.
+// Hover / dedo: línea vertical y tooltip con el valor. Tabla con el último dato de cada mes del período elegido.
+import { numero } from '../lib/formato';
+
+type Punto = [string, number];
+export type GuiaI = { fecha: string; texto: string; corto: string };
+interface Props {
+  id: string;
+  titulo: string;
+  puntos: Punto[];
+  guias?: GuiaI[];
+  /** id de un <select> cuyas opciones tienen data-fecha: el atajo «Elección elegida» muestra ±3 meses alrededor */
+  selectorGuia?: string;
+  desdeInicial?: string;
+}
+const { id, titulo, puntos, guias = [], selectorGuia, desdeInicial } = Astro.props;
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const primero = puntos[0][0].slice(0, 7);
+const ultimo = puntos.at(-1)![0].slice(0, 7);
+const meses: string[] = [];
+for (let a = Number(primero.slice(0, 4)), m = Number(primero.slice(5, 7)); `${a}-${String(m).padStart(2, '0')}` <= ultimo; m === 12 ? (a++, m = 1) : m++) {
+  meses.push(`${a}-${String(m).padStart(2, '0')}`);
+}
+const anios = [...new Set(meses.map((m) => m.slice(0, 4)))];
+const opcion = (m: string) => `${MESES[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`;
+const datos = { f: puntos.map((p) => p[0]), v: puntos.map((p) => p[1]), g: guias };
+const ultimoTxt = `${numero(puntos.at(-1)![1] * 100, 1)}% al ${puntos.at(-1)![0].split('-').reverse().join('/')}`;
+---
+<figure class="si caja" id={id} aria-labelledby={`${id}-t`} data-desde-inicial={desdeInicial ?? ''} data-selector-guia={selectorGuia ?? ''}>
+  <div class="si-cab">
+    <figcaption id={`${id}-t`} class="si-titulo">{titulo}</figcaption>
+    <button type="button" class="si-agrandar" aria-pressed="false">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+      <span>Agrandar</span>
+    </button>
+  </div>
+
+  <div class="si-controles">
+    <div class="si-atajos" role="group" aria-label="Período">
+      <button type="button" data-atajo="todo">Todo</button>
+      <button type="button" data-atajo="60">5 años</button>
+      <button type="button" data-atajo="12">1 año</button>
+      <button type="button" data-atajo="6">6 meses</button>
+      {selectorGuia && <button type="button" data-atajo="guia">Elección elegida</button>}
+    </div>
+    <div class="si-rango">
+      <label>
+        <span>Desde</span>
+        <select class="si-desde">
+          {anios.map((a) => <optgroup label={a}>{meses.filter((m) => m.startsWith(a)).map((m) => <option value={m}>{opcion(m)}</option>)}</optgroup>)}
+        </select>
+      </label>
+      <label>
+        <span>Hasta</span>
+        <select class="si-hasta">
+          {anios.map((a) => <optgroup label={a}>{meses.filter((m) => m.startsWith(a)).map((m) => <option value={m}>{opcion(m)}</option>)}</optgroup>)}
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="si-lienzo">
+    <svg role="img" aria-label={`${titulo}. Último dato: ${ultimoTxt}.`}></svg>
+    <div class="si-tip" role="status" aria-live="polite" hidden></div>
+  </div>
+  <p class="si-ayuda">
+    <span class="si-ayuda-mouse">Arrastrá sobre el gráfico para acercarte a un tramo. </span>Las líneas punteadas son las elecciones: pasá el mouse o tocá cerca para ver cuál es.
+  </p>
+
+  <details class="si-tabla">
+    <summary>Ver los datos en una tabla</summary>
+    <div class="si-tabla-caja">
+      <table>
+        <thead><tr><th scope="col">Mes</th><th scope="col" class="num">{titulo.split(' (')[0]}</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="si-nota">Último dato disponible de cada mes del período elegido.</p>
+  </details>
+  <script type="application/json" class="si-datos" set:html={JSON.stringify(datos)} />
+</figure>
+
+<script>
+  type Datos = { f: string[]; v: number[]; g: { fecha: string; texto: string; corto: string }[] };
+  const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const NS = 'http://www.w3.org/2000/svg';
+  const t = (f: string) => Date.parse(`${f}T12:00:00Z`);
+  const pctTxt = (v: number, dec = 1) => `${(v * 100).toLocaleString('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec })}%`;
+  const fechaTxt = (f: string) => f.split('-').reverse().join('/');
+  const finDeMes = (m: string) => { const d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)); return d.toISOString().slice(0, 10); };
+  const sumarMeses = (m: string, n: number) => { const d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1)); return d.toISOString().slice(0, 7); };
+  const pasoLindo = (rango: number, n: number) => {
+    const crudo = rango / n; const p = 10 ** Math.floor(Math.log10(crudo)); const m = crudo / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+  };
+  const el = (tag: string, attrs: Record<string, string | number>, padre?: Element, texto?: string) => {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    if (texto !== undefined) e.textContent = texto;
+    padre?.appendChild(e);
+    return e;
+  };
+
+  document.querySelectorAll<HTMLElement>('.si').forEach((fig) => {
+    const D = JSON.parse(fig.querySelector('.si-datos')!.textContent!) as Datos;
+    const svg = fig.querySelector<SVGSVGElement>('svg[role="img"]')!;
+    const lienzo = fig.querySelector<HTMLElement>('.si-lienzo')!;
+    const tip = fig.querySelector<HTMLElement>('.si-tip')!;
+    const selDesde = fig.querySelector<HTMLSelectElement>('.si-desde')!;
+    const selHasta = fig.querySelector<HTMLSelectElement>('.si-hasta')!;
+    const botonGrande = fig.querySelector<HTMLButtonElement>('.si-agrandar')!;
+    const atajos = [...fig.querySelectorAll<HTMLButtonElement>('[data-atajo]')];
+    const tbody = fig.querySelector('tbody')!;
+    const primerMes = D.f[0].slice(0, 7);
+    const ultimoMes = D.f.at(-1)!.slice(0, 7);
+    const selGuia = fig.dataset.selectorGuia ? document.getElementById(fig.dataset.selectorGuia) as HTMLSelectElement | null : null;
+    let desde = fig.dataset.desdeInicial || primerMes;
+    let hasta = ultimoMes;
+    let atajo = fig.dataset.desdeInicial ? '' : 'todo';
+
+    const limitar = (m: string) => (m < primerMes ? primerMes : m > ultimoMes ? ultimoMes : m);
+    const fijar = (d: string, h: string, a = '') => {
+      desde = limitar(d); hasta = limitar(h);
+      if (desde > hasta) [desde, hasta] = [hasta, desde];
+      atajo = a;
+      dibujar();
+    };
+    const guiaElegida = () => {
+      const o = selGuia?.selectedOptions[0];
+      return o?.dataset.fecha ?? null;
+    };
+
+    function dibujar() {
+      selDesde.value = desde; selHasta.value = hasta;
+      atajos.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.atajo === atajo)));
+      const ancho = Math.max(lienzo.clientWidth, 280);
+      const grande = fig.classList.contains('si-grande');
+      const alto = grande ? Math.max(lienzo.clientHeight, 300) : Math.round(Math.min(Math.max(ancho * 0.45, 240), 380));
+      const chico = ancho < 520;
+      const M = { izq: chico ? 44 : 54, der: 16, arr: 26, aba: 30 };
+      svg.setAttribute('viewBox', `0 0 ${ancho} ${alto}`);
+      svg.setAttribute('width', String(ancho)); svg.setAttribute('height', String(alto));
+      svg.replaceChildren();
+
+      const fIni = `${desde}-01`; const fFin = finDeMes(hasta);
+      let idx: number[] = [];
+      D.f.forEach((f, i) => { if (f >= fIni && f <= fFin) idx.push(i); });
+      if (idx.length < 2) return;
+      // Muchos puntos para el ancho: uno cada tanto (siempre el último)
+      const maxPts = Math.round(ancho * 1.2);
+      if (idx.length > maxPts) {
+        const paso = idx.length / maxPts;
+        const muestra: number[] = [];
+        for (let k = 0; k < maxPts; k++) muestra.push(idx[Math.floor(k * paso)]);
+        if (muestra.at(-1) !== idx.at(-1)) muestra.push(idx.at(-1)!);
+        idx = muestra;
+      }
+      const t0 = t(D.f[idx[0]]); const t1 = t(D.f[idx.at(-1)!]);
+      const vals = idx.map((i) => D.v[i]);
+      let lo = Math.min(...vals); let hi = Math.max(...vals);
+      const margen = (hi - lo || hi || 1) * 0.08;
+      lo -= margen; hi += margen;
+      const paso = pasoLindo(hi - lo, alto > 340 ? 6 : 4);
+      lo = Math.max(0, Math.floor(lo / paso) * paso); hi = Math.ceil(hi / paso) * paso;
+      const x = (ms: number) => M.izq + ((ms - t0) / (t1 - t0 || 1)) * (ancho - M.izq - M.der);
+      const y = (v: number) => M.arr + (1 - (v - lo) / (hi - lo || 1)) * (alto - M.arr - M.aba);
+      const base = alto - M.aba;
+
+      // Eje Y
+      for (let v = lo; v <= hi + paso / 2; v += paso) {
+        const g = el('g', { class: 'si-eje' }, svg);
+        el('line', { x1: M.izq, x2: ancho - M.der, y1: y(v), y2: y(v) }, g);
+        el('text', { x: M.izq - 6, y: y(v) + 4, 'text-anchor': 'end' }, g, pctTxt(v, paso < 0.01 ? 1 : 0));
+      }
+      // Eje X: el paso depende del largo del período y del ancho
+      const mesesTot = (t1 - t0) / (30.44 * 86_400_000);
+      const caben = Math.max(2, Math.floor((ancho - M.izq - M.der) / (chico ? 62 : 74)));
+      const opciones = [1, 2, 3, 6, 12, 24, 36, 60];
+      const cada = opciones.find((o) => mesesTot / o <= caben) ?? 60;
+      const d = new Date(t0); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + 1);
+      while (d.getTime() <= t1) {
+        const mes = d.getUTCMonth();
+        const ok = cada >= 12 ? mes === 0 && d.getUTCFullYear() % (cada / 12) === 0 : mes % cada === 0;
+        if (ok) {
+          const txt = cada >= 12 ? String(d.getUTCFullYear()) : `${MESES[mes]} ${String(d.getUTCFullYear()).slice(2)}`;
+          el('text', { class: 'si-ejex', x: x(d.getTime()), y: base + 20, 'text-anchor': 'middle' }, svg, txt);
+        }
+        d.setUTCMonth(d.getUTCMonth() + 1);
+      }
+      // Elecciones: línea punteada; etiqueta corta solo si hay lugar
+      const guias = D.g.filter((g) => t(g.fecha) >= t0 && t(g.fecha) <= t1);
+      let ultimaEtiqueta = -Infinity;
+      const zonasGuia: { x: number; txt: string }[] = [];
+      for (const g of guias) {
+        const gx = x(t(g.fecha));
+        const gg = el('g', { class: 'si-guia' }, svg);
+        el('line', { x1: gx, x2: gx, y1: M.arr - 4, y2: base }, gg);
+        if (gx - ultimaEtiqueta > (chico ? 54 : 64) && gx < ancho - M.der - 20) {
+          el('text', { x: gx, y: M.arr - 10, 'text-anchor': 'middle' }, gg, g.corto);
+          ultimaEtiqueta = gx;
+        }
+        zonasGuia.push({ x: gx, txt: `${g.texto} · ${fechaTxt(g.fecha)}` });
+      }
+      // Línea
+      const dLinea = idx.map((i, k) => `${k ? 'L' : 'M'}${x(t(D.f[i])).toFixed(1)},${y(D.v[i]).toFixed(1)}`).join(' ');
+      el('path', { class: 'si-linea', d: dLinea }, svg);
+      const iu = idx.at(-1)!;
+      el('circle', { class: 'si-ult', cx: x(t(D.f[iu])), cy: y(D.v[iu]), r: 4 }, svg);
+      // Cursor, banda de selección y zona de interacción
+      const cursor = el('g', { class: 'si-cursor', visibility: 'hidden' }, svg);
+      const cl = el('line', { y1: M.arr, y2: base }, cursor);
+      const cp = el('circle', { r: 5 }, cursor);
+      const banda = el('rect', { class: 'si-banda', y: M.arr, height: base - M.arr, width: 0, visibility: 'hidden' }, svg);
+      const zona = el('rect', { class: 'si-zona', x: M.izq, y: 0, width: ancho - M.izq - M.der, height: base }, svg) as SVGRectElement;
+
+      const xs = idx.map((i) => x(t(D.f[i])));
+      const cercano = (px: number) => {
+        let lo2 = 0; let hi2 = xs.length - 1;
+        while (hi2 - lo2 > 1) { const m = (lo2 + hi2) >> 1; if (xs[m] < px) lo2 = m; else hi2 = m; }
+        return Math.abs(xs[lo2] - px) <= Math.abs(xs[hi2] - px) ? lo2 : hi2;
+      };
+      const local = (ev: PointerEvent) => {
+        const r = svg.getBoundingClientRect();
+        return { x: ((ev.clientX - r.left) / r.width) * ancho, y: ((ev.clientY - r.top) / r.height) * alto };
+      };
+      const ubicar = (px: number, py: number) => {
+        tip.style.left = `${Math.min(Math.max(px, 120), ancho - 120)}px`;
+        tip.style.top = `${py - 10}px`;
+      };
+      let arrastre: number | null = null;
+      const mover = (ev: PointerEvent) => {
+        const p = local(ev);
+        const k = cercano(p.x);
+        const i = idx[k];
+        cl.setAttribute('x1', String(xs[k])); cl.setAttribute('x2', String(xs[k]));
+        cp.setAttribute('cx', String(xs[k])); cp.setAttribute('cy', String(y(D.v[i])));
+        cursor.setAttribute('visibility', 'visible');
+        const g = zonasGuia.find((z) => Math.abs(z.x - p.x) <= 6);
+        tip.textContent = `${fechaTxt(D.f[i])} · ${pctTxt(D.v[i], 2)}${g ? ` · ${g.txt}` : ''}`;
+        tip.hidden = false;
+        ubicar(xs[k], y(D.v[i]));
+        if (arrastre !== null) {
+          const a = Math.max(M.izq, Math.min(arrastre, p.x)); const b = Math.min(ancho - M.der, Math.max(arrastre, p.x));
+          banda.setAttribute('x', String(a)); banda.setAttribute('width', String(b - a)); banda.setAttribute('visibility', 'visible');
+        }
+      };
+      const salir = () => { cursor.setAttribute('visibility', 'hidden'); tip.hidden = true; };
+      zona.addEventListener('pointermove', mover);
+      zona.addEventListener('pointerleave', () => { salir(); arrastre = null; banda.setAttribute('visibility', 'hidden'); });
+      zona.addEventListener('pointerdown', (ev) => {
+        mover(ev);
+        if (ev.pointerType === 'mouse') { arrastre = local(ev).x; zona.setPointerCapture(ev.pointerId); }
+      });
+      zona.addEventListener('pointerup', (ev) => {
+        if (arrastre === null) return;
+        const p = local(ev).x; const a = Math.min(arrastre, p); const b = Math.max(arrastre, p);
+        arrastre = null; banda.setAttribute('visibility', 'hidden');
+        if (b - a < 12) return; // fue un clic, no un arrastre
+        const aMs = t0 + ((a - M.izq) / (ancho - M.izq - M.der)) * (t1 - t0);
+        const bMs = t0 + ((b - M.izq) / (ancho - M.izq - M.der)) * (t1 - t0);
+        fijar(new Date(aMs).toISOString().slice(0, 7), new Date(bMs).toISOString().slice(0, 7));
+      });
+
+      // Tabla: último dato de cada mes del período, del más reciente al más viejo
+      const porMes = new Map<string, number>();
+      D.f.forEach((f, i) => { if (f >= fIni && f <= fFin) porMes.set(f.slice(0, 7), D.v[i]); });
+      tbody.replaceChildren(...[...porMes.entries()].reverse().map(([m, v]) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${MESES[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}</td><td class="num">${pctTxt(v, 2)}</td>`;
+        return tr;
+      }));
+    }
+
+    selDesde.addEventListener('change', () => fijar(selDesde.value, hasta));
+    selHasta.addEventListener('change', () => fijar(desde, selHasta.value));
+    atajos.forEach((b) => b.addEventListener('click', () => {
+      const a = b.dataset.atajo!;
+      if (a === 'todo') fijar(primerMes, ultimoMes, a);
+      else if (a === 'guia') {
+        const f = guiaElegida();
+        if (f) fijar(sumarMeses(f.slice(0, 7), -3), sumarMeses(f.slice(0, 7), 3), a);
+      } else fijar(sumarMeses(ultimoMes, -(+a - 1)), ultimoMes, a);
+    }));
+    selGuia?.addEventListener('change', () => { if (atajo === 'guia') atajos.find((b) => b.dataset.atajo === 'guia')?.click(); });
+
+    const cerrarGrande = () => alternarGrande(false);
+    const alternarGrande = (on: boolean) => {
+      fig.classList.toggle('si-grande', on);
+      document.documentElement.classList.toggle('si-bloqueo', on);
+      botonGrande.setAttribute('aria-pressed', String(on));
+      botonGrande.querySelector('span')!.textContent = on ? 'Achicar' : 'Agrandar';
+      if (on) document.addEventListener('keydown', esc); else document.removeEventListener('keydown', esc);
+      dibujar();
+      if (!on) fig.scrollIntoView({ block: 'nearest' });
+    };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') cerrarGrande(); };
+    botonGrande.addEventListener('click', () => alternarGrande(!fig.classList.contains('si-grande')));
+
+    new ResizeObserver(() => dibujar()).observe(lienzo);
+    dibujar();
+  });
+</script>
+
+<style>
+  .si { margin: 0; padding: 16px; position: relative; display: flex; flex-direction: column; gap: 10px; background: var(--color-surface); }
+  .si-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .si-titulo { font-size: 14px; font-weight: 600; }
+  .si-agrandar {
+    display: inline-flex; align-items: center; gap: 6px; flex: none; font: inherit; font-size: 13px; font-weight: 600;
+    color: var(--color-accent); background: none; border: 1px solid var(--color-border); border-radius: var(--radius-pill, 999px);
+    padding: 5px 12px; cursor: pointer;
+  }
+  .si-agrandar:hover { background: var(--color-accent-tint); }
+  .si-controles { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; }
+  .si-atajos { display: flex; flex-wrap: wrap; gap: 6px; }
+  .si-atajos button {
+    font: inherit; font-size: 13px; padding: 5px 12px; border-radius: var(--radius-pill, 999px); cursor: pointer;
+    border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text);
+  }
+  .si-atajos button[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+  .si-rango { display: flex; gap: 10px; }
+  .si-rango label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--color-text-muted); }
+  .si-rango select { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); color: var(--color-text); }
+  .si-lienzo { position: relative; width: 100%; }
+  .si-lienzo svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; user-select: none; }
+  .si :global(.si-eje line) { stroke: var(--color-row-divider); stroke-width: 1; }
+  .si :global(.si-eje text), .si :global(.si-ejex) { font-size: 12px; fill: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+  .si :global(.si-linea) { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .si :global(.si-ult) { fill: var(--color-accent); stroke: var(--color-surface); stroke-width: 2; }
+  .si :global(.si-guia line) { stroke: var(--color-text-muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+  .si :global(.si-guia text) { font-size: 11px; font-weight: 600; fill: var(--color-text-muted); }
+  .si :global(.si-cursor line) { stroke: var(--color-text-muted); stroke-width: 1; }
+  .si :global(.si-cursor circle) { fill: var(--color-accent); stroke: var(--color-surface); stroke-width: 2; }
+  .si :global(.si-banda) { fill: var(--color-accent); opacity: .12; }
+  .si :global(.si-zona) { fill: transparent; cursor: crosshair; }
+  .si-tip {
+    position: absolute; transform: translate(-50%, -100%); pointer-events: none; z-index: 5;
+    background: var(--color-text); color: #fff; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 8px;
+    max-width: 240px; box-shadow: var(--shadow-card);
+  }
+  .si-ayuda { font-size: 12px; color: var(--color-text-muted); }
+  @media (hover: none) { .si-ayuda-mouse { display: none; } }
+  .si-tabla summary { cursor: pointer; font-size: 13px; color: var(--color-accent); font-weight: 600; width: fit-content; }
+  .si-tabla-caja { max-height: 320px; overflow: auto; margin-top: 8px; border: 1px solid var(--color-border); border-radius: 10px; }
+  .si-tabla table { width: 100%; border-collapse: collapse; }
+  .si-tabla :global(th), .si-tabla :global(td) { padding: 8px 12px; border-bottom: 1px solid var(--color-row-divider); font-size: 13px; text-align: left; }
+  .si-tabla th { position: sticky; top: 0; background: var(--color-surface); }
+  .si-tabla :global(.num) { text-align: right; font-variant-numeric: tabular-nums; }
+  .si-nota { font-size: 12px; color: var(--color-text-muted); margin-top: 6px; }
+
+  /* Agrandado: ocupa toda la pantalla */
+  .si.si-grande { position: fixed; inset: 0; z-index: 100; border-radius: 0; padding: 20px max(20px, 4vw); overflow: auto; }
+  .si.si-grande .si-lienzo { flex: 1; min-height: 300px; }
+  .si.si-grande .si-lienzo svg { height: 100%; }
+  :global(html.si-bloqueo) { overflow: hidden; }
+  @media (max-width: 640px) {
+    .si { padding: 12px; }
+    .si-rango { width: 100%; }
+    .si-rango label { flex: 1; }
+    .si-rango select { width: 100%; }
+  }
+</style>
