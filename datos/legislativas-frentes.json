@@ -1,0 +1,317 @@
+{
+  "_nota": "Reglas para sumar a nivel país los votos a diputados nacionales de cada provincia. No existe un total nacional oficial: cada provincia vota sus propias listas. Una lista se suma a un frente nacional si (1) su nombre oficial contiene el nombre del frente (patrones, sin tildes, sin distinguir mayúsculas) o (2) figura abajo como equivalencia: la rama provincial de ese frente con otro nombre, anotada una por una con su motivo. Las listas aliadas que van con nombre propio y no están anotadas quedan como lista provincial y no se suman. Por eso la suma de un frente puede ser algo menor que la que publican los medios con criterios más amplios. La usa scripts/contexto/legislativas.mjs.",
+  "elecciones": {
+    "2013-08-11": {
+      "frentes": [
+        {
+          "nombre": "Frente para la Victoria",
+          "patrones": [
+            "FRENTE PARA LA VICTORIA"
+          ]
+        },
+        {
+          "nombre": "Frente Renovador",
+          "patrones": [
+            "^(ALIANZA )?FRENTE RENOVADOR$"
+          ]
+        },
+        {
+          "nombre": "Frente Progresista Cívico y Social",
+          "patrones": [
+            "FRENTE PROGRESISTA CIVICO Y SOCIAL"
+          ]
+        },
+        {
+          "nombre": "PRO",
+          "patrones": [
+            "UNION PRO"
+          ]
+        }
+      ],
+      "equivalencias": []
+    },
+    "2013-10-27": {
+      "frentes": [
+        {
+          "nombre": "Frente para la Victoria",
+          "patrones": [
+            "FRENTE PARA LA VICTORIA"
+          ]
+        },
+        {
+          "nombre": "Frente Renovador",
+          "patrones": [
+            "^(ALIANZA )?FRENTE RENOVADOR$"
+          ]
+        },
+        {
+          "nombre": "Frente Progresista Cívico y Social",
+          "patrones": [
+            "FRENTE PROGRESISTA CIVICO Y SOCIAL"
+          ]
+        },
+        {
+          "nombre": "PRO",
+          "patrones": [
+            "UNION PRO"
+          ]
+        }
+      ],
+      "equivalencias": []
+    },
+    "2017-08-13": {
+      "frentes": [
+        {
+          "nombre": "Cambiemos",
+          "patrones": [
+            "CAMBIEMOS"
+          ]
+        },
+        {
+          "nombre": "Unidad Ciudadana",
+          "patrones": [
+            "UNIDAD CIUDADANA"
+          ]
+        },
+        {
+          "nombre": "1País",
+          "patrones": [
+            "1 ?PAIS"
+          ]
+        }
+      ],
+      "equivalencias": [
+        {
+          "distrito": "CAPITAL FEDERAL",
+          "agrupacion": "VAMOS JUNTOS",
+          "frente": "Cambiemos",
+          "motivo": "Nombre de Cambiemos en la Ciudad de Buenos Aires."
+        }
+      ]
+    },
+    "2017-10-22": {
+      "frentes": [
+        {
+          "nombre": "Cambiemos",
+          "patrones": [
+            "CAMBIEMOS"
+          ]
+        },
+        {
+          "nombre": "Unidad Ciudadana",
+          "patrones": [
+            "UNIDAD CIUDADANA"
+          ]
+        },
+        {
+          "nombre": "1País",
+          "patrones": [
+            "1 ?PAIS"
+          ]
+        }
+      ],
+      "equivalencias": [
+        {
+          "distrito": "CAPITAL FEDERAL",
+          "agrupacion": "VAMOS JUNTOS",
+          "frente": "Cambiemos",
+          "motivo": "Nombre de Cambiemos en la Ciudad de Buenos Aires."
+        }
+      ]
+    },
+    "2021-09-12": {
+      "frentes": [
+        {
+          "nombre": "Juntos por el Cambio",
+          "patrones": [
+            "JUNTOS POR EL CAMBIO",
+            "^AZA\\. ?JUNTOS$"
+          ]
+        },
+        {
+          "nombre": "Frente de Todos",
+          "patrones": [
+            "FRENTE (DE )?TODOS"
+          ]
+        }
+      ],
+      "equivalencias": [
+        {
+          "distrito": "MENDOZA",
+          "agrupacion": "CAMBIA MENDOZA",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Mendoza."
+        },
+        {
+          "distrito": "JUJUY",
+          "agrupacion": "FRENTE CAMBIA JUJUY",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Jujuy."
+        },
+        {
+          "distrito": "CORRIENTES",
+          "agrupacion": "ECO + VAMOS CORRIENTES",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Corrientes."
+        },
+        {
+          "distrito": "ENTRE RIOS",
+          "agrupacion": "JUNTOS POR ENTRE RIOS",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Entre Ríos."
+        },
+        {
+          "distrito": "SANTA CRUZ",
+          "agrupacion": "CAMBIA SANTA CRUZ",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Santa Cruz."
+        },
+        {
+          "distrito": "NEUQUEN",
+          "agrupacion": "CAMBIA NEUQUEN",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Neuquén."
+        },
+        {
+          "distrito": "FORMOSA",
+          "agrupacion": "JUNTOS POR FORMOSA LIBRE",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Formosa."
+        },
+        {
+          "distrito": "SAN LUIS",
+          "agrupacion": "UNIDOS POR SAN LUIS",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en San Luis."
+        },
+        {
+          "distrito": "SAN LUIS",
+          "agrupacion": "FUERZA SAN LUIS",
+          "frente": "Frente de Todos",
+          "motivo": "Nombre del Frente de Todos en San Luis."
+        },
+        {
+          "distrito": "LA RIOJA",
+          "agrupacion": "VAMOS LA RIOJA",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en La Rioja."
+        }
+      ]
+    },
+    "2021-11-14": {
+      "frentes": [
+        {
+          "nombre": "Juntos por el Cambio",
+          "patrones": [
+            "JUNTOS POR EL CAMBIO",
+            "^AZA\\. ?JUNTOS$"
+          ]
+        },
+        {
+          "nombre": "Frente de Todos",
+          "patrones": [
+            "FRENTE (DE )?TODOS"
+          ]
+        }
+      ],
+      "equivalencias": [
+        {
+          "distrito": "MENDOZA",
+          "agrupacion": "CAMBIA MENDOZA",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Mendoza."
+        },
+        {
+          "distrito": "JUJUY",
+          "agrupacion": "FRENTE CAMBIA JUJUY",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Jujuy."
+        },
+        {
+          "distrito": "CORRIENTES",
+          "agrupacion": "ECO + VAMOS CORRIENTES",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Corrientes."
+        },
+        {
+          "distrito": "ENTRE RIOS",
+          "agrupacion": "JUNTOS POR ENTRE RIOS",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Entre Ríos."
+        },
+        {
+          "distrito": "SANTA CRUZ",
+          "agrupacion": "CAMBIA SANTA CRUZ",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Santa Cruz."
+        },
+        {
+          "distrito": "NEUQUEN",
+          "agrupacion": "CAMBIA NEUQUEN",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Neuquén."
+        },
+        {
+          "distrito": "FORMOSA",
+          "agrupacion": "JUNTOS POR FORMOSA LIBRE",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en Formosa."
+        },
+        {
+          "distrito": "SAN LUIS",
+          "agrupacion": "UNIDOS POR SAN LUIS",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en San Luis."
+        },
+        {
+          "distrito": "SAN LUIS",
+          "agrupacion": "FUERZA SAN LUIS",
+          "frente": "Frente de Todos",
+          "motivo": "Nombre del Frente de Todos en San Luis."
+        },
+        {
+          "distrito": "LA RIOJA",
+          "agrupacion": "VAMOS LA RIOJA",
+          "frente": "Juntos por el Cambio",
+          "motivo": "Nombre de Juntos por el Cambio en La Rioja."
+        }
+      ]
+    },
+    "2025-10-26": {
+      "frentes": [
+        {
+          "nombre": "La Libertad Avanza",
+          "patrones": [
+            "LA LIBERTAD AVANZA"
+          ]
+        },
+        {
+          "nombre": "Fuerza Patria",
+          "patrones": [
+            "FUERZA PATRIA"
+          ]
+        },
+        {
+          "nombre": "Provincias Unidas",
+          "patrones": [
+            "PROVINCIAS UNIDAS"
+          ]
+        }
+      ],
+      "equivalencias": [
+        {
+          "distrito": "ENTRE RIOS",
+          "agrupacion": "FUERZA ENTRE RIOS",
+          "frente": "Fuerza Patria",
+          "motivo": "Nombre de Fuerza Patria en Entre Ríos."
+        },
+        {
+          "distrito": "MENDOZA",
+          "agrupacion": "FUERZA JUSTICIALISTA MENDOZA",
+          "frente": "Fuerza Patria",
+          "motivo": "Nombre de Fuerza Patria en Mendoza."
+        }
+      ]
+    }
+  }
+}

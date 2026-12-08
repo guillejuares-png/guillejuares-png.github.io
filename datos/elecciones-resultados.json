@@ -4,22 +4,223 @@
   "url_definitivo": "https://www.argentina.gob.ar/dine/resultados-electorales",
   "url_provisorio": "https://resultados.mininterior.gob.ar/",
   "resultados": {
-    "2011-08-14": { "tipo": "presidencial", "recuento": "definitivo", "primero": ["Frente para la Victoria", 0.4798], "segundo": ["Unión para el Desarrollo Social", 0.1165] },
-    "2011-10-23": { "tipo": "presidencial", "recuento": "definitivo", "primero": ["Frente para la Victoria", 0.5411], "segundo": ["Frente Amplio Progresista", 0.1681], "electo": "Cristina Fernández de Kirchner (reelecta)" },
-    "2013-08-11": { "tipo": "legislativa" },
-    "2013-10-27": { "tipo": "legislativa" },
-    "2015-08-09": { "tipo": "presidencial", "recuento": "definitivo", "primero": ["Frente para la Victoria", 0.3669], "segundo": ["Cambiemos", 0.2857] },
-    "2015-10-25": { "tipo": "presidencial", "recuento": "definitivo", "primero": ["Frente para la Victoria", 0.3708], "segundo": ["Cambiemos", 0.3415], "balotaje": "2015-11-22" },
-    "2015-11-22": { "tipo": "presidencial", "recuento": "definitivo", "primero": ["Cambiemos", 0.5134], "segundo": ["Frente para la Victoria", 0.4866], "electo": "Mauricio Macri" },
-    "2017-08-13": { "tipo": "legislativa" },
-    "2017-10-22": { "tipo": "legislativa" },
-    "2019-08-11": { "tipo": "presidencial", "recuento": "definitivo", "primero": ["Frente de Todos", 0.4778], "segundo": ["Juntos por el Cambio", 0.318] },
-    "2019-10-27": { "tipo": "presidencial", "recuento": "definitivo", "primero": ["Frente de Todos", 0.4824], "segundo": ["Juntos por el Cambio", 0.4028], "electo": "Alberto Fernández" },
-    "2021-09-12": { "tipo": "legislativa" },
-    "2021-11-14": { "tipo": "legislativa" },
-    "2023-08-13": { "tipo": "presidencial", "recuento": "provisorio", "primero": ["La Libertad Avanza", 0.3004], "segundo": ["Juntos por el Cambio", 0.2828], "nota": "Total país armado con la suma de las 24 provincias del mismo sistema oficial." },
-    "2023-10-22": { "tipo": "presidencial", "recuento": "provisorio", "primero": ["Unión por la Patria", 0.3669], "segundo": ["La Libertad Avanza", 0.2999], "balotaje": "2023-11-19" },
-    "2023-11-19": { "tipo": "presidencial", "recuento": "provisorio", "primero": ["La Libertad Avanza", 0.5569], "segundo": ["Unión por la Patria", 0.4431], "electo": "Javier Milei" },
-    "2025-10-26": { "tipo": "legislativa" }
+    "2011-08-14": {
+      "tipo": "presidencial",
+      "recuento": "definitivo",
+      "primero": [
+        "Frente para la Victoria",
+        0.4798
+      ],
+      "segundo": [
+        "Unión para el Desarrollo Social",
+        0.1165
+      ]
+    },
+    "2011-10-23": {
+      "tipo": "presidencial",
+      "recuento": "definitivo",
+      "primero": [
+        "Frente para la Victoria",
+        0.5411
+      ],
+      "segundo": [
+        "Frente Amplio Progresista",
+        0.1681
+      ],
+      "electo": "Cristina Fernández de Kirchner (reelecta)"
+    },
+    "2013-08-11": {
+      "tipo": "legislativa",
+      "recuento": "provisorio",
+      "suma_propia": true,
+      "primero": [
+        "Frente para la Victoria",
+        0.2629
+      ],
+      "segundo": [
+        "Frente Renovador",
+        0.1356
+      ]
+    },
+    "2013-10-27": {
+      "tipo": "legislativa",
+      "recuento": "definitivo",
+      "suma_propia": true,
+      "primero": [
+        "Frente para la Victoria",
+        0.2955
+      ],
+      "segundo": [
+        "Frente Renovador",
+        0.1694
+      ]
+    },
+    "2015-08-09": {
+      "tipo": "presidencial",
+      "recuento": "definitivo",
+      "primero": [
+        "Frente para la Victoria",
+        0.3669
+      ],
+      "segundo": [
+        "Cambiemos",
+        0.2857
+      ]
+    },
+    "2015-10-25": {
+      "tipo": "presidencial",
+      "recuento": "definitivo",
+      "primero": [
+        "Frente para la Victoria",
+        0.3708
+      ],
+      "segundo": [
+        "Cambiemos",
+        0.3415
+      ],
+      "balotaje": "2015-11-22"
+    },
+    "2015-11-22": {
+      "tipo": "presidencial",
+      "recuento": "definitivo",
+      "primero": [
+        "Cambiemos",
+        0.5134
+      ],
+      "segundo": [
+        "Frente para la Victoria",
+        0.4866
+      ],
+      "electo": "Mauricio Macri"
+    },
+    "2017-08-13": {
+      "tipo": "legislativa",
+      "recuento": "definitivo",
+      "suma_propia": true,
+      "primero": [
+        "Cambiemos",
+        0.3542
+      ],
+      "segundo": [
+        "Unidad Ciudadana",
+        0.1305
+      ]
+    },
+    "2017-10-22": {
+      "tipo": "legislativa",
+      "recuento": "definitivo",
+      "suma_propia": true,
+      "primero": [
+        "Cambiemos",
+        0.4175
+      ],
+      "segundo": [
+        "Unidad Ciudadana",
+        0.1439
+      ]
+    },
+    "2019-08-11": {
+      "tipo": "presidencial",
+      "recuento": "definitivo",
+      "primero": [
+        "Frente de Todos",
+        0.4778
+      ],
+      "segundo": [
+        "Juntos por el Cambio",
+        0.318
+      ]
+    },
+    "2019-10-27": {
+      "tipo": "presidencial",
+      "recuento": "definitivo",
+      "primero": [
+        "Frente de Todos",
+        0.4824
+      ],
+      "segundo": [
+        "Juntos por el Cambio",
+        0.4028
+      ],
+      "electo": "Alberto Fernández"
+    },
+    "2021-09-12": {
+      "tipo": "legislativa",
+      "recuento": "definitivo",
+      "suma_propia": true,
+      "primero": [
+        "Juntos por el Cambio",
+        0.3968
+      ],
+      "segundo": [
+        "Frente de Todos",
+        0.2982
+      ]
+    },
+    "2021-11-14": {
+      "tipo": "legislativa",
+      "recuento": "definitivo",
+      "suma_propia": true,
+      "primero": [
+        "Juntos por el Cambio",
+        0.4184
+      ],
+      "segundo": [
+        "Frente de Todos",
+        0.322
+      ]
+    },
+    "2023-08-13": {
+      "tipo": "presidencial",
+      "recuento": "provisorio",
+      "primero": [
+        "La Libertad Avanza",
+        0.3004
+      ],
+      "segundo": [
+        "Juntos por el Cambio",
+        0.2828
+      ],
+      "nota": "Total país armado con la suma de las 24 provincias del mismo sistema oficial."
+    },
+    "2023-10-22": {
+      "tipo": "presidencial",
+      "recuento": "provisorio",
+      "primero": [
+        "Unión por la Patria",
+        0.3669
+      ],
+      "segundo": [
+        "La Libertad Avanza",
+        0.2999
+      ],
+      "balotaje": "2023-11-19"
+    },
+    "2023-11-19": {
+      "tipo": "presidencial",
+      "recuento": "provisorio",
+      "primero": [
+        "La Libertad Avanza",
+        0.5569
+      ],
+      "segundo": [
+        "Unión por la Patria",
+        0.4431
+      ],
+      "electo": "Javier Milei"
+    },
+    "2025-10-26": {
+      "tipo": "legislativa",
+      "recuento": "provisorio",
+      "suma_propia": true,
+      "primero": [
+        "La Libertad Avanza",
+        0.4066
+      ],
+      "segundo": [
+        "Fuerza Patria",
+        0.2648
+      ]
+    }
   }
 }

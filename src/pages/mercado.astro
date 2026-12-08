@@ -120,8 +120,10 @@ const barra = (v: number, max: number) => `${(Math.abs(v) / max) * 50}%`;
 const elecciones = X.elecciones;
 const eleccionInicial = elecciones.length - 1;
 const anios = [...new Set(elecciones.map((e) => e.fecha.slice(0, 4)))];
-// Quién ganó (presidenciales) o la más votada (PASO presidenciales). Legislativas: sin total nacional oficial.
-type Resultado = { tipo: 'presidencial' | 'legislativa'; recuento?: 'definitivo' | 'provisorio'; primero?: [string, number]; segundo?: [string, number]; electo?: string; balotaje?: string; nota?: string };
+// Quién ganó (presidenciales) o la más votada (PASO). Legislativas: no hay total nacional oficial; es una suma propia
+// de las listas a diputados de las 24 provincias (scripts/contexto/legislativas.mjs, reglas en datos/legislativas-frentes.json).
+type Resultado = { tipo: 'presidencial' | 'legislativa'; recuento?: 'definitivo' | 'provisorio'; primero?: [string, number]; segundo?: [string, number]; electo?: string; balotaje?: string; nota?: string; suma_propia?: boolean };
+const REGLAS_FRENTES = 'https://github.com/guillejuares-png/guillejuares-png.github.io/blob/main/datos/legislativas-frentes.json';
 const resultados = resultadosJson.resultados as Record<string, Resultado>;
 const pct1 = (v: number) => `${numero(v * 100, 1)}%`;
 const guiasElec = elecciones.map((e) => ({
@@ -129,7 +131,7 @@ const guiasElec = elecciones.map((e) => ({
   texto: (() => {
     const r = resultados[e.fecha];
     if (!r?.primero) return e.nombre;
-    return `${e.nombre} · ${r.electo ? 'Ganó' : 'Más votada'}: ${r.primero[0]} (${pct1(r.primero[1])})`;
+    return `${e.nombre} · ${r.electo ? 'Ganó' : r.suma_propia ? 'Más votada (suma propia)' : 'Más votada'}: ${r.primero[0]} (${pct1(r.primero[1])})`;
   })(),
   corto: `${e.tipo === 'paso' ? 'PASO' : e.tipo === 'balotaje' ? 'Bal.' : 'Gen.'} ${e.fecha.slice(2, 4)}`,
 }));
@@ -293,6 +295,14 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
                     {r.electo && <p class="ec-nota">Presidente electo: <strong>{r.electo}</strong>.</p>}
                     {r.balotaje && <p class="ec-nota">Nadie ganó en primera vuelta: hubo balotaje el {fecha(r.balotaje)}.</p>}
                     {e.tipo === 'paso' && <p class="ec-nota">En las PASO se cuenta cada agrupación con todas sus listas internas.</p>}
+                    {r.suma_propia && (
+                      <p class="ec-nota">
+                        Votos a diputados nacionales. No hay un total oficial del país, así que es una <strong>suma propia</strong>:
+                        sumamos los votos de las 24 provincias y juntamos las listas de cada frente (las que llevan su nombre o
+                        son su versión provincial). Las listas aliadas que fueron con otro nombre no se suman.{' '}
+                        <a href={REGLAS_FRENTES} target="_blank" rel="noopener noreferrer">Ver cómo se agrupó</a>.
+                      </p>
+                    )}
                     {r.nota && <p class="ec-nota">{r.nota}</p>}
                   </>
                 ) : (
@@ -304,7 +314,7 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
                 <p class="fuente">
                   {r?.primero && (r.recuento === 'definitivo'
                     ? <>Escrutinio definitivo publicado por la <a href={resultadosJson.url_definitivo} target="_blank" rel="noopener noreferrer">Dirección Nacional Electoral</a></>
-                    : <>Escrutinio provisorio de la <a href={resultadosJson.url_provisorio} target="_blank" rel="noopener noreferrer">Dirección Nacional Electoral</a> (el definitivo de 2023 no está publicado en planilla)</>)}
+                    : <>Escrutinio provisorio de la <a href={resultadosJson.url_provisorio} target="_blank" rel="noopener noreferrer">Dirección Nacional Electoral</a>{r.suma_propia ? ' (el definitivo de esta elección no está publicado en planilla)' : ' (el definitivo de 2023 no está publicado en planilla)'}</>)}
                   {r?.primero && <>{e.tipo === 'paso' ? ', % sobre votos válidos' : ', % sobre votos afirmativos'}. </>}
                   {!e.series.mep && 'Sin dato del dólar MEP: la serie empieza en octubre de 2018. '}
                   <a href="#t-elec-tabla">Ver cuánto se movieron el dólar y la tasa</a>.
