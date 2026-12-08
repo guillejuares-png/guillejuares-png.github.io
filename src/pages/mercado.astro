@@ -85,7 +85,9 @@ const infl12 = S.inflacion_mensual.puntos.slice(-12).reduce((a, [, v]) => a * (1
 const dolar12 = variacion(S.dolar_a3500, 365);
 
 // ---------- Calendario ----------
-const hoy = H.actualizado;
+// Día en que se arma el sitio (hora argentina), no el del último dato: así no se listan fechas que ya pasaron.
+// La imagen de historia de la agenda usa el mismo día.
+const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' });
 const COLORES_EV: Record<string, string> = { inflacion: '#257de0', tesoro: '#f47230', fed: '#00b894', indec: '#f2a600', feriado: '#8a94a0' };
 const NOMBRE_TIPO: Record<string, string> = { inflacion: 'Inflación', tesoro: 'Licitación del Tesoro', fed: 'Reserva Federal', indec: 'Otros datos INDEC', feriado: 'Feriado' };
 const proximos = C.eventos.filter((e) => e.fecha >= hoy);
@@ -96,6 +98,7 @@ const porMes = (evs: Evento[]) => {
   for (const e of evs) m.set(e.fecha.slice(0, 7), [...(m.get(e.fecha.slice(0, 7)) ?? []), e]);
   return [...m.entries()];
 };
+const diaImagen = hoy;
 const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 const diaSemana = (f: string) => DIAS[new Date(`${f}T12:00:00Z`).getUTCDay()];
 
@@ -465,6 +468,13 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
     <section aria-labelledby="t-agenda" class="bloque">
       <h2 id="t-agenda">Agenda económica</h2>
       <p class="sub">Fechas oficiales de publicación de datos y decisiones que suelen mover las tasas y el dólar.</p>
+      <div class="ag-compartir">
+        <button class="btn btn-sec" type="button" id="ag-historia" data-src={`/redes/agenda.png?d=${diaImagen}`} data-nombre={`agenda-economica-${diaImagen}.png`}>
+          Compartir como historia de Instagram
+        </button>
+        <a class="ag-ver" href={`/redes/agenda.png?d=${diaImagen}`} target="_blank" rel="noopener">Ver la imagen</a>
+        <span class="ag-estado" role="status" id="ag-estado"></span>
+      </div>
       <div class="agenda">
         {porMes(pronto).map(([m, evs]) => (
           <div class="ag-mes">
@@ -613,6 +623,35 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
   selElec.addEventListener('change', () => {
     document.querySelectorAll<HTMLElement>('.elec-graf').forEach((g) => { g.hidden = g.dataset.eleccion !== selElec.value; });
   });
+
+  // Agenda como historia de Instagram. En el celular abre el menú de compartir del sistema (ahí se elige
+  // Instagram › Historia); donde no se puede compartir archivos (la compu), descarga la imagen.
+  const btnHistoria = document.getElementById('ag-historia') as HTMLButtonElement;
+  const estadoHistoria = document.getElementById('ag-estado')!;
+  btnHistoria.addEventListener('click', async () => {
+    const { src, nombre } = btnHistoria.dataset as { src: string; nombre: string };
+    btnHistoria.disabled = true;
+    estadoHistoria.textContent = 'Preparando la imagen…';
+    try {
+      const blob = await (await fetch(src)).blob();
+      const archivo = new File([blob], nombre, { type: 'image/png' });
+      if (navigator.canShare?.({ files: [archivo] })) {
+        estadoHistoria.textContent = 'Elegí Instagram y después «Historia».';
+        await navigator.share({ files: [archivo] });
+        estadoHistoria.textContent = '';
+      } else {
+        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: nombre });
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+        estadoHistoria.textContent = 'Imagen descargada. Pasala al celular para subirla como historia.';
+      }
+    } catch (err) {
+      // Si se cierra el menú de compartir sin elegir nada no es un error
+      estadoHistoria.textContent = (err as Error)?.name === 'AbortError' ? '' : 'No se pudo preparar la imagen. Probá con «Ver la imagen».';
+    } finally {
+      btnHistoria.disabled = false;
+    }
+  });
 </script>
 
 <style>
@@ -689,6 +728,10 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
   .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .det { display: block; font-size: 12px; color: var(--color-text-muted); font-weight: 400; line-height: 1.45; }
 
+  .ag-compartir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 16px; }
+  .ag-ver { font-size: 14px; }
+  .ag-estado { flex-basis: 100%; font-size: 13px; color: var(--color-text-muted); }
+  .ag-estado:empty { display: none; }
   .agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
   .ag-mes h3 { font-size: 15px; margin: 0 0 8px; }
   .ag-mes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }

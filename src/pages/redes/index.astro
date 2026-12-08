@@ -8,9 +8,12 @@ import { fechaAR } from '../../lib/formato';
 
 const texto = textoSugerido();
 const dia = actualizado.slice(0, 10);
+// La agenda cambia con el día en que se arma el sitio, no con el de los datos
+const diaHoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' });
 const formatos = [
   { id: 'posteo', titulo: 'Posteo', detalle: `Feed de Instagram, ${MEDIDAS.posteo.ancho} × ${MEDIDAS.posteo.alto} (4:5)` },
   { id: 'historia', titulo: 'Historia', detalle: `Historias y reels, ${MEDIDAS.historia.ancho} × ${MEDIDAS.historia.alto} (9:16)` },
+  { id: 'agenda', titulo: 'Agenda (historia)', detalle: `Próximas fechas de la agenda económica, ${MEDIDAS.agenda.ancho} × ${MEDIDAS.agenda.alto} (9:16)` },
 ];
 ---
 <Base titulo="Imagen del día para redes" activo="redes">
@@ -25,10 +28,10 @@ const formatos = [
     <div class="imagenes">
       {formatos.map((f) => (
         <figure class="tarjeta">
-          <img src={`/redes/${f.id}.png?d=${dia}`} alt={`Imagen del día, formato ${f.titulo.toLowerCase()}`} loading="lazy" />
+          <img src={`/redes/${f.id}.png?d=${f.id === 'agenda' ? diaHoy : dia}`} alt={`Imagen del día, formato ${f.titulo.toLowerCase()}`} loading="lazy" />
           <figcaption>
             <span><strong>{f.titulo}</strong><br /><span class="detalle">{f.detalle}</span></span>
-            <a class="btn" href={`/redes/${f.id}.png?d=${dia}`} download={`rinde-${dia}-${f.id}.png`}>Descargar</a>
+            <a class="btn" href={`/redes/${f.id}.png?d=${f.id === 'agenda' ? diaHoy : dia}`} download={`rinde-${dia}-${f.id}.png`}>Descargar</a>
           </figcaption>
         </figure>
       ))}
