@@ -34,6 +34,7 @@ const EMPRESAS: Record<string, string> = {
   balanz: 'logos/empresas/balanz.png',
   allaria: 'logos/empresas/allaria.svg',
   cocos: 'logos/empresas/cocos.png',
+  'personal-pay': 'logos/empresas/personal-pay.svg',
   'bull-market': 'logos/empresas/bull-market.png',
   consultatio: 'logos/empresas/consultatio.png',
   parakeet: 'logos/empresas/parakeet.png',
