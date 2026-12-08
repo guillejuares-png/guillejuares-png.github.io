@@ -84,11 +84,12 @@
       "moneda": "ARS",
       "tipo": "fondo",
       "codigo_cafci": null,
-      "tna_publicada": null,
+      "tna_publicada": 0.208,
       "tna_hasta": null,
       "tope": null,
-      "condiciones": "Su «cuenta remunerada» invierte el saldo en un fondo de Allaria Fondos Administrados, desde $1.000 y sin tope. La tasa la calcula con la cuotaparte de los últimos 7 días.",
-      "nota": "Prex no dice en su sitio en qué fondo invierte ni publica la tasa, así que no lo ponemos en el ranking.",
+      "sin_tope": true,
+      "condiciones": "Hay que activarla desde la app. Aunque se llama «cuenta remunerada», el saldo se invierte en un fondo de Allaria Fondos Administrados; Prex no dice cuál, así que no podemos ver en CAFCI cuánto rindió. La TNA de 20,8% es la que muestra la app: sale de la cuotaparte de los últimos 7 días, neta de honorarios.",
+      "nota": "",
       "fuente_url": "https://www.prexcard.com.ar/cuenta-remunerada",
       "verificado": "2026-12-08"
     }

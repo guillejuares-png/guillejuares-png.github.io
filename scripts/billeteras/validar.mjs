@@ -55,7 +55,9 @@ for (const [i, b] of (datos.billeteras ?? []).entries()) {
     err(`"tna_hasta" va como decimal: 24% se escribe 0.24 (encontré ${JSON.stringify(b.tna_hasta)}).`);
   }
   if (b.tipo === 'fondo' && b.codigo_cafci === null) {
-    avisos.push(`${quien}: no tiene "codigo_cafci": se muestra aparte, fuera del ranking.`);
+    avisos.push(b.tna_publicada !== null && b.verificado
+      ? `${quien}: no tiene "codigo_cafci": entra al ranking con la tasa publicada, no con lo que rindió en CAFCI.`
+      : `${quien}: no tiene "codigo_cafci" ni tasa publicada: se muestra aparte, fuera del ranking.`);
   } else if (b.tipo === 'fondo') {
     const c = clases.get(b.codigo_cafci);
     if (!c) err(`no encontré el código CAFCI ${b.codigo_cafci} entre los fondos money market. Revisalo en la ficha del fondo.`);

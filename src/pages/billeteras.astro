@@ -28,8 +28,8 @@ const dm = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
       <h1>¿Cuánto rinde tu billetera?</h1>
       <p class="bajada">
         Ordenamos las billeteras por cuánto rinde el saldo por mes. Si la billetera invierte en un fondo,
-        usamos lo que ese fondo efectivamente rindió según CAFCI. Si es una cuenta remunerada, usamos la tasa
-        que publica la billetera.
+        usamos lo que ese fondo efectivamente rindió según CAFCI. Si es una cuenta remunerada, o si la billetera no dice en qué fondo
+        invierte, usamos la tasa que publica.
       </p>
     </section>
 
@@ -57,7 +57,7 @@ const dm = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
                   <h2>{b.nombre}</h2>
                 </div>
                 <span class:list={['tipo', b.tipo]}>
-                  {b.tipo === 'fondo' ? 'Invierte en un fondo money market' : 'Cuenta remunerada'}
+                  {b.tipo === 'fondo' ? (b.fondo ? 'Invierte en un fondo money market' : 'Invierte en un fondo') : 'Cuenta remunerada'}
                 </span>
               </header>
 
@@ -69,7 +69,9 @@ const dm = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
                   <p class="origen">
                     {b.origen === 'cafci'
                       ? <>Rindió {pct(b.fondo!.rmes!)} en los últimos {fondos.dias_mes} días (CAFCI, al {dm(fondos.fecha)})</>
-                      : <>Paga {pct(b.tna_publicada!)} TNA hoy según {b.nombre}, al {dm(b.verificado!)}</>}
+                      : b.tipo === 'fondo'
+                        ? <>Muestra {pct(b.tna_publicada!)} TNA según {b.nombre}, al {dm(b.verificado!)}. Sin dato de CAFCI porque no dice en qué fondo invierte</>
+                        : <>Paga {pct(b.tna_publicada!)} TNA hoy según {b.nombre}, al {dm(b.verificado!)}</>}
                   </p>
                 </div>
                 <div>
