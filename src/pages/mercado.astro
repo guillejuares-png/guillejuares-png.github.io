@@ -12,6 +12,7 @@ import SerieInteractiva from '../components/SerieInteractiva.astro';
 import historiaJson from '../data/bcra-historia.json';
 import flujosJson from '../data/flujos.json';
 import calendarioJson from '../../datos/calendario.json';
+import resultadosJson from '../../datos/elecciones-resultados.json';
 import contextoJson from '../data/contexto.json';
 import { fecha, numero, pct } from '../lib/formato';
 
@@ -119,8 +120,17 @@ const barra = (v: number, max: number) => `${(Math.abs(v) / max) * 50}%`;
 const elecciones = X.elecciones;
 const eleccionInicial = elecciones.length - 1;
 const anios = [...new Set(elecciones.map((e) => e.fecha.slice(0, 4)))];
+// Quién ganó (presidenciales) o la más votada (PASO presidenciales). Legislativas: sin total nacional oficial.
+type Resultado = { tipo: 'presidencial' | 'legislativa'; primero?: [string, number]; segundo?: [string, number]; electo?: string; balotaje?: string; nota?: string };
+const resultados = resultadosJson.resultados as Record<string, Resultado>;
+const pct1 = (v: number) => `${numero(v * 100, 1)}%`;
 const guiasElec = elecciones.map((e) => ({
-  fecha: e.fecha, texto: e.nombre,
+  fecha: e.fecha,
+  texto: (() => {
+    const r = resultados[e.fecha];
+    if (!r?.primero) return e.nombre;
+    return `${e.nombre} · ${r.electo ? 'Ganó' : 'Más votada'}: ${r.primero[0]} (${pct1(r.primero[1])})`;
+  })(),
   corto: `${e.tipo === 'paso' ? 'PASO' : e.tipo === 'balotaje' ? 'Bal.' : 'Gen.'} ${e.fecha.slice(2, 4)}`,
 }));
 // Cepo cambiario para personas (BCRA): oct-2011 a dic-2015 y sep-2019 a abr-2025. Con cepo, el oficial casi no reacciona.
@@ -260,11 +270,45 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
       </label>
       {elecciones.map((e, i) => (
         <div class="elec-graf" data-eleccion={i} hidden={i !== eleccionInicial}>
-          <p class="fuente">
-            {e.cargo === 'Presidente' ? 'Elección presidencial' : 'Elección legislativa'} del {fecha(e.fecha)}{conCepo(e.fecha) ? ', con cepo cambiario' : ''}.
-            {!e.series.mep && ' Sin dato del dólar MEP: la serie disponible empieza en octubre de 2018.'}
-            {' '}<a href="#t-elec-tabla">Ver cuánto se movieron</a>.
-          </p>
+          {(() => {
+            const r = resultados[e.fecha];
+            return (
+              <div class="elec-card">
+                <p class="ec-cab">
+                  <strong>{e.nombre}</strong>
+                  <span>{fecha(e.fecha)} · {r?.tipo === 'presidencial' ? 'Presidencial' : 'Legislativa'}{conCepo(e.fecha) ? ' · con cepo cambiario' : ''}</span>
+                </p>
+                {r?.primero && r.segundo ? (
+                  <>
+                    <div class="ec-barras">
+                      {[r.primero, r.segundo].map(([n, v], k) => (
+                        <div class="ec-fila">
+                          <span class="ec-et">{k === 0 ? (r.electo ? 'Ganó' : 'Más votada') : 'Segunda'}</span>
+                          <span class="ec-nombre">{n}</span>
+                          <span class="ec-barra" aria-hidden="true"><span class:list={['ec-relleno', k === 0 && 'ec-primero']} style={`width:${(v * 100).toFixed(1)}%`}></span></span>
+                          <span class="ec-pct">{pct1(v)}</span>
+                        </div>
+                      ))}
+                    </div>
+                    {r.electo && <p class="ec-nota">Presidente electo: <strong>{r.electo}</strong>.</p>}
+                    {r.balotaje && <p class="ec-nota">Nadie ganó en primera vuelta: hubo balotaje el {fecha(r.balotaje)}.</p>}
+                    {e.tipo === 'paso' && <p class="ec-nota">En las PASO se cuenta cada agrupación con todas sus listas internas.</p>}
+                    {r.nota && <p class="ec-nota">{r.nota}</p>}
+                  </>
+                ) : (
+                  <p class="ec-nota">
+                    Se votaron diputados y senadores, por provincia. El sistema oficial publica los resultados de cada
+                    provincia y no un total del país, así que no mostramos una «más votada» nacional.
+                  </p>
+                )}
+                <p class="fuente">
+                  {r?.primero && <>Escrutinio provisorio de la <a href={resultadosJson.url} target="_blank" rel="noopener noreferrer">Dirección Nacional Electoral</a>{e.tipo === 'paso' ? ', % sobre votos válidos' : ', % sobre votos afirmativos'}. </>}
+                  {!e.series.mep && 'Sin dato del dólar MEP: la serie empieza en octubre de 2018. '}
+                  <a href="#t-elec-tabla">Ver cuánto se movieron el dólar y la tasa</a>.
+                </p>
+              </div>
+            );
+          })()}
         </div>
       ))}
 
@@ -573,6 +617,19 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
   .elec-sel select { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--color-chip-border); background: var(--color-surface); font: inherit; color: var(--color-text); }
   .elec-graf[hidden] { display: none; }
   .elec-sub { font-size: 18px; margin-top: 8px; }
+  .elec-card { display: flex; flex-direction: column; gap: 10px; max-width: 560px; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: var(--radius-md, 10px); background: var(--color-surface); }
+  .ec-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 15px; }
+  .ec-cab span { font-size: 13px; color: var(--color-text-muted); }
+  .ec-barras { display: flex; flex-direction: column; gap: 8px; }
+  .ec-fila { display: grid; grid-template-columns: 86px 1fr 52px; grid-template-areas: 'et nombre pct' 'et barra pct'; column-gap: 10px; row-gap: 3px; align-items: center; }
+  .ec-et { grid-area: et; font-size: 12px; font-weight: 600; color: var(--color-text-muted); }
+  .ec-nombre { grid-area: nombre; font-size: 14px; font-weight: 600; }
+  .ec-barra { grid-area: barra; height: 6px; border-radius: 3px; background: var(--color-row-divider); overflow: hidden; }
+  .ec-relleno { display: block; height: 100%; border-radius: 3px; background: var(--color-text-muted); opacity: .55; }
+  .ec-relleno.ec-primero { background: var(--color-accent); opacity: 1; }
+  .ec-pct { grid-area: pct; text-align: right; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ec-nota { font-size: 13px; color: var(--color-text-muted); line-height: 1.5; }
+  .ec-nota strong { color: var(--color-text); }
   .tabla-ancha { overflow-x: auto; }
   th.grupo { text-align: center; border-bottom: 1px solid var(--color-row-divider); }
   .tarjeta-dato { padding: 16px; display: flex; flex-direction: column; gap: 4px; }
