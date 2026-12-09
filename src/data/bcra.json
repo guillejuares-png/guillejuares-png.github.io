@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-06T14:17:52.644Z",
+  "actualizado": "2026-12-09T02:05:07.638Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
@@ -113,8 +113,8 @@
     }
   },
   "plazo_fijo": {
-    "consultado": "2026-12-06",
-    "base_semana_anterior": null,
+    "consultado": "2026-12-08",
+    "base_semana_anterior": "2026-12-01",
     "fuente": "BCRA · Comparador de plazos fijos online",
     "url_fuente": "https://www.bcra.gob.ar/plazos-fijos-online/",
     "condiciones": "TNA para $100.000 a 30 días, plazo fijo online intransferible",
@@ -126,7 +126,10 @@
         "tna_clientes": 0.1925,
         "tna_no_clientes": null,
         "web": null,
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.1925,
+          "tna_no_clientes": null
+        }
       },
       {
         "codigo": 7,
@@ -135,7 +138,10 @@
         "tna_clientes": 0.1825,
         "tna_no_clientes": null,
         "web": null,
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.1825,
+          "tna_no_clientes": null
+        }
       },
       {
         "codigo": 17,
@@ -144,7 +150,10 @@
         "tna_clientes": 0.17,
         "tna_no_clientes": null,
         "web": null,
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.17,
+          "tna_no_clientes": null
+        }
       },
       {
         "codigo": 72,
@@ -153,7 +162,10 @@
         "tna_clientes": 0.18,
         "tna_no_clientes": null,
         "web": null,
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.18,
+          "tna_no_clientes": null
+        }
       },
       {
         "codigo": 14,
@@ -162,7 +174,10 @@
         "tna_clientes": 0.21,
         "tna_no_clientes": 0.22,
         "web": "https://www.bancoprovincia.com.ar/PlazoFijoWeb/login ",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.21,
+          "tna_no_clientes": 0.22
+        }
       },
       {
         "codigo": 285,
@@ -171,7 +186,10 @@
         "tna_clientes": 0.2,
         "tna_no_clientes": null,
         "web": null,
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.2,
+          "tna_no_clientes": null
+        }
       },
       {
         "codigo": 15,
@@ -180,7 +198,10 @@
         "tna_clientes": 0.179,
         "tna_no_clientes": null,
         "web": null,
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.179,
+          "tna_no_clientes": null
+        }
       },
       {
         "codigo": 29,
@@ -189,7 +210,10 @@
         "tna_clientes": 0.17,
         "tna_no_clientes": null,
         "web": null,
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.17,
+          "tna_no_clientes": null
+        }
       },
       {
         "codigo": 34,
@@ -198,7 +222,10 @@
         "tna_clientes": 0.16,
         "tna_no_clientes": null,
         "web": null,
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.16,
+          "tna_no_clientes": null
+        }
       },
       {
         "codigo": 191,
@@ -207,7 +234,10 @@
         "tna_clientes": 0.2,
         "tna_no_clientes": 0.2,
         "web": "https://www.bancocredicoop.coop/personas/solicitud-de-plazo-fijo",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.185,
+          "tna_no_clientes": 0.185
+        }
       },
       {
         "codigo": 426,
@@ -216,7 +246,10 @@
         "tna_clientes": 0.24,
         "tna_no_clientes": 0.24,
         "web": "https://plazofijo.bancobica.com.ar/",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.24,
+          "tna_no_clientes": 0.24
+        }
       },
       {
         "codigo": 319,
@@ -225,7 +258,10 @@
         "tna_clientes": 0.24,
         "tna_no_clientes": 0.24,
         "web": "https://www.bancocmf.com.ar/plazo-fijo-web-2/",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.24,
+          "tna_no_clientes": 0.24
+        }
       },
       {
         "codigo": 299,
@@ -234,7 +270,10 @@
         "tna_clientes": 0.19,
         "tna_no_clientes": 0.19,
         "web": "https://plazofijodigital.comafi.com.ar/#/simulator/form",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.19,
+          "tna_no_clientes": 0.19
+        }
       },
       {
         "codigo": 432,
@@ -243,7 +282,10 @@
         "tna_clientes": 0.24,
         "tna_no_clientes": 0.24,
         "web": "https://bancodecomercio.com.ar/plazo-fijo-web",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.24,
+          "tna_no_clientes": 0.24
+        }
       },
       {
         "codigo": 315,
@@ -252,7 +294,10 @@
         "tna_clientes": 0.195,
         "tna_no_clientes": 0.195,
         "web": "https://www.bancoformosa.com.ar/simulador-plazo-fijo.aspx",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.195,
+          "tna_no_clientes": 0.195
+        }
       },
       {
         "codigo": 20,
@@ -261,7 +306,10 @@
         "tna_clientes": 0.215,
         "tna_no_clientes": 0.215,
         "web": "https://www.bancor.com.ar/737_plazofijovirtual",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.215,
+          "tna_no_clientes": 0.215
+        }
       },
       {
         "codigo": 83,
@@ -270,7 +318,10 @@
         "tna_clientes": 0.205,
         "tna_no_clientes": 0.205,
         "web": "https://www.bancochubut.com.ar/webinstitucional/personas/inversiones/inversionesbch/plazo_fijo_noclientes",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.205,
+          "tna_no_clientes": 0.205
+        }
       },
       {
         "codigo": 310,
@@ -279,7 +330,10 @@
         "tna_clientes": 0.23,
         "tna_no_clientes": 0.23,
         "web": "https://www.bancodelsol.com/",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.23,
+          "tna_no_clientes": 0.23
+        }
       },
       {
         "codigo": 448,
@@ -288,7 +342,10 @@
         "tna_clientes": 0.2,
         "tna_no_clientes": 0.22,
         "web": "https://bancodino.com/personas/plazo-fijo/",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.2,
+          "tna_no_clientes": 0.22
+        }
       },
       {
         "codigo": 44,
@@ -297,7 +354,10 @@
         "tna_clientes": 0.195,
         "tna_no_clientes": 0.22,
         "web": "https://buhobank.com/onboarding/",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.195,
+          "tna_no_clientes": 0.22
+        }
       },
       {
         "codigo": 305,
@@ -306,7 +366,10 @@
         "tna_clientes": 0.19,
         "tna_no_clientes": 0.19,
         "web": "https://plazofijo.bancojulio.com.ar",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.19,
+          "tna_no_clientes": 0.19
+        }
       },
       {
         "codigo": 254,
@@ -315,7 +378,10 @@
         "tna_clientes": 0.24,
         "tna_no_clientes": 0.24,
         "web": "https://pfweb.mariva.com.ar/",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.2275,
+          "tna_no_clientes": 0.2275
+        }
       },
       {
         "codigo": 341,
@@ -324,7 +390,10 @@
         "tna_clientes": 0.21,
         "tna_no_clientes": 0.19,
         "web": "https://www.bancomasventas.com.ar/personas/inversiones/plazo-fijo-web",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.21,
+          "tna_no_clientes": 0.19
+        }
       },
       {
         "codigo": 281,
@@ -333,7 +402,10 @@
         "tna_clientes": 0.24,
         "tna_no_clientes": 0.24,
         "web": "https://www.bancomeridian.com.ar/OnlineTermDeposit/Simulation",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.24,
+          "tna_no_clientes": 0.24
+        }
       },
       {
         "codigo": 268,
@@ -342,7 +414,10 @@
         "tna_clientes": 0.19,
         "tna_no_clientes": 0.15,
         "web": "https://www.btf.com.ar/contacto/solicitud_pf_web/",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.19,
+          "tna_no_clientes": 0.15
+        }
       },
       {
         "codigo": 312,
@@ -351,7 +426,10 @@
         "tna_clientes": 0.23,
         "tna_no_clientes": 0.23,
         "web": "https://www.voii.com.ar/plazo-fijo-web/",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.23,
+          "tna_no_clientes": 0.23
+        }
       },
       {
         "codigo": 147,
@@ -360,7 +438,10 @@
         "tna_clientes": 0.2275,
         "tna_no_clientes": 0.2275,
         "web": "https://bibank.com.ar/plazo-fijo-personas/",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.215,
+          "tna_no_clientes": 0.215
+        }
       },
       {
         "codigo": 65203,
@@ -369,7 +450,10 @@
         "tna_clientes": 0.2375,
         "tna_no_clientes": 0.24,
         "web": "https://www.creditoregional.com.ar/solplazofijoweb.html",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.2375,
+          "tna_no_clientes": 0.24
+        }
       },
       {
         "codigo": 45072,
@@ -378,7 +462,10 @@
         "tna_clientes": 0.23,
         "tna_no_clientes": 0.23,
         "web": "https://www.reba.com.ar/plazo-fijo/?utm_source=web&utm_medium=bcra&utm_campaign=cantidad-visitas-bcra&utm_id=plazo-fijo-bcra",
-        "semana_anterior": null
+        "semana_anterior": {
+          "tna_clientes": 0.23,
+          "tna_no_clientes": 0.23
+        }
       }
     ]
   }
