@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09T02:05:07.638Z",
+  "actualizado": "2026-12-09T13:27:52.480Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
@@ -113,8 +113,8 @@
     }
   },
   "plazo_fijo": {
-    "consultado": "2026-12-08",
-    "base_semana_anterior": "2026-12-01",
+    "consultado": "2026-12-09",
+    "base_semana_anterior": "2026-12-02",
     "fuente": "BCRA · Comparador de plazos fijos online",
     "url_fuente": "https://www.bcra.gob.ar/plazos-fijos-online/",
     "condiciones": "TNA para $100.000 a 30 días, plazo fijo online intransferible",
