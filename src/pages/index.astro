@@ -94,7 +94,7 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
           <li>
             <span class="rd-dato">{diaSem(proximo.fecha)} {fecha(proximo.fecha).slice(0, 5)}</span>
             en la agenda: {proximo.titulo}{proximo.titulo.includes(proximo.fuente.split(',')[0]) ? '' : ` (${proximo.fuente.split(',')[0]})`}.{' '}
-            <a href="/mercado#t-agenda">Ver la agenda</a>
+            <a href="/research#t-agenda">Ver la agenda</a>
           </li>
         )}
       </ul>

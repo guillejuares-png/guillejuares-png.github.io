@@ -15,6 +15,7 @@ const PASOS = [
   ['CAFCI: flujos agregados', 'scripts/cafci/flujos.mjs'],
   ['Contexto: Fed, elecciones, dólar MEP', 'scripts/contexto/historico.mjs'],
   ['Licitaciones del Tesoro', 'scripts/finanzas/licitaciones.mjs'],
+  ['Research: titulares de medios y organismos', 'scripts/research/titulares.mjs'],
   ['Billeteras (carga manual)', 'scripts/billeteras/validar.mjs'],
 ];
 

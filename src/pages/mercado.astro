@@ -1,7 +1,7 @@
 ---
 // Mercado: el contexto para leer las tasas, en dos pestañas.
 //  - Local: dólar oficial, reservas, depósitos en dólares, tasas e inflación con historia desde 2024 (API del BCRA), el dólar
-//    y la BADLAR alrededor de cada elección desde 2011, flujos de los fondos (historial propio de CAFCI) y la agenda.
+//    y la BADLAR alrededor de cada elección desde 2011, flujos de los fondos (historial propio de CAFCI). La agenda económica está en Research.
 //  - Externo: la tasa de la Reserva Federal (cada cambio oficial desde 2015) y la BADLAR en el mismo período.
 // Informativo: muestra datos y fechas, no interpreta ni recomienda. Las variaciones detalladas van en el modo análisis.
 import Base from '../layouts/Base.astro';
@@ -11,7 +11,6 @@ import SerieGrafico from '../components/SerieGrafico.astro';
 import SerieInteractiva from '../components/SerieInteractiva.astro';
 import historiaJson from '../data/bcra-historia.json';
 import flujosJson from '../data/flujos.json';
-import calendarioJson from '../../datos/calendario.json';
 import resultadosJson from '../../datos/elecciones-resultados.json';
 import contextoJson from '../data/contexto.json';
 import { fecha, numero, pct } from '../lib/formato';
@@ -20,8 +19,6 @@ type Punto = [string, number];
 type SerieH = { id: number; nombre: string; unidad: string; ultimo: { f: string; v: number }; puntos: Punto[] };
 const H = historiaJson as unknown as { actualizado: string; desde: string; fuente: string; series: Record<string, SerieH> };
 const S = H.series;
-type Evento = { fecha: string; tipo: string; titulo: string; detalle: string; fuente: string; url: string; destacado: boolean };
-const C = calendarioJson as unknown as { cargado: string; nota: string; eventos: Evento[] };
 type Montos = Record<string, number>;
 type DiaFlujo = { fecha: string; anterior: string; clases: number; flujo: { ARS: Montos; USD: Montos }; patrimonio: { ARS: Montos; USD: Montos } };
 const F = flujosJson as unknown as { actualizado: string; inicio_historial: string; tipos: Record<string, string>; dias: DiaFlujo[] };
@@ -66,7 +63,6 @@ const resumen: { id: string; nombre: string; valor: string; unidad?: string; fec
   { id: 'depositos', nombre: 'Depósitos en dólares (privados)', valor: numero(S.depositos_usd_privados.ultimo.v, 0), unidad: 'millones de US$', fecha: S.depositos_usd_privados.ultimo.f, cambio: `${conSigno(variacion(S.depositos_usd_privados, 30))} en 30 días`, def: 'Dólares que personas y empresas tienen depositados en los bancos. Si suben, más ahorro se está pasando a dólares dentro del sistema.' },
   { id: 'inflacion', nombre: 'Inflación del último mes', valor: pct(S.inflacion_mensual.ultimo.v, 1), fecha: S.inflacion_mensual.ultimo.f, cambio: `Esperada a 12 meses: ${pct(S.inflacion_esperada_12m.ultimo.v, 1)} (REM)`, def: 'IPC del INDEC. La esperada sale del Relevamiento de Expectativas de Mercado (REM) del BCRA.' },
 ];
-const mesTitulo = (f: string) => { const t = mesDe(f).replace(' de ', ' '); return t[0].toUpperCase() + t.slice(1); };
 const mesDe = (f: string) => new Intl.DateTimeFormat('es-AR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${f}T12:00:00Z`));
 
 // Detalle para el modo análisis
@@ -84,21 +80,6 @@ const detalle = [
 const infl12 = S.inflacion_mensual.puntos.slice(-12).reduce((a, [, v]) => a * (1 + v), 1) - 1;
 const dolar12 = variacion(S.dolar_a3500, 365);
 
-// ---------- Calendario ----------
-// Día en que se arma el sitio (hora argentina), no el del último dato: así no se listan fechas que ya pasaron.
-// La imagen de historia de la agenda usa el mismo día.
-const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' });
-const COLORES_EV: Record<string, string> = { inflacion: '#257de0', tesoro: '#f47230', fed: '#00b894', indec: '#f2a600', feriado: '#8a94a0' };
-const NOMBRE_TIPO: Record<string, string> = { inflacion: 'Inflación', tesoro: 'Licitación del Tesoro', fed: 'Reserva Federal', indec: 'Otros datos INDEC', feriado: 'Feriado' };
-const proximos = C.eventos.filter((e) => e.fecha >= hoy);
-const pronto = proximos.filter((e) => e.fecha <= haceDias(hoy, -45));
-const masAdelante = proximos.filter((e) => e.fecha > haceDias(hoy, -45));
-const porMes = (evs: Evento[]) => {
-  const m = new Map<string, Evento[]>();
-  for (const e of evs) m.set(e.fecha.slice(0, 7), [...(m.get(e.fecha.slice(0, 7)) ?? []), e]);
-  return [...m.entries()];
-};
-const diaImagen = hoy;
 const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 const diaSemana = (f: string) => DIAS[new Date(`${f}T12:00:00Z`).getUTCDay()];
 
@@ -151,13 +132,13 @@ const bajas = cambiosFed.filter((c) => c.cambio_pb < 0).length;
 const ultFed = X.fed.ultimo;
 const badlarHoy = X.badlar_semanal.at(-1)!;
 ---
-<Base titulo="Mercado" descripcion="Contexto local y externo: dólar, reservas, tasas, inflación, el dólar y las tasas en las elecciones, flujos de los fondos, la agenda y la tasa de la Reserva Federal." activo="mercado">
+<Base titulo="Mercado" descripcion="Contexto local y externo: dólar, reservas, tasas, inflación, el dólar y las tasas en las elecciones, flujos de los fondos y la tasa de la Reserva Federal." activo="mercado">
   <div class="pagina">
     <section class="intro">
       <p class="eyebrow">Mercado · datos al {fecha(H.actualizado)}</p>
       <h1>El contexto, en datos</h1>
       <p class="bajada">
-        Lo que pasa en el país (dólar, reservas, tasas, inflación, elecciones, flujos de los fondos y la agenda) y afuera
+        Lo que pasa en el país (dólar, reservas, tasas, inflación, elecciones y flujos de los fondos) y afuera
         (la tasa de la Reserva Federal de EE.UU.).
       </p>
       <div class="pastillas vistas" role="group" aria-label="Contexto">
@@ -464,66 +445,6 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
       </p>
     </section>
 
-    <!-- Agenda -->
-    <section aria-labelledby="t-agenda" class="bloque">
-      <h2 id="t-agenda">Agenda económica</h2>
-      <p class="sub">Fechas oficiales de publicación de datos y decisiones que suelen mover las tasas y el dólar.</p>
-      <div class="ag-compartir">
-        <button class="btn btn-sec" type="button" id="ag-historia" data-src={`/redes/agenda.png?d=${diaImagen}`} data-nombre={`agenda-economica-${diaImagen}.png`}>
-          Compartir como historia de Instagram
-        </button>
-        <a class="ag-ver" href={`/redes/agenda.png?d=${diaImagen}`} target="_blank" rel="noopener">Ver la imagen</a>
-        <span class="ag-estado" role="status" id="ag-estado"></span>
-      </div>
-      <div class="agenda">
-        {porMes(pronto).map(([m, evs]) => (
-          <div class="ag-mes">
-            <h3>{mesTitulo(`${m}-01`)}</h3>
-            <ul>
-              {evs.map((e) => (
-                <li class:list={['ag-ev', { destacado: e.destacado }]}>
-                  <span class="ag-dia"><span class="ag-num">{Number(e.fecha.slice(8))}</span><span class="ag-sem">{diaSemana(e.fecha)}</span></span>
-                  <span class="ag-txt">
-                    <span class="ag-tipo"><span class="ley-dot" style={`background:${COLORES_EV[e.tipo]}`} aria-hidden="true"></span>{NOMBRE_TIPO[e.tipo]}</span>
-                    <strong>{e.titulo}</strong>
-                    <span class="det">{e.detalle} <a href={e.url} target="_blank" rel="noopener noreferrer">{e.fuente}</a></span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      {masAdelante.length > 0 && (
-        <details class="ag-mas">
-          <summary>Ver {masAdelante.length} fechas más, hasta {mesDe(masAdelante.at(-1)!.fecha)}</summary>
-          <div class="agenda">
-            {porMes(masAdelante).map(([m, evs]) => (
-              <div class="ag-mes">
-                <h3>{mesTitulo(`${m}-01`)}</h3>
-                <ul>
-                  {evs.map((e) => (
-                    <li class:list={['ag-ev', { destacado: e.destacado }]}>
-                      <span class="ag-dia"><span class="ag-num">{Number(e.fecha.slice(8))}</span><span class="ag-sem">{diaSemana(e.fecha)}</span></span>
-                      <span class="ag-txt">
-                        <span class="ag-tipo"><span class="ley-dot" style={`background:${COLORES_EV[e.tipo]}`} aria-hidden="true"></span>{NOMBRE_TIPO[e.tipo]}</span>
-                        <strong>{e.titulo}</strong>
-                        <span class="det">{e.detalle} <a href={e.url} target="_blank" rel="noopener noreferrer">{e.fuente}</a></span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </details>
-      )}
-      <p class="fuente">
-        Fuentes: INDEC (calendario de difusión), Secretaría de Finanzas (cronograma de licitaciones 2026), Reserva Federal de
-        EE.UU. (calendario de reuniones) y Argentina.gob.ar (feriados). Carga del {fecha(C.cargado)}. Todavía no están
-        publicados el cronograma de licitaciones 2027 ni los feriados 2027: se suman cuando salgan.
-      </p>
-    </section>
     </div>
 
     <div class="panel" id="panel-externo" hidden>
@@ -582,7 +503,7 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
           Fuentes: <a href={X.fuentes.fed.url} target="_blank" rel="noopener noreferrer">Reserva Federal de EE.UU.</a>
           (cambios del rango objetivo de la tasa de fondos federales; el gráfico usa el techo del rango) y
           <a href={X.fuentes.badlar.url} target="_blank" rel="noopener noreferrer">BCRA</a> (BADLAR, un dato por semana).
-          Las próximas reuniones de la Fed están en la agenda del contexto local. Actualizado al {fecha(X.actualizado)}.
+          Las próximas reuniones de la Fed están en la <a href="/research#t-agenda">agenda económica de Research</a>. Actualizado al {fecha(X.actualizado)}.
         </p>
       </section>
     </div>
@@ -624,34 +545,6 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
     document.querySelectorAll<HTMLElement>('.elec-graf').forEach((g) => { g.hidden = g.dataset.eleccion !== selElec.value; });
   });
 
-  // Agenda como historia de Instagram. En el celular abre el menú de compartir del sistema (ahí se elige
-  // Instagram › Historia); donde no se puede compartir archivos (la compu), descarga la imagen.
-  const btnHistoria = document.getElementById('ag-historia') as HTMLButtonElement;
-  const estadoHistoria = document.getElementById('ag-estado')!;
-  btnHistoria.addEventListener('click', async () => {
-    const { src, nombre } = btnHistoria.dataset as { src: string; nombre: string };
-    btnHistoria.disabled = true;
-    estadoHistoria.textContent = 'Preparando la imagen…';
-    try {
-      const blob = await (await fetch(src)).blob();
-      const archivo = new File([blob], nombre, { type: 'image/png' });
-      if (navigator.canShare?.({ files: [archivo] })) {
-        estadoHistoria.textContent = 'Elegí Instagram y después «Historia».';
-        await navigator.share({ files: [archivo] });
-        estadoHistoria.textContent = '';
-      } else {
-        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: nombre });
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-        estadoHistoria.textContent = 'Imagen descargada. Pasala al celular para subirla como historia.';
-      }
-    } catch (err) {
-      // Si se cierra el menú de compartir sin elegir nada no es un error
-      estadoHistoria.textContent = (err as Error)?.name === 'AbortError' ? '' : 'No se pudo preparar la imagen. Probá con «Ver la imagen».';
-    } finally {
-      btnHistoria.disabled = false;
-    }
-  });
 </script>
 
 <style>
@@ -728,20 +621,6 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
   .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .det { display: block; font-size: 12px; color: var(--color-text-muted); font-weight: 400; line-height: 1.45; }
 
-  .ag-compartir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 16px; }
-  .ag-ver { font-size: 14px; }
-  .ag-estado { flex-basis: 100%; font-size: 13px; color: var(--color-text-muted); }
-  .ag-estado:empty { display: none; }
-  .agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-  .ag-mes h3 { font-size: 15px; margin: 0 0 8px; }
-  .ag-mes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .ag-ev { display: flex; gap: 12px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); max-width: none; }
-  .ag-ev.destacado { border-color: var(--color-accent); }
-  .ag-dia { display: flex; flex-direction: column; align-items: center; min-width: 34px; }
-  .ag-num { font-family: 'Manrope', system-ui, sans-serif; font-size: 18px; font-weight: 800; line-height: 1.1; }
-  .ag-sem { font-size: 12px; color: var(--color-text-muted); }
-  .ag-txt { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
-  .ag-tipo { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-muted); }
   .ag-mas summary { cursor: pointer; font-weight: 600; color: var(--color-accent); margin-bottom: 12px; width: fit-content; }
 
   @media (max-width: 900px) {

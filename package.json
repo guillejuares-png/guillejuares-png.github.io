@@ -13,7 +13,8 @@
     "datos:billeteras": "node scripts/billeteras/validar.mjs",
     "datos": "node scripts/actualizar-todo.mjs",
     "datos:historia": "node scripts/bcra/historia.mjs",
-    "datos:contexto": "node scripts/contexto/historico.mjs"
+    "datos:contexto": "node scripts/contexto/historico.mjs",
+    "datos:research": "node scripts/research/titulares.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

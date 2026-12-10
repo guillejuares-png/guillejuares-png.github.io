@@ -1,0 +1,141 @@
+---
+// Agenda económica: fechas oficiales de publicación de datos y decisiones (datos/calendario.json, carga manual),
+// con el botón para compartirla como historia de Instagram (/redes/agenda.png). Se usa en Research.
+import calendarioJson from '../../datos/calendario.json';
+import { fecha } from '../lib/formato';
+import { COLORES_EVENTO as COLORES_EV, NOMBRE_EVENTO as NOMBRE_TIPO } from '../lib/imagen-redes';
+
+type Evento = { fecha: string; tipo: string; titulo: string; detalle: string; fuente: string; url: string; destacado: boolean };
+const C = calendarioJson as unknown as { cargado: string; nota: string; eventos: Evento[] };
+
+// Día en que se arma el sitio (hora argentina), no el del último dato: así no se listan fechas que ya pasaron.
+// La imagen de historia usa el mismo día.
+const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' });
+const haceDias = (f: string, d: number) => new Date(Date.parse(`${f}T12:00:00Z`) - d * 86_400_000).toISOString().slice(0, 10);
+const proximos = C.eventos.filter((e) => e.fecha >= hoy);
+const pronto = proximos.filter((e) => e.fecha <= haceDias(hoy, -45));
+const masAdelante = proximos.filter((e) => e.fecha > haceDias(hoy, -45));
+const porMes = (evs: Evento[]) => {
+  const m = new Map<string, Evento[]>();
+  for (const e of evs) m.set(e.fecha.slice(0, 7), [...(m.get(e.fecha.slice(0, 7)) ?? []), e]);
+  return [...m.entries()];
+};
+const mesDe = (f: string) => new Intl.DateTimeFormat('es-AR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${f}T12:00:00Z`));
+const mesTitulo = (f: string) => { const t = mesDe(f).replace(' de ', ' '); return t[0].toUpperCase() + t.slice(1); };
+const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const diaSemana = (f: string) => DIAS[new Date(`${f}T12:00:00Z`).getUTCDay()];
+---
+<section aria-labelledby="t-agenda" class="bloque">
+  <h2 id="t-agenda">Qué viene: agenda económica</h2>
+  <p class="sub">Fechas oficiales de publicación de datos y decisiones que suelen mover las tasas y el dólar.</p>
+  <div class="ag-compartir">
+    <button class="btn btn-sec" type="button" id="ag-historia" data-src={`/redes/agenda.png?d=${hoy}`} data-nombre={`agenda-economica-${hoy}.png`}>
+      Compartir como historia de Instagram
+    </button>
+    <a class="ag-ver" href={`/redes/agenda.png?d=${hoy}`} target="_blank" rel="noopener">Ver la imagen</a>
+    <span class="ag-estado" role="status" id="ag-estado"></span>
+  </div>
+  {[pronto, masAdelante].map((lista, k) => lista.length > 0 && (k === 0 ? (
+    <div class="agenda">
+      {porMes(lista).map(([m, evs]) => (
+        <div class="ag-mes">
+          <h3>{mesTitulo(`${m}-01`)}</h3>
+          <ul>
+            {evs.map((e) => (
+              <li class:list={['ag-ev', { destacado: e.destacado }]}>
+                <span class="ag-dia"><span class="ag-num">{Number(e.fecha.slice(8))}</span><span class="ag-sem">{diaSemana(e.fecha)}</span></span>
+                <span class="ag-txt">
+                  <span class="ag-tipo"><span class="ag-punto" style={`background:${COLORES_EV[e.tipo]}`} aria-hidden="true"></span>{NOMBRE_TIPO[e.tipo]}</span>
+                  <strong>{e.titulo}</strong>
+                  <span class="ag-det">{e.detalle} <a href={e.url} target="_blank" rel="noopener noreferrer">{e.fuente}</a></span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <details class="ag-mas">
+      <summary>Ver {lista.length} fechas más, hasta {mesDe(lista.at(-1)!.fecha)}</summary>
+      <div class="agenda">
+        {porMes(lista).map(([m, evs]) => (
+          <div class="ag-mes">
+            <h3>{mesTitulo(`${m}-01`)}</h3>
+            <ul>
+              {evs.map((e) => (
+                <li class:list={['ag-ev', { destacado: e.destacado }]}>
+                  <span class="ag-dia"><span class="ag-num">{Number(e.fecha.slice(8))}</span><span class="ag-sem">{diaSemana(e.fecha)}</span></span>
+                  <span class="ag-txt">
+                    <span class="ag-tipo"><span class="ag-punto" style={`background:${COLORES_EV[e.tipo]}`} aria-hidden="true"></span>{NOMBRE_TIPO[e.tipo]}</span>
+                    <strong>{e.titulo}</strong>
+                    <span class="ag-det">{e.detalle} <a href={e.url} target="_blank" rel="noopener noreferrer">{e.fuente}</a></span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </details>
+  )))}
+  <p class="fuente">
+    Fuentes: INDEC (calendario de difusión), Secretaría de Finanzas (cronograma de licitaciones 2026), Reserva Federal de
+    EE.UU. (calendario de reuniones) y Argentina.gob.ar (feriados). Carga del {fecha(C.cargado)}. Todavía no están
+    publicados el cronograma de licitaciones 2027 ni los feriados 2027: se suman cuando salgan.
+  </p>
+</section>
+
+<script>
+  // Agenda como historia de Instagram. En el celular abre el menú de compartir del sistema (ahí se elige
+  // Instagram › Historia); donde no se puede compartir archivos (la compu), descarga la imagen.
+  const btnHistoria = document.getElementById('ag-historia') as HTMLButtonElement | null;
+  const estadoHistoria = document.getElementById('ag-estado');
+  btnHistoria?.addEventListener('click', async () => {
+    const { src, nombre } = btnHistoria.dataset as { src: string; nombre: string };
+    btnHistoria.disabled = true;
+    estadoHistoria!.textContent = 'Preparando la imagen…';
+    try {
+      const blob = await (await fetch(src)).blob();
+      const archivo = new File([blob], nombre, { type: 'image/png' });
+      if (navigator.canShare?.({ files: [archivo] })) {
+        estadoHistoria!.textContent = 'Elegí Instagram y después «Historia».';
+        await navigator.share({ files: [archivo] });
+        estadoHistoria!.textContent = '';
+      } else {
+        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: nombre });
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+        estadoHistoria!.textContent = 'Imagen descargada. Pasala al celular para subirla como historia.';
+      }
+    } catch (err) {
+      // Si se cierra el menú de compartir sin elegir nada no es un error
+      estadoHistoria!.textContent = (err as Error)?.name === 'AbortError' ? '' : 'No se pudo preparar la imagen. Probá con «Ver la imagen».';
+    } finally {
+      btnHistoria.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .bloque { display: flex; flex-direction: column; gap: 12px; }
+  .sub { color: var(--color-text-muted); line-height: 1.6; }
+  .ag-compartir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 16px; }
+  .ag-ver { font-size: 14px; }
+  .ag-estado { flex-basis: 100%; font-size: 13px; color: var(--color-text-muted); }
+  .ag-estado:empty { display: none; }
+  .agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .ag-mes h3 { font-size: 15px; margin: 0 0 8px; }
+  .ag-mes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .ag-ev { display: flex; gap: 12px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); max-width: none; }
+  .ag-ev.destacado { border-color: var(--color-accent); }
+  .ag-dia { display: flex; flex-direction: column; align-items: center; min-width: 34px; }
+  .ag-num { font-family: 'Manrope', system-ui, sans-serif; font-size: 18px; font-weight: 800; line-height: 1.1; }
+  .ag-sem { font-size: 12px; color: var(--color-text-muted); }
+  .ag-txt { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+  .ag-tipo { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-muted); }
+  .ag-punto { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+  .ag-det { display: block; font-size: 12px; color: var(--color-text-muted); font-weight: 400; line-height: 1.45; }
+  .ag-mas { margin-top: 16px; }
+  .ag-mas summary { cursor: pointer; font-weight: 600; color: var(--color-accent); margin-bottom: 12px; width: fit-content; }
+</style>

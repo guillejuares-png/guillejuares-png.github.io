@@ -1,0 +1,226 @@
+---
+// Research: noticias de actualidad en un solo lugar.
+//  1. Qué se movió: los datos del sitio (BCRA, INDEC, Fed) con su cambio contra el dato anterior.
+//  2. Temas del día y más titulares: de los canales RSS de los medios (scripts/research/titulares.mjs).
+//     Solo título, medio, hora y enlace: la nota se lee en el medio.
+//  3. Lo oficial: comunicados de la Reserva Federal y lo que la agenda marca para hoy.
+//  4. Qué viene: la agenda económica.
+import Base from '../layouts/Base.astro';
+import AgendaEconomica from '../components/AgendaEconomica.astro';
+import researchJson from '../data/research.json';
+import historiaJson from '../data/bcra-historia.json';
+import contextoJson from '../data/contexto.json';
+import calendarioJson from '../../datos/calendario.json';
+import { fecha, fechaHora, numero, pct } from '../lib/formato';
+
+type Nota = { medio: string; titulo: string; url: string; fecha: string };
+type Grupo = { tema: string; titulo: string; notas: Nota[] };
+type Bloque = { delDia: Grupo[]; resto: Grupo[] };
+const R = researchJson as unknown as {
+  actualizado: string; horas: number; fuentes: string[]; local: Bloque; mundo: Bloque;
+  oficiales: { fuente: string; nota?: string; titulo: string; url: string; fecha: string }[];
+};
+type Punto = [string, number];
+const S = (historiaJson as unknown as { series: Record<string, { ultimo: { f: string; v: number }; puntos: Punto[] }> }).series;
+const X = contextoJson as unknown as { oficial_diaria: Punto[]; mep_diaria: Punto[]; badlar_diaria: Punto[]; fed: { ultimo: { fecha: string; min: number; max: number } } };
+type Evento = { fecha: string; tipo: string; titulo: string; detalle: string; fuente: string; url: string };
+const C = calendarioJson as unknown as { eventos: Evento[] };
+
+// ---------- Qué se movió ----------
+const signo = (x: number) => (x > 0.00005 ? '+' : x < -0.00005 ? '−' : '');
+const ultimos = (p: Punto[]) => [p.at(-1)!, p.at(-2)!] as const;
+const cambioPct = (p: Punto[]) => { const [a, b] = ultimos(p); return `${signo(a[1] / b[1] - 1)}${numero(Math.abs(a[1] / b[1] - 1) * 100, 1)}% vs. ${fecha(b[0]).slice(0, 5)}`; };
+const cambioPp = (p: Punto[]) => { const [a, b] = ultimos(p); return `${signo(a[1] - b[1])}${numero(Math.abs(a[1] - b[1]) * 100, 2)} pp vs. ${fecha(b[0]).slice(0, 5)}`; };
+const mesDe = (f: string) => new Intl.DateTimeFormat('es-AR', { month: 'long', timeZone: 'UTC' }).format(new Date(`${f}T12:00:00Z`));
+const datos = [
+  { nombre: 'Dólar oficial mayorista', valor: `$${numero(X.oficial_diaria.at(-1)![1], 2)}`, cambio: cambioPct(X.oficial_diaria), al: X.oficial_diaria.at(-1)![0], fuente: 'BCRA' },
+  { nombre: 'Dólar MEP', valor: `$${numero(X.mep_diaria.at(-1)![1], 2)}`, cambio: cambioPct(X.mep_diaria), al: X.mep_diaria.at(-1)![0], fuente: 'ArgentinaDatos, fuente no oficial' },
+  { nombre: 'BADLAR bancos privados', valor: `${pct(X.badlar_diaria.at(-1)![1], 1)} TNA`, cambio: cambioPp(X.badlar_diaria), al: X.badlar_diaria.at(-1)![0], fuente: 'BCRA' },
+  { nombre: 'Reservas del BCRA', valor: `US$ ${numero(S.reservas.ultimo.v, 0)} M`, cambio: cambioPct(S.reservas.puntos), al: S.reservas.ultimo.f, fuente: 'BCRA' },
+  { nombre: `Inflación de ${mesDe(S.inflacion_mensual.ultimo.f)}`, valor: pct(S.inflacion_mensual.ultimo.v, 1), cambio: `Esperada a 12 meses: ${pct(S.inflacion_esperada_12m.ultimo.v, 1)}`, al: null, fuente: 'INDEC y REM del BCRA' },
+  { nombre: 'Tasa de la Fed', valor: `${numero(X.fed.ultimo.min, 2)}–${numero(X.fed.ultimo.max, 2)}%`, cambio: `Desde el ${fecha(X.fed.ultimo.fecha)}`, al: null, fuente: 'Reserva Federal' },
+];
+
+// ---------- Titulares ----------
+const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' });
+const hora = (iso: string) => {
+  const t = fechaHora(iso); // "dd/mm/aaaa hh:mm", hora argentina
+  const dia = `${t.slice(6, 10)}-${t.slice(3, 5)}-${t.slice(0, 2)}`;
+  return dia === hoy ? t.slice(11) : `${t.slice(0, 5)} ${t.slice(11)}`;
+};
+const vacio = (b: Bloque) => b.delDia.length + b.resto.length === 0;
+
+// ---------- Lo oficial ----------
+const NOMBRE_TIPO: Record<string, string> = { inflacion: 'INDEC', tesoro: 'Secretaría de Finanzas', fed: 'Reserva Federal', indec: 'INDEC', feriado: 'Feriado' };
+const deHoy = C.eventos.filter((e) => e.fecha === hoy && e.tipo !== 'feriado');
+---
+<Base titulo="Research" descripcion="Noticias de actualidad: lo que se movió, lo que publicaron los organismos, lo que cuentan los medios y la agenda económica, en un solo lugar." activo="research">
+  <div class="pagina">
+    <section class="intro">
+      <p class="eyebrow">Research · actualizado el {fechaHora(R.actualizado)}</p>
+      <h1>Noticias de actualidad</h1>
+      <p class="bajada">
+        Lo que se movió, lo que publicaron los organismos, lo que cuentan los medios y lo que viene, en un solo lugar.
+      </p>
+    </section>
+
+    <!-- Qué se movió -->
+    <section aria-labelledby="t-movio" class="bloque">
+      <h2 id="t-movio">Qué se movió</h2>
+      <div class="datos">
+        {datos.map((d) => (
+          <article class="caja dato">
+            <h3>{d.nombre}</h3>
+            <p class="valor">{d.valor}</p>
+            <p class="cambio">{d.cambio}</p>
+            <p class="fuente">{d.fuente}{d.al && ` · al ${fecha(d.al)}`}</p>
+          </article>
+        ))}
+      </div>
+      <p class="fuente"><a href="/mercado">Más datos y gráficos en Mercado</a>.</p>
+    </section>
+
+    <!-- Medios -->
+    <section aria-labelledby="t-medios" class="bloque">
+      <div class="cabecera">
+        <h2 id="t-medios">Lo que cuentan los medios</h2>
+        <div class="pastillas" role="group" aria-label="Noticias">
+          <input type="radio" name="vista-noticias" id="n-local" value="local" checked /><label for="n-local">Argentina</label>
+          <input type="radio" name="vista-noticias" id="n-mundo" value="mundo" /><label for="n-mundo">Mundo</label>
+        </div>
+      </div>
+      {(['local', 'mundo'] as const).map((amb) => {
+        const b = R[amb];
+        return (
+          <div class="noticias" data-vista={amb} hidden={amb !== 'local'}>
+            {vacio(b) && <p class="sub">No hay titulares económicos de las últimas {R.horas} horas.</p>}
+            {b.delDia.length > 0 && (
+              <>
+                <h3 class="subtitulo">Los temas del día <span>· los que cubrieron varios medios</span></h3>
+                <ol class="temas">
+                  {b.delDia.map((g) => (
+                    <li class="caja tema">
+                      <span class="etiqueta">{g.tema}</span>
+                      <a class="titular" href={g.notas[0].url} target="_blank" rel="noopener noreferrer">{g.notas[0].titulo}</a>
+                      <p class="medios">
+                        <span>{g.notas[0].medio} · {hora(g.notas[0].fecha)}</span>
+                        {g.notas.length > 1 && (
+                          <span class="tambien">
+                            También en:{' '}
+                            {g.notas.slice(1).map((n, i) => (
+                              <>{i > 0 && ', '}<a href={n.url} target="_blank" rel="noopener noreferrer" title={n.titulo}>{n.medio}</a></>
+                            ))}
+                          </span>
+                        )}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+            {b.resto.length > 0 && (
+              <>
+                <h3 class="subtitulo">Más titulares</h3>
+                <ul class="lista caja">
+                  {b.resto.map((g) => (
+                    <li>
+                      <span class="etiqueta">{g.tema}</span>
+                      <a href={g.notas[0].url} target="_blank" rel="noopener noreferrer">{g.notas[0].titulo}</a>
+                      <span class="medio">{g.notas[0].medio} · {hora(g.notas[0].fecha)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        );
+      })}
+      <p class="fuente">
+        Titulares de las últimas {R.horas} horas de {R.fuentes.join(', ')}, tomados de los canales RSS que publican.
+        Mostramos solo el título y el enlace: la nota se lee en cada medio. Dejamos afuera las notas de servicio (cotizaciones
+        minuto a minuto, fechas de cobro) y las que sugieren comprar o vender algo. Los temas que cubrieron más medios van primero.
+      </p>
+    </section>
+
+    <!-- Lo oficial -->
+    <section aria-labelledby="t-oficial" class="bloque">
+      <h2 id="t-oficial">Lo oficial</h2>
+      {deHoy.length + R.oficiales.length === 0 ? (
+        <p class="sub">Sin comunicados nuevos.</p>
+      ) : (
+        <ul class="lista caja">
+          {deHoy.map((e) => (
+            <li>
+              <span class="etiqueta">Hoy</span>
+              <a href={e.url} target="_blank" rel="noopener noreferrer">{e.titulo}</a>
+              <span class="medio">{NOMBRE_TIPO[e.tipo] ?? e.fuente} · {e.detalle}</span>
+            </li>
+          ))}
+          {R.oficiales.map((o) => (
+            <li>
+              <span class="etiqueta">{o.fuente}</span>
+              <a href={o.url} target="_blank" rel="noopener noreferrer" lang="en">{o.titulo}</a>
+              <span class="medio">{fecha(o.fecha.slice(0, 10))}{o.nota && ` · ${o.nota}`}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p class="fuente">
+        Comunicados de la Reserva Federal de los últimos 7 días y las publicaciones que la agenda oficial marca para hoy.
+        El BCRA todavía no publica sus comunicados en un formato que podamos sumar acá: se pueden ver en{' '}
+        <a href="https://www.bcra.gob.ar/noticias/" target="_blank" rel="noopener noreferrer">su sitio</a>.
+      </p>
+    </section>
+
+    <!-- Qué viene -->
+    <AgendaEconomica />
+  </div>
+</Base>
+
+<script>
+  const radios = document.querySelectorAll<HTMLInputElement>('input[name="vista-noticias"]');
+  radios.forEach((r) => r.addEventListener('change', () => {
+    document.querySelectorAll<HTMLElement>('.noticias').forEach((n) => { n.hidden = n.dataset.vista !== r.value; });
+  }));
+</script>
+
+<style>
+  .pagina { display: flex; flex-direction: column; gap: 36px; max-width: 980px; }
+  .intro { display: flex; flex-direction: column; gap: 12px; }
+  .bloque { display: flex; flex-direction: column; gap: 12px; }
+  .sub { color: var(--color-text-muted); line-height: 1.6; }
+  .cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .cabecera h2 { margin: 0; }
+
+  .datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .dato { padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .dato h3 { font-size: 13px; font-weight: 600; color: var(--color-text-muted); margin: 0; }
+  .valor { font-family: 'Manrope', system-ui, sans-serif; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 2px 0 0; }
+  .cambio { font-size: 13px; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+
+  .noticias { display: flex; flex-direction: column; gap: 12px; }
+  .subtitulo { font-size: 15px; margin: 4px 0 0; }
+  .subtitulo span { font-weight: 400; color: var(--color-text-muted); }
+  .temas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tema { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; max-width: none; }
+  .titular { font-family: 'Manrope', system-ui, sans-serif; font-weight: 700; font-size: 16px; line-height: 1.35; color: var(--color-text); text-decoration: none; }
+  .titular:hover { color: var(--color-accent); text-decoration: underline; }
+  .medios { font-size: 13px; color: var(--color-text-muted); display: flex; flex-direction: column; gap: 2px; margin: 0; }
+  .etiqueta {
+    align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--color-accent);
+    background: var(--color-accent-tint); border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+  }
+
+  .lista { list-style: none; margin: 0; padding: 4px 16px; }
+  .lista li { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--color-row-divider); max-width: none; }
+  .lista li:last-child { border-bottom: 0; }
+  .lista a { color: var(--color-text); text-decoration: none; font-weight: 600; font-size: 15px; line-height: 1.4; }
+  .lista a:hover { color: var(--color-accent); text-decoration: underline; }
+  .medio { font-size: 13px; color: var(--color-text-muted); }
+
+  @media (max-width: 760px) {
+    .datos { grid-template-columns: 1fr 1fr; }
+    .temas { grid-template-columns: 1fr; }
+    .valor { font-size: 18px; }
+  }
+</style>

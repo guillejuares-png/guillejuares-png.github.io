@@ -1,0 +1,353 @@
+{
+ "actualizado": "2026-12-10T10:59:20.998Z",
+ "horas": 24,
+ "leidas": 78,
+ "fuentes": [
+  "Ámbito",
+  "Infobae",
+  "La Nación",
+  "El Cronista",
+  "Investing.com"
+ ],
+ "local": {
+  "delDia": [
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "La industria y la construcción siguen registrando caídas interanuales: cómo le fue a cada rubro en octubre",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "La industria y la construcción siguen registrando caídas interanuales: cómo le fue a cada rubro en octubre",
+      "url": "https://www.infobae.com/economia/2026/12/09/la-industria-y-la-construccion-siguen-registrando-caidas-interanuales-como-le-fue-a-cada-rubro/",
+      "fecha": "2026-12-09T20:04:44.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "La construcción se hundió 4,3% mensual en octubre y los empresarios no prevén una recuperación en el corto plazo",
+      "url": "https://www.ambito.com/economia/la-construccion-se-hundio-43-mensual-octubre-y-los-empresarios-no-preven-una-recuperacion-el-corto-plazo-n6354164",
+      "fecha": "2026-12-09T19:47:00.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "La construcción cayó en octubre 4,3% y la industria subió 0,7%",
+      "url": "https://www.lanacion.com.ar/economia/la-construccion-cayo-en-octubre-43-y-la-industria-subio-07-nid09122026/",
+      "fecha": "2026-12-09T19:22:49.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Freno en octubre: la construcción cortó su recuperación y la industria acumuló otra caída interanual",
+      "url": "https://www.cronista.com/economia-politica/freno-en-octubre-la-construccion-corto-su-recuperacion-y-la-industria-acumulo-otra-caida-interanual/",
+      "fecha": "2026-12-09T19:06:09.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "BCRA y reservas",
+    "titulo": "Milei de festejo en el BCRA: la Carta Orgánica, las Fuerzas del Cielo y la conducción de Karina",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Milei de festejo en el BCRA: la Carta Orgánica, las Fuerzas del Cielo y la conducción de Karina",
+      "url": "https://www.cronista.com/finanzas-mercados/milei-de-festejo-en-el-bcra-la-cartas-organica-las-fuerzas-del-cielo-y-la-conduccion-de-karina/",
+      "fecha": "2026-12-10T09:06:40.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "Cuáles son las claves de la nueva Carta Orgánica del Banco Central",
+      "url": "https://www.lanacion.com.ar/economia/cuales-son-las-claves-de-la-nueva-carta-organica-del-banco-central-nid09122026/",
+      "fecha": "2026-12-09T14:54:45.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "Reforma del BCRA: uno a uno, los cambios clave de la nueva Carta Orgánica que entra en vigencia hoy",
+      "url": "https://www.ambito.com/economia/reforma-del-bcra-que-cambios-clave-trae-la-nueva-carta-organica-que-entra-vigencia-hoy-n6353855",
+      "fecha": "2026-12-09T11:45:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "BCRA y reservas",
+    "titulo": "“En dosis”: cómo planea el Gobierno activar el swap con China si no consigue USD 5.000 millones en el mercado local",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "“En dosis”: cómo planea el Gobierno activar el swap con China si no consigue USD 5.000 millones en el mercado local",
+      "url": "https://www.infobae.com/economia/2026/12/09/en-dosis-como-planea-el-gobierno-activar-el-swap-con-china-si-no-consigue-usd-5000-millones-en-el-mercado-local/",
+      "fecha": "2026-12-09T22:49:07.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "El Gobierno aclaró que activará “por tramos” el swap con China, en caso de ser necesario",
+      "url": "https://www.lanacion.com.ar/economia/el-gobierno-aclaro-que-activara-por-tramos-el-swap-con-china-en-caso-de-ser-necesario-nid09122026/",
+      "fecha": "2026-12-09T21:46:10.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "Federico Furiase explicó cómo se va a usar el swap con China para reemplazar u$s5.000 millones que se iban a buscar en el mercado local",
+      "url": "https://www.ambito.com/finanzas/federico-furiase-explico-como-se-va-usar-el-swap-china-reemplazar-us5000-millones-que-se-iban-buscar-el-mercado-local-n6354120",
+      "fecha": "2026-12-09T19:13:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "Riesgo país: Citi Research advirtió sobre el \"error estratégico\" del Gobierno al dejar pasar una ventana clave",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Riesgo país: Citi Research advirtió sobre el \"error estratégico\" del Gobierno al dejar pasar una ventana clave",
+      "url": "https://www.ambito.com/finanzas/riesgo-pais-citi-research-advirtio-el-error-estrategico-del-gobierno-al-dejar-pasar-una-ventana-clave-n6354071",
+      "fecha": "2026-12-10T01:29:02.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Las acciones suben más de 4% y los bonos toman impulso: riesgo país perfora los 900 puntos",
+      "url": "https://www.cronista.com/finanzas-mercados/las-acciones-suben-mas-de-4-pero-trepa-el-riesgo-pais-y-vuelve-a-superar-los-900-puntos/",
+      "fecha": "2026-12-09T16:33:51.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Recompra de deuda en dólares: las claves que mira el mercado tras la señal de Javier Milei",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Recompra de deuda en dólares: las claves que mira el mercado tras la señal de Javier Milei",
+      "url": "https://www.ambito.com/finanzas/recompra-deuda-dolares-las-claves-que-mira-el-mercado-la-senal-javier-milei-n6354032",
+      "fecha": "2026-12-09T23:56:00.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Cómo funciona una recompra de deuda y por qué los economistas dudan de que pueda hacerse",
+      "url": "https://www.cronista.com/finanzas-mercados/como-funciona-una-recompra-de-deuda-y-como-podria-beneficiar-a-la-argentina/",
+      "fecha": "2026-12-09T15:20:38.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "BCRA y reservas",
+    "titulo": "Qué decía el cartel que Milei retiró del Banco Central y qué frase lo reemplazará",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Qué decía el cartel que Milei retiró del Banco Central y qué frase lo reemplazará",
+      "url": "https://www.cronista.com/economia-politica/que-decia-el-cartel-que-milei-retiro-del-banco-central-y-que-frase-lo-reemplazara/",
+      "fecha": "2026-12-09T22:29:28.000Z"
+     },
+     {
+      "medio": "Infobae",
+      "titulo": "Qué decía el cartel que fue modificado por el kirchnerismo y bajó Milei del hall del Banco Central",
+      "url": "https://www.infobae.com/economia/2026/12/09/que-dice-el-cartel-que-fue-modificado-por-el-kirchnerismo-y-bajara-milei-del-hall-del-banco-central/",
+      "fecha": "2026-12-09T21:53:09.000Z"
+     }
+    ]
+   }
+  ],
+  "resto": [
+   {
+    "tema": "Dólar",
+    "titulo": "J.P. Morgan alertó por el impacto de las elecciones 2027 en el dólar, las reservas y los bonos para la Argentina",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "J.P. Morgan alertó por el impacto de las elecciones 2027 en el dólar, las reservas y los bonos para la Argentina",
+      "url": "https://www.ambito.com/finanzas/jp-morgan-alerto-el-impacto-las-elecciones-2027-el-dolar-las-reservas-y-los-bonos-la-argentina-n6353955",
+      "fecha": "2026-12-09T14:24:00.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Bonos, acciones y dólares: los dos pronósticos de JP Morgan que complicarían al mercado argentino",
+      "url": "https://www.cronista.com/finanzas-mercados/bonos-acciones-y-dolares-los-dos-pronosticos-de-jp-morgan-que-complicarian-al-mercado-argentino/",
+      "fecha": "2026-12-09T11:26:34.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "La deuda mundial trepa a un récord de u$s372 billones y se desata una feroz batalla por el capital global",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "La deuda mundial trepa a un récord de u$s372 billones y se desata una feroz batalla por el capital global",
+      "url": "https://www.ambito.com/economia/la-deuda-mundial-trepa-un-record-us372-billones-y-se-desata-una-feroz-batalla-el-capital-global-n6354247",
+      "fecha": "2026-12-10T10:00:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "BCRA y reservas",
+    "titulo": "El cartel que bajó Milei: el nuevo mandato único del BCRA, el candado a la emisión y un mensaje en clave electoral",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "El cartel que bajó Milei: el nuevo mandato único del BCRA, el candado a la emisión y un mensaje en clave electoral",
+      "url": "https://www.infobae.com/economia/2026/12/10/el-cartel-que-bajo-milei-el-nuevo-mandato-unico-del-bcra-el-candado-a-la-emision-y-un-mensaje-en-clave-electoral/",
+      "fecha": "2026-12-10T05:47:42.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "El Gobierno enfrenta la última licitación de deuda del año por más de $14 billones: qué le ofrece al mercado",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "El Gobierno enfrenta la última licitación de deuda del año por más de $14 billones: qué le ofrece al mercado",
+      "url": "https://www.infobae.com/economia/2026/12/10/el-gobierno-enfrenta-la-ultima-licitacion-de-deuda-del-ano-por-mas-de-14-billones-que-le-ofrece-al-mercado/",
+      "fecha": "2026-12-10T05:47:03.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "Pablo Pereyra, presidente de CASFOG: \"El sector de las SGR va tener muchísimo crecimiento en 2027\"",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Pablo Pereyra, presidente de CASFOG: \"El sector de las SGR va tener muchísimo crecimiento en 2027\"",
+      "url": "https://www.ambito.com/finanzas/pablo-pereyra-presidente-casfog-el-sector-las-sgr-va-tener-muchisimo-crecimiento-2027-n6351632",
+      "fecha": "2026-12-10T03:00:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Deuda: el Tesoro buscará renovar $14,9 billones con nuevas Lecaps, cobertura cambiaria poselectoral y Duales hasta 2029",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Deuda: el Tesoro buscará renovar $14,9 billones con nuevas Lecaps, cobertura cambiaria poselectoral y Duales hasta 2029",
+      "url": "https://www.ambito.com/finanzas/deuda-el-tesoro-buscara-renovar-149-billones-nuevas-lecaps-cobertura-cambiaria-poselectoral-y-duales-2029-n6354220",
+      "fecha": "2026-12-09T22:07:00.000Z"
+     }
+    ]
+   }
+  ]
+ },
+ "mundo": {
+  "delDia": [
+   {
+    "tema": "Tasas",
+    "titulo": "La Fed endurece su política monetaria y anticipa dos nuevas subas de tasas para 2027",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "La Fed endurece su política monetaria y anticipa dos nuevas subas de tasas para 2027",
+      "url": "https://www.cronista.com/finanzas-mercados/la-fed-endurece-su-politica-monetaria-y-anticipa-dos-nuevas-subas-de-tasas-para-2027/",
+      "fecha": "2026-12-10T09:09:30.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "Dólar más fuerte y crédito más caro: las consecuencias de la decisión de la Fed para la Argentina",
+      "url": "https://www.lanacion.com.ar/economia/dolar-mas-fuerte-y-credito-mas-caro-las-consecuencias-de-la-decision-de-la-fed-para-la-argentina-nid09122026/",
+      "fecha": "2026-12-10T06:22:25.000Z"
+     },
+     {
+      "medio": "Infobae",
+      "titulo": "Más tasa, menos euforia en la IA: por qué los bonos argentinos resistieron a la decisión de la Reserva Federal",
+      "url": "https://www.infobae.com/economia/2026/12/10/mas-tasa-menos-euforia-en-la-ia-por-que-los-bonos-argentinos-resistieron-a-la-decision-de-la-reserva-federal/",
+      "fecha": "2026-12-10T05:46:09.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "La Fed volvió a subir las tasas: cómo impactará en el dólar, los bonos y el riesgo país argentino",
+      "url": "https://www.ambito.com/finanzas/la-fed-volvio-subir-las-tasas-como-impactara-el-dolar-los-bonos-y-el-riesgo-pais-argentino-n6354261",
+      "fecha": "2026-12-10T02:27:28.000Z"
+     },
+     {
+      "medio": "Investing.com",
+      "titulo": "El banco central de Brasil mantiene los tipos de interés en el 13,75%",
+      "url": "https://es.investing.com/news/economy-news/el-banco-central-de-brasil-mantiene-los-tipos-de-interes-en-el-1375-93CH-3959940",
+      "fecha": "2026-12-10T01:28:58.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Inflación",
+    "titulo": "PBI, dólar e inflación: qué esperan cuatro gigantes de Wall Street para la Argentina en 2027",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "PBI, dólar e inflación: qué esperan cuatro gigantes de Wall Street para la Argentina en 2027",
+      "url": "https://www.cronista.com/finanzas-mercados/pbi-dolar-e-inflacion-que-esperan-cuatro-gigantes-de-wall-street-para-la-argentina-en-2027/",
+      "fecha": "2026-12-09T17:40:18.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "Dólar 2027: qué anticipa Wall Street para las monedas de América Latina y cuáles son los riesgos para la Argentina",
+      "url": "https://www.ambito.com/finanzas/dolar-2027-que-anticipa-wall-street-las-monedas-america-latina-y-cuales-son-los-riesgos-la-argentina-n6353901",
+      "fecha": "2026-12-09T12:52:00.000Z"
+     }
+    ]
+   }
+  ],
+  "resto": [
+   {
+    "tema": "Tasas",
+    "titulo": "El dólar recupera posiciones cerca de su un máximo de 21 meses tras la subida agresiva de la Fed",
+    "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "El dólar recupera posiciones cerca de su un máximo de 21 meses tras la subida agresiva de la Fed",
+      "url": "https://es.investing.com/news/forex-news/divisas-asiaticas-el-yen-ronda-la-zona-de-intervencion-tras-subida-de-la-fed-3960089",
+      "fecha": "2026-12-10T07:05:06.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "Por el boom del petróleo y el litio, la minería marcó un nuevo récord en octubre y nueve meses consecutivos de crecimiento",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Por el boom del petróleo y el litio, la minería marcó un nuevo récord en octubre y nueve meses consecutivos de crecimiento",
+      "url": "https://www.infobae.com/economia/2026/12/10/por-el-boom-del-petroleo-y-el-litio-la-mineria-marco-un-nuevo-record-en-octubre-y-nueve-meses-consecutivos-de-crecimiento/",
+      "fecha": "2026-12-10T05:46:26.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Acciones",
+    "titulo": "Bank of America advierte que el Wall Street actual se asemeja a la burbuja puntocom de los 2000",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Bank of America advierte que el Wall Street actual se asemeja a la burbuja puntocom de los 2000",
+      "url": "https://www.ambito.com/finanzas/bank-of-america-advierte-que-el-wall-street-actual-se-asemeja-la-burbuja-puntocom-los-2000-n6354151",
+      "fecha": "2026-12-10T02:33:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Mundo",
+    "titulo": "¿Está muerto el bitcoin, esta vez de verdad?",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "¿Está muerto el bitcoin, esta vez de verdad?",
+      "url": "https://www.ambito.com/esta-muerto-el-bitcoin-esta-vez-verdad-n6354238",
+      "fecha": "2026-12-09T23:18:00.000Z"
+     }
+    ]
+   }
+  ]
+ },
+ "oficiales": [
+  {
+   "fuente": "Reserva Federal",
+   "nota": "en inglés",
+   "titulo": "Federal Reserve issues FOMC statement",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "fecha": "2026-12-09T19:00:00.000Z"
+  },
+  {
+   "fuente": "Reserva Federal",
+   "nota": "en inglés",
+   "titulo": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+   "fecha": "2026-12-09T19:00:00.000Z"
+  }
+ ],
+ "fallas": []
+}
