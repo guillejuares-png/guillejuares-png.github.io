@@ -1,40 +1,40 @@
 {
-  "fecha": "2026-12-04",
-  "fecha_anterior": "2026-12-03",
+  "fecha": "2026-12-09",
+  "fecha_anterior": "2026-12-04",
   "base_mes": "2026-10-30",
-  "dias_mes": 35,
-  "base_7d": "2026-11-30",
+  "dias_mes": 40,
+  "base_7d": "2026-12-02",
   "periodos": {
     "r1d": {
       "nombre": "1 día",
-      "desde": "2026-12-03",
-      "dias": 1
+      "desde": "2026-12-04",
+      "dias": 5
     },
     "r7d": {
       "nombre": "7 días",
-      "desde": "2026-11-30",
-      "dias": 4
+      "desde": "2026-12-02",
+      "dias": 7
     },
     "rmes": {
       "nombre": "30 días",
       "desde": "2026-10-30",
-      "dias": 35
+      "dias": 40
     },
     "rytd": {
       "nombre": "En el año",
       "desde": "2025-12-30",
-      "dias": 339
+      "dias": 344
     },
     "r12m": {
       "nombre": "12 meses",
       "desde": "2025-11-28",
-      "dias": 371
+      "dias": 376
     }
   },
   "fuente": "CAFCI · Planilla diaria",
   "url_fuente": "https://www.cafci.org.ar/",
-  "archivo": "20261204_Planilla_Diaria_A.xlsx",
-  "dias_en_historial": 5,
+  "archivo": "20261209_Planilla_Diaria_A.xlsx",
+  "dias_en_historial": 6,
   "reglas": {
     "patrimonioMinimo": {
       "ARS": 1000000000,
@@ -54,218 +54,213 @@
       "moneda": "ARS",
       "clases": 229,
       "clases_validas": 117,
-      "patrimonio": 40887153174479.484,
-      "flujo_dia": 384342619604.01556,
+      "patrimonio": 40051983866650.66,
+      "flujo_dia": -1072188137278.365,
       "flujos_gestoras": [
         {
-          "gestora": "Mercado Pago Asset Management",
-          "flujo_dia": 346881823354.64935,
-          "patrimonio": 10007145097778.121
-        },
-        {
-          "gestora": "Max Capital Asset Management",
-          "flujo_dia": 152219973959.0916,
-          "patrimonio": 486078764536.47
-        },
-        {
-          "gestora": "Delta Asset Management",
-          "flujo_dia": 103653405711.21329,
-          "patrimonio": 1478615430330.99
-        },
-        {
-          "gestora": "Santander Asset Management",
-          "flujo_dia": 67804199482.97105,
-          "patrimonio": 5706668738260.71
-        },
-        {
-          "gestora": "MEGA QM",
-          "flujo_dia": 47556391119.278046,
-          "patrimonio": 564285662675.62
-        },
-        {
-          "gestora": "Provinfondos",
-          "flujo_dia": 41573188935.78245,
-          "patrimonio": 1951238875152.1702
-        },
-        {
           "gestora": "Industrial Asset Management",
-          "flujo_dia": 31998805386.563354,
-          "patrimonio": 752245968740.86
-        },
-        {
-          "gestora": "Ualá Fondos",
-          "flujo_dia": 28372233881.238983,
-          "patrimonio": 245680403797.59998
-        },
-        {
-          "gestora": "Adcap Asset Management",
-          "flujo_dia": 23956837724.98961,
-          "patrimonio": 754892071404.15
-        },
-        {
-          "gestora": "Argenfunds",
-          "flujo_dia": 23453767967.644493,
-          "patrimonio": 158472224369.16
-        },
-        {
-          "gestora": "Investis Asset Management",
-          "flujo_dia": 22578245798.625465,
-          "patrimonio": 489500969555.75006
-        },
-        {
-          "gestora": "Tango Asset Management",
-          "flujo_dia": 18991045338.49585,
-          "patrimonio": 51506702325.19
-        },
-        {
-          "gestora": "Cocos Asset Management",
-          "flujo_dia": 16426273849.557045,
-          "patrimonio": 91969978788.09999
-        },
-        {
-          "gestora": "Mariva Asset Management",
-          "flujo_dia": 8858571556.8675,
-          "patrimonio": 149604186225.37003
-        },
-        {
-          "gestora": "Consultatio Asset Management",
-          "flujo_dia": 4125276431.2705617,
-          "patrimonio": 157347202670.11002
-        },
-        {
-          "gestora": "Axis",
-          "flujo_dia": 3860909013.591478,
-          "patrimonio": 25473756072.13
-        },
-        {
-          "gestora": "Nuevo Chaco Fondos",
-          "flujo_dia": 3237144196.253752,
-          "patrimonio": 90675594362.09
-        },
-        {
-          "gestora": "Schroder",
-          "flujo_dia": 1771258448.0230896,
-          "patrimonio": 172133097772.93
-        },
-        {
-          "gestora": "Wise Capital Asset Management",
-          "flujo_dia": 1381322971.9122095,
-          "patrimonio": 11688171661.769999
-        },
-        {
-          "gestora": "Parakeet",
-          "flujo_dia": 985992174.2924947,
-          "patrimonio": 16526573041.47
-        },
-        {
-          "gestora": "Valiant Asset Management",
-          "flujo_dia": 91210272.39862868,
-          "patrimonio": 10311765025.82
-        },
-        {
-          "gestora": "Zofingen Investment",
-          "flujo_dia": -84111609.25099027,
-          "patrimonio": 34082724834.55
-        },
-        {
-          "gestora": "Quiron Asset Management",
-          "flujo_dia": -791815704.0580976,
-          "patrimonio": 6851508456.21
-        },
-        {
-          "gestora": "Novus Asset Management",
-          "flujo_dia": -1001250291.1791971,
-          "patrimonio": 37882054059.21001
-        },
-        {
-          "gestora": "GMC Asset Management",
-          "flujo_dia": -1562970475.4750657,
-          "patrimonio": 19958048824.43
-        },
-        {
-          "gestora": "Cono Sur",
-          "flujo_dia": -2383010047.4240994,
-          "patrimonio": 13934800832.96
-        },
-        {
-          "gestora": "Ciudad Administradora de Activos",
-          "flujo_dia": -3520268687.770951,
-          "patrimonio": 236085641843.66
-        },
-        {
-          "gestora": "Puente Asset Management",
-          "flujo_dia": -4807261301.998263,
-          "patrimonio": 69786850701.15001
-        },
-        {
-          "gestora": "Blacktoro Asset Management",
-          "flujo_dia": -5553797248.662849,
-          "patrimonio": 54797745849.829994
-        },
-        {
-          "gestora": "SBS Asset Management",
-          "flujo_dia": -5744232384.7407875,
-          "patrimonio": 270932306387.75
-        },
-        {
-          "gestora": "Balanz",
-          "flujo_dia": -7581757093.588013,
-          "patrimonio": 831935055855.7802
-        },
-        {
-          "gestora": "Bancor Fondos",
-          "flujo_dia": -9992459708.855427,
-          "patrimonio": 478132075977.56006
-        },
-        {
-          "gestora": "Bull Market Asset Management",
-          "flujo_dia": -9995665247.865288,
-          "patrimonio": 50865058721.36
-        },
-        {
-          "gestora": "Ciclo Nova Asset Management",
-          "flujo_dia": -10192587935.290632,
-          "patrimonio": 58088550336.65
-        },
-        {
-          "gestora": "Proahorro Administradora de Activos",
-          "flujo_dia": -26714249807.855824,
-          "patrimonio": 1623278289483.07
-        },
-        {
-          "gestora": "StoneX Asset Management",
-          "flujo_dia": -27648549543.733284,
-          "patrimonio": 86912043679
-        },
-        {
-          "gestora": "Comafi Administradora de Inversiones",
-          "flujo_dia": -31634320813.592113,
-          "patrimonio": 203991101763.34
-        },
-        {
-          "gestora": "Allaria Fondos Administrados",
-          "flujo_dia": -34352292918.633804,
-          "patrimonio": 1082308733722.75
-        },
-        {
-          "gestora": "BAVSA Fondos",
-          "flujo_dia": -34409928939.55952,
-          "patrimonio": 65840762308.68
-        },
-        {
-          "gestora": "Pellegrini",
-          "flujo_dia": -68747356069.40773,
-          "patrimonio": 2867656127507.1895
+          "flujo_dia": 102240850520.88777,
+          "patrimonio": 856644900693.85
         },
         {
           "gestora": "Patagonia Inversora",
-          "flujo_dia": -132657158126.00015,
-          "patrimonio": 1723201548208.0898
+          "flujo_dia": 97475716654.31567,
+          "patrimonio": 1825737846724.03
+        },
+        {
+          "gestora": "Pellegrini",
+          "flujo_dia": 91209351086.69316,
+          "patrimonio": 2971062175588.25
+        },
+        {
+          "gestora": "Adcap Asset Management",
+          "flujo_dia": 44996199747.74839,
+          "patrimonio": 802464124094.58
+        },
+        {
+          "gestora": "Comafi Administradora de Inversiones",
+          "flujo_dia": 30764254619.36054,
+          "patrimonio": 235332901012.48
+        },
+        {
+          "gestora": "Provinfondos",
+          "flujo_dia": 24881630832.149902,
+          "patrimonio": 1981870975386.5
+        },
+        {
+          "gestora": "StoneX Asset Management",
+          "flujo_dia": 21961398686.91051,
+          "patrimonio": 107776986005.78
+        },
+        {
+          "gestora": "Cocos Asset Management",
+          "flujo_dia": 10168841594.280613,
+          "patrimonio": 102386421143.86998
+        },
+        {
+          "gestora": "CMF Asset Management",
+          "flujo_dia": 9192120940.360386,
+          "patrimonio": 209900066449.81998
+        },
+        {
+          "gestora": "BAVSA Fondos",
+          "flujo_dia": 8747245344.06595,
+          "patrimonio": 74778334400.37
+        },
+        {
+          "gestora": "Ciclo Nova Asset Management",
+          "flujo_dia": 8574780347.005125,
+          "patrimonio": 66814834244.100006
+        },
+        {
+          "gestora": "Tango Asset Management",
+          "flujo_dia": 5765769808.566728,
+          "patrimonio": 57417468526.05
+        },
+        {
+          "gestora": "Parakeet",
+          "flujo_dia": 5379183252.349289,
+          "patrimonio": 21943577041.75
+        },
+        {
+          "gestora": "Quiron Asset Management",
+          "flujo_dia": 3043774245.021159,
+          "patrimonio": 9910297788.77
+        },
+        {
+          "gestora": "Zofingen Investment",
+          "flujo_dia": 1303650888.2185633,
+          "patrimonio": 35476457247.64
+        },
+        {
+          "gestora": "Investis Asset Management",
+          "flujo_dia": 86500464.47727662,
+          "patrimonio": 490930116677.49
+        },
+        {
+          "gestora": "Valiant Asset Management",
+          "flujo_dia": -226571673.0904231,
+          "patrimonio": 10116710271.75
+        },
+        {
+          "gestora": "Novus Asset Management",
+          "flujo_dia": -324522670.7708036,
+          "patrimonio": 37652566351.51
+        },
+        {
+          "gestora": "Cono Sur",
+          "flujo_dia": -772415030.9950663,
+          "patrimonio": 13200725461.740002
+        },
+        {
+          "gestora": "Wise Capital Asset Management",
+          "flujo_dia": -2269943069.8074665,
+          "patrimonio": 9449211098.970001
+        },
+        {
+          "gestora": "MEGA QM",
+          "flujo_dia": -2709570502.2688503,
+          "patrimonio": 563212622624.16
+        },
+        {
+          "gestora": "Consultatio Asset Management",
+          "flujo_dia": -4041252817.5053496,
+          "patrimonio": 153699131259.56998
+        },
+        {
+          "gestora": "Ciudad Administradora de Activos",
+          "flujo_dia": -4168594974.732765,
+          "patrimonio": 232601778571.29
+        },
+        {
+          "gestora": "Axis",
+          "flujo_dia": -4192478476.263737,
+          "patrimonio": 21348885470.43
+        },
+        {
+          "gestora": "Puente Asset Management",
+          "flujo_dia": -4805737689.498674,
+          "patrimonio": 65166028946.84
+        },
+        {
+          "gestora": "Schroder",
+          "flujo_dia": -5428644135.201503,
+          "patrimonio": 167203510750.05002
+        },
+        {
+          "gestora": "Blacktoro Asset Management",
+          "flujo_dia": -9761571246.143192,
+          "patrimonio": 45193610114.479996
+        },
+        {
+          "gestora": "Mariva Asset Management",
+          "flujo_dia": -10588749234.95131,
+          "patrimonio": 143205080507.76
+        },
+        {
+          "gestora": "Bancor Fondos",
+          "flujo_dia": -11912879876.538195,
+          "patrimonio": 467555331752.5
+        },
+        {
+          "gestora": "Nuevo Chaco Fondos",
+          "flujo_dia": -13673519812.435158,
+          "patrimonio": 77275502088.75
+        },
+        {
+          "gestora": "SBS Asset Management",
+          "flujo_dia": -15865692736.830685,
+          "patrimonio": 255813783121.05
+        },
+        {
+          "gestora": "Ualá Fondos",
+          "flujo_dia": -24410761296.567352,
+          "patrimonio": 221930837740.88
+        },
+        {
+          "gestora": "Argenfunds",
+          "flujo_dia": -28683117515.482536,
+          "patrimonio": 130184756069.11
+        },
+        {
+          "gestora": "Proahorro Administradora de Activos",
+          "flujo_dia": -70343197084.45805,
+          "patrimonio": 1557360241908.57
+        },
+        {
+          "gestora": "Santander Asset Management",
+          "flujo_dia": -93425769696.41592,
+          "patrimonio": 5628537764333.821
+        },
+        {
+          "gestora": "Allaria Fondos Administrados",
+          "flujo_dia": -111856394977.5378,
+          "patrimonio": 973419096404.15
+        },
+        {
+          "gestora": "Delta Asset Management",
+          "flujo_dia": -135955318972.10115,
+          "patrimonio": 1346318127688.18
         },
         {
           "gestora": "BBVA Asset Management Argentina",
-          "flujo_dia": -146060214015.75272,
-          "patrimonio": 4346315993365.4604
+          "flujo_dia": -194813269969.1684,
+          "patrimonio": 4168657060115.8203
+        },
+        {
+          "gestora": "Balanz",
+          "flujo_dia": -240408230262.83957,
+          "patrimonio": 588519133247.4901
+        },
+        {
+          "gestora": "Max Capital Asset Management",
+          "flujo_dia": -242998257021.4528,
+          "patrimonio": 249108427879.52002
+        },
+        {
+          "gestora": "Mercado Pago Asset Management",
+          "flujo_dia": -304342945567.7195,
+          "patrimonio": 9729933936788.621
         }
       ],
       "mejores": [
@@ -279,13 +274,13 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 1,
-          "patrimonio": 80056869060.48,
+          "patrimonio": 7776453034.63,
           "calificacion": "AAf.ar",
-          "rend_dia": 0.00064,
-          "rend_mes": 0.02189871160000023,
-          "rend_ytd": 0.24763000000000002,
+          "rend_dia": 0.00306,
+          "rend_mes": 0.025028054700000135,
+          "rend_ytd": 0.25145,
           "rend_12m": null,
-          "rend_7d": 0.002524521257309953,
+          "rend_7d": 0.004326397362957923,
           "honorarios_sg": 0.07,
           "honorarios_sd": 0.121,
           "comision_ingreso": 0,
@@ -301,37 +296,15 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 1,
-          "patrimonio": 42780749649.33,
+          "patrimonio": 41596772128.57,
           "calificacion": "AA+",
-          "rend_dia": 0.0005899999999999999,
-          "rend_mes": 0.021173968600000093,
+          "rend_dia": 0.0028299999999999996,
+          "rend_mes": 0.024067332200000013,
           "rend_ytd": null,
           "rend_12m": null,
-          "rend_7d": 0.0023403048136987348,
+          "rend_7d": 0.004015772563156217,
           "honorarios_sg": 1.45,
           "honorarios_sd": 0.1,
-          "comision_ingreso": 0,
-          "comision_rescate": 0
-        },
-        {
-          "nombre": "Vinci Compass Liquidez - Clase G",
-          "fondo": "Vinci Compass Liquidez",
-          "clase": "G",
-          "codigo_cafci": 6544,
-          "sociedad_gerente": "Investis Asset Management S.A.S.G.F.C.I.",
-          "sociedad_depositaria": "Banco de Valores S.A.",
-          "moneda": "ARS",
-          "plazo_rescate_dias": 0,
-          "minimo_inversion": 1,
-          "patrimonio": 6617873434.77,
-          "calificacion": "AAf(arg)",
-          "rend_dia": 0.00062,
-          "rend_mes": 0.020956183999999878,
-          "rend_ytd": null,
-          "rend_12m": null,
-          "rend_7d": 0.002507634787634716,
-          "honorarios_sg": 0.19,
-          "honorarios_sd": 0.09,
           "comision_ingreso": 0,
           "comision_rescate": 0
         },
@@ -345,15 +318,37 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 1,
-          "patrimonio": 5464260647.97,
+          "patrimonio": 5245362812.99,
           "calificacion": "Af.ar",
-          "rend_dia": 0.00061,
-          "rend_mes": 0.020894760600000062,
-          "rend_ytd": 0.23048,
-          "rend_12m": 0.24605,
-          "rend_7d": 0.002431348269679834,
+          "rend_dia": 0.00309,
+          "rend_mes": 0.02405186260000014,
+          "rend_ytd": 0.23428000000000002,
+          "rend_12m": 0.24672,
+          "rend_7d": 0.004312788120406141,
           "honorarios_sg": 1.1,
           "honorarios_sd": 0.18,
+          "comision_ingreso": 0,
+          "comision_rescate": 0
+        },
+        {
+          "nombre": "Vinci Compass Liquidez - Clase G",
+          "fondo": "Vinci Compass Liquidez",
+          "clase": "G",
+          "codigo_cafci": 6544,
+          "sociedad_gerente": "Investis Asset Management S.A.S.G.F.C.I.",
+          "sociedad_depositaria": "Banco de Valores S.A.",
+          "moneda": "ARS",
+          "plazo_rescate_dias": 0,
+          "minimo_inversion": 1,
+          "patrimonio": 6748367090.32,
+          "calificacion": "AAf(arg)",
+          "rend_dia": 0.00301,
+          "rend_mes": 0.024031751999999962,
+          "rend_ytd": null,
+          "rend_12m": null,
+          "rend_7d": 0.004276122029628793,
+          "honorarios_sg": 0.19,
+          "honorarios_sd": 0.09,
           "comision_ingreso": 0,
           "comision_rescate": 0
         },
@@ -367,13 +362,13 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 100,
-          "patrimonio": 1665990559.91,
+          "patrimonio": 1601046713.76,
           "calificacion": "AAAf.ar",
-          "rend_dia": 0.0005899999999999999,
-          "rend_mes": 0.020582429300000094,
-          "rend_ytd": 0.2235,
-          "rend_12m": 0.2434,
-          "rend_7d": 0.0023313482890812143,
+          "rend_dia": 0.0027900000000000004,
+          "rend_mes": 0.023423235200000114,
+          "rend_ytd": 0.22691,
+          "rend_12m": 0.2429,
+          "rend_7d": 0.003957359322900755,
           "honorarios_sg": 1.44,
           "honorarios_sd": 0.05,
           "comision_ingreso": 0,
@@ -386,33 +381,33 @@
       "moneda": "ARS",
       "clases": 28,
       "clases_validas": 16,
-      "patrimonio": 2427369601327.4497,
-      "flujo_dia": -27771468843.939842,
+      "patrimonio": 2423552345754.1196,
+      "flujo_dia": -8301538764.973504,
       "flujos_gestoras": [
         {
-          "gestora": "Adcap Asset Management",
-          "flujo_dia": 3451383058.1808095,
-          "patrimonio": 34194697485.18
+          "gestora": "Macro Fondos",
+          "flujo_dia": 7901139531.539906,
+          "patrimonio": 462167988661.19
         },
         {
-          "gestora": "Macro Fondos",
-          "flujo_dia": 2280074515.658601,
-          "patrimonio": 453045687202.95996
+          "gestora": "Adcap Asset Management",
+          "flujo_dia": -473792826.73225725,
+          "patrimonio": 33821290055.36
         },
         {
           "gestora": "C y C Administradora de Fondos",
-          "flujo_dia": 626051426.3912838,
-          "patrimonio": 18208666795.75
+          "flujo_dia": -1676237768.3619657,
+          "patrimonio": 16578879516.69
         },
         {
           "gestora": "Mariva Asset Management",
-          "flujo_dia": -6378679383.685187,
-          "patrimonio": 62695609289.840004
+          "flujo_dia": -3682538960.156868,
+          "patrimonio": 59209047741.32001
         },
         {
           "gestora": "Santander Asset Management",
-          "flujo_dia": -27750298460.485348,
-          "patrimonio": 1698823236266.6
+          "flujo_dia": -10370108741.262318,
+          "patrimonio": 1692997254166.59
         }
       ],
       "mejores": [
@@ -426,13 +421,13 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 1,
-          "patrimonio": 6651281485.98,
+          "patrimonio": 6671094776.93,
           "calificacion": "A+f.ar",
-          "rend_dia": 0.00061,
-          "rend_mes": 0.0211456925000002,
-          "rend_ytd": 0.24602000000000002,
-          "rend_12m": 0.26807,
-          "rend_7d": 0.0024460580026754997,
+          "rend_dia": 0.00298,
+          "rend_mes": 0.024181269500000102,
+          "rend_ytd": 0.24972999999999998,
+          "rend_12m": 0.26739999999999997,
+          "rend_7d": 0.004210705930765002,
           "honorarios_sg": 1.645,
           "honorarios_sd": 0.121,
           "comision_ingreso": 0,
@@ -448,13 +443,13 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 999,
-          "patrimonio": 2237620261.07,
+          "patrimonio": 2210938764.5,
           "calificacion": null,
-          "rend_dia": 0.0006,
-          "rend_mes": 0.020553621000000133,
-          "rend_ytd": 0.22859000000000002,
-          "rend_12m": 0.24792999999999998,
-          "rend_7d": 0.002410146238359001,
+          "rend_dia": 0.00317,
+          "rend_mes": 0.023780997999999887,
+          "rend_ytd": 0.23248000000000002,
+          "rend_12m": 0.24814,
+          "rend_7d": 0.004379681552126202,
           "honorarios_sg": 1.45,
           "honorarios_sd": 0.12,
           "comision_ingreso": 0,
@@ -470,13 +465,13 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 1000,
-          "patrimonio": 157532964884.51,
+          "patrimonio": 178539405352.1,
           "calificacion": "AA",
-          "rend_dia": 0.0005099999999999999,
-          "rend_mes": 0.01904205180000007,
-          "rend_ytd": 0.22414,
-          "rend_12m": 0.24264,
-          "rend_7d": 0.0018686597042705255,
+          "rend_dia": 0.0027900000000000004,
+          "rend_mes": 0.0218798724,
+          "rend_ytd": 0.22755,
+          "rend_12m": 0.24231999999999998,
+          "rend_7d": 0.0037935521575664932,
           "honorarios_sg": 0.9679,
           "honorarios_sd": 1.0822,
           "comision_ingreso": 0,
@@ -492,13 +487,13 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 999,
-          "patrimonio": 1965339674.23,
+          "patrimonio": 1940758865.47,
           "calificacion": null,
-          "rend_dia": 0.0005600000000000001,
-          "rend_mes": 0.01885699569999999,
-          "rend_ytd": 0.20742000000000002,
-          "rend_12m": 0.22366,
-          "rend_7d": 0.002232991976082399,
+          "rend_dia": 0.0028100000000000004,
+          "rend_mes": 0.021713613600000015,
+          "rend_ytd": 0.21081,
+          "rend_12m": 0.22411999999999999,
+          "rend_7d": 0.003940808191860379,
           "honorarios_sg": 2.25,
           "honorarios_sd": 0.12,
           "comision_ingreso": 0,
@@ -514,13 +509,13 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 1,
-          "patrimonio": 322992235338.04,
+          "patrimonio": 331535436544.2,
           "calificacion": "AA+f(arg)",
-          "rend_dia": 0.00053,
-          "rend_mes": 0.017873190300000008,
-          "rend_ytd": 0.20384,
-          "rend_12m": 0.22174,
-          "rend_7d": 0.002105435865881633,
+          "rend_dia": 0.0027500000000000003,
+          "rend_mes": 0.020666447800000043,
+          "rend_ytd": 0.20715,
+          "rend_12m": 0.22168,
+          "rend_7d": 0.0038094215126647235,
           "honorarios_sg": 1.71,
           "honorarios_sd": 0.19,
           "comision_ingreso": 0,
@@ -531,210 +526,210 @@
     "renta_fija_t1": {
       "nombre": "Renta fija en pesos, corto plazo, T+1",
       "moneda": "ARS",
-      "clases": 360,
-      "clases_validas": 160,
-      "patrimonio": 9876871327649.129,
-      "flujo_dia": 56181706053.16968,
+      "clases": 358,
+      "clases_validas": 156,
+      "patrimonio": 9801274309518.574,
+      "flujo_dia": -117720543162.67279,
       "flujos_gestoras": [
         {
-          "gestora": "Mercado Pago Asset Management",
-          "flujo_dia": 21017168077.424904,
-          "patrimonio": 427075655799.81
-        },
-        {
-          "gestora": "Pellegrini",
-          "flujo_dia": 8009688918.914264,
-          "patrimonio": 581819139004.0801
-        },
-        {
-          "gestora": "SBS Asset Management",
-          "flujo_dia": 7686856785.41451,
-          "patrimonio": 101127025569.34
-        },
-        {
-          "gestora": "Galicia Asset Management",
-          "flujo_dia": 6712698236.797307,
-          "patrimonio": 1617380016629.8298
-        },
-        {
-          "gestora": "Bancor Fondos",
-          "flujo_dia": 3341539838.874469,
-          "patrimonio": 156906638648.61002
-        },
-        {
-          "gestora": "StoneX Asset Management",
-          "flujo_dia": 3188488607.2453237,
-          "patrimonio": 168337807250.33997
-        },
-        {
-          "gestora": "Santander Asset Management",
-          "flujo_dia": 3187991352.7727013,
-          "patrimonio": 1142965704556.57
-        },
-        {
-          "gestora": "Allaria Fondos Administrados",
-          "flujo_dia": 2152082314.68265,
-          "patrimonio": 274836700354.25998
-        },
-        {
-          "gestora": "Balanz",
-          "flujo_dia": 1806427313.0169914,
-          "patrimonio": 943741070779.12
-        },
-        {
-          "gestora": "Provinfondos",
-          "flujo_dia": 1695041582.5082955,
-          "patrimonio": 265426370631.97
-        },
-        {
-          "gestora": "Supervielle Asset Management",
-          "flujo_dia": 928959074.6329794,
-          "patrimonio": 253021691817.03
-        },
-        {
-          "gestora": "ICBC Investments Argentina",
-          "flujo_dia": 815901480.9456552,
-          "patrimonio": 229416442568.55
-        },
-        {
-          "gestora": "Patagonia Inversora",
-          "flujo_dia": 731195148.598284,
-          "patrimonio": 131693851018.44
-        },
-        {
-          "gestora": "Parakeet",
-          "flujo_dia": 681844256.989861,
-          "patrimonio": 57888643710.17
-        },
-        {
-          "gestora": "Nuevo Chaco Fondos",
-          "flujo_dia": 602522744.3937538,
-          "patrimonio": 25214153289.629997
-        },
-        {
-          "gestora": "Mills Asset Management",
-          "flujo_dia": 497134999.99984914,
-          "patrimonio": 26539495591.109997
-        },
-        {
           "gestora": "Macro Fondos",
-          "flujo_dia": 480444622.8460324,
-          "patrimonio": 635107161513.1
-        },
-        {
-          "gestora": "Wise Capital Asset Management",
-          "flujo_dia": 312499550.0064942,
-          "patrimonio": 16163498220.89
-        },
-        {
-          "gestora": "Grupo SS",
-          "flujo_dia": 200651586.50773698,
-          "patrimonio": 14809227365.19
-        },
-        {
-          "gestora": "Adcap Asset Management",
-          "flujo_dia": 192584347.01137534,
-          "patrimonio": 329294573786.58
-        },
-        {
-          "gestora": "Mariva Asset Management",
-          "flujo_dia": 166353268.2031234,
-          "patrimonio": 100009271876.26001
-        },
-        {
-          "gestora": "Industrial Asset Management",
-          "flujo_dia": 86827172.94132306,
-          "patrimonio": 54403724404.149994
-        },
-        {
-          "gestora": "Capital Markets Argentina Asset Management",
-          "flujo_dia": 85999999.39276844,
-          "patrimonio": 10570127301.6
-        },
-        {
-          "gestora": "MEGA QM",
-          "flujo_dia": 12020024.194292262,
-          "patrimonio": 160925065130.69998
-        },
-        {
-          "gestora": "SAM Argentina",
-          "flujo_dia": 12000000.189213675,
-          "patrimonio": 6123882479.87
-        },
-        {
-          "gestora": "Quiron Asset Management",
-          "flujo_dia": 885902.4715612499,
-          "patrimonio": 3302141948.89
-        },
-        {
-          "gestora": "First Capital Markets",
-          "flujo_dia": -1764498.2214929047,
-          "patrimonio": 3497754334.87
-        },
-        {
-          "gestora": "Delta Asset Management",
-          "flujo_dia": -12273774.689987492,
-          "patrimonio": 511554018774.71
-        },
-        {
-          "gestora": "Zofingen Investment",
-          "flujo_dia": -19999999.796207815,
-          "patrimonio": 17996979573.03
-        },
-        {
-          "gestora": "Chimpay",
-          "flujo_dia": -33050547.08002659,
-          "patrimonio": 11987112331.130001
-        },
-        {
-          "gestora": "Cono Sur",
-          "flujo_dia": -45227691.616470985,
-          "patrimonio": 27089310829.91
-        },
-        {
-          "gestora": "Ualá Fondos",
-          "flujo_dia": -45270004.732263714,
-          "patrimonio": 15603922878.019999
-        },
-        {
-          "gestora": "BAVSA Fondos",
-          "flujo_dia": -76828364.20834187,
-          "patrimonio": 34912860016.68
+          "flujo_dia": 7116286382.446853,
+          "patrimonio": 642625641339.25
         },
         {
           "gestora": "Consultatio Asset Management",
-          "flujo_dia": -104582059.13544655,
-          "patrimonio": 241316893464.66
+          "flujo_dia": 4237547446.0934486,
+          "patrimonio": 245983827439.84
         },
         {
           "gestora": "Schroder",
-          "flujo_dia": -140091810.6042308,
-          "patrimonio": 372976299854.76
+          "flujo_dia": 865766753.4079518,
+          "patrimonio": 374100410871.59
+        },
+        {
+          "gestora": "StoneX Asset Management",
+          "flujo_dia": 770635292.495738,
+          "patrimonio": 171039246176.01
+        },
+        {
+          "gestora": "Mercado Pago Asset Management",
+          "flujo_dia": 599000703.9546722,
+          "patrimonio": 428211877368
+        },
+        {
+          "gestora": "Mariva Asset Management",
+          "flujo_dia": 517567920.50104153,
+          "patrimonio": 100682695330.7
+        },
+        {
+          "gestora": "Zofingen Investment",
+          "flujo_dia": 313081247.5672194,
+          "patrimonio": 18357117299.38
+        },
+        {
+          "gestora": "Blacktoro Asset Management",
+          "flujo_dia": 18635068.645838358,
+          "patrimonio": 5104308347.13
+        },
+        {
+          "gestora": "First Capital Markets",
+          "flujo_dia": 11637344.614182528,
+          "patrimonio": 3511265448.1200004
+        },
+        {
+          "gestora": "Chimpay",
+          "flujo_dia": -3658134.8490879387,
+          "patrimonio": 11979736214.35
+        },
+        {
+          "gestora": "Grupo SS",
+          "flujo_dia": -69287519.405579,
+          "patrimonio": 14769584105.46
+        },
+        {
+          "gestora": "Wise Capital Asset Management",
+          "flujo_dia": -81002315.85108002,
+          "patrimonio": 16081590916.51
+        },
+        {
+          "gestora": "Ualá Fondos",
+          "flujo_dia": -130279379.1021172,
+          "patrimonio": 15500628524.49
         },
         {
           "gestora": "Novus Asset Management",
-          "flujo_dia": -172662178.24684083,
-          "patrimonio": 12686060702.580002
+          "flujo_dia": -149749526.34251764,
+          "patrimonio": 12523982704.289999
+        },
+        {
+          "gestora": "Mills Asset Management",
+          "flujo_dia": -161842950.80833787,
+          "patrimonio": 26377698494.839996
+        },
+        {
+          "gestora": "Parakeet",
+          "flujo_dia": -271562201.300693,
+          "patrimonio": 57804430794.270004
+        },
+        {
+          "gestora": "CMF Asset Management",
+          "flujo_dia": -299999999.7806573,
+          "patrimonio": 31947623839.14
+        },
+        {
+          "gestora": "SBS Asset Management",
+          "flujo_dia": -331830473.05865866,
+          "patrimonio": 100925166419.36002
+        },
+        {
+          "gestora": "Industrial Asset Management",
+          "flujo_dia": -333429526.68545425,
+          "patrimonio": 54081191191.520004
+        },
+        {
+          "gestora": "Patagonia Inversora",
+          "flujo_dia": -519801602.33357906,
+          "patrimonio": 131272993632.84
+        },
+        {
+          "gestora": "Cono Sur",
+          "flujo_dia": -722254635.0111781,
+          "patrimonio": 26393223356.159996
         },
         {
           "gestora": "Max Capital Asset Management",
-          "flujo_dia": -634301983.413749,
-          "patrimonio": 148628337239.38
+          "flujo_dia": -902446412.8243871,
+          "patrimonio": 148061690625.68
         },
         {
-          "gestora": "BBVA Asset Management Argentina",
-          "flujo_dia": -1850834660.3126485,
-          "patrimonio": 414823492109.11005
+          "gestora": "Nuevo Chaco Fondos",
+          "flujo_dia": -924123172.0971522,
+          "patrimonio": 24298149928.13
         },
         {
-          "gestora": "Proahorro Administradora de Activos",
-          "flujo_dia": -2408484345.7800956,
-          "patrimonio": 182988230310.28
+          "gestora": "Pellegrini",
+          "flujo_dia": -1065510290.0668938,
+          "patrimonio": 580494207366.8201
+        },
+        {
+          "gestora": "Capital Markets Argentina Asset Management",
+          "flujo_dia": -1078591590.3043354,
+          "patrimonio": 9498037048.28
+        },
+        {
+          "gestora": "MEGA QM",
+          "flujo_dia": -1161801998.335777,
+          "patrimonio": 159916466361.91998
         },
         {
           "gestora": "Investis Asset Management",
-          "flujo_dia": -2878729235.96823,
-          "patrimonio": 128319174147.13002
+          "flujo_dia": -1334237471.44203,
+          "patrimonio": 127088184734.93001
+        },
+        {
+          "gestora": "Bancor Fondos",
+          "flujo_dia": -2141378265.8331714,
+          "patrimonio": 154935156576.33
+        },
+        {
+          "gestora": "BAVSA Fondos",
+          "flujo_dia": -2341778125.4612856,
+          "patrimonio": 32618914892.24
+        },
+        {
+          "gestora": "Adcap Asset Management",
+          "flujo_dia": -2343717932.6683903,
+          "patrimonio": 327112745649.32
+        },
+        {
+          "gestora": "Allaria Fondos Administrados",
+          "flujo_dia": -2879845206.180677,
+          "patrimonio": 272070223243.77
+        },
+        {
+          "gestora": "ICBC Investments Argentina",
+          "flujo_dia": -3877938435.2644467,
+          "patrimonio": 225699089884.52002
+        },
+        {
+          "gestora": "Proahorro Administradora de Activos",
+          "flujo_dia": -4049048004.3297663,
+          "patrimonio": 179086989705.14
+        },
+        {
+          "gestora": "Supervielle Asset Management",
+          "flujo_dia": -4917029841.002321,
+          "patrimonio": 248652961975.81998
+        },
+        {
+          "gestora": "Provinfondos",
+          "flujo_dia": -6300577048.254844,
+          "patrimonio": 259257956147.77
+        },
+        {
+          "gestora": "Delta Asset Management",
+          "flujo_dia": -7414127346.711289,
+          "patrimonio": 504906722085.67004
+        },
+        {
+          "gestora": "Balanz",
+          "flujo_dia": -9762102544.458858,
+          "patrimonio": 935151167702.72
+        },
+        {
+          "gestora": "Santander Asset Management",
+          "flujo_dia": -15344760509.454678,
+          "patrimonio": 1128410473935.99
+        },
+        {
+          "gestora": "Galicia Asset Management",
+          "flujo_dia": -16797376970.006767,
+          "patrimonio": 1601287332478.8699
+        },
+        {
+          "gestora": "BBVA Asset Management Argentina",
+          "flujo_dia": -44459611893.17365,
+          "patrimonio": 370709081089.02
         }
       ],
       "mejores": [
@@ -748,13 +743,13 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 1,
           "minimo_inversion": 1,
-          "patrimonio": 2821758697.39,
+          "patrimonio": 2827769609.92,
           "calificacion": null,
-          "rend_dia": 0.0040100000000000005,
-          "rend_mes": 0.06228044520000009,
-          "rend_ytd": 0.19699999999999998,
-          "rend_12m": 0.21231999999999998,
-          "rend_7d": 0.010807136313117915,
+          "rend_dia": 0.00213,
+          "rend_mes": 0.06453992320000013,
+          "rend_ytd": 0.19954999999999998,
+          "rend_12m": 0.22299,
+          "rend_7d": 0.00743271635060383,
           "honorarios_sg": 0.5,
           "honorarios_sd": 0.1089,
           "comision_ingreso": 0,
@@ -770,37 +765,15 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 1,
           "minimo_inversion": 5000,
-          "patrimonio": 14260737613.13,
+          "patrimonio": 14284404968.48,
           "calificacion": null,
-          "rend_dia": 0.004,
-          "rend_mes": 0.04992574400000005,
-          "rend_ytd": 0.28124,
-          "rend_12m": 0.29526,
-          "rend_7d": -0.005302554139763549,
+          "rend_dia": 0.00166,
+          "rend_mes": 0.051667351999999944,
+          "rend_ytd": 0.28337,
+          "rend_12m": 0.30012,
+          "rend_7d": 0.005683760099525426,
           "honorarios_sg": 0.3,
           "honorarios_sd": 0.12,
-          "comision_ingreso": 0,
-          "comision_rescate": 0
-        },
-        {
-          "nombre": "Quiron Fixed Income - Clase A",
-          "fondo": "Quiron Fixed Income",
-          "clase": "A",
-          "codigo_cafci": 1000,
-          "sociedad_gerente": "Quiron Asset Management S.A.",
-          "sociedad_depositaria": "Banco Comafi S.A.",
-          "moneda": "ARS",
-          "plazo_rescate_dias": 1,
-          "minimo_inversion": 1,
-          "patrimonio": 2209972336.68,
-          "calificacion": "BBB+f(arg)",
-          "rend_dia": 0.00061,
-          "rend_mes": 0.04747658919999975,
-          "rend_ytd": 0.10401999999999999,
-          "rend_12m": 0.12538,
-          "rend_7d": 0.003576161273159739,
-          "honorarios_sg": 3,
-          "honorarios_sd": 0.16,
           "comision_ingreso": 0,
           "comision_rescate": 0
         },
@@ -814,37 +787,59 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 1,
           "minimo_inversion": 1,
-          "patrimonio": 20258194882.65,
+          "patrimonio": 20354191789.2,
           "calificacion": null,
-          "rend_dia": 0.0019500000000000001,
-          "rend_mes": 0.045031840999999906,
-          "rend_ytd": 0.29664999999999997,
-          "rend_12m": 0.33249,
-          "rend_7d": 0.0014204773017338912,
+          "rend_dia": 0.0054600000000000004,
+          "rend_mes": 0.050740059500000045,
+          "rend_ytd": 0.30372,
+          "rend_12m": 0.3382,
+          "rend_7d": 0.007615810674723056,
           "honorarios_sg": 1,
           "honorarios_sd": 0.11,
           "comision_ingreso": 0,
           "comision_rescate": 0
         },
         {
-          "nombre": "Delta Patrimonio I - Clase B",
-          "fondo": "Delta Patrimonio I",
-          "clase": "B",
-          "codigo_cafci": 2459,
-          "sociedad_gerente": "Delta Asset Management S.A.",
-          "sociedad_depositaria": "Banco de Valores S.A.",
+          "nombre": "Quiron Fixed Income - Clase A",
+          "fondo": "Quiron Fixed Income",
+          "clase": "A",
+          "codigo_cafci": 1000,
+          "sociedad_gerente": "Quiron Asset Management S.A.",
+          "sociedad_depositaria": "Banco Comafi S.A.",
           "moneda": "ARS",
           "plazo_rescate_dias": 1,
           "minimo_inversion": 1,
-          "patrimonio": 1460864809.39,
-          "calificacion": "AA-f (arg)",
-          "rend_dia": 0.00529,
-          "rend_mes": 0.04302980320000027,
-          "rend_ytd": 0.10749,
-          "rend_12m": 0.12374,
-          "rend_7d": 0.0014424756881668,
-          "honorarios_sg": 2.25,
-          "honorarios_sd": 0.0908,
+          "patrimonio": 2215779645.48,
+          "calificacion": "BBB+f(arg)",
+          "rend_dia": 0.00263,
+          "rend_mes": 0.05022162539999986,
+          "rend_ytd": 0.10693,
+          "rend_12m": 0.13412000000000002,
+          "rend_7d": 0.004231468327753118,
+          "honorarios_sg": 3,
+          "honorarios_sd": 0.16,
+          "comision_ingreso": 0,
+          "comision_rescate": 0
+        },
+        {
+          "nombre": "Adcap Moneda - Clase C",
+          "fondo": "Adcap Moneda",
+          "clase": "C",
+          "codigo_cafci": 3326,
+          "sociedad_gerente": "Adcap Asset Management S.G.F.C.I.S.A.",
+          "sociedad_depositaria": "Banco Comafi S.A.",
+          "moneda": "ARS",
+          "plazo_rescate_dias": 1,
+          "minimo_inversion": 1,
+          "patrimonio": 18246822911.36,
+          "calificacion": "A-f.ar",
+          "rend_dia": 0.0014399999999999999,
+          "rend_mes": 0.043513030399999986,
+          "rend_ytd": 0.15603,
+          "rend_12m": 0.1783,
+          "rend_7d": 0.005518867371735681,
+          "honorarios_sg": 1.92,
+          "honorarios_sd": 0.121,
           "comision_ingreso": 0,
           "comision_rescate": 0
         }
@@ -854,199 +849,209 @@
       "nombre": "Renta fija en pesos, mediano plazo",
       "moneda": "ARS",
       "clases": 618,
-      "clases_validas": 182,
-      "patrimonio": 7818243266291.129,
-      "flujo_dia": 40419250141.12796,
+      "clases_validas": 195,
+      "patrimonio": 7844034531197.749,
+      "flujo_dia": -6869505683.043768,
       "flujos_gestoras": [
         {
-          "gestora": "Investis Asset Management",
-          "flujo_dia": 20053782542.74779,
-          "patrimonio": 326342176072.19
-        },
-        {
           "gestora": "Adcap Asset Management",
-          "flujo_dia": 11135861677.136192,
-          "patrimonio": 499312228292.48
-        },
-        {
-          "gestora": "Balanz",
-          "flujo_dia": 8178040839.477249,
-          "patrimonio": 965684779921.1499
-        },
-        {
-          "gestora": "Industrial Asset Management",
-          "flujo_dia": 5763502812.502479,
-          "patrimonio": 163822628502.94998
-        },
-        {
-          "gestora": "Provinfondos",
-          "flujo_dia": 1933265489.6460783,
-          "patrimonio": 189942179593.39
-        },
-        {
-          "gestora": "Allaria Fondos Administrados",
-          "flujo_dia": 1787480154.4236555,
-          "patrimonio": 173647536188.03003
+          "flujo_dia": 12812421476.257969,
+          "patrimonio": 512803307964.8601
         },
         {
           "gestora": "Santander Asset Management",
-          "flujo_dia": 1561969021.7035246,
-          "patrimonio": 611645144390.1401
-        },
-        {
-          "gestora": "Blacktoro Asset Management",
-          "flujo_dia": 1008023554.8935728,
-          "patrimonio": 19364185078.41
-        },
-        {
-          "gestora": "Consultatio Asset Management",
-          "flujo_dia": 903706977.1966313,
-          "patrimonio": 553702178996.82
-        },
-        {
-          "gestora": "Bancor Fondos",
-          "flujo_dia": 866227880.831433,
-          "patrimonio": 70483052843.83
-        },
-        {
-          "gestora": "MEGA QM",
-          "flujo_dia": 500953718.6459944,
-          "patrimonio": 32607676231.530003
-        },
-        {
-          "gestora": "Novus Asset Management",
-          "flujo_dia": 459253493.0446731,
-          "patrimonio": 11272578013.63
-        },
-        {
-          "gestora": "Supervielle Asset Management",
-          "flujo_dia": 387272572.0068485,
-          "patrimonio": 52760274953.200005
-        },
-        {
-          "gestora": "ICBC Investments Argentina",
-          "flujo_dia": 314462596.9050003,
-          "patrimonio": 253071710786.33997
-        },
-        {
-          "gestora": "StoneX Asset Management",
-          "flujo_dia": 304034706.6002326,
-          "patrimonio": 104949198640.45999
-        },
-        {
-          "gestora": "Ciudad Administradora de Activos",
-          "flujo_dia": 182627629.55838728,
-          "patrimonio": 90491669296.23001
-        },
-        {
-          "gestora": "Patagonia Inversora",
-          "flujo_dia": 112408188.85179901,
-          "patrimonio": 105318223555
-        },
-        {
-          "gestora": "Dracma Asset Management",
-          "flujo_dia": 59154354.087983996,
-          "patrimonio": 13555253542.84
-        },
-        {
-          "gestora": "Delta Asset Management",
-          "flujo_dia": 35264006.68973295,
-          "patrimonio": 67702457312.92
-        },
-        {
-          "gestora": "Schroder",
-          "flujo_dia": 22793119.284124486,
-          "patrimonio": 472707406930.30005
-        },
-        {
-          "gestora": "Capital Markets Argentina Asset Management",
-          "flujo_dia": 11599999.933250282,
-          "patrimonio": 1392638968.72
-        },
-        {
-          "gestora": "Ualá Fondos",
-          "flujo_dia": 7304181.662696329,
-          "patrimonio": 1893372814.2500002
-        },
-        {
-          "gestora": "Mariva Asset Management",
-          "flujo_dia": 4619539.537342071,
-          "patrimonio": 38609431395.72
+          "flujo_dia": 6910731241.788637,
+          "patrimonio": 618728583203.8
         },
         {
           "gestora": "Puente Asset Management",
-          "flujo_dia": -38461.06960013326,
-          "patrimonio": 115302775179.52
+          "flujo_dia": 1639743194.9676328,
+          "patrimonio": 116944875588.54999
         },
         {
-          "gestora": "Valiant Asset Management",
-          "flujo_dia": -150947.34809,
-          "patrimonio": 19093786426.760002
+          "gestora": "Ciudad Administradora de Activos",
+          "flujo_dia": 1545399395.3924837,
+          "patrimonio": 92131524938.59
         },
         {
           "gestora": "Quiron Asset Management",
-          "flujo_dia": -3356762.489246048,
-          "patrimonio": 9889675778.72
-        },
-        {
-          "gestora": "C y C Administradora de Fondos",
-          "flujo_dia": -5000000.075478658,
-          "patrimonio": 16103196325.720001
-        },
-        {
-          "gestora": "Parakeet",
-          "flujo_dia": -12999610.7141,
-          "patrimonio": 15763198740.44
-        },
-        {
-          "gestora": "Nuevo Chaco Fondos",
-          "flujo_dia": -25482243.653884105,
-          "patrimonio": 2528639682.94
-        },
-        {
-          "gestora": "Pellegrini",
-          "flujo_dia": -65773524.526504286,
-          "patrimonio": 743344599384.4099
-        },
-        {
-          "gestora": "Grupo SS",
-          "flujo_dia": -139001032.718388,
-          "patrimonio": 120037488198.23999
+          "flujo_dia": 1162053877.5661712,
+          "patrimonio": 11072518228.05
         },
         {
           "gestora": "Max Capital Asset Management",
-          "flujo_dia": -930375342.9780873,
-          "patrimonio": 132594867026.43
+          "flujo_dia": 373591779.6479274,
+          "patrimonio": 133135163899.59001
         },
         {
-          "gestora": "BBVA Asset Management Argentina",
-          "flujo_dia": -1252642019.911376,
-          "patrimonio": 136940418682.10002
+          "gestora": "Supervielle Asset Management",
+          "flujo_dia": 147995402.79067358,
+          "patrimonio": 52743824368.29
         },
         {
-          "gestora": "SBS Asset Management",
-          "flujo_dia": -1604656034.255893,
-          "patrimonio": 342991402457.39
+          "gestora": "StoneX Asset Management",
+          "flujo_dia": 61965937.0375075,
+          "patrimonio": 105062463250.37001
         },
         {
-          "gestora": "Argenfunds",
-          "flujo_dia": -1964850515.2623866,
-          "patrimonio": 245010452258.52002
+          "gestora": "Bancor Fondos",
+          "flujo_dia": 38867694.01041848,
+          "patrimonio": 70550248872.52
+        },
+        {
+          "gestora": "Blacktoro Asset Management",
+          "flujo_dia": 29938024.49298248,
+          "patrimonio": 19417248427.11
+        },
+        {
+          "gestora": "Capital Markets Argentina Asset Management",
+          "flujo_dia": 16390142.474497154,
+          "patrimonio": 1410903451.41
         },
         {
           "gestora": "Proahorro Administradora de Activos",
-          "flujo_dia": -2435212272.341662,
-          "patrimonio": 123710937519.9
+          "flujo_dia": 6368235.90839,
+          "patrimonio": 123330392582.07999
         },
         {
-          "gestora": "Galicia Asset Management",
-          "flujo_dia": -2798977255.1184297,
-          "patrimonio": 545108337484.79004
+          "gestora": "Parakeet",
+          "flujo_dia": 6279890.472456801,
+          "patrimonio": 15749547561.840002
+        },
+        {
+          "gestora": "Valiant Asset Management",
+          "flujo_dia": -199656.90866999998,
+          "patrimonio": 19118249720.850002
+        },
+        {
+          "gestora": "Ualá Fondos",
+          "flujo_dia": -2355797.2635429273,
+          "patrimonio": 1907745334.81
+        },
+        {
+          "gestora": "Novus Asset Management",
+          "flujo_dia": -2596089.7770645157,
+          "patrimonio": 11250767709.93
+        },
+        {
+          "gestora": "Grupo SS",
+          "flujo_dia": -4070258.3393089958,
+          "patrimonio": 119996968676.25
+        },
+        {
+          "gestora": "C y C Administradora de Fondos",
+          "flujo_dia": -4893343.657249283,
+          "patrimonio": 16114413776.97
+        },
+        {
+          "gestora": "Nuevo Chaco Fondos",
+          "flujo_dia": -5536908.127494001,
+          "patrimonio": 2520080790.71
+        },
+        {
+          "gestora": "Mariva Asset Management",
+          "flujo_dia": -19227219.305749442,
+          "patrimonio": 38633430797.31
+        },
+        {
+          "gestora": "Argenfunds",
+          "flujo_dia": -25164728.142645925,
+          "patrimonio": 245023866929.84
+        },
+        {
+          "gestora": "Schroder",
+          "flujo_dia": -86029254.52046596,
+          "patrimonio": 473308277169.7
+        },
+        {
+          "gestora": "Dracma Asset Management",
+          "flujo_dia": -94287765.64351842,
+          "patrimonio": 13465042442.81
+        },
+        {
+          "gestora": "Delta Asset Management",
+          "flujo_dia": -251609378.70707104,
+          "patrimonio": 67530310587.32001
+        },
+        {
+          "gestora": "MEGA QM",
+          "flujo_dia": -333999822.3573679,
+          "patrimonio": 32252648637.530006
         },
         {
           "gestora": "Macro Fondos",
-          "flujo_dia": -3935842893.7755847,
-          "patrimonio": 224399807530.67
+          "flujo_dia": -372108744.1230572,
+          "patrimonio": 224214169249.31
+        },
+        {
+          "gestora": "SBS Asset Management",
+          "flujo_dia": -483319868.2638619,
+          "patrimonio": 342863054537.83
+        },
+        {
+          "gestora": "CMF Asset Management",
+          "flujo_dia": -665337552.0817744,
+          "patrimonio": 29054655896.03
+        },
+        {
+          "gestora": "Patagonia Inversora",
+          "flujo_dia": -730254114.4406401,
+          "patrimonio": 104528943063.39001
+        },
+        {
+          "gestora": "Consultatio Asset Management",
+          "flujo_dia": -1013995197.906477,
+          "patrimonio": 552935366333.3401
+        },
+        {
+          "gestora": "Provinfondos",
+          "flujo_dia": -1074591678.6224282,
+          "patrimonio": 188996221060.78003
+        },
+        {
+          "gestora": "Pellegrini",
+          "flujo_dia": -1187341013.137034,
+          "patrimonio": 741372089315.3501
+        },
+        {
+          "gestora": "Investis Asset Management",
+          "flujo_dia": -1350281036.6905606,
+          "patrimonio": 325401589999.58997
+        },
+        {
+          "gestora": "Industrial Asset Management",
+          "flujo_dia": -1779607144.4964476,
+          "patrimonio": 162466933375.61
+        },
+        {
+          "gestora": "ICBC Investments Argentina",
+          "flujo_dia": -2247373133.4025874,
+          "patrimonio": 250411827147.83002
+        },
+        {
+          "gestora": "First Capital Markets",
+          "flujo_dia": -3048954210.2295556,
+          "patrimonio": 124624755622.81999
+        },
+        {
+          "gestora": "BBVA Asset Management Argentina",
+          "flujo_dia": -3454938419.3232403,
+          "patrimonio": 133447273069.41
+        },
+        {
+          "gestora": "Allaria Fondos Administrados",
+          "flujo_dia": -3567676569.156513,
+          "patrimonio": 170449272354.6
+        },
+        {
+          "gestora": "Galicia Asset Management",
+          "flujo_dia": -3572579528.251336,
+          "patrimonio": 540881212983.38
+        },
+        {
+          "gestora": "Balanz",
+          "flujo_dia": -6242923542.97585,
+          "patrimonio": 960202336887.3099
         }
       ],
       "mejores": [
@@ -1060,37 +1065,15 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 1,
           "minimo_inversion": 1,
-          "patrimonio": 1115096593.03,
+          "patrimonio": 1116661138.89,
           "calificacion": "A-bf.ar",
-          "rend_dia": 0.00582,
-          "rend_mes": 0.06181047880000001,
-          "rend_ytd": 0.19976,
-          "rend_12m": 0.21056,
-          "rend_7d": 0.011463935065247899,
+          "rend_dia": 0.00136,
+          "rend_mes": 0.0632591751999998,
+          "rend_ytd": 0.20138999999999999,
+          "rend_12m": 0.21714,
+          "rend_7d": 0.008356902511098108,
           "honorarios_sg": 2.15,
           "honorarios_sd": 0.15,
-          "comision_ingreso": 0,
-          "comision_rescate": 0
-        },
-        {
-          "nombre": "SBS Renta Fija Total - Clase FPN",
-          "fondo": "SBS Renta Fija Total",
-          "clase": "FPN",
-          "codigo_cafci": 3430,
-          "sociedad_gerente": "SBS Asset Management S.A.S.G.F.C.I.",
-          "sociedad_depositaria": "Banco de Valores S.A.",
-          "moneda": "ARS",
-          "plazo_rescate_dias": 1,
-          "minimo_inversion": 0.01,
-          "patrimonio": 107872357936.14,
-          "calificacion": null,
-          "rend_dia": 0.00338,
-          "rend_mes": 0.05855019830000008,
-          "rend_ytd": 0.21577000000000002,
-          "rend_12m": 0.23385999999999998,
-          "rend_7d": 0.005932636138760827,
-          "honorarios_sg": 0.6,
-          "honorarios_sd": 0.1,
           "comision_ingreso": 0,
           "comision_rescate": 0
         },
@@ -1104,13 +1087,13 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 1,
           "minimo_inversion": 1,
-          "patrimonio": 1869230646.63,
+          "patrimonio": 1875822786.86,
           "calificacion": null,
-          "rend_dia": 0.00082,
-          "rend_mes": 0.05851913040000012,
+          "rend_dia": 0.0035299999999999997,
+          "rend_mes": 0.062245423400000055,
           "rend_ytd": null,
           "rend_12m": null,
-          "rend_7d": 0.00843621970054298,
+          "rend_7d": 0.006205000413789241,
           "honorarios_sg": 0.42,
           "honorarios_sd": 0.13,
           "comision_ingreso": 0,
@@ -1126,15 +1109,37 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 1,
           "minimo_inversion": 10000,
-          "patrimonio": 4699885900.92,
+          "patrimonio": 4720460164.79,
           "calificacion": "0",
-          "rend_dia": 0.00603,
-          "rend_mes": 0.05590456899999996,
-          "rend_ytd": 0.21178,
-          "rend_12m": 0.22393000000000002,
-          "rend_7d": 0.006873023383918486,
+          "rend_dia": 0.00438,
+          "rend_mes": 0.06052933599999988,
+          "rend_ytd": 0.21708,
+          "rend_12m": 0.23301,
+          "rend_7d": 0.004607591566494262,
           "honorarios_sg": 1.25,
           "honorarios_sd": 0.15,
+          "comision_ingreso": 0,
+          "comision_rescate": 0
+        },
+        {
+          "nombre": "SBS Renta Fija Total - Clase FPN",
+          "fondo": "SBS Renta Fija Total",
+          "clase": "FPN",
+          "codigo_cafci": 3430,
+          "sociedad_gerente": "SBS Asset Management S.A.S.G.F.C.I.",
+          "sociedad_depositaria": "Banco de Valores S.A.",
+          "moneda": "ARS",
+          "plazo_rescate_dias": 1,
+          "minimo_inversion": 0.01,
+          "patrimonio": 107956698099.14,
+          "calificacion": null,
+          "rend_dia": 0.0017000000000000001,
+          "rend_mes": 0.06034964840000012,
+          "rend_ytd": 0.21783999999999998,
+          "rend_12m": 0.23842,
+          "rend_7d": 0.0058494493303637984,
+          "honorarios_sg": 0.6,
+          "honorarios_sd": 0.1,
           "comision_ingreso": 0,
           "comision_rescate": 0
         },
@@ -1148,13 +1153,13 @@
           "moneda": "ARS",
           "plazo_rescate_dias": 1,
           "minimo_inversion": 1000,
-          "patrimonio": 49812836514.48,
+          "patrimonio": 49943306503.56,
           "calificacion": "Af",
-          "rend_dia": 0.00269,
-          "rend_mes": 0.05518393750000006,
-          "rend_ytd": 0.1624,
-          "rend_12m": 0.17706,
-          "rend_7d": 0.006253522016958835,
+          "rend_dia": 0.00262,
+          "rend_mes": 0.057952320700000115,
+          "rend_ytd": 0.16544,
+          "rend_12m": 0.18583,
+          "rend_7d": 0.006229829411887655,
           "honorarios_sg": 0.6,
           "honorarios_sd": 0.1,
           "comision_ingreso": 0,
@@ -1166,174 +1171,179 @@
       "nombre": "Money market en dólares",
       "moneda": "USD",
       "clases": 146,
-      "clases_validas": 79,
-      "patrimonio": 8887241602.29,
-      "flujo_dia": 92654093.88800514,
+      "clases_validas": 75,
+      "patrimonio": 8872288617.410002,
+      "flujo_dia": 35821483.75006738,
       "flujos_gestoras": [
         {
           "gestora": "Galicia Asset Management",
-          "flujo_dia": 38929820.112321824,
-          "patrimonio": 2334806436.55
+          "flujo_dia": 55145501.01386021,
+          "patrimonio": 2390102032.2700005
         },
         {
           "gestora": "Allaria Fondos Administrados",
-          "flujo_dia": 15328528.188768754,
-          "patrimonio": 373572489.63
-        },
-        {
-          "gestora": "Santander Asset Management",
-          "flujo_dia": 13738701.476954052,
-          "patrimonio": 1902764672.6
-        },
-        {
-          "gestora": "Investis Asset Management",
-          "flujo_dia": 9787819.945750019,
-          "patrimonio": 89497367.74
-        },
-        {
-          "gestora": "Industrial Asset Management",
-          "flujo_dia": 8702721.6795144,
-          "patrimonio": 1297743359.92
-        },
-        {
-          "gestora": "MEGA QM",
-          "flujo_dia": 8509089.217490116,
-          "patrimonio": 453117379.48
-        },
-        {
-          "gestora": "Max Capital Asset Management",
-          "flujo_dia": 7228101.905729239,
-          "patrimonio": 97335882.17
-        },
-        {
-          "gestora": "Supervielle Asset Management",
-          "flujo_dia": 6082283.435577921,
-          "patrimonio": 45346818.86
-        },
-        {
-          "gestora": "Consultatio Asset Management",
-          "flujo_dia": 4863800.830374561,
-          "patrimonio": 69883152.99
-        },
-        {
-          "gestora": "Bull Market Asset Management",
-          "flujo_dia": 2888972.021095162,
-          "patrimonio": 47237829.05
-        },
-        {
-          "gestora": "Comafi Administradora de Inversiones",
-          "flujo_dia": 1478043.2027468795,
-          "patrimonio": 14387251.780000001
-        },
-        {
-          "gestora": "Schroder",
-          "flujo_dia": 969499.5705699325,
-          "patrimonio": 122029184.85000001
-        },
-        {
-          "gestora": "Cocos Asset Management",
-          "flujo_dia": 892921.5580622401,
-          "patrimonio": 31186806.42
-        },
-        {
-          "gestora": "Delta Asset Management",
-          "flujo_dia": 257350.90233700076,
-          "patrimonio": 60740811.67000001
-        },
-        {
-          "gestora": "C y C Administradora de Fondos",
-          "flujo_dia": 175780.00634232006,
-          "patrimonio": 3180693.95
-        },
-        {
-          "gestora": "Provinfondos",
-          "flujo_dia": 139411.3459539015,
-          "patrimonio": 46365372.28
-        },
-        {
-          "gestora": "Ciudad Administradora de Activos",
-          "flujo_dia": 82800.0154570497,
-          "patrimonio": 27393714.85
-        },
-        {
-          "gestora": "Bancor Fondos",
-          "flujo_dia": 49464.00316346134,
-          "patrimonio": 11718215.75
-        },
-        {
-          "gestora": "Novus Asset Management",
-          "flujo_dia": 43783.97132244006,
-          "patrimonio": 6235314.97
-        },
-        {
-          "gestora": "StoneX Asset Management",
-          "flujo_dia": 43460.84116034977,
-          "patrimonio": 9054998.85
-        },
-        {
-          "gestora": "Puente Asset Management",
-          "flujo_dia": 32900.871929280205,
-          "patrimonio": 9289955
-        },
-        {
-          "gestora": "Pellegrini",
-          "flujo_dia": 15401.121016758349,
-          "patrimonio": 49973273.32
-        },
-        {
-          "gestora": "Mariva Asset Management",
-          "flujo_dia": 4565.536596921156,
-          "patrimonio": 26908526.619999997
-        },
-        {
-          "gestora": "Valiant Asset Management",
-          "flujo_dia": 1819.7107055398867,
-          "patrimonio": 6146162.18
-        },
-        {
-          "gestora": "Quiron Asset Management",
-          "flujo_dia": 691.1307194399953,
-          "patrimonio": 1492349.5
-        },
-        {
-          "gestora": "Patagonia Inversora",
-          "flujo_dia": -16477.778703999997,
-          "patrimonio": 50719694.61
-        },
-        {
-          "gestora": "Wise Capital Asset Management",
-          "flujo_dia": -18323.91342210002,
-          "patrimonio": 651645.0800000001
-        },
-        {
-          "gestora": "BBVA Asset Management Argentina",
-          "flujo_dia": -302499.7549128529,
-          "patrimonio": 69546010.49
-        },
-        {
-          "gestora": "BAVSA Fondos",
-          "flujo_dia": -322732.4396041499,
-          "patrimonio": 17664226.36
-        },
-        {
-          "gestora": "SBS Asset Management",
-          "flujo_dia": -2300064.550695928,
-          "patrimonio": 56992890.74999999
+          "flujo_dia": 11491839.28072317,
+          "patrimonio": 386170686.6
         },
         {
           "gestora": "Ciclo Nova Asset Management",
-          "flujo_dia": -3676919.829016503,
-          "patrimonio": 70928575.66
+          "flujo_dia": 4190548.367477884,
+          "patrimonio": 75127794.91
         },
         {
-          "gestora": "Macro Fondos",
-          "flujo_dia": -4587246.222270417,
-          "patrimonio": 727853624.9599999
+          "gestora": "Industrial Asset Management",
+          "flujo_dia": 3391691.4241642896,
+          "patrimonio": 1301425544.48
+        },
+        {
+          "gestora": "Comafi Administradora de Inversiones",
+          "flujo_dia": 3003763.1747953496,
+          "patrimonio": 17392749.22
+        },
+        {
+          "gestora": "Cocos Asset Management",
+          "flujo_dia": 1588725.0000396704,
+          "patrimonio": 32778863.46
+        },
+        {
+          "gestora": "StoneX Asset Management",
+          "flujo_dia": 1129201.1653658997,
+          "patrimonio": 10184771.81
+        },
+        {
+          "gestora": "SBS Asset Management",
+          "flujo_dia": 876087.979377494,
+          "patrimonio": 57874268.01
+        },
+        {
+          "gestora": "Ciudad Administradora de Activos",
+          "flujo_dia": 233339.46961118016,
+          "patrimonio": 27629518.64
+        },
+        {
+          "gestora": "Patagonia Inversora",
+          "flujo_dia": 184101.40907599998,
+          "patrimonio": 50908817.28
+        },
+        {
+          "gestora": "Novus Asset Management",
+          "flujo_dia": 4040.1036891400636,
+          "patrimonio": 6239779.38
+        },
+        {
+          "gestora": "Quiron Asset Management",
+          "flujo_dia": -5728.488076320033,
+          "patrimonio": 1486643.9
+        },
+        {
+          "gestora": "Wise Capital Asset Management",
+          "flujo_dia": -22199.121856790043,
+          "patrimonio": 629495.78
+        },
+        {
+          "gestora": "Max Capital Asset Management",
+          "flujo_dia": -32289.04897503238,
+          "patrimonio": 97314252.72
+        },
+        {
+          "gestora": "Valiant Asset Management",
+          "flujo_dia": -79325.63794763971,
+          "patrimonio": 6067971.0600000005
+        },
+        {
+          "gestora": "Bancor Fondos",
+          "flujo_dia": -152994.7258057305,
+          "patrimonio": 11566880.42
+        },
+        {
+          "gestora": "Mariva Asset Management",
+          "flujo_dia": -192665.4170732188,
+          "patrimonio": 26718424.880000003
+        },
+        {
+          "gestora": "C y C Administradora de Fondos",
+          "flujo_dia": -200536.58404626002,
+          "patrimonio": 2980545.45
+        },
+        {
+          "gestora": "BAVSA Fondos",
+          "flujo_dia": -201029.76000617872,
+          "patrimonio": 17466186.06
+        },
+        {
+          "gestora": "Supervielle Asset Management",
+          "flujo_dia": -278468.4321527213,
+          "patrimonio": 45073389.12
+        },
+        {
+          "gestora": "Delta Asset Management",
+          "flujo_dia": -407568.4643237953,
+          "patrimonio": 60337575.24
+        },
+        {
+          "gestora": "Puente Asset Management",
+          "flujo_dia": -600737.7820994402,
+          "patrimonio": 8689623.45
+        },
+        {
+          "gestora": "Provinfondos",
+          "flujo_dia": -678230.9192792807,
+          "patrimonio": 45694424.31
+        },
+        {
+          "gestora": "Argenfunds",
+          "flujo_dia": -753187.0698265401,
+          "patrimonio": 3485326.1999999997
+        },
+        {
+          "gestora": "Pellegrini",
+          "flujo_dia": -1006875.1513714393,
+          "patrimonio": 48971140.5
         },
         {
           "gestora": "Adcap Asset Management",
-          "flujo_dia": -16369374.225028504,
-          "patrimonio": 203413458.45
+          "flujo_dia": -1587906.2350413494,
+          "patrimonio": 202339308.83
+        },
+        {
+          "gestora": "MEGA QM",
+          "flujo_dia": -1750061.2125520587,
+          "patrimonio": 448926715.21
+        },
+        {
+          "gestora": "Schroder",
+          "flujo_dia": -1994963.5849249403,
+          "patrimonio": 120041265.30999999
+        },
+        {
+          "gestora": "Consultatio Asset Management",
+          "flujo_dia": -2282593.439076519,
+          "patrimonio": 67603445.91
+        },
+        {
+          "gestora": "BBVA Asset Management Argentina",
+          "flujo_dia": -2406848.1567891682,
+          "patrimonio": 67141630.05
+        },
+        {
+          "gestora": "Investis Asset Management",
+          "flujo_dia": -2833881.619849708,
+          "patrimonio": 86674855.41
+        },
+        {
+          "gestora": "Macro Fondos",
+          "flujo_dia": -4656226.44513502,
+          "patrimonio": 723243358.6300001
+        },
+        {
+          "gestora": "Balanz",
+          "flujo_dia": -8770457.761539778,
+          "patrimonio": 384766744.36
+        },
+        {
+          "gestora": "Santander Asset Management",
+          "flujo_dia": -14522579.580363968,
+          "patrimonio": 1888370033.25
         }
       ],
       "mejores": [
@@ -1347,13 +1357,13 @@
           "moneda": "USD",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 1,
-          "patrimonio": 1087955055.14,
+          "patrimonio": 1091090714.59,
           "calificacion": null,
-          "rend_dia": 0.00005,
-          "rend_mes": 0.0016902850000000136,
+          "rend_dia": 0.00024,
+          "rend_mes": 0.0019206300000000898,
           "rend_ytd": null,
           "rend_12m": null,
-          "rend_7d": 0.0001872348106959354,
+          "rend_7d": 0.00032835015567833636,
           "honorarios_sg": 0.15,
           "honorarios_sd": 0.05,
           "comision_ingreso": 0,
@@ -1369,13 +1379,13 @@
           "moneda": "USD",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 1,
-          "patrimonio": 1065020.09,
+          "patrimonio": 1065261.08,
           "calificacion": "AA-f.ar",
-          "rend_dia": 0.00004,
-          "rend_mes": 0.0016402628000000696,
-          "rend_ytd": 0.017849999999999998,
+          "rend_dia": 0.00023,
+          "rend_mes": 0.0018705986000000507,
+          "rend_ytd": 0.01808,
           "rend_12m": null,
-          "rend_7d": 0.00017960862985133552,
+          "rend_7d": 0.0003101143399422135,
           "honorarios_sg": 0.045,
           "honorarios_sd": 0.0847,
           "comision_ingreso": 0,
@@ -1391,13 +1401,13 @@
           "moneda": "USD",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 1,
-          "patrimonio": 2196976.47,
+          "patrimonio": 2177376.17,
           "calificacion": null,
-          "rend_dia": 0.00004,
-          "rend_mes": 0.0014902009999999688,
-          "rend_ytd": 0.01165,
-          "rend_12m": 0.012430000000000002,
-          "rend_7d": 0.00014983695373582684,
+          "rend_dia": 0.00018999999999999998,
+          "rend_mes": 0.0016804555999998527,
+          "rend_ytd": 0.01184,
+          "rend_12m": 0.012470000000000002,
+          "rend_7d": 0.0002621952842305486,
           "honorarios_sg": 0.2,
           "honorarios_sd": 0.18,
           "comision_ingreso": 0,
@@ -1413,13 +1423,13 @@
           "moneda": "USD",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 1,
-          "patrimonio": 18121917.01,
+          "patrimonio": 18792167.03,
           "calificacion": null,
-          "rend_dia": 0.00004,
-          "rend_mes": 0.001480211199999859,
-          "rend_ytd": 0.01672,
-          "rend_12m": 0.01851,
-          "rend_7d": 0.00015524607932215773,
+          "rend_dia": 0.00018999999999999998,
+          "rend_mes": 0.0016604488000000472,
+          "rend_ytd": 0.01691,
+          "rend_12m": 0.0183,
+          "rend_7d": 0.00026380248907642567,
           "honorarios_sg": 0.3,
           "honorarios_sd": 0.05,
           "comision_ingreso": 0,
@@ -1435,13 +1445,13 @@
           "moneda": "USD",
           "plazo_rescate_dias": 0,
           "minimo_inversion": 1,
-          "patrimonio": 46365372.28,
+          "patrimonio": 45694424.31,
           "calificacion": "AAf(arg)",
-          "rend_dia": 0.00003,
-          "rend_mes": 0.0011801272000000473,
+          "rend_dia": 0.00016,
+          "rend_mes": 0.0013402968000000293,
           "rend_ytd": null,
           "rend_12m": null,
-          "rend_7d": 0.0001222213279199469,
+          "rend_7d": 0.0002176001780547221,
           "honorarios_sg": 0.25,
           "honorarios_sd": 0.1,
           "comision_ingreso": 0,
@@ -1453,74 +1463,79 @@
       "nombre": "Renta fija en dólares, corto plazo",
       "moneda": "USD",
       "clases": 117,
-      "clases_validas": 48,
-      "patrimonio": 2360876544.1499996,
-      "flujo_dia": -12805911.63330881,
+      "clases_validas": 51,
+      "patrimonio": 2342624306.2500014,
+      "flujo_dia": -20639286.66203111,
       "flujos_gestoras": [
         {
-          "gestora": "Industrial Asset Management",
-          "flujo_dia": 711964.9529571729,
-          "patrimonio": 44499178.57
-        },
-        {
-          "gestora": "Adcap Asset Management",
-          "flujo_dia": 458220.16214341676,
-          "patrimonio": 322173869.06
-        },
-        {
-          "gestora": "Cono Sur",
-          "flujo_dia": 200829.00911588993,
-          "patrimonio": 29010868.89
-        },
-        {
-          "gestora": "Santander Asset Management",
-          "flujo_dia": 178380.7885731662,
-          "patrimonio": 348138225.37
-        },
-        {
-          "gestora": "Parakeet",
-          "flujo_dia": 35503.27314080094,
-          "patrimonio": 73305431.28999999
-        },
-        {
-          "gestora": "Delta Asset Management",
-          "flujo_dia": 24138.654611999995,
-          "patrimonio": 12857121.57
-        },
-        {
-          "gestora": "Argenfunds",
-          "flujo_dia": -541.76,
-          "patrimonio": 3556852.0000000005
-        },
-        {
-          "gestora": "Capital Markets Argentina Asset Management",
-          "flujo_dia": -2211.42102761004,
-          "patrimonio": 5852384.91
-        },
-        {
-          "gestora": "MEGA QM",
-          "flujo_dia": -14324.8961491996,
-          "patrimonio": 40251940.050000004
-        },
-        {
           "gestora": "Cocos Asset Management",
-          "flujo_dia": -26272.970043599023,
-          "patrimonio": 367305997.08
+          "flujo_dia": 883830.6396448637,
+          "patrimonio": 368284116.12
         },
         {
           "gestora": "StoneX Asset Management",
-          "flujo_dia": -61308.99809559769,
-          "patrimonio": 20055999.48
+          "flujo_dia": -9912.512864209957,
+          "patrimonio": 20052396.88
+        },
+        {
+          "gestora": "MEGA QM",
+          "flujo_dia": -11384.035501159793,
+          "patrimonio": 40232274.13999999
+        },
+        {
+          "gestora": "Delta Asset Management",
+          "flujo_dia": -18946.18086984033,
+          "patrimonio": 12832872.129999999
+        },
+        {
+          "gestora": "Capital Markets Argentina Asset Management",
+          "flujo_dia": -38203.13444581994,
+          "patrimonio": 5810930.2700000005
+        },
+        {
+          "gestora": "Cono Sur",
+          "flujo_dia": -187603.9584619713,
+          "patrimonio": 28776664.71
+        },
+        {
+          "gestora": "Industrial Asset Management",
+          "flujo_dia": -233602.47844985977,
+          "patrimonio": 44314181.97
+        },
+        {
+          "gestora": "Parakeet",
+          "flujo_dia": -391531.6503811006,
+          "patrimonio": 72932533.5
+        },
+        {
+          "gestora": "Investis Asset Management",
+          "flujo_dia": -463999.2314213505,
+          "patrimonio": 8747406.870000001
+        },
+        {
+          "gestora": "Santander Asset Management",
+          "flujo_dia": -636412.0375992312,
+          "patrimonio": 347409782.55
         },
         {
           "gestora": "Macro Fondos",
-          "flujo_dia": -443228.2468211213,
-          "patrimonio": 201207569.56
+          "flujo_dia": -637801.6437679597,
+          "patrimonio": 200625987.54
+        },
+        {
+          "gestora": "Adcap Asset Management",
+          "flujo_dia": -789023.7813979088,
+          "patrimonio": 321421777.58
+        },
+        {
+          "gestora": "Balanz",
+          "flujo_dia": -3370874.839527733,
+          "patrimonio": 481888886.62
         },
         {
           "gestora": "Allaria Fondos Administrados",
-          "flujo_dia": -13867060.181714129,
-          "patrimonio": 389399588.53000003
+          "flujo_dia": -14733821.816987827,
+          "patrimonio": 374765779.64
         }
       ],
       "mejores": [
@@ -1534,13 +1549,13 @@
           "moneda": "USD",
           "plazo_rescate_dias": 3,
           "minimo_inversion": 1,
-          "patrimonio": 2324864.22,
+          "patrimonio": 2325346.69,
           "calificacion": "AAf(arg)",
-          "rend_dia": 0.0014299999999999998,
-          "rend_mes": 0.00840966200000004,
-          "rend_ytd": 0.01998,
-          "rend_12m": 0.021589999999999998,
-          "rend_7d": -0.00003691684568396525,
+          "rend_dia": 0.00021,
+          "rend_mes": 0.008621436500000135,
+          "rend_ytd": 0.0202,
+          "rend_12m": 0.02242,
+          "rend_7d": 0.001349933823322269,
           "honorarios_sg": 1,
           "honorarios_sd": 0.3509,
           "comision_ingreso": 0,
@@ -1556,13 +1571,13 @@
           "moneda": "USD",
           "plazo_rescate_dias": 1,
           "minimo_inversion": 1,
-          "patrimonio": 6702677.13,
+          "patrimonio": 6673659.39,
           "calificacion": null,
-          "rend_dia": 0.0028699999999999997,
-          "rend_mes": 0.007012224399999933,
-          "rend_ytd": 0.03985,
-          "rend_12m": 0.042409999999999996,
-          "rend_7d": 0.0033377639388205704,
+          "rend_dia": -0.00001,
+          "rend_mes": 0.007002187799999948,
+          "rend_ytd": 0.03984,
+          "rend_12m": 0.04190000000000001,
+          "rend_7d": 0.002764168677195311,
           "honorarios_sg": 0.5,
           "honorarios_sd": 0.1,
           "comision_ingreso": 0,
@@ -1578,15 +1593,37 @@
           "moneda": "USB",
           "plazo_rescate_dias": 1,
           "minimo_inversion": 1,
-          "patrimonio": 3903446.27,
+          "patrimonio": 3901332.62,
           "calificacion": null,
-          "rend_dia": -0.001,
-          "rend_mes": 0.005406841100000115,
+          "rend_dia": -0.00054,
+          "rend_mes": 0.004865021300000105,
           "rend_ytd": null,
           "rend_12m": null,
-          "rend_7d": 0.002030132045838018,
+          "rend_7d": -0.0009622926356084305,
           "honorarios_sg": 0.5,
           "honorarios_sd": 0.0908,
+          "comision_ingreso": 0,
+          "comision_rescate": 0
+        },
+        {
+          "nombre": "Toronto Trust Liquidez Dólar - Clase B",
+          "fondo": "Toronto Trust Liquidez Dólar",
+          "clase": "B",
+          "codigo_cafci": 1598,
+          "sociedad_gerente": "Investis Asset Management S.A.S.G.F.C.I.",
+          "sociedad_depositaria": "Banco Credito y Securitizacion S.A. (BACS)",
+          "moneda": "USD",
+          "plazo_rescate_dias": 2,
+          "minimo_inversion": 1,
+          "patrimonio": 7077304.74,
+          "calificacion": "AAA",
+          "rend_dia": 0.00383,
+          "rend_mes": 0.0029927019000000055,
+          "rend_ytd": 0.019110000000000002,
+          "rend_12m": 0.022010000000000002,
+          "rend_7d": 0.0038129751318056737,
+          "honorarios_sg": 0.608,
+          "honorarios_sd": 0.242,
           "comision_ingreso": 0,
           "comision_rescate": 0
         },
@@ -1600,36 +1637,14 @@
           "moneda": "USD",
           "plazo_rescate_dias": 1,
           "minimo_inversion": 1,
-          "patrimonio": 72922883.23,
+          "patrimonio": 62944189.12,
           "calificacion": "AA(arg)f",
-          "rend_dia": 0.00026,
-          "rend_mes": 0.002321020700000176,
-          "rend_ytd": 0.0379,
-          "rend_12m": 0.041420000000000005,
-          "rend_7d": 0.0005942013579409711,
+          "rend_dia": 0.00029,
+          "rend_mes": 0.0026215397000000085,
+          "rend_ytd": 0.0382,
+          "rend_12m": 0.04109,
+          "rend_7d": 0.0006594688278351857,
           "honorarios_sg": 0.9,
-          "honorarios_sd": 0.1,
-          "comision_ingreso": 0,
-          "comision_rescate": 0
-        },
-        {
-          "nombre": "Cocos Ahorro Dólares - Clase A",
-          "fondo": "Cocos Ahorro Dólares",
-          "clase": "A",
-          "codigo_cafci": 4447,
-          "sociedad_gerente": "Cocos Asset Management S.A.",
-          "sociedad_depositaria": "Banco Comafi S.A.",
-          "moneda": "USD",
-          "plazo_rescate_dias": 1,
-          "minimo_inversion": 1,
-          "patrimonio": 306511558.05,
-          "calificacion": null,
-          "rend_dia": 0.00006,
-          "rend_mes": 0.00193037620000025,
-          "rend_ytd": 0.02388,
-          "rend_12m": 0.025910000000000002,
-          "rend_7d": 0.00022189734097577407,
-          "honorarios_sg": 1.25,
           "honorarios_sd": 0.1,
           "comision_ingreso": 0,
           "comision_rescate": 0
@@ -1638,98 +1653,20 @@
     }
   },
   "exclusiones": {
-    "Cuotaparte sin cambios": 319,
-    "Sin dato del día": 164,
-    "Patrimonio chico": 308,
+    "Cuotaparte sin cambios": 328,
+    "Sin dato del día": 152,
+    "Patrimonio chico": 305,
     "Mínimo de inversión alto (institucional)": 31,
-    "Sin rendimiento del mes": 34,
+    "Sin rendimiento del mes": 43,
     "Solo inversores calificados": 22,
-    "Salto diario (para revisar)": 14,
+    "Salto diario (para revisar)": 1,
     "Clase institucional": 4
   },
   "revisar": [
     {
-      "nombre": "Adcap ASB Multiactivo - Clase A",
-      "codigo_cafci": 5395,
-      "rend_dia": 0.01624,
-      "motivo": "Salto diario"
-    },
-    {
-      "nombre": "Intervalores Ahorro - Clase A",
-      "codigo_cafci": 2276,
-      "rend_dia": 0.010069999999999999,
-      "motivo": "Salto diario"
-    },
-    {
-      "nombre": "Intervalores Ahorro - Clase B",
-      "codigo_cafci": 2277,
-      "rend_dia": 0.010069999999999999,
-      "motivo": "Salto diario"
-    },
-    {
-      "nombre": "Max Renta Fija - Clase A",
-      "codigo_cafci": 3862,
-      "rend_dia": 0.01433,
-      "motivo": "Salto diario"
-    },
-    {
-      "nombre": "Max Renta Fija - Clase B",
-      "codigo_cafci": 3863,
-      "rend_dia": 0.01435,
-      "motivo": "Salto diario"
-    },
-    {
-      "nombre": "Pellegrini Renta Fija Ahorro - Clase A",
-      "codigo_cafci": 1058,
-      "rend_dia": 0.0113,
-      "motivo": "Salto diario"
-    },
-    {
-      "nombre": "Pellegrini Renta Fija Ahorro - Clase B",
-      "codigo_cafci": 1059,
-      "rend_dia": 0.01131,
-      "motivo": "Salto diario"
-    },
-    {
-      "nombre": "Pellegrini Renta Fija Plus - Clase A",
-      "codigo_cafci": 119,
-      "rend_dia": 0.01044,
-      "motivo": "Salto diario"
-    },
-    {
-      "nombre": "Pellegrini Renta Fija Plus - Clase B",
-      "codigo_cafci": 634,
-      "rend_dia": 0.01046,
-      "motivo": "Salto diario"
-    },
-    {
-      "nombre": "Puente Renta Fija Pesos IV - Clase B",
-      "codigo_cafci": 6671,
-      "rend_dia": 0.01213,
-      "motivo": "Salto diario"
-    },
-    {
-      "nombre": "Ualintec Cobertura - Clase A",
-      "codigo_cafci": 5027,
-      "rend_dia": 0.0191,
-      "motivo": "Salto diario"
-    },
-    {
-      "nombre": "MEGAQM Gestión Dólares 2 - Clase B",
-      "codigo_cafci": 5518,
-      "rend_dia": 0.01537,
-      "motivo": "Salto diario"
-    },
-    {
-      "nombre": "Pionero Inversión Dólar - Clase B",
-      "codigo_cafci": 4899,
-      "rend_dia": 0.01278,
-      "motivo": "Salto diario"
-    },
-    {
-      "nombre": "Pionero Inversión Dólar - Clase E",
-      "codigo_cafci": 6165,
-      "rend_dia": 0.01278,
+      "nombre": "Parakeet Premium - Clase B",
+      "codigo_cafci": 5298,
+      "rend_dia": 0.01089,
       "motivo": "Salto diario"
     }
   ]

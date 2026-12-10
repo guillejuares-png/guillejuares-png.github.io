@@ -1,26 +1,26 @@
 {
-  "actualizado": "2026-12-09T13:27:52.480Z",
+  "actualizado": "2026-12-10T02:35:15.335Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
       "nombre": "Dólar oficial mayorista (Com. A 3500)",
       "fuente": "BCRA",
-      "valor": 1619.0835,
-      "fecha": "2026-12-04",
+      "valor": 1624.4364,
+      "fecha": "2026-12-09",
       "anterior": {
-        "valor": 1600.8752,
-        "fecha": "2026-11-27"
+        "valor": 1617.5855,
+        "fecha": "2026-12-02"
       }
     },
     "dolar_minorista": {
       "id": 4,
       "nombre": "Dólar minorista (promedio vendedor)",
       "fuente": "BCRA",
-      "valor": 1643.94,
-      "fecha": "2026-12-04",
+      "valor": 1647.32,
+      "fecha": "2026-12-09",
       "anterior": {
-        "valor": 1628.21,
-        "fecha": "2026-11-27"
+        "valor": 1643.53,
+        "fecha": "2026-12-02"
       }
     },
     "inflacion_mensual": {
@@ -60,55 +60,55 @@
       "id": 44,
       "nombre": "TAMAR, bancos privados (TNA)",
       "fuente": "BCRA",
-      "valor": 0.2475,
-      "fecha": "2026-12-03",
+      "valor": 0.245625,
+      "fecha": "2026-12-04",
       "anterior": {
-        "valor": 0.239375,
-        "fecha": "2026-11-26"
+        "valor": 0.233125,
+        "fecha": "2026-11-27"
       }
     },
     "badlar": {
       "id": 7,
       "nombre": "BADLAR, bancos privados (TNA)",
       "fuente": "BCRA",
-      "valor": 0.235625,
-      "fecha": "2026-12-03",
+      "valor": 0.22062500000000002,
+      "fecha": "2026-12-04",
       "anterior": {
-        "valor": 0.23,
-        "fecha": "2026-11-26"
+        "valor": 0.22062500000000002,
+        "fecha": "2026-11-27"
       }
     },
     "plazo_fijo_promedio": {
       "id": 12,
       "nombre": "Tasa promedio de plazo fijo a 30 días (TNA)",
       "fuente": "BCRA",
-      "valor": 0.21670000000000003,
-      "fecha": "2026-12-03",
+      "valor": 0.2072,
+      "fecha": "2026-12-04",
       "anterior": {
-        "valor": 0.2129,
-        "fecha": "2026-11-26"
+        "valor": 0.2097,
+        "fecha": "2026-11-27"
       }
     },
     "plazo_fijo_usd_promedio": {
       "id": 1193,
       "nombre": "Tasa promedio de plazo fijo en dólares (TNA)",
       "fuente": "BCRA",
-      "valor": 0.0117,
-      "fecha": "2026-12-03",
+      "valor": 0.0096,
+      "fecha": "2026-12-04",
       "anterior": {
-        "valor": 0.0128,
-        "fecha": "2026-11-26"
+        "valor": 0.013500000000000002,
+        "fecha": "2026-11-27"
       }
     },
     "rix": {
       "id": 150,
       "nombre": "Tasa de pases entre terceros a 1 día (TNA)",
       "fuente": "BCRA",
-      "valor": 0.24239999999999998,
-      "fecha": "2026-12-03",
+      "valor": 0.25980000000000003,
+      "fecha": "2026-12-04",
       "anterior": {
-        "valor": 0.20500000000000002,
-        "fecha": "2026-11-26"
+        "valor": 0.2172,
+        "fecha": "2026-11-27"
       }
     }
   },
@@ -375,8 +375,8 @@
         "codigo": 254,
         "entidad": "BANCO MARIVA S.A.",
         "grupo": "otros",
-        "tna_clientes": 0.24,
-        "tna_no_clientes": 0.24,
+        "tna_clientes": 0.2375,
+        "tna_no_clientes": 0.2375,
         "web": "https://pfweb.mariva.com.ar/",
         "semana_anterior": {
           "tna_clientes": 0.2275,
@@ -435,8 +435,8 @@
         "codigo": 147,
         "entidad": "BIBANK S.A.",
         "grupo": "otros",
-        "tna_clientes": 0.2275,
-        "tna_no_clientes": 0.2275,
+        "tna_clientes": 0.2225,
+        "tna_no_clientes": 0.2225,
         "web": "https://bibank.com.ar/plazo-fijo-personas/",
         "semana_anterior": {
           "tna_clientes": 0.215,
