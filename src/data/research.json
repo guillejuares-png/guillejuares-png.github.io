@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-10T10:59:20.998Z",
+ "actualizado": "2026-12-11T02:28:43.678Z",
  "horas": 24,
  "leidas": 78,
  "fuentes": [
@@ -12,214 +12,106 @@
  "local": {
   "delDia": [
    {
-    "tema": "Actividad y empleo",
-    "titulo": "La industria y la construcción siguen registrando caídas interanuales: cómo le fue a cada rubro en octubre",
+    "tema": "Inflación",
+    "titulo": "La inflación en la Ciudad desaceleró al 1,6% en noviembre",
     "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "La industria y la construcción siguen registrando caídas interanuales: cómo le fue a cada rubro en octubre",
-      "url": "https://www.infobae.com/economia/2026/12/09/la-industria-y-la-construccion-siguen-registrando-caidas-interanuales-como-le-fue-a-cada-rubro/",
-      "fecha": "2026-12-09T20:04:44.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "La construcción se hundió 4,3% mensual en octubre y los empresarios no prevén una recuperación en el corto plazo",
-      "url": "https://www.ambito.com/economia/la-construccion-se-hundio-43-mensual-octubre-y-los-empresarios-no-preven-una-recuperacion-el-corto-plazo-n6354164",
-      "fecha": "2026-12-09T19:47:00.000Z"
-     },
      {
       "medio": "La Nación",
-      "titulo": "La construcción cayó en octubre 4,3% y la industria subió 0,7%",
-      "url": "https://www.lanacion.com.ar/economia/la-construccion-cayo-en-octubre-43-y-la-industria-subio-07-nid09122026/",
-      "fecha": "2026-12-09T19:22:49.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "Freno en octubre: la construcción cortó su recuperación y la industria acumuló otra caída interanual",
-      "url": "https://www.cronista.com/economia-politica/freno-en-octubre-la-construccion-corto-su-recuperacion-y-la-industria-acumulo-otra-caida-interanual/",
-      "fecha": "2026-12-09T19:06:09.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "BCRA y reservas",
-    "titulo": "Milei de festejo en el BCRA: la Carta Orgánica, las Fuerzas del Cielo y la conducción de Karina",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Milei de festejo en el BCRA: la Carta Orgánica, las Fuerzas del Cielo y la conducción de Karina",
-      "url": "https://www.cronista.com/finanzas-mercados/milei-de-festejo-en-el-bcra-la-cartas-organica-las-fuerzas-del-cielo-y-la-conduccion-de-karina/",
-      "fecha": "2026-12-10T09:06:40.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "Cuáles son las claves de la nueva Carta Orgánica del Banco Central",
-      "url": "https://www.lanacion.com.ar/economia/cuales-son-las-claves-de-la-nueva-carta-organica-del-banco-central-nid09122026/",
-      "fecha": "2026-12-09T14:54:45.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Reforma del BCRA: uno a uno, los cambios clave de la nueva Carta Orgánica que entra en vigencia hoy",
-      "url": "https://www.ambito.com/economia/reforma-del-bcra-que-cambios-clave-trae-la-nueva-carta-organica-que-entra-vigencia-hoy-n6353855",
-      "fecha": "2026-12-09T11:45:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "BCRA y reservas",
-    "titulo": "“En dosis”: cómo planea el Gobierno activar el swap con China si no consigue USD 5.000 millones en el mercado local",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "“En dosis”: cómo planea el Gobierno activar el swap con China si no consigue USD 5.000 millones en el mercado local",
-      "url": "https://www.infobae.com/economia/2026/12/09/en-dosis-como-planea-el-gobierno-activar-el-swap-con-china-si-no-consigue-usd-5000-millones-en-el-mercado-local/",
-      "fecha": "2026-12-09T22:49:07.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "El Gobierno aclaró que activará “por tramos” el swap con China, en caso de ser necesario",
-      "url": "https://www.lanacion.com.ar/economia/el-gobierno-aclaro-que-activara-por-tramos-el-swap-con-china-en-caso-de-ser-necesario-nid09122026/",
-      "fecha": "2026-12-09T21:46:10.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Federico Furiase explicó cómo se va a usar el swap con China para reemplazar u$s5.000 millones que se iban a buscar en el mercado local",
-      "url": "https://www.ambito.com/finanzas/federico-furiase-explico-como-se-va-usar-el-swap-china-reemplazar-us5000-millones-que-se-iban-buscar-el-mercado-local-n6354120",
-      "fecha": "2026-12-09T19:13:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Bonos y riesgo país",
-    "titulo": "Riesgo país: Citi Research advirtió sobre el \"error estratégico\" del Gobierno al dejar pasar una ventana clave",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Riesgo país: Citi Research advirtió sobre el \"error estratégico\" del Gobierno al dejar pasar una ventana clave",
-      "url": "https://www.ambito.com/finanzas/riesgo-pais-citi-research-advirtio-el-error-estrategico-del-gobierno-al-dejar-pasar-una-ventana-clave-n6354071",
-      "fecha": "2026-12-10T01:29:02.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "Las acciones suben más de 4% y los bonos toman impulso: riesgo país perfora los 900 puntos",
-      "url": "https://www.cronista.com/finanzas-mercados/las-acciones-suben-mas-de-4-pero-trepa-el-riesgo-pais-y-vuelve-a-superar-los-900-puntos/",
-      "fecha": "2026-12-09T16:33:51.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "Recompra de deuda en dólares: las claves que mira el mercado tras la señal de Javier Milei",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Recompra de deuda en dólares: las claves que mira el mercado tras la señal de Javier Milei",
-      "url": "https://www.ambito.com/finanzas/recompra-deuda-dolares-las-claves-que-mira-el-mercado-la-senal-javier-milei-n6354032",
-      "fecha": "2026-12-09T23:56:00.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "Cómo funciona una recompra de deuda y por qué los economistas dudan de que pueda hacerse",
-      "url": "https://www.cronista.com/finanzas-mercados/como-funciona-una-recompra-de-deuda-y-como-podria-beneficiar-a-la-argentina/",
-      "fecha": "2026-12-09T15:20:38.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "BCRA y reservas",
-    "titulo": "Qué decía el cartel que Milei retiró del Banco Central y qué frase lo reemplazará",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Qué decía el cartel que Milei retiró del Banco Central y qué frase lo reemplazará",
-      "url": "https://www.cronista.com/economia-politica/que-decia-el-cartel-que-milei-retiro-del-banco-central-y-que-frase-lo-reemplazara/",
-      "fecha": "2026-12-09T22:29:28.000Z"
+      "titulo": "La inflación en la Ciudad desaceleró al 1,6% en noviembre",
+      "url": "https://www.lanacion.com.ar/economia/la-inflacion-en-la-ciudad-desacelero-al-16-en-noviembre-nid10122026/",
+      "fecha": "2026-12-10T15:09:36.000Z"
      },
      {
       "medio": "Infobae",
-      "titulo": "Qué decía el cartel que fue modificado por el kirchnerismo y bajó Milei del hall del Banco Central",
-      "url": "https://www.infobae.com/economia/2026/12/09/que-dice-el-cartel-que-fue-modificado-por-el-kirchnerismo-y-bajara-milei-del-hall-del-banco-central/",
-      "fecha": "2026-12-09T21:53:09.000Z"
+      "titulo": "La inflación en la Ciudad de Buenos Aires fue de 1,6% en noviembre y acumuló un 31,5% en los últimos doce meses",
+      "url": "https://www.infobae.com/economia/2026/12/10/la-inflacion-en-la-ciudad-de-buenos-aires-fue-de-16-en-noviembre-y-acumulo-un-315-en-los-ultimos-doce-meses/",
+      "fecha": "2026-12-10T14:19:46.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "La inflación en CABA fue de 1,6% en noviembre y acumula 31,5% en los últimos 12 meses",
+      "url": "https://www.cronista.com/economia-politica/la-inflacion-en-caba-fue-de-16-en-noviembre-y-acumula-315-en-los-ultimos-12-meses/",
+      "fecha": "2026-12-10T14:01:19.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "La inflación en CABA desaceleró al 1,6% en noviembre, el nivel más bajo en 15 meses",
+      "url": "https://www.ambito.com/economia/la-inflacion-caba-desacelero-al-16-noviembre-el-nivel-mas-15-meses-n6354385",
+      "fecha": "2026-12-10T14:00:00.000Z"
      }
     ]
    }
   ],
   "resto": [
    {
-    "tema": "Dólar",
-    "titulo": "J.P. Morgan alertó por el impacto de las elecciones 2027 en el dólar, las reservas y los bonos para la Argentina",
+    "tema": "Tasas",
+    "titulo": "La tensión por los pesos de fin de año: qué bonos ofrecen refugio ante el riesgo de una suba de tasas",
     "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "J.P. Morgan alertó por el impacto de las elecciones 2027 en el dólar, las reservas y los bonos para la Argentina",
-      "url": "https://www.ambito.com/finanzas/jp-morgan-alerto-el-impacto-las-elecciones-2027-el-dolar-las-reservas-y-los-bonos-la-argentina-n6353955",
-      "fecha": "2026-12-09T14:24:00.000Z"
-     },
      {
       "medio": "El Cronista",
-      "titulo": "Bonos, acciones y dólares: los dos pronósticos de JP Morgan que complicarían al mercado argentino",
-      "url": "https://www.cronista.com/finanzas-mercados/bonos-acciones-y-dolares-los-dos-pronosticos-de-jp-morgan-que-complicarian-al-mercado-argentino/",
-      "fecha": "2026-12-09T11:26:34.000Z"
+      "titulo": "La tensión por los pesos de fin de año: qué bonos ofrecen refugio ante el riesgo de una suba de tasas",
+      "url": "https://www.cronista.com/finanzas-mercados/esperan-mayor-demanda-de-dinero-y-presiones-sobre-la-tasa-de-interes-los-mejores-bonos-para-pasar-el-verano/",
+      "fecha": "2026-12-10T23:36:08.000Z"
      }
     ]
    },
    {
     "tema": "Bonos y riesgo país",
-    "titulo": "La deuda mundial trepa a un récord de u$s372 billones y se desata una feroz batalla por el capital global",
+    "titulo": "Cayeron los bonos y el riesgo país superó los 920 puntos, pero los ADRs cerraron con mayoría de subas",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "La deuda mundial trepa a un récord de u$s372 billones y se desata una feroz batalla por el capital global",
-      "url": "https://www.ambito.com/economia/la-deuda-mundial-trepa-un-record-us372-billones-y-se-desata-una-feroz-batalla-el-capital-global-n6354247",
-      "fecha": "2026-12-10T10:00:00.000Z"
+      "titulo": "Cayeron los bonos y el riesgo país superó los 920 puntos, pero los ADRs cerraron con mayoría de subas",
+      "url": "https://www.ambito.com/finanzas/los-bonos-argentinos-operan-mayoria-bajas-y-el-riesgo-pais-sigue-presion-n6354362",
+      "fecha": "2026-12-10T22:43:00.000Z"
      }
     ]
    },
    {
-    "tema": "BCRA y reservas",
-    "titulo": "El cartel que bajó Milei: el nuevo mandato único del BCRA, el candado a la emisión y un mensaje en clave electoral",
+    "tema": "Dólar",
+    "titulo": "El BCRA volvió a frenar las compras de dólares, pero las reservas ya crecieron más de u$s2.000 millones en diciembre",
     "notas": [
      {
-      "medio": "Infobae",
-      "titulo": "El cartel que bajó Milei: el nuevo mandato único del BCRA, el candado a la emisión y un mensaje en clave electoral",
-      "url": "https://www.infobae.com/economia/2026/12/10/el-cartel-que-bajo-milei-el-nuevo-mandato-unico-del-bcra-el-candado-a-la-emision-y-un-mensaje-en-clave-electoral/",
-      "fecha": "2026-12-10T05:47:42.000Z"
+      "medio": "Ámbito",
+      "titulo": "El BCRA volvió a frenar las compras de dólares, pero las reservas ya crecieron más de u$s2.000 millones en diciembre",
+      "url": "https://www.ambito.com/finanzas/el-bcra-volvio-frenar-las-compras-dolares-pero-las-reservas-ya-crecieron-mas-us2000-millones-diciembre-n6354600",
+      "fecha": "2026-12-10T22:11:00.000Z"
      }
     ]
    },
    {
-    "tema": "Bonos y riesgo país",
-    "titulo": "El Gobierno enfrenta la última licitación de deuda del año por más de $14 billones: qué le ofrece al mercado",
+    "tema": "Dólar",
+    "titulo": "El dólar bajo presión: volvió a tener una leve suba hasta nuevos máximos del año",
     "notas": [
      {
-      "medio": "Infobae",
-      "titulo": "El Gobierno enfrenta la última licitación de deuda del año por más de $14 billones: qué le ofrece al mercado",
-      "url": "https://www.infobae.com/economia/2026/12/10/el-gobierno-enfrenta-la-ultima-licitacion-de-deuda-del-ano-por-mas-de-14-billones-que-le-ofrece-al-mercado/",
-      "fecha": "2026-12-10T05:47:03.000Z"
+      "medio": "La Nación",
+      "titulo": "El dólar bajo presión: volvió a tener una leve suba hasta nuevos máximos del año",
+      "url": "https://www.lanacion.com.ar/economia/el-dolar-bajo-presion-volvio-a-tener-una-leve-suba-hasta-nuevos-maximos-del-ano-nid10122026/",
+      "fecha": "2026-12-10T21:35:27.000Z"
      }
     ]
    },
    {
     "tema": "Actividad y empleo",
-    "titulo": "Pablo Pereyra, presidente de CASFOG: \"El sector de las SGR va tener muchísimo crecimiento en 2027\"",
+    "titulo": "Hoteles, restaurantes, comercios y empresas de construcción, los más expuestos a la mora",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Pablo Pereyra, presidente de CASFOG: \"El sector de las SGR va tener muchísimo crecimiento en 2027\"",
-      "url": "https://www.ambito.com/finanzas/pablo-pereyra-presidente-casfog-el-sector-las-sgr-va-tener-muchisimo-crecimiento-2027-n6351632",
-      "fecha": "2026-12-10T03:00:00.000Z"
+      "medio": "La Nación",
+      "titulo": "Hoteles, restaurantes, comercios y empresas de construcción, los más expuestos a la mora",
+      "url": "https://www.lanacion.com.ar/economia/hoteles-restaurantes-comercios-y-empresas-de-construccion-los-mas-expuestos-a-la-mora-nid10122026/",
+      "fecha": "2026-12-10T21:17:51.000Z"
      }
     ]
    },
    {
-    "tema": "Dólar",
-    "titulo": "Deuda: el Tesoro buscará renovar $14,9 billones con nuevas Lecaps, cobertura cambiaria poselectoral y Duales hasta 2029",
+    "tema": "Actividad y empleo",
+    "titulo": "El retrato de una economía partida: los tres años de Milei, entre la macro ordenada, la recesión técnica y los desafíos",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Deuda: el Tesoro buscará renovar $14,9 billones con nuevas Lecaps, cobertura cambiaria poselectoral y Duales hasta 2029",
-      "url": "https://www.ambito.com/finanzas/deuda-el-tesoro-buscara-renovar-149-billones-nuevas-lecaps-cobertura-cambiaria-poselectoral-y-duales-2029-n6354220",
-      "fecha": "2026-12-09T22:07:00.000Z"
+      "titulo": "El retrato de una economía partida: los tres años de Milei, entre la macro ordenada, la recesión técnica y los desafíos",
+      "url": "https://www.ambito.com/economia/el-retrato-una-partida-los-tres-anos-milei-la-macro-ordenada-la-recesion-tecnica-y-los-desafios-n6354517",
+      "fecha": "2026-12-10T21:00:00.000Z"
      }
     ]
    }
@@ -229,13 +121,25 @@
   "delDia": [
    {
     "tema": "Tasas",
-    "titulo": "La Fed endurece su política monetaria y anticipa dos nuevas subas de tasas para 2027",
+    "titulo": "El dólar se fortaleció a nivel global, golpeó a otras monedas y el oro cayó tras la suba de tasas de la Fed",
     "notas": [
      {
+      "medio": "Ámbito",
+      "titulo": "El dólar se fortaleció a nivel global, golpeó a otras monedas y el oro cayó tras la suba de tasas de la Fed",
+      "url": "https://www.ambito.com/finanzas/el-dolar-se-fortalece-nivel-global-golpea-otras-monedas-y-el-oro-cae-la-suba-tasas-la-fed-n6354301",
+      "fecha": "2026-12-11T01:05:00.000Z"
+     },
+     {
+      "medio": "Investing.com",
+      "titulo": "Trump critica al presidente de la Fed Warsh por su reticencia a bajar los tipos de interés",
+      "url": "https://es.investing.com/news/economy-news/trump-critica-al-presidente-de-la-fed-warsh-por-su-reticencia-a-bajar-los-tipos-de-interes-93CH-3961704",
+      "fecha": "2026-12-10T21:22:15.000Z"
+     },
+     {
       "medio": "El Cronista",
-      "titulo": "La Fed endurece su política monetaria y anticipa dos nuevas subas de tasas para 2027",
-      "url": "https://www.cronista.com/finanzas-mercados/la-fed-endurece-su-politica-monetaria-y-anticipa-dos-nuevas-subas-de-tasas-para-2027/",
-      "fecha": "2026-12-10T09:09:30.000Z"
+      "titulo": "Wall Street en rojo tras el dato de inflación y el mayor endurecimiento monetario de la Reserva Federal",
+      "url": "https://www.cronista.com/finanzas-mercados/wall-street-en-rojo-tras-el-dato-de-inflacion-y-el-mayor-endurecimiento-monetario-de-la-reserva-federal/",
+      "fecha": "2026-12-10T14:33:50.000Z"
      },
      {
       "medio": "La Nación",
@@ -248,86 +152,56 @@
       "titulo": "Más tasa, menos euforia en la IA: por qué los bonos argentinos resistieron a la decisión de la Reserva Federal",
       "url": "https://www.infobae.com/economia/2026/12/10/mas-tasa-menos-euforia-en-la-ia-por-que-los-bonos-argentinos-resistieron-a-la-decision-de-la-reserva-federal/",
       "fecha": "2026-12-10T05:46:09.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "La Fed volvió a subir las tasas: cómo impactará en el dólar, los bonos y el riesgo país argentino",
-      "url": "https://www.ambito.com/finanzas/la-fed-volvio-subir-las-tasas-como-impactara-el-dolar-los-bonos-y-el-riesgo-pais-argentino-n6354261",
-      "fecha": "2026-12-10T02:27:28.000Z"
-     },
-     {
-      "medio": "Investing.com",
-      "titulo": "El banco central de Brasil mantiene los tipos de interés en el 13,75%",
-      "url": "https://es.investing.com/news/economy-news/el-banco-central-de-brasil-mantiene-los-tipos-de-interes-en-el-1375-93CH-3959940",
-      "fecha": "2026-12-10T01:28:58.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Inflación",
-    "titulo": "PBI, dólar e inflación: qué esperan cuatro gigantes de Wall Street para la Argentina en 2027",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "PBI, dólar e inflación: qué esperan cuatro gigantes de Wall Street para la Argentina en 2027",
-      "url": "https://www.cronista.com/finanzas-mercados/pbi-dolar-e-inflacion-que-esperan-cuatro-gigantes-de-wall-street-para-la-argentina-en-2027/",
-      "fecha": "2026-12-09T17:40:18.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Dólar 2027: qué anticipa Wall Street para las monedas de América Latina y cuáles son los riesgos para la Argentina",
-      "url": "https://www.ambito.com/finanzas/dolar-2027-que-anticipa-wall-street-las-monedas-america-latina-y-cuales-son-los-riesgos-la-argentina-n6353901",
-      "fecha": "2026-12-09T12:52:00.000Z"
      }
     ]
    }
   ],
   "resto": [
    {
-    "tema": "Tasas",
-    "titulo": "El dólar recupera posiciones cerca de su un máximo de 21 meses tras la subida agresiva de la Fed",
+    "tema": "Dólar",
+    "titulo": "SK Innovation estudia vender el 50% de su refinería a Vitol por 1.500 millones de dólares",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "El dólar recupera posiciones cerca de su un máximo de 21 meses tras la subida agresiva de la Fed",
-      "url": "https://es.investing.com/news/forex-news/divisas-asiaticas-el-yen-ronda-la-zona-de-intervencion-tras-subida-de-la-fed-3960089",
-      "fecha": "2026-12-10T07:05:06.000Z"
+      "titulo": "SK Innovation estudia vender el 50% de su refinería a Vitol por 1.500 millones de dólares",
+      "url": "https://es.investing.com/news/stock-market-news/sk-innovation-estudia-vender-el-50-de-su-refineria-a-vitol-por-1500-millones-de-dolares-3961899",
+      "fecha": "2026-12-11T02:01:20.000Z"
      }
     ]
    },
    {
-    "tema": "Actividad y empleo",
-    "titulo": "Por el boom del petróleo y el litio, la minería marcó un nuevo récord en octubre y nueve meses consecutivos de crecimiento",
+    "tema": "Dólar",
+    "titulo": "Menos de 2 dólares a la semana: accede a acciones de IA con hasta +462%",
     "notas": [
      {
-      "medio": "Infobae",
-      "titulo": "Por el boom del petróleo y el litio, la minería marcó un nuevo récord en octubre y nueve meses consecutivos de crecimiento",
-      "url": "https://www.infobae.com/economia/2026/12/10/por-el-boom-del-petroleo-y-el-litio-la-mineria-marco-un-nuevo-record-en-octubre-y-nueve-meses-consecutivos-de-crecimiento/",
-      "fecha": "2026-12-10T05:46:26.000Z"
+      "medio": "Investing.com",
+      "titulo": "Menos de 2 dólares a la semana: accede a acciones de IA con hasta +462%",
+      "url": "https://es.investing.com/news/stock-market-news/menos-de-2-dolares-a-la-semana-selecciones-de-acciones-con-ia-de-hasta-462-3961895",
+      "fecha": "2026-12-11T01:51:12.000Z"
      }
     ]
    },
    {
     "tema": "Acciones",
-    "titulo": "Bank of America advierte que el Wall Street actual se asemeja a la burbuja puntocom de los 2000",
+    "titulo": "Las acciones de Ingenia caen a mínimos de seis años tras rechazar oferta de Discovery Parks",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Bank of America advierte que el Wall Street actual se asemeja a la burbuja puntocom de los 2000",
-      "url": "https://www.ambito.com/finanzas/bank-of-america-advierte-que-el-wall-street-actual-se-asemeja-la-burbuja-puntocom-los-2000-n6354151",
-      "fecha": "2026-12-10T02:33:00.000Z"
+      "medio": "Investing.com",
+      "titulo": "Las acciones de Ingenia caen a mínimos de seis años tras rechazar oferta de Discovery Parks",
+      "url": "https://es.investing.com/news/stock-market-news/las-acciones-de-ingenia-caen-a-minimos-de-seis-anos-tras-rechazar-oferta-de-discovery-parks-3961885",
+      "fecha": "2026-12-11T01:22:33.000Z"
      }
     ]
    },
    {
-    "tema": "Mundo",
-    "titulo": "¿Está muerto el bitcoin, esta vez de verdad?",
+    "tema": "Acciones",
+    "titulo": "Vercel explora una posible salida a bolsa tan pronto como en 2026",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "¿Está muerto el bitcoin, esta vez de verdad?",
-      "url": "https://www.ambito.com/esta-muerto-el-bitcoin-esta-vez-verdad-n6354238",
-      "fecha": "2026-12-09T23:18:00.000Z"
+      "medio": "Investing.com",
+      "titulo": "Vercel explora una posible salida a bolsa tan pronto como en 2026",
+      "url": "https://es.investing.com/news/stock-market-news/vercel-explora-una-posible-salida-a-bolsa-tan-pronto-como-en-2026-93CH-3961882",
+      "fecha": "2026-12-11T01:13:22.000Z"
      }
     ]
    }
