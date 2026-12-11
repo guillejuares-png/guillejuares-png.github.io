@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-11T02:28:29.868Z",
+  "actualizado": "2026-12-11T13:27:26.209Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
@@ -113,8 +113,8 @@
     }
   },
   "plazo_fijo": {
-    "consultado": "2026-12-10",
-    "base_semana_anterior": "2026-12-03",
+    "consultado": "2026-12-11",
+    "base_semana_anterior": "2026-12-04",
     "fuente": "BCRA · Comparador de plazos fijos online",
     "url_fuente": "https://www.bcra.gob.ar/plazos-fijos-online/",
     "condiciones": "TNA para $100.000 a 30 días, plazo fijo online intransferible",
@@ -235,8 +235,8 @@
         "tna_no_clientes": 0.2,
         "web": "https://www.bancocredicoop.coop/personas/solicitud-de-plazo-fijo",
         "semana_anterior": {
-          "tna_clientes": 0.185,
-          "tna_no_clientes": 0.185
+          "tna_clientes": 0.2,
+          "tna_no_clientes": 0.2
         }
       },
       {
@@ -439,8 +439,8 @@
         "tna_no_clientes": 0.225,
         "web": "https://bibank.com.ar/plazo-fijo-personas/",
         "semana_anterior": {
-          "tna_clientes": 0.215,
-          "tna_no_clientes": 0.215
+          "tna_clientes": 0.2275,
+          "tna_no_clientes": 0.2275
         }
       },
       {
