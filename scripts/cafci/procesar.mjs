@@ -21,6 +21,7 @@ const PLANILLAS = join(RAIZ, 'datos', 'cafci', 'planillas');
 const HISTORIAL = join(RAIZ, 'datos', 'cafci', 'historial');
 const SALIDA = join(RAIZ, 'src', 'data', 'fondos.json');
 const SALIDA_CLASES = join(RAIZ, 'src', 'data', 'fondos-clases.json');
+const SALIDA_RV = join(RAIZ, 'src', 'data', 'fondos-renta-variable.json');
 
 // ---------- Reglas de calidad (spec §5.2.1). Ajustables. ----------
 const REGLAS = {
@@ -293,6 +294,49 @@ await writeFile(SALIDA_CLASES, JSON.stringify({
   categorias: Object.fromEntries(Object.entries(CATEGORIAS).map(([id, c]) => [id, { nombre: c.nombre, moneda: c.moneda }])),
   clases: clasesSalida,
 }) + '\n');
+
+// ---------- 3. Renta variable (aparte: no entra en los rankings de corto plazo) ----------
+// Se muestran los rendimientos oficiales de CAFCI a varios plazos (mes, año, 12 meses), sin ranking por rendimiento:
+// una clase por fondo (la de mayor patrimonio entre las que puede comprar cualquier persona), ordenadas por tamaño.
+// No se aplican los filtros de saltos atípicos: en renta variable los movimientos fuertes son parte del instrumento.
+function motivoExclusionRV(f) {
+  const mon = monedaWeb(f.moneda);
+  if (f.fecha !== hoy) return 'Sin dato del día';
+  if (!f.vcp) return 'Sin valor de cuotaparte';
+  if (f.solo_calificados) return 'Solo inversores calificados';
+  if (/institucional/i.test(f.nombre)) return 'Clase institucional';
+  if ((f.minimo_inversion ?? 0) > REGLAS.minimoInversionMaximo[mon]) return 'Mínimo de inversión alto (institucional)';
+  if ((f.patrimonio ?? 0) < REGLAS.patrimonioMinimo[mon]) return 'Patrimonio chico';
+  return null;
+}
+const renta_variable = {};
+const exclusionesRV = {};
+for (const [id, mon, re] of [['ARS', 'ARS', /^Renta Variable Peso/], ['USD', 'USD', /^Renta Variable Dolar/]]) {
+  const todas = ultimo.filas.filter((f) => re.test(f.seccion) && monedaWeb(f.moneda) === mon);
+  const porFondo = new Map();
+  for (const f of todas) {
+    const m = motivoExclusionRV(f);
+    if (m) { exclusionesRV[m] = (exclusionesRV[m] ?? 0) + 1; continue; }
+    const k = `${f.sociedad_gerente}|${f.fondo}`;
+    if (!porFondo.has(k) || f.patrimonio > porFondo.get(k).patrimonio) porFondo.set(k, f);
+  }
+  renta_variable[id] = {
+    clases: todas.length,
+    fondos: [...porFondo.values()].sort((a, b) => b.patrimonio - a.patrimonio).map((f) => ({
+      codigo: f.codigo_cafci, fondo: f.fondo, clase: f.clase, gestora: gestoraCorta(f.sociedad_gerente),
+      moneda: f.moneda, rescate: f.plazo_rescate_dias, minimo: f.minimo_inversion, patrimonio: f.patrimonio,
+      horizonte: f.horizonte, rmes: f.rend_mes, rytd: f.rend_ytd, r12m: f.rend_12m,
+    })),
+  };
+}
+await writeFile(SALIDA_RV, JSON.stringify({
+  fecha: hoy, fuente: 'CAFCI · Planilla diaria', url_fuente: 'https://www.cafci.org.ar/',
+  periodos: { rmes: periodos.rmes, rytd: periodos.rytd, r12m: periodos.r12m },
+  reglas: { patrimonioMinimo: REGLAS.patrimonioMinimo, minimoInversionMaximo: REGLAS.minimoInversionMaximo },
+  exclusiones: exclusionesRV,
+  ...renta_variable,
+}, null, 1) + '\n');
+console.log(`src/data/fondos-renta-variable.json · pesos: ${renta_variable.ARS.fondos.length} fondos · dólares: ${renta_variable.USD.fondos.length} fondos`);
 
 const salida = {
   fecha: hoy,

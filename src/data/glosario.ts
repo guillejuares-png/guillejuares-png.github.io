@@ -64,6 +64,11 @@ export const GLOSARIO: Entrada[] = [
     ver: ['t1'],
   },
   {
+    id: 'renta-variable', termino: 'Fondo de renta variable',
+    def: 'Es un fondo que invierte sobre todo en acciones (de empresas argentinas o del exterior). Su valor sube y baja con el precio de esas acciones, todos los días, y se puede perder plata. Por eso no se compara con un plazo fijo o un money market: se suele usar pensando en varios años.',
+    ver: ['cuotaparte', 'fci'],
+  },
+  {
     id: 't1', termino: 'T+0, T+1, T+2 (plazo de rescate)',
     def: 'Indica cuántos días hábiles tarda en llegar la plata cuando rescatás un fondo. T+0 es en el día; T+1, al día hábil siguiente; T+2, a los dos días hábiles.',
   },
