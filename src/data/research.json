@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-12T02:32:48.226Z",
+ "actualizado": "2026-12-12T13:09:01.302Z",
  "horas": 24,
- "leidas": 79,
+ "leidas": 81,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -13,8 +13,14 @@
   "delDia": [
    {
     "tema": "Dólar",
-    "titulo": "Cautela en los mercados: subieron los dólares paralelos, cayeron los bonos y el riesgo país escaló a 940 puntos",
+    "titulo": "Semana financiera: el riesgo país se consolidó por encima de los 900 puntos y el dólar alcanzó un nuevo máximo",
     "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Semana financiera: el riesgo país se consolidó por encima de los 900 puntos y el dólar alcanzó un nuevo máximo",
+      "url": "https://www.infobae.com/economia/2026/12/12/semana-financiera-el-riesgo-pais-se-consolido-por-encima-de-los-900-puntos-y-el-dolar-alcanzo-un-nuevo-maximo/",
+      "fecha": "2026-12-12T05:16:26.000Z"
+     },
      {
       "medio": "El Cronista",
       "titulo": "Cautela en los mercados: subieron los dólares paralelos, cayeron los bonos y el riesgo país escaló a 940 puntos",
@@ -26,12 +32,6 @@
       "titulo": "El riesgo país volvió a subir pese a las expectativas de recompra de deuda, pero el MSCI Merval ganó más de 2% en la semana",
       "url": "https://www.ambito.com/finanzas/el-riesgo-pais-vuelve-subir-y-se-acerca-los-940-puntos-basicos-la-ultima-rueda-la-semana-n6354835",
       "fecha": "2026-12-11T22:53:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "Jornada financiera: el riesgo país volvió a subir, las acciones argentinas repuntaron y el dólar extendió su avance",
-      "url": "https://www.infobae.com/economia/2026/12/11/jornada-financiera-el-riesgo-pais-volvio-a-subir-las-acciones-argentinas-repuntaron-y-el-dolar-extendio-su-avance/",
-      "fecha": "2026-12-11T21:59:23.000Z"
      }
     ]
    },
@@ -60,6 +60,24 @@
     ]
    },
    {
+    "tema": "Dólar",
+    "titulo": "Dólar y riesgo político: el círculo vicioso que amenaza la economía de Milei en el 2027 electoral",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Dólar y riesgo político: el círculo vicioso que amenaza la economía de Milei en el 2027 electoral",
+      "url": "https://www.cronista.com/economia-politica/dolar-y-riesgo-politico-el-circulo-vicioso-que-amenaza-la-economia-de-milei-en-el-2027-electoral/",
+      "fecha": "2026-12-12T12:24:28.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "Economía 2027: qué proyecta la city para el dólar, la inflación y el crecimiento en un año electoral",
+      "url": "https://www.ambito.com/economia/2027-que-proyecta-la-city-el-dolar-la-inflacion-y-el-crecimiento-un-ano-electoral-n6354969",
+      "fecha": "2026-12-12T10:00:00.000Z"
+     }
+    ]
+   },
+   {
     "tema": "Inflación",
     "titulo": "Inflación de noviembre: tras el dato de CABA, consultoras recalibran pronósticos y prevén un IPC del 1,7%",
     "notas": [
@@ -79,11 +97,11 @@
    },
    {
     "tema": "Dólar",
-    "titulo": "El BCRA no compro dólares por segunda rueda al hilo, aunque las reservas aumentaron u$s431 millones en la semana",
+    "titulo": "El BCRA no compró dólares por segunda rueda al hilo, aunque las reservas aumentaron u$s431 millones en la semana",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "El BCRA no compro dólares por segunda rueda al hilo, aunque las reservas aumentaron u$s431 millones en la semana",
+      "titulo": "El BCRA no compró dólares por segunda rueda al hilo, aunque las reservas aumentaron u$s431 millones en la semana",
       "url": "https://www.ambito.com/finanzas/el-bcra-no-compro-dolares-segunda-rueda-pero-las-reservas-subieron-us431-millones-la-semana-n6355051",
       "fecha": "2026-12-11T22:40:00.000Z"
      },
@@ -112,7 +130,9 @@
       "fecha": "2026-12-11T22:05:16.000Z"
      }
     ]
-   },
+   }
+  ],
+  "resto": [
    {
     "tema": "Dólar",
     "titulo": "Suerte dispar: es récord la exportación de lácteos y llegan millones de dólares, pero los tamberos pierden rentabilidad",
@@ -130,9 +150,7 @@
       "fecha": "2026-12-11T17:42:52.000Z"
      }
     ]
-   }
-  ],
-  "resto": [
+   },
    {
     "tema": "BCRA y reservas",
     "titulo": "Martín Redrado subrayó que \"la reforma del Banco Central es la más importante que se hizo en la era Milei\"",
@@ -141,7 +159,7 @@
       "medio": "Ámbito",
       "titulo": "Martín Redrado subrayó que \"la reforma del Banco Central es la más importante que se hizo en la era Milei\"",
       "url": "https://www.ambito.com/economia/martin-redrado-subrayo-que-la-reforma-del-banco-central-es-la-mas-importante-que-se-hizo-la-era-milei-n6354927",
-      "fecha": "2026-12-11T16:40:24.000Z"
+      "fecha": "2026-12-11T16:07:57.000Z"
      },
      {
       "medio": "La Nación",
@@ -153,67 +171,49 @@
    },
    {
     "tema": "Inflación",
-    "titulo": "Asado más barato para las fiestas: cuánto cuesta cada corte tras la baja de precios de noviembre",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Asado más barato para las fiestas: cuánto cuesta cada corte tras la baja de precios de noviembre",
-      "url": "https://www.infobae.com/economia/2026/12/11/asado-mas-barato-para-las-fiestas-cuanto-cuesta-cada-corte-tras-la-baja-de-precios-de-noviembre/",
-      "fecha": "2026-12-11T13:24:10.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "Cuánto cuesta una prepaga en 2027: los precios de los planes más baratos",
-      "url": "https://www.cronista.com/economia-politica/cuanto-cuesta-una-prepaga-en-2027-los-precios-de-los-planes-mas-baratos-y-mas-completos/",
-      "fecha": "2026-12-11T12:37:54.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "BCRA y reservas",
-    "titulo": "A 2 días de la promulgación de la nueva Carta Orgánica, detectan que el BCRA emitió pesos para ayudar al Tesoro",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "A 2 días de la promulgación de la nueva Carta Orgánica, detectan que el BCRA emitió pesos para ayudar al Tesoro",
-      "url": "https://www.ambito.com/finanzas/a-2-dias-la-promulgacion-la-nueva-carta-organica-detectan-que-el-bcra-emitio-pesos-ayudar-al-tesoro-n6355095",
-      "fecha": "2026-12-12T00:28:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Tasas",
-    "titulo": "El Tesoro cerró el año con tasas más altas y una inyección de pesos: qué señales dejó la última licitación",
+    "titulo": "Inflación: el dato del INDEC está cada vez más cerca y los alimentos muestran dos señales contrapuestas",
     "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "El Tesoro cerró el año con tasas más altas y una inyección de pesos: qué señales dejó la última licitación",
-      "url": "https://www.cronista.com/finanzas-mercados/el-gobierno-inyecto-13-billones-y-convalido-una-suba-de-tasas-en-la-ultima-licitacion-del-ano/",
-      "fecha": "2026-12-11T21:09:12.000Z"
+      "titulo": "Inflación: el dato del INDEC está cada vez más cerca y los alimentos muestran dos señales contrapuestas",
+      "url": "https://www.cronista.com/economia-politica/inflacion-el-dato-del-indec-esta-cada-vez-mas-cerca-y-los-alimentos-muestran-dos-senales-contrapuestas/",
+      "fecha": "2026-12-12T12:24:09.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "El dólar oficial subió por cuarta semana al hilo y rozó los $1.660 en el Banco Nación",
+    "titulo": "Inversores moderados: cómo funciona la estrategia de Cocos para buscar rendimientos en dólares y diversificar los ahorros en 2027",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "El dólar oficial subió por cuarta semana al hilo y rozó los $1.660 en el Banco Nación",
-      "url": "https://www.ambito.com/economia/el-dolar-mayorista-roza-los-1630-y-se-encamina-cerrar-otra-semana-al-alza-n6354747",
-      "fecha": "2026-12-11T21:09:00.000Z"
+      "medio": "El Cronista",
+      "titulo": "Inversores moderados: cómo funciona la estrategia de Cocos para buscar rendimientos en dólares y diversificar los ahorros en 2027",
+      "url": "https://www.cronista.com/finanzas-mercados/inversores-moderados-como-funciona-la-estrategia-de-cocos-para-buscar-rendimientos-en-dolares-y-diversificar-los-ahorros-en-2027/",
+      "fecha": "2026-12-12T11:05:00.000Z"
      }
     ]
    },
    {
     "tema": "Tasas",
-    "titulo": "Deuda: el Tesoro logró un rollover del 91,3%, liberó $1,3 billones al mercado y debió convalidar tasas más altas",
+    "titulo": "Las tasas de la polémica. Nueve claves sobre los caminos rurales de la provincia de Buenos Aires",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "Las tasas de la polémica. Nueve claves sobre los caminos rurales de la provincia de Buenos Aires",
+      "url": "https://www.lanacion.com.ar/economia/campo/las-tasas-de-la-polemica-nueve-claves-sobre-los-caminos-de-la-provincia-de-buenos-aires-nid12122026/",
+      "fecha": "2026-12-12T10:47:23.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "Coparticipación: a 30 años de una deuda constitucional, qué provincias ganan y cuáles pierden con el actual reparto",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Deuda: el Tesoro logró un rollover del 91,3%, liberó $1,3 billones al mercado y debió convalidar tasas más altas",
-      "url": "https://www.ambito.com/deuda-el-tesoro-logro-rollover-del-913-y-libero-13-billones-al-mercado-la-ultima-licitacion-del-ano-n6355056",
-      "fecha": "2026-12-11T20:54:00.000Z"
+      "titulo": "Coparticipación: a 30 años de una deuda constitucional, qué provincias ganan y cuáles pierden con el actual reparto",
+      "url": "https://www.ambito.com/economia/coparticipacion-30-anos-una-deuda-constitucional-que-provincias-ganan-y-cuales-pierden-el-actual-reparto-n6355044",
+      "fecha": "2026-12-12T10:00:00.000Z"
      }
     ]
    }
@@ -242,50 +242,50 @@
   ],
   "resto": [
    {
-    "tema": "Acciones",
-    "titulo": "MXN, ARS, COP, CLP: Bolsas y divisas de América Latina al cierre, 11 de diciembre",
+    "tema": "Mundo",
+    "titulo": "China convoca a GM y otros fabricantes de autos de EE.UU. por ley de vehículos conectados",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "MXN, ARS, COP, CLP: Bolsas y divisas de América Latina al cierre, 11 de diciembre",
-      "url": "https://es.investing.com/news/stock-market-news/mxn-ars-cop-clp-bolsas-y-divisas-de-america-latina-al-cierre-11-de-diciembre-3963198",
-      "fecha": "2026-12-12T00:24:09.000Z"
+      "titulo": "China convoca a GM y otros fabricantes de autos de EE.UU. por ley de vehículos conectados",
+      "url": "https://es.investing.com/news/stock-market-news/china-convoca-a-gm-y-otros-fabricantes-de-autos-de-eeuu-por-ley-de-vehiculos-conectados-3963353",
+      "fecha": "2026-12-12T12:30:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Acciones",
+    "titulo": "Las acciones europeas podrían quedarse atrás frente a EE.UU. en 2027",
+    "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "Las acciones europeas podrían quedarse atrás frente a EE.UU. en 2027",
+      "url": "https://es.investing.com/news/stock-market-news/las-acciones-europeas-podrian-rezagarse-frente-a-eeuu-en-2027-3963339",
+      "fecha": "2026-12-12T11:04:03.000Z"
      }
     ]
    },
    {
     "tema": "Mundo",
-    "titulo": "Trump retrasará el acuerdo nuclear con Arabia Saudí por la normalización con Israel",
+    "titulo": "El reloj demográfico de Europa marca cada vez más fuerte",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Trump retrasará el acuerdo nuclear con Arabia Saudí por la normalización con Israel",
-      "url": "https://es.investing.com/news/economy-news/trump-retrasara-el-acuerdo-nuclear-con-arabia-saudi-por-la-normalizacion-con-israel-3963224",
-      "fecha": "2026-12-12T00:18:48.000Z"
+      "titulo": "El reloj demográfico de Europa marca cada vez más fuerte",
+      "url": "https://es.investing.com/news/economy-news/el-reloj-demografico-de-europa-marca-cada-vez-mas-fuerte-3963329",
+      "fecha": "2026-12-12T09:45:09.000Z"
      }
     ]
    },
    {
     "tema": "Acciones",
-    "titulo": "Wall Street: repuntaron las tecnológicas, pero el Dow Jones extendió pérdidas y cayó 3,5% en la semana",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Wall Street: repuntaron las tecnológicas, pero el Dow Jones extendió pérdidas y cayó 3,5% en la semana",
-      "url": "https://www.ambito.com/finanzas/las-bolsas-asia-y-europa-caen-fuerza-mientras-los-futuros-wall-street-se-mueven-volatilidad-n6354748",
-      "fecha": "2026-12-11T22:41:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "Hoyne Bancorp sube un 2,1% tras aprobar recompra de acciones por 15 millones de dólares",
+    "titulo": "¿Pueden las acciones de la eurozona recuperar su ventaja frente a Reino Unido y Suiza?",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Hoyne Bancorp sube un 2,1% tras aprobar recompra de acciones por 15 millones de dólares",
-      "url": "https://es.investing.com/news/stock-market-news/hoyne-bancorp-sube-un-21-tras-aprobar-recompra-de-acciones-por-15-millones-de-dolares-3963166",
-      "fecha": "2026-12-11T22:24:30.000Z"
+      "titulo": "¿Pueden las acciones de la eurozona recuperar su ventaja frente a Reino Unido y Suiza?",
+      "url": "https://es.investing.com/news/stock-market-news/pueden-las-acciones-de-la-eurozona-recuperar-su-ventaja-frente-a-reino-unido-y-suiza-3963296",
+      "fecha": "2026-12-12T04:57:41.000Z"
      }
     ]
    }
