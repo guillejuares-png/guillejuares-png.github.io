@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-11T13:27:40.986Z",
+ "actualizado": "2026-12-12T02:32:48.226Z",
  "horas": 24,
- "leidas": 72,
+ "leidas": 79,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -12,119 +12,155 @@
  "local": {
   "delDia": [
    {
-    "tema": "Actividad y empleo",
-    "titulo": "Salarios de bancarios: cuánto cobrarán en diciembre de 2026 tras el nuevo aumento",
+    "tema": "Dólar",
+    "titulo": "Cautela en los mercados: subieron los dólares paralelos, cayeron los bonos y el riesgo país escaló a 940 puntos",
     "notas": [
      {
+      "medio": "El Cronista",
+      "titulo": "Cautela en los mercados: subieron los dólares paralelos, cayeron los bonos y el riesgo país escaló a 940 puntos",
+      "url": "https://www.cronista.com/finanzas-mercados/cautela-en-los-mercados-subieron-los-dolares-paralelos-cayeron-los-bonos-y-el-riesgo-pais-escalo-a-940-puntos/",
+      "fecha": "2026-12-11T22:56:06.000Z"
+     },
+     {
       "medio": "Ámbito",
-      "titulo": "Salarios de bancarios: cuánto cobrarán en diciembre de 2026 tras el nuevo aumento",
-      "url": "https://www.ambito.com/economia/salarios-bancarios-cuanto-cobraran-diciembre-2026-el-nuevo-aumento-n6349614",
-      "fecha": "2026-12-11T12:02:58.000Z"
+      "titulo": "El riesgo país volvió a subir pese a las expectativas de recompra de deuda, pero el MSCI Merval ganó más de 2% en la semana",
+      "url": "https://www.ambito.com/finanzas/el-riesgo-pais-vuelve-subir-y-se-acerca-los-940-puntos-basicos-la-ultima-rueda-la-semana-n6354835",
+      "fecha": "2026-12-11T22:53:00.000Z"
      },
      {
       "medio": "Infobae",
-      "titulo": "Cuál es el salario mínimo en diciembre 2026 y cuánto aumentó en el último año",
-      "url": "https://www.infobae.com/economia/2026/12/10/cual-es-el-salario-minimo-en-diciembre-2026-y-cuanto-aumento-en-el-ultimo-ano/",
-      "fecha": "2026-12-10T15:47:39.000Z"
-     },
+      "titulo": "Jornada financiera: el riesgo país volvió a subir, las acciones argentinas repuntaron y el dólar extendió su avance",
+      "url": "https://www.infobae.com/economia/2026/12/11/jornada-financiera-el-riesgo-pais-volvio-a-subir-las-acciones-argentinas-repuntaron-y-el-dolar-extendio-su-avance/",
+      "fecha": "2026-12-11T21:59:23.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Tasas",
+    "titulo": "Plazo fijo: cuál es la tasa de interés banco por banco este viernes 11 de diciembre",
+    "notas": [
      {
       "medio": "La Nación",
-      "titulo": "Paritaria de empleo doméstico: cuánto cobran los supervisores en diciembre de 2026 con el aumento y el aguinaldo",
-      "url": "https://www.lanacion.com.ar/economia/paritaria-de-empleo-domestico-cuanto-cobran-los-supervisores-en-diciembre-de-2026-con-el-aumento-y-nid10122026/",
-      "fecha": "2026-12-10T13:47:01.000Z"
+      "titulo": "Plazo fijo: cuál es la tasa de interés banco por banco este viernes 11 de diciembre",
+      "url": "https://www.lanacion.com.ar/economia/plazo-fijo-cual-es-la-tasa-de-interes-banco-por-banco-este-viernes-11-de-diciembre-nid11122026/",
+      "fecha": "2026-12-11T17:44:17.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "Plazo fijo: cuánto obtenés al invertir $250.000 en 30 y en 60 días",
+      "url": "https://www.ambito.com/economia/plazo-fijo-cuanto-obtenes-al-invertir-250000-30-y-60-dias-n6354114",
+      "fecha": "2026-12-11T17:00:00.000Z"
+     },
+     {
+      "medio": "Infobae",
+      "titulo": "Plazo fijo vs billeteras virtuales: cuánto rinde depositar $500.000 hoy en cada banco y cuál conviene más",
+      "url": "https://www.infobae.com/economia/2026/12/11/plazo-fijo-vs-billeteras-virtuales-cuanto-rinde-depositar-500000-hoy-en-cada-banco-y-cual-conviene-mas/",
+      "fecha": "2026-12-11T13:29:25.000Z"
      }
     ]
    },
    {
     "tema": "Inflación",
-    "titulo": "La inflación en la Ciudad desaceleró al 1,6% en noviembre",
+    "titulo": "Inflación de noviembre: tras el dato de CABA, consultoras recalibran pronósticos y prevén un IPC del 1,7%",
     "notas": [
      {
-      "medio": "La Nación",
-      "titulo": "La inflación en la Ciudad desaceleró al 1,6% en noviembre",
-      "url": "https://www.lanacion.com.ar/economia/la-inflacion-en-la-ciudad-desacelero-al-16-en-noviembre-nid10122026/",
-      "fecha": "2026-12-10T15:09:36.000Z"
+      "medio": "Ámbito",
+      "titulo": "Inflación de noviembre: tras el dato de CABA, consultoras recalibran pronósticos y prevén un IPC del 1,7%",
+      "url": "https://www.ambito.com/economia/inflacion-noviembre-el-dato-caba-consultoras-recalibran-pronosticos-y-preven-un-ipc-del-17-n6355053",
+      "fecha": "2026-12-11T22:42:00.000Z"
      },
      {
       "medio": "Infobae",
-      "titulo": "La inflación en la Ciudad de Buenos Aires fue de 1,6% en noviembre y acumuló un 31,5% en los últimos doce meses",
-      "url": "https://www.infobae.com/economia/2026/12/10/la-inflacion-en-la-ciudad-de-buenos-aires-fue-de-16-en-noviembre-y-acumulo-un-315-en-los-ultimos-doce-meses/",
-      "fecha": "2026-12-10T14:19:46.000Z"
+      "titulo": "El dato de inflación de CABA alimenta expectativas de un IPC nacional menor de lo esperado en noviembre",
+      "url": "https://www.infobae.com/economia/2026/12/11/el-dato-de-inflacion-de-caba-alimenta-expectativas-de-un-ipc-nacional-menor-de-lo-esperado-en-noviembre/",
+      "fecha": "2026-12-11T15:57:27.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "El BCRA no compro dólares por segunda rueda al hilo, aunque las reservas aumentaron u$s431 millones en la semana",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "El BCRA no compro dólares por segunda rueda al hilo, aunque las reservas aumentaron u$s431 millones en la semana",
+      "url": "https://www.ambito.com/finanzas/el-bcra-no-compro-dolares-segunda-rueda-pero-las-reservas-subieron-us431-millones-la-semana-n6355051",
+      "fecha": "2026-12-11T22:40:00.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "El Banco Central no compró reservas en siete de las últimas 13 ruedas",
+      "url": "https://www.lanacion.com.ar/economia/el-banco-central-no-compro-reservas-en-7-de-las-ultimas-13-ruedas-nid11122026/",
+      "fecha": "2026-12-11T21:16:31.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "Licitación clave: el Gobierno renovó más del 90% de los vencimientos de deuda e inyectó pesos al mercado",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Licitación clave: el Gobierno renovó más del 90% de los vencimientos de deuda e inyectó pesos al mercado",
+      "url": "https://www.infobae.com/economia/2026/12/11/licitacion-clave-el-gobierno-renovo-mas-del-90-los-vencimientos-de-deuda-e-inyecto-pesos-al-mercado/",
+      "fecha": "2026-12-11T22:15:31.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "Licitación de deuda: el Gobierno no renovó el total de lo que le vence y liberará $1,3 billones a la calle",
+      "url": "https://www.lanacion.com.ar/economia/licitacion-de-deuda-el-gobierno-no-renovo-el-total-de-lo-que-le-vence-y-liberara-13-billones-a-la-nid11122026/",
+      "fecha": "2026-12-11T22:05:16.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Suerte dispar: es récord la exportación de lácteos y llegan millones de dólares, pero los tamberos pierden rentabilidad",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "Suerte dispar: es récord la exportación de lácteos y llegan millones de dólares, pero los tamberos pierden rentabilidad",
+      "url": "https://www.lanacion.com.ar/economia/campo/suerte-dispar-es-record-la-exportacion-de-lacteos-y-llegan-millones-de-dolares-pero-los-tamberos-nid11122026/",
+      "fecha": "2026-12-11T19:52:47.000Z"
      },
      {
       "medio": "El Cronista",
-      "titulo": "La inflación en CABA fue de 1,6% en noviembre y acumula 31,5% en los últimos 12 meses",
-      "url": "https://www.cronista.com/economia-politica/la-inflacion-en-caba-fue-de-16-en-noviembre-y-acumula-315-en-los-ultimos-12-meses/",
-      "fecha": "2026-12-10T14:01:19.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Tasas",
-    "titulo": "Plazo fijo vs billeteras virtuales: cuánto rinde depositar $500.000 hoy en cada banco y cuál conviene más",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Plazo fijo vs billeteras virtuales: cuánto rinde depositar $500.000 hoy en cada banco y cuál conviene más",
-      "url": "https://www.infobae.com/economia/2026/12/11/plazo-fijo-vs-billeteras-virtuales-cuanto-rinde-depositar-500000-hoy-en-cada-banco-y-cual-conviene-mas/",
-      "fecha": "2026-12-11T13:14:23.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "Plazo fijo: cuál es la tasa de interés banco por banco este jueves 10 de diciembre",
-      "url": "https://www.lanacion.com.ar/economia/plazo-fijo-cual-es-la-tasa-de-interes-banco-por-banco-este-jueves-10-de-diciembre-nid10122026/",
-      "fecha": "2026-12-10T15:08:53.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Tasas",
-    "titulo": "Mercados volátiles: el mundo se desplomó por la suba de tasas y Argentina logró desacoplarse pese al alza del riesgo país",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Mercados volátiles: el mundo se desplomó por la suba de tasas y Argentina logró desacoplarse pese al alza del riesgo país",
-      "url": "https://www.infobae.com/economia/2026/12/11/mercados-volatiles-el-mundo-se-desplomo-por-la-suba-de-tasas-y-argentina-logro-desacoplarse-pese-al-alza-del-riesgo-pais/",
-      "fecha": "2026-12-11T05:20:15.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Cayeron los bonos y el riesgo país superó los 920 puntos, pero los ADRs cerraron con mayoría de subas",
-      "url": "https://www.ambito.com/finanzas/los-bonos-argentinos-operan-mayoria-bajas-y-el-riesgo-pais-sigue-presion-n6354362",
-      "fecha": "2026-12-10T22:43:00.000Z"
+      "titulo": "Los dólares del récord exportador tienen dueño (y no es el Estado)",
+      "url": "https://www.cronista.com/economia-politica/los-dolares-del-record-exportador-tienen-dueno-y-no-es-el-estado/",
+      "fecha": "2026-12-11T17:42:52.000Z"
      }
     ]
    }
   ],
   "resto": [
    {
-    "tema": "Dólar",
-    "titulo": "El dólar global se aproxima a su séptima suba semanal, con un mercado escétpico ante el comercio de IA",
+    "tema": "BCRA y reservas",
+    "titulo": "Martín Redrado subrayó que \"la reforma del Banco Central es la más importante que se hizo en la era Milei\"",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "El dólar global se aproxima a su séptima suba semanal, con un mercado escétpico ante el comercio de IA",
-      "url": "https://www.ambito.com/uruguay/economia/el-dolar-global-se-aproxima-su-septima-suba-semanal-un-mercado-escetpico-el-comercio-ia-n6354772",
-      "fecha": "2026-12-11T12:46:20.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Acciones",
-    "titulo": "Efectivo Sí tuvo pérdidas por más de $30.000 millones y dejó de operar como agente de Bolsa",
-    "notas": [
+      "titulo": "Martín Redrado subrayó que \"la reforma del Banco Central es la más importante que se hizo en la era Milei\"",
+      "url": "https://www.ambito.com/economia/martin-redrado-subrayo-que-la-reforma-del-banco-central-es-la-mas-importante-que-se-hizo-la-era-milei-n6354927",
+      "fecha": "2026-12-11T16:40:24.000Z"
+     },
      {
-      "medio": "Infobae",
-      "titulo": "Efectivo Sí tuvo pérdidas por más de $30.000 millones y dejó de operar como agente de Bolsa",
-      "url": "https://www.infobae.com/economia/2026/12/11/efectivo-si-tuvo-perdidas-por-mas-de-30000-millones-y-dejo-de-operar-como-agente-de-bolsa/",
-      "fecha": "2026-12-11T12:38:34.000Z"
+      "medio": "La Nación",
+      "titulo": "Martín Redrado, economista: “La reforma del Banco Central es la más importante que se hizo en la era Milei”",
+      "url": "https://www.lanacion.com.ar/economia/martin-redrado-economista-la-reforma-del-banco-central-es-la-mas-importante-que-se-hizo-en-la-era-nid11122026/",
+      "fecha": "2026-12-11T13:34:34.000Z"
      }
     ]
    },
    {
     "tema": "Inflación",
-    "titulo": "Cuánto cuesta una prepaga en 2027: los precios de los planes más baratos",
+    "titulo": "Asado más barato para las fiestas: cuánto cuesta cada corte tras la baja de precios de noviembre",
     "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Asado más barato para las fiestas: cuánto cuesta cada corte tras la baja de precios de noviembre",
+      "url": "https://www.infobae.com/economia/2026/12/11/asado-mas-barato-para-las-fiestas-cuanto-cuesta-cada-corte-tras-la-baja-de-precios-de-noviembre/",
+      "fecha": "2026-12-11T13:24:10.000Z"
+     },
      {
       "medio": "El Cronista",
       "titulo": "Cuánto cuesta una prepaga en 2027: los precios de los planes más baratos",
@@ -134,38 +170,50 @@
     ]
    },
    {
-    "tema": "Dólar",
-    "titulo": "El dólar mayorista roza los $1.630 y se encamina a cerrar otra semana al alza",
+    "tema": "BCRA y reservas",
+    "titulo": "A 2 días de la promulgación de la nueva Carta Orgánica, detectan que el BCRA emitió pesos para ayudar al Tesoro",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "El dólar mayorista roza los $1.630 y se encamina a cerrar otra semana al alza",
-      "url": "https://www.ambito.com/economia/el-dolar-mayorista-roza-los-1630-y-se-encamina-cerrar-otra-semana-al-alza-n6354747",
-      "fecha": "2026-12-11T12:21:00.000Z"
+      "titulo": "A 2 días de la promulgación de la nueva Carta Orgánica, detectan que el BCRA emitió pesos para ayudar al Tesoro",
+      "url": "https://www.ambito.com/finanzas/a-2-dias-la-promulgacion-la-nueva-carta-organica-detectan-que-el-bcra-emitio-pesos-ayudar-al-tesoro-n6355095",
+      "fecha": "2026-12-12T00:28:00.000Z"
      }
     ]
    },
    {
-    "tema": "Inflación",
-    "titulo": "La brecha de precios con Argentina repunta, pero se encamina a cerrar el año con el menor promedio histórico",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "La brecha de precios con Argentina repunta, pero se encamina a cerrar el año con el menor promedio histórico",
-      "url": "https://www.ambito.com/uruguay/economia/la-brecha-precios-argentina-repunta-pero-se-encamina-cerrar-el-ano-el-menor-promedio-historico-n6354685",
-      "fecha": "2026-12-11T11:40:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Bonos y riesgo país",
-    "titulo": "Créditos, cercanía física, y emisiones de deuda: la nueva estrategia de Banco Nación",
+    "tema": "Tasas",
+    "titulo": "El Tesoro cerró el año con tasas más altas y una inyección de pesos: qué señales dejó la última licitación",
     "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "Créditos, cercanía física, y emisiones de deuda: la nueva estrategia de Banco Nación",
-      "url": "https://www.cronista.com/finanzas-mercados/creditos-cercania-fisica-y-emisiones-de-deuda-la-nueva-estrategia-de-banco-nacion/",
-      "fecha": "2026-12-11T11:39:21.000Z"
+      "titulo": "El Tesoro cerró el año con tasas más altas y una inyección de pesos: qué señales dejó la última licitación",
+      "url": "https://www.cronista.com/finanzas-mercados/el-gobierno-inyecto-13-billones-y-convalido-una-suba-de-tasas-en-la-ultima-licitacion-del-ano/",
+      "fecha": "2026-12-11T21:09:12.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "El dólar oficial subió por cuarta semana al hilo y rozó los $1.660 en el Banco Nación",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "El dólar oficial subió por cuarta semana al hilo y rozó los $1.660 en el Banco Nación",
+      "url": "https://www.ambito.com/economia/el-dolar-mayorista-roza-los-1630-y-se-encamina-cerrar-otra-semana-al-alza-n6354747",
+      "fecha": "2026-12-11T21:09:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Tasas",
+    "titulo": "Deuda: el Tesoro logró un rollover del 91,3%, liberó $1,3 billones al mercado y debió convalidar tasas más altas",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Deuda: el Tesoro logró un rollover del 91,3%, liberó $1,3 billones al mercado y debió convalidar tasas más altas",
+      "url": "https://www.ambito.com/deuda-el-tesoro-logro-rollover-del-913-y-libero-13-billones-al-mercado-la-ultima-licitacion-del-ano-n6355056",
+      "fecha": "2026-12-11T20:54:00.000Z"
      }
     ]
    }
@@ -174,44 +222,20 @@
  "mundo": {
   "delDia": [
    {
-    "tema": "Tasas",
-    "titulo": "El dólar se fortaleció a nivel global, golpeó a otras monedas y el oro cayó tras la suba de tasas de la Fed",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "El dólar se fortaleció a nivel global, golpeó a otras monedas y el oro cayó tras la suba de tasas de la Fed",
-      "url": "https://www.ambito.com/finanzas/el-dolar-se-fortalece-nivel-global-golpea-otras-monedas-y-el-oro-cae-la-suba-tasas-la-fed-n6354301",
-      "fecha": "2026-12-11T01:05:00.000Z"
-     },
-     {
-      "medio": "Investing.com",
-      "titulo": "Trump critica al presidente de la Fed Warsh por su reticencia a bajar los tipos de interés",
-      "url": "https://es.investing.com/news/economy-news/trump-critica-al-presidente-de-la-fed-warsh-por-su-reticencia-a-bajar-los-tipos-de-interes-93CH-3961704",
-      "fecha": "2026-12-10T21:22:15.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "Wall Street en rojo tras el dato de inflación y el mayor endurecimiento monetario de la Reserva Federal",
-      "url": "https://www.cronista.com/finanzas-mercados/wall-street-en-rojo-tras-el-dato-de-inflacion-y-el-mayor-endurecimiento-monetario-de-la-reserva-federal/",
-      "fecha": "2026-12-10T14:33:50.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Acciones",
-    "titulo": "Más de 100% de potencial: las dos acciones de chips que Wall Street mira tras el desplome",
+    "tema": "Actividad y empleo",
+    "titulo": "Argentina llegó al millón de barriles diarios de petróleo y la industria ya proyecta duplicarlo",
     "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "Más de 100% de potencial: las dos acciones de chips que Wall Street mira tras el desplome",
-      "url": "https://www.cronista.com/finanzas-mercados/mas-de-100-de-potencial-las-dos-acciones-de-chips-que-wall-street-mira-tras-el-desplome/",
-      "fecha": "2026-12-11T09:00:00.000Z"
+      "titulo": "Argentina llegó al millón de barriles diarios de petróleo y la industria ya proyecta duplicarlo",
+      "url": "https://www.cronista.com/economia-politica/argentina-se-encamina-al-millon-de-barriles-diarios-y-la-industria-ya-proyecta-duplicarlo/",
+      "fecha": "2026-12-11T20:32:05.000Z"
      },
      {
       "medio": "Infobae",
-      "titulo": "Jornada financiera: el riesgo país volvió a subir y las acciones argentinas resistieron el desplome de Wall Street",
-      "url": "https://www.infobae.com/economia/2026/12/10/jornada-financiera-el-riesgo-pais-volvio-a-subir-y-las-acciones-argentinas-resistieron-el-desplome-de-wall-street/",
-      "fecha": "2026-12-10T21:31:10.000Z"
+      "titulo": "Récord histórico: la producción de petróleo alcanzó el millón de barriles diarios por el boom de Vaca Muerta",
+      "url": "https://www.infobae.com/economia/2026/12/11/record-historico-la-produccion-de-petroleo-alcanzo-el-millon-de-barriles-diarios-por-el-boom-de-vaca-muerta/",
+      "fecha": "2026-12-11T20:08:30.000Z"
      }
     ]
    }
@@ -219,49 +243,49 @@
   "resto": [
    {
     "tema": "Acciones",
-    "titulo": "¿Por qué caen hoy las acciones de Dell Technologies?",
+    "titulo": "MXN, ARS, COP, CLP: Bolsas y divisas de América Latina al cierre, 11 de diciembre",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "¿Por qué caen hoy las acciones de Dell Technologies?",
-      "url": "https://es.investing.com/news/stock-market-news/por-que-caen-hoy-las-acciones-de-dell-technologies-93CH-3962679",
-      "fecha": "2026-12-11T13:09:01.000Z"
+      "titulo": "MXN, ARS, COP, CLP: Bolsas y divisas de América Latina al cierre, 11 de diciembre",
+      "url": "https://es.investing.com/news/stock-market-news/mxn-ars-cop-clp-bolsas-y-divisas-de-america-latina-al-cierre-11-de-diciembre-3963198",
+      "fecha": "2026-12-12T00:24:09.000Z"
      }
     ]
    },
    {
     "tema": "Mundo",
-    "titulo": "El petróleo cae un 5% tras el voto estadounidense por poner fin a la guerra en Medio Oriente",
+    "titulo": "Trump retrasará el acuerdo nuclear con Arabia Saudí por la normalización con Israel",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "El petróleo cae un 5% tras el voto estadounidense por poner fin a la guerra en Medio Oriente",
-      "url": "https://www.ambito.com/uruguay/economia/el-petroleo-cae-un-5-el-voto-estadounidense-poner-fin-la-guerra-medio-oriente-n6354782",
-      "fecha": "2026-12-11T12:46:38.000Z"
+      "medio": "Investing.com",
+      "titulo": "Trump retrasará el acuerdo nuclear con Arabia Saudí por la normalización con Israel",
+      "url": "https://es.investing.com/news/economy-news/trump-retrasara-el-acuerdo-nuclear-con-arabia-saudi-por-la-normalizacion-con-israel-3963224",
+      "fecha": "2026-12-12T00:18:48.000Z"
      }
     ]
    },
    {
     "tema": "Acciones",
-    "titulo": "Las bolsas de Asia y Europa caen con fuerza, mientras los futuros de Wall Street se mueven con volatilidad",
+    "titulo": "Wall Street: repuntaron las tecnológicas, pero el Dow Jones extendió pérdidas y cayó 3,5% en la semana",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Las bolsas de Asia y Europa caen con fuerza, mientras los futuros de Wall Street se mueven con volatilidad",
+      "titulo": "Wall Street: repuntaron las tecnológicas, pero el Dow Jones extendió pérdidas y cayó 3,5% en la semana",
       "url": "https://www.ambito.com/finanzas/las-bolsas-asia-y-europa-caen-fuerza-mientras-los-futuros-wall-street-se-mueven-volatilidad-n6354748",
-      "fecha": "2026-12-11T12:02:27.000Z"
+      "fecha": "2026-12-11T22:41:00.000Z"
      }
     ]
    },
    {
-    "tema": "Fiscal e impuestos",
-    "titulo": "Citi prevé que el déficit por cuenta corriente de Turquía se amplíe hasta 2027",
+    "tema": "Dólar",
+    "titulo": "Hoyne Bancorp sube un 2,1% tras aprobar recompra de acciones por 15 millones de dólares",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Citi prevé que el déficit por cuenta corriente de Turquía se amplíe hasta 2027",
-      "url": "https://es.investing.com/news/economy-news/citi-preve-que-el-deficit-por-cuenta-corriente-de-turquia-se-amplie-hasta-2027-93CH-3962235",
-      "fecha": "2026-12-11T10:23:19.000Z"
+      "titulo": "Hoyne Bancorp sube un 2,1% tras aprobar recompra de acciones por 15 millones de dólares",
+      "url": "https://es.investing.com/news/stock-market-news/hoyne-bancorp-sube-un-21-tras-aprobar-recompra-de-acciones-por-15-millones-de-dolares-3963166",
+      "fecha": "2026-12-11T22:24:30.000Z"
      }
     ]
    }

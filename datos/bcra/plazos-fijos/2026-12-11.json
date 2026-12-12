@@ -45,7 +45,7 @@
    "codigo": 285,
    "entidad": "BANCO MACRO S.A.",
    "grupo": "top10",
-   "tna_clientes": 0.2,
+   "tna_clientes": 0.2025,
    "tna_no_clientes": null,
    "web": null
   },
@@ -149,7 +149,7 @@
    "codigo": 448,
    "entidad": "BANCO DINO S.A.",
    "grupo": "otros",
-   "tna_clientes": 0.2415,
+   "tna_clientes": 0.22,
    "tna_no_clientes": 0.22,
    "web": "https://bancodino.com/personas/plazo-fijo/"
   },
@@ -173,8 +173,8 @@
    "codigo": 254,
    "entidad": "BANCO MARIVA S.A.",
    "grupo": "otros",
-   "tna_clientes": 0.2375,
-   "tna_no_clientes": 0.2375,
+   "tna_clientes": 0.24,
+   "tna_no_clientes": 0.24,
    "web": "https://pfweb.mariva.com.ar/"
   },
   {
