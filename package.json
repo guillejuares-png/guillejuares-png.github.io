@@ -10,6 +10,7 @@
     "datos:descargar": "node scripts/cafci/descargar.mjs",
     "datos:procesar": "node scripts/cafci/procesar.mjs",
     "datos:bcra": "node scripts/bcra/actualizar.mjs",
+    "datos:uva": "node scripts/bcra/uva.mjs",
     "datos:billeteras": "node scripts/billeteras/validar.mjs",
     "datos": "node scripts/actualizar-todo.mjs",
     "datos:historia": "node scripts/bcra/historia.mjs",

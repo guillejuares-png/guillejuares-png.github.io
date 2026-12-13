@@ -1,0 +1,667 @@
+{
+  "consultado": "2026-12-13",
+  "uva": {
+    "fecha": "2026-12-13",
+    "valor": 2240.65,
+    "var_30d": 0.020899589024867993,
+    "desde_30d": "2026-11-13",
+    "var_12m": 0.3308051411194526,
+    "desde_12m": "2025-12-13",
+    "fuente": "BCRA · Unidad de valor adquisitivo (serie 31)",
+    "url_fuente": "https://www.bcra.gob.ar/estadisticas-indicadores/principales-variables/"
+  },
+  "promedio": {
+    "fecha": "2026-12-10",
+    "tasa": 0.0137,
+    "fuente": "BCRA · Tasa de interés de depósitos a plazo fijo UVA (serie 1227)"
+  },
+  "bancos": [
+    {
+      "codigo": 191,
+      "entidad": "BANCO CREDICOOP COOPERATIVO LIMITADO",
+      "fecha_informacion": "2026-12-10",
+      "comun": {
+        "tea": 0.0506,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 90,
+        "monto_minimo": 1000
+      },
+      "precancelable": {
+        "tea": 0.04650000000000001,
+        "plazo_de_esa_tasa": 360,
+        "plazo_minimo": 90,
+        "monto_minimo": 1000
+      },
+      "canales": [
+        "Home banking",
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 312,
+      "entidad": "BANCO VOII S.A.",
+      "fecha_informacion": "2026-12-01",
+      "comun": {
+        "tea": 0.0304,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 1000
+      },
+      "precancelable": null,
+      "canales": [
+        "Electrónico"
+      ]
+    },
+    {
+      "codigo": 17,
+      "entidad": "BANCO BBVA ARGENTINA S.A.",
+      "fecha_informacion": "2026-10-28",
+      "comun": {
+        "tea": 0.0252,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 180,
+        "monto_minimo": 1000
+      },
+      "precancelable": null,
+      "canales": [
+        "Home banking",
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 11,
+      "entidad": "BANCO DE LA NACION ARGENTINA",
+      "fecha_informacion": "2026-11-18",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.0202,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 1500
+      },
+      "canales": [
+        "Electrónico",
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 86,
+      "entidad": "BANCO DE SANTA CRUZ S.A.",
+      "fecha_informacion": "2026-12-01",
+      "comun": {
+        "tea": 0.0202,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 90,
+        "monto_minimo": 25000
+      },
+      "precancelable": null,
+      "canales": [
+        "Todos los canales"
+      ]
+    },
+    {
+      "codigo": 309,
+      "entidad": "BANCO RIOJA SOCIEDAD ANONIMA UNIPERSONAL",
+      "fecha_informacion": "2026-11-18",
+      "comun": {
+        "tea": 0.020099999999999996,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 1000
+      },
+      "precancelable": null,
+      "canales": [
+        "Electrónico"
+      ]
+    },
+    {
+      "codigo": 386,
+      "entidad": "NUEVO BANCO DE ENTRE RÍOS S.A.",
+      "fecha_informacion": "2026-12-01",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.020099999999999996,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 90,
+        "monto_minimo": 25000
+      },
+      "canales": [
+        "Home banking",
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 45,
+      "entidad": "BANCO DE SAN JUAN S.A.",
+      "fecha_informacion": "2026-12-01",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.02,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 90,
+        "monto_minimo": 25000
+      },
+      "canales": [
+        "Ventanilla de sucursal",
+        "Home banking"
+      ]
+    },
+    {
+      "codigo": 310,
+      "entidad": "BANCO DEL SOL S.A.",
+      "fecha_informacion": "2026-11-30",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.0175,
+        "plazo_de_esa_tasa": 360,
+        "plazo_minimo": 90,
+        "monto_minimo": 1
+      },
+      "canales": [
+        "Línea telefónica",
+        "Electrónico",
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 448,
+      "entidad": "BANCO DINO S.A.",
+      "fecha_informacion": "2026-11-30",
+      "comun": {
+        "tea": 0.0151,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 90,
+        "monto_minimo": 1000
+      },
+      "precancelable": null,
+      "canales": [
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 44,
+      "entidad": "BANCO HIPOTECARIO S.A.",
+      "fecha_informacion": "2026-11-20",
+      "comun": {
+        "tea": 0.015,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 10000
+      },
+      "precancelable": {
+        "tea": 0.005,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 10000
+      },
+      "canales": [
+        "Home banking",
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 426,
+      "entidad": "BANCO BICA S.A.",
+      "fecha_informacion": "2026-10-23",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 180,
+        "monto_minimo": 1000
+      },
+      "canales": [
+        "Ventanilla de sucursal",
+        "Home banking"
+      ]
+    },
+    {
+      "codigo": 319,
+      "entidad": "BANCO CMF S.A.",
+      "fecha_informacion": "2026-12-01",
+      "comun": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 1
+      },
+      "precancelable": null,
+      "canales": [
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 431,
+      "entidad": "BANCO COINAG S.A.",
+      "fecha_informacion": "2026-11-30",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 180,
+        "monto_minimo": 1000
+      },
+      "canales": [
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 389,
+      "entidad": "BANCO COLUMBIA S.A.",
+      "fecha_informacion": "2026-11-30",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 1000
+      },
+      "canales": [
+        "Ventanilla de sucursal",
+        "Cajero automático",
+        "Home banking"
+      ]
+    },
+    {
+      "codigo": 14,
+      "entidad": "BANCO DE LA PROVINCIA DE BUENOS AIRES",
+      "fecha_informacion": "2026-11-30",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 1000
+      },
+      "canales": [
+        "Home banking",
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 20,
+      "entidad": "BANCO DE LA PROVINCIA DE CORDOBA S.A.",
+      "fecha_informacion": "2026-11-25",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 180,
+        "monto_minimo": 1000
+      },
+      "canales": [
+        "Home banking"
+      ]
+    },
+    {
+      "codigo": 83,
+      "entidad": "BANCO DEL CHUBUT S.A.",
+      "fecha_informacion": "2026-11-30",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 90,
+        "monto_minimo": 1000
+      },
+      "canales": [
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 322,
+      "entidad": "BANCO INDUSTRIAL S.A.",
+      "fecha_informacion": "2026-11-30",
+      "comun": {
+        "tea": 0,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 1000
+      },
+      "precancelable": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 1000
+      },
+      "canales": [
+        "Ventanilla de sucursal",
+        "Home banking"
+      ]
+    },
+    {
+      "codigo": 285,
+      "entidad": "BANCO MACRO S.A.",
+      "fecha_informacion": "2026-12-11",
+      "comun": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 90,
+        "monto_minimo": 1
+      },
+      "precancelable": null,
+      "canales": [
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 341,
+      "entidad": "BANCO MASVENTAS S.A.",
+      "fecha_informacion": "2026-12-03",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 1000
+      },
+      "canales": [
+        "Todos los canales"
+      ]
+    },
+    {
+      "codigo": 281,
+      "entidad": "BANCO MERIDIAN S.A.",
+      "fecha_informacion": "2026-11-16",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 10000
+      },
+      "canales": [
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 34,
+      "entidad": "BANCO PATAGONIA S.A.",
+      "fecha_informacion": "2026-10-16",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 180,
+        "monto_minimo": 10000
+      },
+      "canales": [
+        "Ventanilla de sucursal",
+        "Electrónico",
+        "Home banking",
+        "Línea telefónica"
+      ]
+    },
+    {
+      "codigo": 247,
+      "entidad": "BANCO ROELA S.A.",
+      "fecha_informacion": "2026-11-27",
+      "comun": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 180,
+        "monto_minimo": 1
+      },
+      "precancelable": null,
+      "canales": [
+        "Línea telefónica",
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 277,
+      "entidad": "BANCO SAENZ S.A.",
+      "fecha_informacion": "2026-11-30",
+      "comun": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 10000
+      },
+      "precancelable": null,
+      "canales": [
+        "Ventanilla de sucursal",
+        "Línea telefónica"
+      ]
+    },
+    {
+      "codigo": 147,
+      "entidad": "BIBANK S.A.",
+      "fecha_informacion": "2026-12-10",
+      "comun": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 90,
+        "monto_minimo": 1000
+      },
+      "precancelable": null,
+      "canales": [
+        "Línea telefónica",
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 143,
+      "entidad": "BRUBANK S.A.U.",
+      "fecha_informacion": "2026-11-30",
+      "comun": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 500
+      },
+      "precancelable": null,
+      "canales": [
+        "Electrónico"
+      ]
+    },
+    {
+      "codigo": 65203,
+      "entidad": "CRÉDITO REGIONAL COMPAÑÍA FINANCIERA S.A.U.",
+      "fecha_informacion": "2026-11-13",
+      "comun": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 20000
+      },
+      "precancelable": null,
+      "canales": [
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 15,
+      "entidad": "INDUSTRIAL AND COMMERCIAL BANK OF CHINA (ARGENTINA) S.A.U.",
+      "fecha_informacion": "2026-11-30",
+      "comun": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 360,
+        "plazo_minimo": 180,
+        "monto_minimo": 1000
+      },
+      "precancelable": null,
+      "canales": [
+        "Todos los canales"
+      ]
+    },
+    {
+      "codigo": 45056,
+      "entidad": "MONTEMAR COMPAÑIA FINANCIERA S.A.",
+      "fecha_informacion": "2026-11-18",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 180,
+        "monto_minimo": 1000
+      },
+      "canales": [
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 330,
+      "entidad": "NUEVO BANCO DE SANTA FE SOCIEDAD ANONIMA",
+      "fecha_informacion": "2026-12-01",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 90,
+        "monto_minimo": 25000
+      },
+      "canales": [
+        "Ventanilla de sucursal",
+        "Home banking"
+      ]
+    },
+    {
+      "codigo": 311,
+      "entidad": "NUEVO BANCO DEL CHACO S. A.",
+      "fecha_informacion": "2026-11-30",
+      "comun": {
+        "tea": 0.0001,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 2500
+      },
+      "precancelable": {
+        "tea": 0.01,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 2500
+      },
+      "canales": [
+        "Ventanilla de sucursal",
+        "Home banking"
+      ]
+    },
+    {
+      "codigo": 27,
+      "entidad": "BANCO SUPERVIELLE S.A.",
+      "fecha_informacion": "2026-12-04",
+      "comun": {
+        "tea": 0.001,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 3000
+      },
+      "precancelable": {
+        "tea": 0.001,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 180,
+        "monto_minimo": 3000
+      },
+      "canales": [
+        "Ventanilla de sucursal",
+        "Home banking"
+      ]
+    },
+    {
+      "codigo": 45072,
+      "entidad": "REBA COMPAÑIA FINANCIERA S.A.",
+      "fecha_informacion": "2026-11-30",
+      "comun": null,
+      "precancelable": {
+        "tea": 0.0001,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 1000
+      },
+      "canales": [
+        "Ventanilla de sucursal",
+        "Home banking"
+      ]
+    },
+    {
+      "codigo": 7,
+      "entidad": "BANCO DE GALICIA Y BUENOS AIRES S.A.",
+      "fecha_informacion": "2026-11-26",
+      "comun": {
+        "tea": 0,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 100
+      },
+      "precancelable": {
+        "tea": 0,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 100
+      },
+      "canales": [
+        "Ventanilla de sucursal",
+        "Home banking"
+      ]
+    },
+    {
+      "codigo": 29,
+      "entidad": "BANCO DE LA CIUDAD DE BUENOS AIRES",
+      "fecha_informacion": "2026-11-24",
+      "comun": {
+        "tea": 0,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 90,
+        "monto_minimo": 100
+      },
+      "precancelable": null,
+      "canales": [
+        "Home banking",
+        "Ventanilla de sucursal"
+      ]
+    },
+    {
+      "codigo": 97,
+      "entidad": "BANCO PROVINCIA DEL NEUQUÉN SOCIEDAD ANÓNIMA",
+      "fecha_informacion": "2026-11-25",
+      "comun": {
+        "tea": 0,
+        "plazo_de_esa_tasa": 180,
+        "plazo_minimo": 180,
+        "monto_minimo": 1000
+      },
+      "precancelable": {
+        "tea": 0,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 5000
+      },
+      "canales": [
+        "Ventanilla de sucursal",
+        "Home banking",
+        "Cajero automático"
+      ]
+    },
+    {
+      "codigo": 72,
+      "entidad": "BANCO SANTANDER ARGENTINA S.A.",
+      "fecha_informacion": "2026-11-30",
+      "comun": {
+        "tea": 0,
+        "plazo_de_esa_tasa": 90,
+        "plazo_minimo": 90,
+        "monto_minimo": 500
+      },
+      "precancelable": null,
+      "canales": [
+        "Ventanilla de sucursal",
+        "Home banking",
+        "Línea telefónica"
+      ]
+    }
+  ],
+  "excluidos_minimo_alto": [
+    "FCA COMPAÑIA FINANCIERA S.A."
+  ],
+  "monto_maximo": 10000000,
+  "fuente_bancos": "BCRA · Régimen Informativo de Transparencia (lo que cada banco declara)",
+  "url_fuente_bancos": "https://www.bcra.gob.ar/regimen-de-transparencia/",
+  "normativa": {
+    "texto": "Depósitos e inversiones a plazo (texto ordenado al 11/09/2026)",
+    "url": "https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-depinv.pdf",
+    "plazo_minimo": 90,
+    "precancelable_plazo_minimo": 90,
+    "precancelable_desde_dia": 30
+  }
+}

@@ -11,6 +11,7 @@ const PASOS = [
   ['CAFCI: descarga', 'scripts/cafci/descargar.mjs'],
   ['CAFCI: proceso', 'scripts/cafci/procesar.mjs'],
   ['BCRA e INDEC', 'scripts/bcra/actualizar.mjs'],
+  ['BCRA: plazo fijo UVA', 'scripts/bcra/uva.mjs'],
   ['BCRA: historia para Mercado', 'scripts/bcra/historia.mjs'],
   ['CAFCI: flujos agregados', 'scripts/cafci/flujos.mjs'],
   ['Contexto: Fed, elecciones, dólar MEP', 'scripts/contexto/historico.mjs'],
