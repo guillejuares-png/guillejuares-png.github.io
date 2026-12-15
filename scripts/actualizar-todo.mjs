@@ -15,6 +15,7 @@ const PASOS = [
   ['BCRA: historia para Mercado', 'scripts/bcra/historia.mjs'],
   ['CAFCI: flujos agregados', 'scripts/cafci/flujos.mjs'],
   ['Contexto: Fed, elecciones, dólar MEP', 'scripts/contexto/historico.mjs'],
+  ['REM vs. datos oficiales', 'scripts/contexto/rem.mjs'],
   ['Licitaciones del Tesoro', 'scripts/finanzas/licitaciones.mjs'],
   ['Research: titulares de medios y organismos', 'scripts/research/titulares.mjs'],
   ['Billeteras (carga manual)', 'scripts/billeteras/validar.mjs'],

@@ -14,6 +14,7 @@ import InflacionGobiernos from '../components/InflacionGobiernos.astro';
 import flujosJson from '../data/flujos.json';
 import resultadosJson from '../../datos/elecciones-resultados.json';
 import contextoJson from '../data/contexto.json';
+import remJson from '../data/rem.json';
 import { fecha, numero, pct } from '../lib/formato';
 
 type Punto = [string, number];
@@ -111,6 +112,34 @@ type Resultado = { tipo: 'presidencial' | 'legislativa'; recuento?: 'definitivo'
 const REGLAS_FRENTES = 'https://github.com/guillejuares-png/guillejuares-png.github.io/blob/main/datos/legislativas-frentes.json';
 const resultados = resultadosJson.resultados as Record<string, Resultado>;
 const pct1 = (v: number) => `${numero(v * 100, 1)}%`;
+
+// REM vs. datos oficiales (scripts/contexto/rem.mjs)
+type FilaRem = { mes: string; rem: string; esperado: number; real: number | null };
+const R = remJson as unknown as { ultimo_rem: string; fuente_rem: string; url_rem: string; inflacion: { mes: FilaRem[]; anio: FilaRem[] }; dolar: { mes: FilaRem[]; anio: FilaRem[] } };
+const mesLargo = (m: string) => mesDe(`${m}-01`);
+const pesosRem = (v: number) => '$' + numero(v, v < 100 ? 2 : 0);
+const signoRem = (x: number, txt: string) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${txt}`;
+const bloquesRem = ([
+  ['inflacion', 'Inflación mensual', 'tna'],
+  ['dolar', 'Dólar oficial mayorista, promedio del mes', 'pesos'],
+] as const).map(([clave, titulo, formato]) => {
+  const d = R[clave];
+  const conDato = d.mes.filter((x) => x.real !== null);
+  const ultimo = conDato.at(-1)!;
+  const proximo = d.mes.filter((x) => x.real === null).at(0) ?? null;
+  const anio = d.anio.filter((x) => x.real !== null).at(-1) ?? null;
+  const esInfl = clave === 'inflacion';
+  const val = (v: number) => (esInfl ? pct1(v) : pesosRem(v));
+  const dif = (e: number, r: number) => (esInfl ? signoRem(r - e, `${numero(Math.abs(r - e) * 100, 1)} pp`) : signoRem(r / e - 1, pct1(Math.abs(r / e - 1))));
+  return {
+    clave, titulo, formato, esInfl, val, dif, ultimo, proximo, anio,
+    tabla: conDato.slice(-6).reverse(),
+    series: [
+      { id: 'r', nombre: 'Dato oficial', color: 'var(--color-accent)', puntos: conDato.map((x) => [`${x.mes}-15`, x.real!] as [string, number]) },
+      { id: 'e', nombre: 'Lo que esperaba el REM un mes antes', color: '#f47230', puntos: d.mes.map((x) => [`${x.mes}-15`, x.esperado] as [string, number]) },
+    ],
+  };
+});
 const guiasElec = elecciones.map((e) => ({
   fecha: e.fecha,
   texto: (() => {
@@ -237,6 +266,66 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
       </div>
       <p class="fuente">Variación mensual del IPC, en %. Últimos 12 meses. Fuente: INDEC, vía BCRA (serie 27).</p>
       {S.inflacion_mensual_larga && <InflacionGobiernos puntos={S.inflacion_mensual_larga.puntos} />}
+    </section>
+
+    <!-- REM vs. datos oficiales -->
+    <section aria-labelledby="t-rem" class="bloque">
+      <h2 id="t-rem">Lo que esperaba el mercado y lo que pasó</h2>
+      <p class="sub">
+        Todos los meses el BCRA les pregunta a consultoras, bancos y centros de estudio qué inflación y qué dólar esperan:
+        es el <Termino id="rem" def="Relevamiento de Expectativas de Mercado: encuesta mensual del BCRA a analistas. Se muestra la mediana de las respuestas.">REM</Termino>.
+        Acá se compara lo que esperaban con el dato oficial que salió después. Sirve para ver cuánto se suele acertar, no para
+        adivinar lo que viene.
+      </p>
+      {bloquesRem.map((b) => (
+        <div class="rem-bloque">
+          <h3 class="elec-sub">{b.esInfl ? 'Inflación' : 'Dólar oficial'}</h3>
+          <div class="rem-resumen">
+            <div class="tarjeta">
+              <p class="rem-et">Dato oficial de {mesLargo(b.ultimo.mes)}</p>
+              <p class="rem-val">{b.val(b.ultimo.real!)}</p>
+              <p class="fuente">El REM esperaba {b.val(b.ultimo.esperado)} · diferencia {b.dif(b.ultimo.esperado, b.ultimo.real!)}</p>
+            </div>
+            {b.proximo && (
+              <div class="tarjeta">
+                <p class="rem-et">Lo que espera para {mesLargo(b.proximo.mes)}</p>
+                <p class="rem-val">{b.val(b.proximo.esperado)}</p>
+                <p class="fuente">REM del {fecha(b.proximo.rem)} · todavía no hay dato oficial</p>
+              </div>
+            )}
+            {b.anio && (
+              <div class="tarjeta">
+                <p class="rem-et">Un año antes</p>
+                <p class="rem-val">{b.val(b.anio.esperado)} <span>esperado</span></p>
+                <p class="fuente">
+                  {b.esInfl ? 'Inflación interanual' : 'Dólar promedio'} de {mesLargo(b.anio.mes)} según el REM del {fecha(b.anio.rem)}. Fue {b.val(b.anio.real!)}.
+                </p>
+              </div>
+            )}
+          </div>
+          <SerieInteractiva id={`g-rem-${b.clave}`} titulo={b.titulo} formato={b.formato} desdeInicial="2022-01"
+            permitirLog={!b.esInfl} series={b.series} />
+          <div class="caja tabla-caja">
+            <table class="rem-tabla">
+              <caption class="cap-tabla">Últimos 6 meses</caption>
+              <thead><tr><th scope="col">Mes</th><th scope="col" class="num">Esperaba el REM</th><th scope="col" class="num">Dato oficial</th><th scope="col" class="num">Diferencia</th></tr></thead>
+              <tbody>
+                {b.tabla.map((x) => (
+                  <tr><td>{mesLargo(x.mes)}</td><td class="num">{b.val(x.esperado)}</td><td class="num">{b.val(x.real!)}</td><td class="num">{b.dif(x.esperado, x.real!)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+      <p class="fuente">
+        Expectativas: <a href={R.url_rem} target="_blank" rel="noopener noreferrer">{R.fuente_rem}</a>, último relevamiento del {fecha(R.ultimo_rem)}.
+        Para cada mes se toma el REM hecho el mes anterior; «un año antes», lo que esperaba el REM de hace doce meses para los
+        doce meses siguientes. Datos oficiales: inflación del INDEC (vía BCRA, series 27 y 28) y dólar mayorista Com. A 3500 del
+        BCRA (serie 5), promedio de cada mes, que es lo que pronostica el REM. Diferencia: en la inflación, puntos
+        porcentuales (dato oficial menos lo esperado); en el dólar, cuánto más o menos fue el dato oficial. La comparación
+        arranca en enero de 2017, cuando el INDEC ya publicaba el IPC nacional.
+      </p>
     </section>
 
     <!-- Elecciones -->
@@ -637,5 +726,20 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
     .bm-val { font-size: 10px; }
     .bm-mes { font-size: 11px; }
     .flujo-dias li { grid-template-columns: 62px 1fr 112px; gap: 8px; font-size: 12px; }
+  }
+  .rem-bloque { display: flex; flex-direction: column; gap: 12px; }
+  .rem-resumen { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .rem-resumen { grid-template-columns: repeat(3, 1fr); } }
+  .rem-et { font-size: 12px; font-weight: 500; color: var(--texto-2); }
+  .rem-val { font-size: 24px; font-weight: 700; letter-spacing: -.5px; }
+  .rem-val span { font-size: 13px; font-weight: 600; color: var(--texto-3); }
+  .rem-tabla { width: 100%; border-collapse: collapse; }
+  .rem-tabla th { text-align: left; font-size: 13px; padding: 9px 10px; border-bottom: 1px solid var(--color-border); }
+  .rem-tabla td { padding: 9px 10px; border-bottom: 1px solid var(--color-border); font-size: 14px; }
+  .rem-tabla tbody tr:last-child td { border-bottom: 0; }
+  .rem-tabla .num { text-align: right; white-space: nowrap; }
+  @media (max-width: 560px) {
+    .rem-tabla th { white-space: normal; font-size: 12px; padding: 8px 5px; }
+    .rem-tabla td { font-size: 13px; padding: 8px 5px; }
   }
 </style>

@@ -96,7 +96,7 @@ const ultimoTxt = series.map((x) => `${x.nombre}: ${valorTxt(x.puntos.at(-1)![1]
     <div class="si-tip" role="status" aria-live="polite" hidden></div>
   </div>
   <p class="si-ayuda">
-    <span class="si-ayuda-mouse">Arrastrá sobre el gráfico para acercarte a un tramo. </span>Las líneas punteadas son las elecciones: pasá el mouse o tocá cerca para ver cuál es.{permitirLog && ' Con escala logarítmica, la misma distancia vertical es la misma suba en %, sin importar el nivel.'}
+    <span class="si-ayuda-mouse">Arrastrá sobre el gráfico para acercarte a un tramo. </span>{guias.length > 0 && 'Las líneas punteadas son las elecciones: pasá el mouse o tocá cerca para ver cuál es.'}{permitirLog && ' Con escala logarítmica, la misma distancia vertical es la misma suba en %, sin importar el nivel.'}
   </p>
 
   <details class="si-tabla">

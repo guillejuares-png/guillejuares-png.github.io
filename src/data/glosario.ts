@@ -69,6 +69,10 @@ export const GLOSARIO: Entrada[] = [
     ver: ['cuotaparte', 'fci'],
   },
   {
+    id: 'rem', termino: 'REM (Relevamiento de Expectativas de Mercado)',
+    def: 'Encuesta que el BCRA hace todos los meses a consultoras, bancos y centros de estudio sobre lo que esperan de la inflación, el dólar, las tasas y la actividad. Se publica la mediana de las respuestas. Es lo que esperan los analistas, no un pronóstico del BCRA.',
+  },
+  {
     id: 't1', termino: 'T+0, T+1, T+2 (plazo de rescate)',
     def: 'Indica cuántos días hábiles tarda en llegar la plata cuando rescatás un fondo. T+0 es en el día; T+1, al día hábil siguiente; T+2, a los dos días hábiles.',
   },
