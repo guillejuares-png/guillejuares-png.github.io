@@ -245,8 +245,13 @@ const ultimoTxt = series.map((x) => `${x.nombre}: ${valorTxt(x.puntos.at(-1)![1]
       while (d.getTime() <= t1) {
         const mes = d.getUTCMonth();
         const ok = cada >= 12 ? mes === 0 && d.getUTCFullYear() % (cada / 12) === 0 : mes % cada === 0;
-        if (ok) el('text', { class: 'si-ejex', x: x(d.getTime()), y: base + 20, 'text-anchor': 'middle' }, svg,
-          cada >= 12 ? String(d.getUTCFullYear()) : `${MESES[mes]} ${String(d.getUTCFullYear()).slice(2)}`);
+        // Datos mensuales: cada punto está a mitad de mes, así que la marca va ahí, debajo del punto de ese mes
+        const xm = x(d.getTime() + (D.m ? 14 * DIA : 0));
+        if (ok && xm >= M.izq && xm <= ancho - M.der) {
+          if (D.m) el('line', { x1: xm, x2: xm, y1: base, y2: base + 5, stroke: 'currentColor', 'stroke-opacity': 0.35 }, svg);
+          el('text', { class: 'si-ejex', x: xm, y: base + 20, 'text-anchor': 'middle' }, svg,
+            cada >= 12 && !D.m ? String(d.getUTCFullYear()) : `${MESES[mes]} ${String(d.getUTCFullYear()).slice(2)}`);
+        }
         d.setUTCMonth(d.getUTCMonth() + 1);
       }
       // Elecciones: línea punteada; etiqueta corta solo si hay lugar
