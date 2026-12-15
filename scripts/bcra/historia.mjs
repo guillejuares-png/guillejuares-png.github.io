@@ -22,16 +22,18 @@ const SERIES = {
   badlar: { id: 7, nombre: 'BADLAR, bancos privados', unidad: 'TNA', escala: 0.01, semanal: true },
   plazo_fijo_promedio: { id: 12, nombre: 'Plazo fijo a 30 días, promedio', unidad: 'TNA', escala: 0.01, semanal: true },
   inflacion_mensual: { id: 27, nombre: 'Inflación mensual (IPC, INDEC)', unidad: 'mensual', escala: 0.01, semanal: false },
+  // Desde 2011 para el gráfico por gobierno (Mercado). Los meses no confiables se marcan en la página, no acá.
+  inflacion_mensual_larga: { id: 27, nombre: 'Inflación mensual (IPC, INDEC), desde 2011', unidad: 'mensual', escala: 0.01, semanal: false, desde: '2011-01-01' },
   inflacion_esperada_12m: { id: 29, nombre: 'Inflación esperada a 12 meses (REM)', unidad: 'anual', escala: 0.01, semanal: false },
 };
 
 const hoyIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
 
-async function pedir(id) {
+async function pedir(id, desde = DESDE) {
   // La API pagina: se piden bloques hasta traer todo el período
   const datos = [];
   for (let offset = 0; ; offset += 1000) {
-    const r = await fetch(`${API}/${id}?desde=${DESDE}&hasta=${hoyIso}&limit=1000&offset=${offset}`, { headers: HEADERS });
+    const r = await fetch(`${API}/${id}?desde=${desde}&hasta=${hoyIso}&limit=1000&offset=${offset}`, { headers: HEADERS });
     if (!r.ok) throw new Error(`Serie ${id}: la API respondió ${r.status}`);
     const j = await r.json();
     const det = j.results?.[0]?.detalle ?? [];
@@ -50,7 +52,7 @@ const semana = (f) => {
 
 const salida = { actualizado: hoyIso, desde: DESDE, fuente: 'BCRA, API de Estadísticas Monetarias v4.0', series: {} };
 for (const [clave, s] of Object.entries(SERIES)) {
-  const crudos = (await pedir(s.id))
+  const crudos = (await pedir(s.id, s.desde))
     .map((d) => ({ f: d.fecha, v: Number(d.valor) * s.escala }))
     .filter((d) => Number.isFinite(d.v))
     .sort((a, b) => a.f.localeCompare(b.f));

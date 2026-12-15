@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-12T13:08:30.423Z",
+  "actualizado": "2026-12-15T21:53:51.555Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
       "nombre": "Dólar oficial mayorista (Com. A 3500)",
       "fuente": "BCRA",
-      "valor": 1629.1393,
-      "fecha": "2026-12-11",
+      "valor": 1627.9758,
+      "fecha": "2026-12-15",
       "anterior": {
         "valor": 1619.0835,
         "fecha": "2026-12-04"
@@ -16,8 +16,8 @@
       "id": 4,
       "nombre": "Dólar minorista (promedio vendedor)",
       "fuente": "BCRA",
-      "valor": 1654.49,
-      "fecha": "2026-12-11",
+      "valor": 1653.98,
+      "fecha": "2026-12-15",
       "anterior": {
         "valor": 1643.94,
         "fecha": "2026-12-04"
@@ -27,22 +27,22 @@
       "id": 27,
       "nombre": "Inflación mensual (IPC)",
       "fuente": "INDEC (vía BCRA)",
-      "valor": 0.022000000000000002,
-      "fecha": "2026-10-31",
+      "valor": 0.015,
+      "fecha": "2026-11-30",
       "anterior": {
-        "valor": 0.019,
-        "fecha": "2026-09-30"
+        "valor": 0.022000000000000002,
+        "fecha": "2026-10-31"
       }
     },
     "inflacion_interanual": {
       "id": 28,
       "nombre": "Inflación interanual (IPC)",
       "fuente": "INDEC (vía BCRA)",
-      "valor": 0.331,
-      "fecha": "2026-10-31",
+      "valor": 0.319,
+      "fecha": "2026-11-30",
       "anterior": {
-        "valor": 0.334,
-        "fecha": "2026-09-30"
+        "valor": 0.331,
+        "fecha": "2026-10-31"
       }
     },
     "inflacion_esperada_12m": {
@@ -60,61 +60,61 @@
       "id": 44,
       "nombre": "TAMAR, bancos privados (TNA)",
       "fuente": "BCRA",
-      "valor": 0.250625,
-      "fecha": "2026-12-10",
+      "valor": 0.253125,
+      "fecha": "2026-12-14",
       "anterior": {
-        "valor": 0.2475,
-        "fecha": "2026-12-03"
+        "valor": 0.245625,
+        "fecha": "2026-12-04"
       }
     },
     "badlar": {
       "id": 7,
       "nombre": "BADLAR, bancos privados (TNA)",
       "fuente": "BCRA",
-      "valor": 0.23500000000000001,
-      "fecha": "2026-12-10",
+      "valor": 0.228125,
+      "fecha": "2026-12-14",
       "anterior": {
-        "valor": 0.235625,
-        "fecha": "2026-12-03"
+        "valor": 0.22062500000000002,
+        "fecha": "2026-12-04"
       }
     },
     "plazo_fijo_promedio": {
       "id": 12,
       "nombre": "Tasa promedio de plazo fijo a 30 días (TNA)",
       "fuente": "BCRA",
-      "valor": 0.22460000000000002,
-      "fecha": "2026-12-10",
+      "valor": 0.2141,
+      "fecha": "2026-12-14",
       "anterior": {
-        "valor": 0.21670000000000003,
-        "fecha": "2026-12-03"
+        "valor": 0.2072,
+        "fecha": "2026-12-04"
       }
     },
     "plazo_fijo_usd_promedio": {
       "id": 1193,
       "nombre": "Tasa promedio de plazo fijo en dólares (TNA)",
       "fuente": "BCRA",
-      "valor": 0.011399999999999999,
-      "fecha": "2026-12-10",
+      "valor": 0.0101,
+      "fecha": "2026-12-14",
       "anterior": {
-        "valor": 0.0118,
-        "fecha": "2026-12-03"
+        "valor": 0.0096,
+        "fecha": "2026-12-04"
       }
     },
     "rix": {
       "id": 150,
       "nombre": "Tasa de pases entre terceros a 1 día (TNA)",
       "fuente": "BCRA",
-      "valor": 0.2451,
-      "fecha": "2026-12-10",
+      "valor": 0.2462,
+      "fecha": "2026-12-14",
       "anterior": {
-        "valor": 0.24239999999999998,
-        "fecha": "2026-12-03"
+        "valor": 0.25980000000000003,
+        "fecha": "2026-12-04"
       }
     }
   },
   "plazo_fijo": {
-    "consultado": "2026-12-12",
-    "base_semana_anterior": "2026-12-05",
+    "consultado": "2026-12-15",
+    "base_semana_anterior": "2026-12-08",
     "fuente": "BCRA · Comparador de plazos fijos online",
     "url_fuente": "https://www.bcra.gob.ar/plazos-fijos-online/",
     "condiciones": "TNA para $100.000 a 30 días, plazo fijo online intransferible",
@@ -123,7 +123,7 @@
         "codigo": 11,
         "entidad": "BANCO DE LA NACION ARGENTINA",
         "grupo": "top10",
-        "tna_clientes": 0.1925,
+        "tna_clientes": 0.2025,
         "tna_no_clientes": null,
         "web": null,
         "semana_anterior": {
@@ -159,7 +159,7 @@
         "codigo": 72,
         "entidad": "BANCO SANTANDER ARGENTINA S.A.",
         "grupo": "top10",
-        "tna_clientes": 0.18,
+        "tna_clientes": 0.185,
         "tna_no_clientes": null,
         "web": null,
         "semana_anterior": {
@@ -195,7 +195,7 @@
         "codigo": 15,
         "entidad": "INDUSTRIAL AND COMMERCIAL BANK OF CHINA (ARGENTINA) S.A.U.",
         "grupo": "top10",
-        "tna_clientes": 0.179,
+        "tna_clientes": 0.182,
         "tna_no_clientes": null,
         "web": null,
         "semana_anterior": {
@@ -267,8 +267,8 @@
         "codigo": 299,
         "entidad": "BANCO COMAFI SOCIEDAD ANONIMA",
         "grupo": "otros",
-        "tna_clientes": 0.19,
-        "tna_no_clientes": 0.19,
+        "tna_clientes": 0.2,
+        "tna_no_clientes": 0.2,
         "web": "https://plazofijodigital.comafi.com.ar/#/simulator/form",
         "semana_anterior": {
           "tna_clientes": 0.19,
@@ -279,8 +279,8 @@
         "codigo": 432,
         "entidad": "BANCO DE COMERCIO S.A.",
         "grupo": "otros",
-        "tna_clientes": 0.2415,
-        "tna_no_clientes": 0.2415,
+        "tna_clientes": 0.24,
+        "tna_no_clientes": 0.24,
         "web": "https://bancodecomercio.com.ar/plazo-fijo-web",
         "semana_anterior": {
           "tna_clientes": 0.24,
@@ -327,8 +327,8 @@
         "codigo": 310,
         "entidad": "BANCO DEL SOL S.A.",
         "grupo": "otros",
-        "tna_clientes": 0.23,
-        "tna_no_clientes": 0.23,
+        "tna_clientes": 0.24,
+        "tna_no_clientes": 0.24,
         "web": "https://www.bancodelsol.com/",
         "semana_anterior": {
           "tna_clientes": 0.23,
@@ -448,7 +448,7 @@
         "entidad": "CRÉDITO REGIONAL COMPAÑÍA FINANCIERA S.A.U.",
         "grupo": "otros",
         "tna_clientes": 0.2375,
-        "tna_no_clientes": 0.24,
+        "tna_no_clientes": 0.2375,
         "web": "https://www.creditoregional.com.ar/solplazofijoweb.html",
         "semana_anterior": {
           "tna_clientes": 0.2375,
@@ -459,8 +459,8 @@
         "codigo": 45072,
         "entidad": "REBA COMPAÑIA FINANCIERA S.A.",
         "grupo": "otros",
-        "tna_clientes": 0.23,
-        "tna_no_clientes": 0.23,
+        "tna_clientes": 0.24,
+        "tna_no_clientes": 0.24,
         "web": "https://www.reba.com.ar/plazo-fijo/?utm_source=web&utm_medium=bcra&utm_campaign=cantidad-visitas-bcra&utm_id=plazo-fijo-bcra",
         "semana_anterior": {
           "tna_clientes": 0.23,

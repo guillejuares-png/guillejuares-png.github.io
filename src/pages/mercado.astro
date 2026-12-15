@@ -10,6 +10,7 @@ import Termino from '../components/Termino.astro';
 import SerieGrafico from '../components/SerieGrafico.astro';
 import SerieInteractiva from '../components/SerieInteractiva.astro';
 import historiaJson from '../data/bcra-historia.json';
+import InflacionGobiernos from '../components/InflacionGobiernos.astro';
 import flujosJson from '../data/flujos.json';
 import resultadosJson from '../../datos/elecciones-resultados.json';
 import contextoJson from '../data/contexto.json';
@@ -235,6 +236,7 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
         })}
       </div>
       <p class="fuente">Variación mensual del IPC, en %. Últimos 12 meses. Fuente: INDEC, vía BCRA (serie 27).</p>
+      {S.inflacion_mensual_larga && <InflacionGobiernos puntos={S.inflacion_mensual_larga.puntos} />}
     </section>
 
     <!-- Elecciones -->
