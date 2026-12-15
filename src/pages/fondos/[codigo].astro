@@ -45,12 +45,20 @@ const rendimientos = Object.entries(datos.periodos)
   .filter(([, p]) => p)
   .map(([k, p]) => {
     const r = c[k as keyof Clase] as number | null;
-    const tem = r === null ? null : temDesdeRendimiento(r, p!.dias);
+    // Clases publicadas con un día de atraso: el período termina en su propia fecha
+    const corto = k === 'r1d' || k === 'r7d';
+    const dias = c.atrasada && !corto ? Math.round((Date.parse(c.fecha) - Date.parse(p!.desde)) / 86_400_000) : p!.dias;
+    const etiqueta = !c.atrasada
+      ? `desde el ${fecha(p!.desde)} (${dias} ${dias === 1 ? 'día' : 'días'})`
+      : corto
+      ? `${k === 'r1d' ? 'último día hábil' : '7 días'}, hasta el ${fecha(c.fecha)}`
+      : `del ${fecha(p!.desde)} al ${fecha(c.fecha)} (${dias} días)`;
+    const tem = r === null ? null : temDesdeRendimiento(r, dias);
     // La referencia es de un mes: no se usa para el año ni 12 meses (haría falta la inflación acumulada)
     const largo = k === 'rytd' || k === 'r12m';
     // Dólar linked y TAMAR se comparan con su propia referencia, no con la inflación
     const rb = referenciaDe(base.base, p!, datos.fecha, { tem: ref.tem, nombre: enDolares ? 'el plazo fijo en dólares' : 'la inflación', texto: refTexto });
-    return { nombre: p!.nombre, desde: p!.desde, dias: p!.dias, r, tem, rb, ref: tem === null || largo || !rb ? null : compararConReferencia(tem, rb.tem) };
+    return { nombre: p!.nombre, desde: p!.desde, dias, etiqueta, r, tem, rb, ref: tem === null || largo || !rb ? null : compararConReferencia(tem, rb.tem) };
   });
 
 const otraRef = base.base === 'dolar_linked' ? 'suba del dólar oficial en el mismo período' : base.base === 'tamar' ? 'TAMAR de bancos privados' : null;
@@ -87,7 +95,9 @@ const cartera = carteraDe(c.fondo);
       <p class="aviso-muestra" role="note">
         <Icono nombre="info" size={18} />
         <span>
-          {sinDatoHoy
+          {c.atrasada
+            ? `${c.gestora} le informa a CAFCI con un día hábil de atraso: los datos de esta clase son del ${fecha(c.fecha)}. CAFCI los publica sin rendimientos, así que los calculamos con el valor de la cuotaparte que guardamos cada día; los períodos que todavía no llegamos a cubrir figuran sin dato.${c.valida ? '' : ` No aparece en el ranking: ${c.motivo?.toLowerCase()}.`}`
+            : sinDatoHoy
             ? `CAFCI no informó datos de esta clase el ${fecha(datos.fecha)}. Último dato: ${c.fecha ? fecha(c.fecha) : 'sin fecha'}.`
             : `Esta clase no aparece en el ranking: ${c.motivo?.toLowerCase()}.`}
         </span>
@@ -111,9 +121,9 @@ const cartera = carteraDe(c.fondo);
               <tr>
                 <th scope="row">
                   {r.nombre}
-                  <span class="desde">desde el {fecha(r.desde)} ({r.dias} {r.dias === 1 ? 'día' : 'días'})</span>
+                  <span class="desde">{r.etiqueta}</span>
                 </th>
-                <td class="num"><strong>{pct(r.r as number)}</strong></td>
+                <td class="num">{r.r === null ? <span class="sin-dato">Sin dato</span> : <strong>{pct(r.r)}</strong>}</td>
                 <td class="num">{r.tem === null ? '—' : pct(r.tem)}</td>
                 <td class="c-ref">
                   {r.ref && r.tem !== null && r.rb && <RefInflacion tem={r.tem} referencia={r.rb.tem} nombreRef={r.rb.nombre} />}
@@ -231,6 +241,7 @@ const cartera = carteraDe(c.fondo);
   thead th { border-bottom-color: var(--color-border); }
   tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
   tbody th { font-weight: 600; }
+  .sin-dato { color: var(--texto-3); }
   .desde { display: block; font-size: 12px; font-weight: 400; color: var(--texto-3); }
   .num, .c-ref { text-align: right; white-space: nowrap; }
   @media (max-width: 560px) { th, td { padding: 10px 6px; font-size: 14px; } }

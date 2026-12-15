@@ -180,16 +180,45 @@ if (diasMes < 20) {
   }
 }
 
+// ---------- Clases que CAFCI publica con un día hábil de atraso ----------
+// Algunas gestoras (por ejemplo Galicia con Fima, o Patagonia con Pionero) informan la cuotaparte un día después:
+// en la planilla del día aparecen con el valor del día hábil anterior y SIN rendimientos (CAFCI los deja vacíos).
+// Se aceptan si el atraso es de exactamente un día hábil, y sus rendimientos se calculan con el historial propio
+// (valor de la cuotaparte en cada fecha). Si falta el valor de la fecha de inicio de un período, queda "Sin dato".
+const vcpPorFecha = new Map(); // codigo → Map(fecha → vcp), con la fecha real de cada dato
+for (const archivo of dias) {
+  const h = archivo === dias.at(-1) ? ultimo : await leerHistorial(join(HISTORIAL, archivo));
+  for (const f of h.filas) {
+    if (!f.vcp || !f.fecha) continue;
+    if (!vcpPorFecha.has(f.codigo_cafci)) vcpPorFecha.set(f.codigo_cafci, new Map());
+    vcpPorFecha.get(f.codigo_cafci).set(f.fecha, f.vcp);
+  }
+}
+const atrasadas = [];
+for (const f of ultimo.filas) {
+  if (f.fecha !== ultimo.anterior || !f.vcp) continue;
+  const serie = vcpPorFecha.get(f.codigo_cafci) ?? new Map();
+  const desde = (fecha) => (fecha && serie.get(fecha) ? f.vcp / serie.get(fecha) - 1 : null);
+  const previa = [...serie.keys()].filter((d) => d < f.fecha).sort().at(-1);
+  f.atrasada = true;
+  f.rend_dia = previa && diasEntre(previa, f.fecha) <= 5 ? desde(previa) : null;
+  f.rend_mes = desde(ultimo.base_mes);
+  f.rend_ytd = desde(ultimo.base_anio);
+  f.rend_12m = desde(ultimo.base_12m);
+  atrasadas.push(f);
+}
+if (atrasadas.length) console.log(`Clases con dato del día hábil anterior (${ultimo.anterior}): ${atrasadas.length}`);
+
 /** Devuelve el motivo por el que una clase queda fuera del ranking, o null si es válida. */
 function motivoExclusion(f) {
   const mon = monedaWeb(f.moneda);
-  if (f.fecha !== hoy) return 'Sin dato del día';
+  if (f.fecha !== hoy && !f.atrasada) return 'Sin dato del día ni del anterior';
   if (!f.vcp || f.rend_dia === 0) return 'Cuotaparte sin cambios';
   if (f.solo_calificados) return 'Solo inversores calificados';
   if (/institucional/i.test(f.nombre)) return 'Clase institucional';
   if ((f.minimo_inversion ?? 0) > REGLAS.minimoInversionMaximo[mon]) return 'Mínimo de inversión alto (institucional)';
   if ((f.patrimonio ?? 0) < REGLAS.patrimonioMinimo[mon]) return 'Patrimonio chico';
-  if (f.rend_mes === null) return 'Sin rendimiento del mes';
+  if (f.rend_mes === null && !f.atrasada) return 'Sin rendimiento del mes';
   if (Math.abs(f.rend_mes) > REGLAS.atipicoMensual) {
     revisar.push({ nombre: f.nombre, codigo_cafci: f.codigo_cafci, rend_mes: f.rend_mes, motivo: 'Valor atípico' });
     return 'Valor atípico (para revisar)';
@@ -240,7 +269,7 @@ for (const [id, cat] of Object.entries(CATEGORIAS)) {
       codigo: f.codigo_cafci, nombre: f.nombre, fondo: f.fondo, clase: f.clase, categoria: id,
       gestora: gestoraCorta(f.sociedad_gerente), gestora_completa: String(f.sociedad_gerente ?? '').replace(/\bManagemet\b/, 'Management'), depositaria: f.sociedad_depositaria,
       moneda: f.moneda, rescate: f.plazo_rescate_dias, minimo: f.minimo_inversion,
-      fecha: f.fecha, vcp: f.vcp, patrimonio: f.patrimonio, flujo_dia: flujoDia(f),
+      fecha: f.fecha, atrasada: !!f.atrasada, vcp: f.vcp, patrimonio: f.patrimonio, flujo_dia: flujoDia(f),
       r1d: f.rend_dia, r7d: v7 && f.vcp ? f.vcp / v7 - 1 : null, rmes: f.rend_mes, rytd: f.rend_ytd, r12m: f.rend_12m,
       hon_sg: f.honorarios_sg, hon_sd: f.honorarios_sd, gastos: f.gastos, com_ing: f.comision_ingreso, com_res: f.comision_rescate,
       calificacion: f.calificacion, tipo_dinero: f.tipo_dinero, horizonte: f.horizonte,
@@ -250,7 +279,7 @@ for (const [id, cat] of Object.entries(CATEGORIAS)) {
 
   // Una sola clase por fondo (la que más rindió), ordenadas por rendimiento del mes
   const porFondo = new Map();
-  for (const f of validas) {
+  for (const f of validas.filter((v) => v.rend_mes !== null)) {
     const k = `${f.sociedad_gerente}|${f.fondo}`;
     if (!porFondo.has(k) || f.rend_mes > porFondo.get(k).rend_mes) porFondo.set(k, f);
   }
@@ -301,7 +330,7 @@ await writeFile(SALIDA_CLASES, JSON.stringify({
 // No se aplican los filtros de saltos atípicos: en renta variable los movimientos fuertes son parte del instrumento.
 function motivoExclusionRV(f) {
   const mon = monedaWeb(f.moneda);
-  if (f.fecha !== hoy) return 'Sin dato del día';
+  if (f.fecha !== hoy && !f.atrasada) return 'Sin dato del día ni del anterior';
   if (!f.vcp) return 'Sin valor de cuotaparte';
   if (f.solo_calificados) return 'Solo inversores calificados';
   if (/institucional/i.test(f.nombre)) return 'Clase institucional';
@@ -325,7 +354,7 @@ for (const [id, mon, re] of [['ARS', 'ARS', /^Renta Variable Peso/], ['USD', 'US
     fondos: [...porFondo.values()].sort((a, b) => b.patrimonio - a.patrimonio).map((f) => ({
       codigo: f.codigo_cafci, fondo: f.fondo, clase: f.clase, gestora: gestoraCorta(f.sociedad_gerente),
       moneda: f.moneda, rescate: f.plazo_rescate_dias, minimo: f.minimo_inversion, patrimonio: f.patrimonio,
-      horizonte: f.horizonte, rmes: f.rend_mes, rytd: f.rend_ytd, r12m: f.rend_12m,
+      horizonte: f.horizonte, fecha: f.fecha, atrasada: !!f.atrasada, rmes: f.rend_mes, rytd: f.rend_ytd, r12m: f.rend_12m,
     })),
   };
 }

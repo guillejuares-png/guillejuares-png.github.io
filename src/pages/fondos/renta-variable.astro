@@ -95,6 +95,7 @@ const excluidas = Object.entries(R.exclusiones).sort((a, b) => b[1] - a[1]);
                         <div>
                           <span class="nombre">{f.fondo}{f.clase && <span class="clase"> · Clase {f.clase}</span>}</span>
                           <span class="gestora">{f.gestora}</span>
+                          {f.atrasada && <span class="tag-atraso" title="CAFCI publica este fondo con un día hábil de atraso">dato al {fecha(f.fecha)}</span>}
                         </div>
                       </div>
                     </td>
@@ -172,6 +173,7 @@ const excluidas = Object.entries(R.exclusiones).sort((a, b) => b[1] - a[1]);
   .sinsalto { white-space: nowrap; }
   .sindato { color: var(--color-text-muted); font-size: 13px; }
   td:first-child { min-width: 230px; }
+  .tag-atraso { display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: var(--radius-pill); border: 1px dashed var(--color-border); color: var(--color-text-muted); }
   .con-logo { display: flex; align-items: center; gap: 12px; }
   .con-logo > div { min-width: 0; }
   .nombre { display: block; font-weight: 600; }

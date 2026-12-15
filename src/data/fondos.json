@@ -53,7 +53,7 @@
       "nombre": "Money market clásico",
       "moneda": "ARS",
       "clases": 229,
-      "clases_validas": 118,
+      "clases_validas": 127,
       "patrimonio": 39684726035103.18,
       "flujo_dia": -274263630087.28265,
       "flujos_gestoras": [
@@ -542,7 +542,7 @@
       "nombre": "Renta fija en pesos, corto plazo, T+1",
       "moneda": "ARS",
       "clases": 358,
-      "clases_validas": 165,
+      "clases_validas": 167,
       "patrimonio": 9857403990906.102,
       "flujo_dia": 72143090646.05545,
       "flujos_gestoras": [
@@ -864,7 +864,7 @@
       "nombre": "Renta fija en pesos, mediano plazo",
       "moneda": "ARS",
       "clases": 618,
-      "clases_validas": 198,
+      "clases_validas": 206,
       "patrimonio": 7720817843240.929,
       "flujo_dia": 64114337093.46984,
       "flujos_gestoras": [
@@ -1186,7 +1186,7 @@
       "nombre": "Money market en dólares",
       "moneda": "USD",
       "clases": 146,
-      "clases_validas": 77,
+      "clases_validas": 81,
       "patrimonio": 8977091363.65,
       "flujo_dia": 68789627.16377252,
       "flujos_gestoras": [
@@ -1663,10 +1663,10 @@
     }
   },
   "exclusiones": {
-    "Cuotaparte sin cambios": 322,
-    "Sin dato del día": 168,
-    "Patrimonio chico": 298,
-    "Mínimo de inversión alto (institucional)": 31,
+    "Cuotaparte sin cambios": 332,
+    "Sin dato del día ni del anterior": 118,
+    "Patrimonio chico": 313,
+    "Mínimo de inversión alto (institucional)": 33,
     "Sin rendimiento del mes": 24,
     "Solo inversores calificados": 22,
     "Salto diario (para revisar)": 3,

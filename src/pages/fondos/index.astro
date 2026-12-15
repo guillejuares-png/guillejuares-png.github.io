@@ -21,6 +21,7 @@ const validas = datos.clases
     flujo_dia: c.flujo_dia, r1d: c.r1d, r7d: c.r7d, rmes: c.rmes, rytd: c.rytd, r12m: c.r12m,
     hon: (c.hon_sg ?? 0) + (c.hon_sd ?? 0), gastos: c.gastos, com_ing: c.com_ing, com_res: c.com_res, calificacion: c.calificacion,
     base: baseDeFondo(c.fondo, c.categoria).base,
+    fecha: c.fecha, atrasada: !!c.atrasada,
   }));
 
 // Referencias según la base del fondo (no todo se compara con la inflación):
@@ -120,6 +121,7 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
       <div class="cabeza">
         <h2 id="t-ranking">Ranking</h2>
         <p class="sub" id="sub-ranking" aria-live="polite"></p>
+        <p class="nota-atraso" id="nota-atraso" hidden></p>
         <p class="fuente">Ordenados de mayor a menor rendimiento en el período elegido. Rendimiento pasado: no garantiza resultados futuros. Neto de honorarios, no de comisiones de ingreso o rescate.</p>
       </div>
       <div class="tabla-caja">
@@ -185,6 +187,10 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
           {excluidas.map(([motivo, n]) => <li>{motivo}: {n}</li>)}
         </ul>
         <p class="fuente">
+          Algunas gestoras (por ejemplo Galicia con los Fima o Patagonia con los Pionero) le informan a CAFCI con un día
+          hábil de atraso, y CAFCI los publica sin rendimientos. Esos fondos sí entran: calculamos sus rendimientos con el
+          valor de la cuotaparte que guardamos cada día, y se marcan con «dato al» y la fecha. Quedan afuera los que tienen
+          datos más viejos que eso.
           Patrimonio mínimo: $1.000 millones en pesos y US$ 1 millón en dólares. Mínimo de inversión máximo: $1.000.000
           o US$ 10.000. Los saltos atípicos se revisan a mano antes de volver a incluirlos.
         </p>
@@ -208,7 +214,7 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
     moneda: string; rescate: number; minimo: number | null; patrimonio: number; flujo_dia: number | null;
     r1d: number | null; r7d: number | null; rmes: number | null; rytd: number | null; r12m: number | null;
     hon: number; gastos: number | null; com_ing: number | null; com_res: number | null; calificacion: string | null;
-    base: string;
+    base: string; fecha: string; atrasada: boolean;
   };
   type Periodo = { nombre: string; desde: string; dias: number } | null;
   type Categoria = { id: string; nombre: string; moneda: string; clases: number; flujo_dia: number; patrimonio: number; flujos_gestoras: { gestora: string; flujo_dia: number }[] };
@@ -398,6 +404,15 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
     $('sub-ranking').textContent = `${cat.nombre} · ${l.length} ${l.length === 1 ? 'fondo' : 'fondos'} · rendimiento del ${fechaCorta(p.desde)} al ${fechaCorta(cfg.fecha)} (${p.dias} ${p.dias === 1 ? 'día' : 'días'}) · ${conRef ? `referencia: ${ref.texto}` : 'sin referencia para períodos largos'}`;
 
     const visibles = estado.todos ? l : l.slice(0, LIMITE);
+    // Fondos que CAFCI publica con un día hábil de atraso y que todavía no tienen este período calculado
+    const sinPeriodo = cfg.clases.filter((c) => c.categoria === estado.categoria && c.atrasada && c[k] === null);
+    const nombresAtraso = [...new Set(sinPeriodo.map((c) => c.fondo))];
+    const nota = $('nota-atraso');
+    nota.hidden = !nombresAtraso.length;
+    if (nombresAtraso.length) {
+      nota.textContent = `${nombresAtraso.slice(0, 3).join(', ')}${nombresAtraso.length > 3 ? ` y ${nombresAtraso.length - 3} más` : ''}: CAFCI los publica con un día de atraso y sin rendimientos, así que los calculamos con nuestro historial, que todavía no llega a este período. Aparecen si elegís «7 días» o «1 día».`;
+    }
+
     $('filas').innerHTML = visibles.map((c, i) => {
       const r = c[k] as number;
       const tem = temDe(r, p.dias);
@@ -406,7 +421,7 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
       const com = [c.com_ing ? `Ingreso ${nf(2).format(c.com_ing)}%` : '', c.com_res ? `Rescate ${nf(2).format(c.com_res)}%` : ''].filter(Boolean).join(' · ') || 'Sin comisiones';
       return `<tr>
         <td class="c-pos">${i + 1}</td>
-        <td class="c-nombre"><div class="con-logo">${logoHtml(c.gestora)}<div><a href="/fondos/${c.codigo}">${esc(c.nombre)}</a><span class="gestora">${esc(c.gestora)}</span>${BASES_OBVIAS.includes(c.base) ? '' : `<span class="base-tag base-${c.base}${c.base === 'sin_clasificar' ? ' solo-analisis' : ''}" title="Base de comparación">${esc(cfg.bases[c.base])}</span>`}</div></div></td>
+        <td class="c-nombre"><div class="con-logo">${logoHtml(c.gestora)}<div><a href="/fondos/${c.codigo}">${esc(c.nombre)}</a><span class="gestora">${esc(c.gestora)}</span>${c.atrasada ? `<span class="tag-atraso" title="CAFCI publica este fondo con un día hábil de atraso: el rendimiento es al ${fechaCorta(c.fecha)}">dato al ${fechaCorta(c.fecha)}</span>` : ''}${BASES_OBVIAS.includes(c.base) ? '' : `<span class="base-tag base-${c.base}${c.base === 'sin_clasificar' ? ' solo-analisis' : ''}" title="Base de comparación">${esc(cfg.bases[c.base])}</span>`}</div></div></td>
         <td class="num c-rend"><strong>${pct(r)}</strong><span class="etq"> en ${p.dias} días</span></td>
         <td class="num c-tem">${pct(tem)}<span class="etq"> por mes</span></td>
         <td class="c-ref">${(() => {
@@ -582,6 +597,11 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
     display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 600; line-height: 1.6; padding: 0 8px;
     border-radius: var(--radius-pill); border: 1px solid var(--color-border); color: var(--color-text-muted); background: var(--color-bg);
   }
+  tbody :global(.tag-atraso) {
+    display: inline-block; margin: 4px 6px 0 0; font-size: 11px; font-weight: 600; line-height: 1.6; padding: 0 8px;
+    border-radius: var(--radius-pill); background: var(--color-bg); border: 1px dashed var(--color-border); color: var(--color-text-muted);
+  }
+  .nota-atraso { font-size: 13px; color: var(--texto-2); line-height: 1.5; }
   tbody :global(.base-tag.base-sin_clasificar) { font-weight: 500; border-style: dashed; }
   .c-pos, tbody :global(.c-pos) { width: 36px; color: var(--texto-3); font-weight: 600; text-align: center; }
   tbody :global(.c-nombre a) { color: var(--texto); font-weight: 600; text-decoration: none; }
