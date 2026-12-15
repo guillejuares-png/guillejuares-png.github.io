@@ -136,7 +136,8 @@ const bloquesRem = ([
     tabla: conDato.slice(-6).reverse(),
     series: [
       { id: 'r', nombre: 'Dato oficial', color: 'var(--color-accent)', puntos: conDato.map((x) => [`${x.mes}-15`, x.real!] as [string, number]) },
-      { id: 'e', nombre: 'Lo que esperaba el REM un mes antes', color: '#f47230', puntos: d.mes.map((x) => [`${x.mes}-15`, x.esperado] as [string, number]) },
+      { id: 'e', nombre: 'Lo que esperaba el REM un mes antes', color: '#f47230', puntos: d.mes.map((x) => [`${x.mes}-15`, x.esperado] as [string, number]),
+        notas: d.mes.map((x) => `relevado el ${fecha(x.rem)}`) },
     ],
   };
 });
@@ -303,8 +304,13 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
               </div>
             )}
           </div>
+          <p class="rem-nota">
+            Cada punto es el mes al que se refiere el dato. El REM se releva a fin del mes anterior y el
+            {b.esInfl ? ' INDEC publica la inflación a mediados del mes siguiente' : ' dólar es el promedio del mes'}: por eso,
+            cuando hay un salto brusco, la línea del REM suele llegar un mes tarde.
+          </p>
           <SerieInteractiva id={`g-rem-${b.clave}`} titulo={b.titulo} formato={b.formato} desdeInicial="2022-01"
-            permitirLog={!b.esInfl} series={b.series} />
+            permitirLog={!b.esInfl} series={b.series} mensual />
           <div class="caja tabla-caja">
             <table class="rem-tabla">
               <caption class="cap-tabla">Últimos 6 meses</caption>
@@ -733,6 +739,7 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
   .rem-et { font-size: 12px; font-weight: 500; color: var(--texto-2); }
   .rem-val { font-size: 24px; font-weight: 700; letter-spacing: -.5px; }
   .rem-val span { font-size: 13px; font-weight: 600; color: var(--texto-3); }
+  .rem-nota { font-size: 13px; color: var(--texto-2); line-height: 1.5; }
   .rem-tabla { width: 100%; border-collapse: collapse; }
   .rem-tabla th { text-align: left; font-size: 13px; padding: 9px 10px; border-bottom: 1px solid var(--color-border); }
   .rem-tabla td { padding: 9px 10px; border-bottom: 1px solid var(--color-border); font-size: 14px; }

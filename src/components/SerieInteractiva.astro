@@ -11,7 +11,8 @@
 import { numero } from '../lib/formato';
 
 type Punto = [string, number];
-export type SerieI = { id: string; nombre: string; color: string; puntos: Punto[] };
+/** `notas`: texto opcional por punto (mismo orden que `puntos`) que se agrega en el tooltip, entre paréntesis */
+export type SerieI = { id: string; nombre: string; color: string; puntos: Punto[]; notas?: (string | null)[] };
 export type GuiaI = { fecha: string; texto: string; corto: string };
 interface Props {
   id: string;
@@ -27,8 +28,10 @@ interface Props {
   /** id de un <select> cuyas opciones tienen data-fecha: el atajo «Elección elegida» muestra ±3 meses alrededor */
   selectorGuia?: string;
   desdeInicial?: string;
+  /** datos mensuales: el tooltip muestra el mes («dic 2023») en vez de un día, y toma el punto más cercano del mes */
+  mensual?: boolean;
 }
-const { id, titulo, series, formato, guias = [], selectorGuia, desdeInicial, permitirLog = false, inicioGuia = false, logInicial = false } = Astro.props;
+const { id, titulo, series, formato, guias = [], selectorGuia, desdeInicial, permitirLog = false, inicioGuia = false, logInicial = false, mensual = false } = Astro.props;
 const todas = series.flatMap((x) => x.puntos.map((q) => q[0])).sort();
 const puntos: Punto[] = [[todas[0], 0], [todas.at(-1)!, 0]];
 const multi = series.length > 1;
@@ -41,7 +44,7 @@ for (let a = Number(primero.slice(0, 4)), m = Number(primero.slice(5, 7)); `${a}
 }
 const anios = [...new Set(meses.map((m) => m.slice(0, 4)))];
 const opcion = (m: string) => `${MESES[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`;
-const datos = { fmt: formato, s: series.map((x) => ({ n: x.nombre, c: x.color, f: x.puntos.map((q) => q[0]), v: x.puntos.map((q) => q[1]) })), g: guias };
+const datos = { fmt: formato, m: mensual, s: series.map((x) => ({ n: x.nombre, c: x.color, f: x.puntos.map((q) => q[0]), v: x.puntos.map((q) => q[1]), x: x.notas ?? null })), g: guias };
 const valorTxt = (v: number) => (formato === 'pesos' ? `$${numero(v, v < 100 ? 2 : 0)}` : `${numero(v * 100, 1)}%`);
 const ultimoTxt = series.map((x) => `${x.nombre}: ${valorTxt(x.puntos.at(-1)![1])} al ${x.puntos.at(-1)![0].split('-').reverse().join('/')}`).join('; ');
 ---
@@ -113,8 +116,8 @@ const ultimoTxt = series.map((x) => `${x.nombre}: ${valorTxt(x.puntos.at(-1)![1]
 </figure>
 
 <script>
-  type Serie = { n: string; c: string; f: string[]; v: number[] };
-  type Datos = { fmt: 'tna' | 'pesos'; s: Serie[]; g: { fecha: string; texto: string; corto: string }[] };
+  type Serie = { n: string; c: string; f: string[]; v: number[]; x: (string | null)[] | null };
+  type Datos = { fmt: 'tna' | 'pesos'; m: boolean; s: Serie[]; g: { fecha: string; texto: string; corto: string }[] };
   const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const NS = 'http://www.w3.org/2000/svg';
   const DIA = 86_400_000;
@@ -287,7 +290,7 @@ const ultimoTxt = series.map((x) => `${x.nombre}: ${valorTxt(x.puntos.at(-1)![1]
         const cands = [i - 1, i].filter((k) => k >= 0 && k < s.f.length);
         if (!cands.length) return null;
         const k = cands.reduce((a, b) => (Math.abs(t(s.f[a]) - ms) <= Math.abs(t(s.f[b]) - ms) ? a : b));
-        return Math.abs(t(s.f[k]) - ms) <= 5 * DIA ? k : null;
+        return Math.abs(t(s.f[k]) - ms) <= (D.m ? 17 : 5) * DIA ? k : null;
       };
       const local = (ev: PointerEvent) => {
         const r = svg.getBoundingClientRect();
@@ -307,13 +310,14 @@ const ultimoTxt = series.map((x) => `${x.nombre}: ${valorTxt(x.puntos.at(-1)![1]
           cps[j].setAttribute('visibility', 'visible');
           cps[j].setAttribute('cx', String(x(t(s.f[k])))); cps[j].setAttribute('cy', String(cy));
           yMin = Math.min(yMin, cy);
-          filas.push(multi ? `${s.n}: ${fmt(s.v[k])}` : fmt(s.v[k]));
+          const nota = s.x?.[k] ? ` (${s.x[k]})` : '';
+          filas.push(multi ? `${s.n}: ${fmt(s.v[k])}${nota}` : `${fmt(s.v[k])}${nota}`);
         });
         if (!fRef) { cursor.setAttribute('visibility', 'hidden'); tip.hidden = true; return; }
         cl.setAttribute('x1', String(xRef)); cl.setAttribute('x2', String(xRef));
         cursor.setAttribute('visibility', 'visible');
         const g = zonasGuia.find((z) => Math.abs(z.x - p.x) <= 6);
-        tip.textContent = `${fechaTxt(fRef)} · ${filas.join(' · ')}${g ? ` · ${g.txt}` : ''}`;
+        tip.textContent = `${D.m ? `${MESES[+fRef.slice(5, 7) - 1]} ${fRef.slice(0, 4)}` : fechaTxt(fRef)} · ${filas.join(' · ')}${g ? ` · ${g.txt}` : ''}`;
         tip.hidden = false;
         tip.style.left = `${Math.min(Math.max(xRef, 120), ancho - 120)}px`;
         tip.style.top = `${yMin - 10}px`;
