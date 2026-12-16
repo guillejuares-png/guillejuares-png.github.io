@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-12T13:09:01.302Z",
+ "actualizado": "2026-12-16T01:47:44.088Z",
  "horas": 24,
- "leidas": 81,
+ "leidas": 117,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -12,122 +12,146 @@
  "local": {
   "delDia": [
    {
-    "tema": "Dólar",
-    "titulo": "Semana financiera: el riesgo país se consolidó por encima de los 900 puntos y el dólar alcanzó un nuevo máximo",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Semana financiera: el riesgo país se consolidó por encima de los 900 puntos y el dólar alcanzó un nuevo máximo",
-      "url": "https://www.infobae.com/economia/2026/12/12/semana-financiera-el-riesgo-pais-se-consolido-por-encima-de-los-900-puntos-y-el-dolar-alcanzo-un-nuevo-maximo/",
-      "fecha": "2026-12-12T05:16:26.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "Cautela en los mercados: subieron los dólares paralelos, cayeron los bonos y el riesgo país escaló a 940 puntos",
-      "url": "https://www.cronista.com/finanzas-mercados/cautela-en-los-mercados-subieron-los-dolares-paralelos-cayeron-los-bonos-y-el-riesgo-pais-escalo-a-940-puntos/",
-      "fecha": "2026-12-11T22:56:06.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "El riesgo país volvió a subir pese a las expectativas de recompra de deuda, pero el MSCI Merval ganó más de 2% en la semana",
-      "url": "https://www.ambito.com/finanzas/el-riesgo-pais-vuelve-subir-y-se-acerca-los-940-puntos-basicos-la-ultima-rueda-la-semana-n6354835",
-      "fecha": "2026-12-11T22:53:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Tasas",
-    "titulo": "Plazo fijo: cuál es la tasa de interés banco por banco este viernes 11 de diciembre",
-    "notas": [
-     {
-      "medio": "La Nación",
-      "titulo": "Plazo fijo: cuál es la tasa de interés banco por banco este viernes 11 de diciembre",
-      "url": "https://www.lanacion.com.ar/economia/plazo-fijo-cual-es-la-tasa-de-interes-banco-por-banco-este-viernes-11-de-diciembre-nid11122026/",
-      "fecha": "2026-12-11T17:44:17.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Plazo fijo: cuánto obtenés al invertir $250.000 en 30 y en 60 días",
-      "url": "https://www.ambito.com/economia/plazo-fijo-cuanto-obtenes-al-invertir-250000-30-y-60-dias-n6354114",
-      "fecha": "2026-12-11T17:00:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "Plazo fijo vs billeteras virtuales: cuánto rinde depositar $500.000 hoy en cada banco y cuál conviene más",
-      "url": "https://www.infobae.com/economia/2026/12/11/plazo-fijo-vs-billeteras-virtuales-cuanto-rinde-depositar-500000-hoy-en-cada-banco-y-cual-conviene-mas/",
-      "fecha": "2026-12-11T13:29:25.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "Dólar y riesgo político: el círculo vicioso que amenaza la economía de Milei en el 2027 electoral",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Dólar y riesgo político: el círculo vicioso que amenaza la economía de Milei en el 2027 electoral",
-      "url": "https://www.cronista.com/economia-politica/dolar-y-riesgo-politico-el-circulo-vicioso-que-amenaza-la-economia-de-milei-en-el-2027-electoral/",
-      "fecha": "2026-12-12T12:24:28.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Economía 2027: qué proyecta la city para el dólar, la inflación y el crecimiento en un año electoral",
-      "url": "https://www.ambito.com/economia/2027-que-proyecta-la-city-el-dolar-la-inflacion-y-el-crecimiento-un-ano-electoral-n6354969",
-      "fecha": "2026-12-12T10:00:00.000Z"
-     }
-    ]
-   },
-   {
     "tema": "Inflación",
-    "titulo": "Inflación de noviembre: tras el dato de CABA, consultoras recalibran pronósticos y prevén un IPC del 1,7%",
+    "titulo": "Milei y Caputo celebraron el dato de inflación de noviembre: “Es la más baja desde mayo de 2020″",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Inflación de noviembre: tras el dato de CABA, consultoras recalibran pronósticos y prevén un IPC del 1,7%",
-      "url": "https://www.ambito.com/economia/inflacion-noviembre-el-dato-caba-consultoras-recalibran-pronosticos-y-preven-un-ipc-del-17-n6355053",
-      "fecha": "2026-12-11T22:42:00.000Z"
+      "medio": "Infobae",
+      "titulo": "Milei y Caputo celebraron el dato de inflación de noviembre: “Es la más baja desde mayo de 2020″",
+      "url": "https://www.infobae.com/economia/2026/12/15/milei-y-caputo-celebraron-el-dato-de-inflacion-de-noviembre-es-la-mas-baja-desde-mayo-de-2020/",
+      "fecha": "2026-12-15T22:14:00.000Z"
      },
      {
-      "medio": "Infobae",
-      "titulo": "El dato de inflación de CABA alimenta expectativas de un IPC nacional menor de lo esperado en noviembre",
-      "url": "https://www.infobae.com/economia/2026/12/11/el-dato-de-inflacion-de-caba-alimenta-expectativas-de-un-ipc-nacional-menor-de-lo-esperado-en-noviembre/",
-      "fecha": "2026-12-11T15:57:27.000Z"
+      "medio": "La Nación",
+      "titulo": "Caputo celebró el descenso de la inflación en noviembre y destacó la baja de la Canasta Básica Alimentaria",
+      "url": "https://www.lanacion.com.ar/economia/caputo-celebro-el-descenso-de-la-inflacion-en-noviembre-y-destaco-la-baja-de-la-canasta-basica-nid15122026/",
+      "fecha": "2026-12-15T20:01:01.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "La inflación fue de 1,5% en noviembre, la más baja del año: en lo que va del 2026 acumula 28,3%",
+      "url": "https://www.cronista.com/economia-politica/el-indec-publica-la-inflacion-de-noviembre-que-numero-proyectan-las-consultoras/",
+      "fecha": "2026-12-15T19:54:56.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "El costo de la canasta básica alimentaria cayó 0,4% en noviembre, según el INDEC",
+      "url": "https://www.ambito.com/economia/el-costo-la-canasta-basica-alimentaria-cayo-04-noviembre-segun-el-indec-n6356178",
+      "fecha": "2026-12-15T19:24:00.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "El BCRA no compró dólares por segunda rueda al hilo, aunque las reservas aumentaron u$s431 millones en la semana",
+    "titulo": "El Banco Central realizó la mayor compra de dólares del mes y las reservas superaron los USD 50.000 millones",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "El BCRA no compró dólares por segunda rueda al hilo, aunque las reservas aumentaron u$s431 millones en la semana",
-      "url": "https://www.ambito.com/finanzas/el-bcra-no-compro-dolares-segunda-rueda-pero-las-reservas-subieron-us431-millones-la-semana-n6355051",
-      "fecha": "2026-12-11T22:40:00.000Z"
+      "medio": "Infobae",
+      "titulo": "El Banco Central realizó la mayor compra de dólares del mes y las reservas superaron los USD 50.000 millones",
+      "url": "https://www.infobae.com/economia/2026/12/15/el-banco-central-realizo-la-mayor-compra-de-dolares-del-mes-y-las-reservas-superaron-los-usd-50000-millones/",
+      "fecha": "2026-12-15T22:10:25.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "El BCRA volvió a comprar dólares y las reservas superaron los u$s 50.000 millones",
+      "url": "https://www.cronista.com/finanzas-mercados/el-bcra-volvio-a-comprar-dolares-y-las-reservas-superaron-los-us-50000-millones/",
+      "fecha": "2026-12-15T21:01:47.000Z"
      },
      {
       "medio": "La Nación",
-      "titulo": "El Banco Central no compró reservas en siete de las últimas 13 ruedas",
-      "url": "https://www.lanacion.com.ar/economia/el-banco-central-no-compro-reservas-en-7-de-las-ultimas-13-ruedas-nid11122026/",
-      "fecha": "2026-12-11T21:16:31.000Z"
+      "titulo": "El Banco Central compró US$101 millones y las reservas volvieron a superar los US$50.000 millones",
+      "url": "https://www.lanacion.com.ar/economia/el-banco-central-compro-us101-millones-y-las-reservas-volvieron-a-superar-los-us50000-millones-nid15122026/",
+      "fecha": "2026-12-15T20:48:37.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "El BCRA compró u$s101 millones luego de tres ruedas en pausa y las reservas superaron los u$s50.000 millones",
+      "url": "https://www.ambito.com/finanzas/el-bcra-compro-us101-millones-luego-tres-ruedas-pausa-y-las-reservas-superaron-los-us50000-millones-n6356221",
+      "fecha": "2026-12-15T20:12:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "BCRA y reservas",
+    "titulo": "Reservas, riesgo país y un nuevo “perdón”: las claves para entender el nuevo reporte del FMI sobre la economía argentina",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Reservas, riesgo país y un nuevo “perdón”: las claves para entender el nuevo reporte del FMI sobre la economía argentina",
+      "url": "https://www.infobae.com/economia/2026/12/16/reservas-riesgo-pais-y-un-nuevo-perdon-las-claves-para-entender-el-nuevo-reporte-del-fmi-sobre-la-economia-argentina/",
+      "fecha": "2026-12-16T00:20:30.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "Tras reunirse con Luis Caputo, Scott Bessent confirmó la continuidad del swap y anticipó una visita para 2027",
+      "url": "https://www.ambito.com/economia/fin-la-cumbre-luis-caputo-y-scott-bessent-fue-una-excelente-reunion-n6356159",
+      "fecha": "2026-12-16T00:12:00.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Bajó el riesgo país: la cumbre Caputo-Bessent le dio un respiro a los bonos y acciones",
+      "url": "https://www.cronista.com/finanzas-mercados/bajo-del-riesgo-pais-expectativa-por-la-ayuda-de-bessent-les-dio-aire-a-los-bonos-y-acciones/",
+      "fecha": "2026-12-15T22:15:12.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Acciones",
+    "titulo": "Con el MSCI Merval en caída, las empresas argentinas aceleran la recompra de acciones",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Con el MSCI Merval en caída, las empresas argentinas aceleran la recompra de acciones",
+      "url": "https://www.ambito.com/finanzas/con-el-msci-merval-caida-las-empresas-argentinas-aceleran-la-recompra-acciones-n6356038",
+      "fecha": "2026-12-15T14:28:00.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Empresas que cotizan en el Merval salieron a recomprar sus acciones: cuántos millones destinaron",
+      "url": "https://www.cronista.com/finanzas-mercados/empresas-que-cotizan-en-el-merval-salieron-a-recomprar-sus-acciones-cuantos-millones-destinaron/",
+      "fecha": "2026-12-15T09:00:01.000Z"
+     },
+     {
+      "medio": "Infobae",
+      "titulo": "Tras el derrumbe bursátil, empresas argentinas salieron a recomprar sus propias acciones",
+      "url": "https://www.infobae.com/economia/2026/12/15/tras-el-derrumbe-bursatil-empresas-argentinas-salieron-a-recomprar-sus-propias-acciones/",
+      "fecha": "2026-12-15T06:10:01.000Z"
      }
     ]
    },
    {
     "tema": "Bonos y riesgo país",
-    "titulo": "Licitación clave: el Gobierno renovó más del 90% de los vencimientos de deuda e inyectó pesos al mercado",
+    "titulo": "El FMI aprobó la tercera revisión del acuerdo con la Argentina y girará los USD 900 millones pendientes",
     "notas": [
      {
       "medio": "Infobae",
-      "titulo": "Licitación clave: el Gobierno renovó más del 90% de los vencimientos de deuda e inyectó pesos al mercado",
-      "url": "https://www.infobae.com/economia/2026/12/11/licitacion-clave-el-gobierno-renovo-mas-del-90-los-vencimientos-de-deuda-e-inyecto-pesos-al-mercado/",
-      "fecha": "2026-12-11T22:15:31.000Z"
+      "titulo": "El FMI aprobó la tercera revisión del acuerdo con la Argentina y girará los USD 900 millones pendientes",
+      "url": "https://www.infobae.com/economia/2026/12/15/el-fmi-aprobo-la-tercera-revision-del-acuerdo-con-la-argentina-y-girara-los-usd-900-millones-pendientes/",
+      "fecha": "2026-12-15T23:58:49.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "El FMI aprobó la tercera revisión del acuerdo con la Argentina y habilitó un desembolso de u$s900 millones",
+      "url": "https://www.ambito.com/el-fmi-aprobo-la-tercera-revision-del-acuerdo-la-argentina-y-desembolsara-us900-millones-n6356298",
+      "fecha": "2026-12-15T23:42:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Fiscal e impuestos",
+    "titulo": "La economía del conocimiento exportó un récord de USD 10.500 millones, pero el superávit se derrumbó 46% en dos años",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "La economía del conocimiento exportó un récord de USD 10.500 millones, pero el superávit se derrumbó 46% en dos años",
+      "url": "https://www.infobae.com/economia/2026/12/15/la-economia-del-conocimiento-exporto-un-record-de-usd-10500-millones-pero-el-superavit-se-derrumbo-46-en-dos-anos/",
+      "fecha": "2026-12-15T19:38:00.000Z"
      },
      {
       "medio": "La Nación",
-      "titulo": "Licitación de deuda: el Gobierno no renovó el total de lo que le vence y liberará $1,3 billones a la calle",
-      "url": "https://www.lanacion.com.ar/economia/licitacion-de-deuda-el-gobierno-no-renovo-el-total-de-lo-que-le-vence-y-liberara-13-billones-a-la-nid11122026/",
-      "fecha": "2026-12-11T22:05:16.000Z"
+      "titulo": "Economía del conocimiento: crecen las exportaciones, pero cae el empleo",
+      "url": "https://www.lanacion.com.ar/economia/economia-del-conocimiento-crecen-las-exportaciones-pero-cae-el-empleo-nid15122026/",
+      "fecha": "2026-12-15T18:49:11.000Z"
      }
     ]
    }
@@ -135,85 +159,85 @@
   "resto": [
    {
     "tema": "Dólar",
-    "titulo": "Suerte dispar: es récord la exportación de lácteos y llegan millones de dólares, pero los tamberos pierden rentabilidad",
+    "titulo": "JP Morgan espera un dólar fuerte para 2027: Argentina, en otro partido",
     "notas": [
      {
-      "medio": "La Nación",
-      "titulo": "Suerte dispar: es récord la exportación de lácteos y llegan millones de dólares, pero los tamberos pierden rentabilidad",
-      "url": "https://www.lanacion.com.ar/economia/campo/suerte-dispar-es-record-la-exportacion-de-lacteos-y-llegan-millones-de-dolares-pero-los-tamberos-nid11122026/",
-      "fecha": "2026-12-11T19:52:47.000Z"
+      "medio": "El Cronista",
+      "titulo": "JP Morgan espera un dólar fuerte para 2027: Argentina, en otro partido",
+      "url": "https://www.cronista.com/finanzas-mercados/jp-morgan-espera-un-dolar-fuerte-para-2027-argentina-en-otro-partido/",
+      "fecha": "2026-12-15T15:01:55.000Z"
      },
      {
+      "medio": "Ámbito",
+      "titulo": "Dólares e inversiones: proyectan una mayor llegada de capitales a la Argentina en 2027, pero alertan por las urnas",
+      "url": "https://www.ambito.com/economia/inversiones-el-iif-proyecta-un-mayor-flujo-extranjero-argentina-2027-n6355847",
+      "fecha": "2026-12-15T10:00:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Fiscal e impuestos",
+    "titulo": "Empleadas domésticas: el nuevo documento de ARCA que facilitará los trámites bancarios y de alquiler",
+    "notas": [
+     {
       "medio": "El Cronista",
-      "titulo": "Los dólares del récord exportador tienen dueño (y no es el Estado)",
-      "url": "https://www.cronista.com/economia-politica/los-dolares-del-record-exportador-tienen-dueno-y-no-es-el-estado/",
-      "fecha": "2026-12-11T17:42:52.000Z"
+      "titulo": "Empleadas domésticas: el nuevo documento de ARCA que facilitará los trámites bancarios y de alquiler",
+      "url": "https://www.cronista.com/economia-politica/empleadas-domesticas-el-nuevo-documento-de-arca-que-facilitara-los-tramites-bancarios-y-de-alquiler/",
+      "fecha": "2026-12-15T15:00:32.000Z"
+     },
+     {
+      "medio": "Infobae",
+      "titulo": "Empleadas domésticas: ARCA habilita una nueva herramienta para acreditar ingresos y facilitar trámites",
+      "url": "https://www.infobae.com/economia/2026/12/15/empleadas-domesticas-arca-habilita-una-nueva-herramienta-para-acreditar-ingresos-y-facilitar-tramites/",
+      "fecha": "2026-12-15T12:59:47.000Z"
      }
     ]
    },
    {
     "tema": "BCRA y reservas",
-    "titulo": "Martín Redrado subrayó que \"la reforma del Banco Central es la más importante que se hizo en la era Milei\"",
+    "titulo": "Luis Caputo celebró la renovación del swap y analiza recomprar deuda",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Martín Redrado subrayó que \"la reforma del Banco Central es la más importante que se hizo en la era Milei\"",
-      "url": "https://www.ambito.com/economia/martin-redrado-subrayo-que-la-reforma-del-banco-central-es-la-mas-importante-que-se-hizo-la-era-milei-n6354927",
-      "fecha": "2026-12-11T16:07:57.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "Martín Redrado, economista: “La reforma del Banco Central es la más importante que se hizo en la era Milei”",
-      "url": "https://www.lanacion.com.ar/economia/martin-redrado-economista-la-reforma-del-banco-central-es-la-mas-importante-que-se-hizo-en-la-era-nid11122026/",
-      "fecha": "2026-12-11T13:34:34.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Inflación",
-    "titulo": "Inflación: el dato del INDEC está cada vez más cerca y los alimentos muestran dos señales contrapuestas",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Inflación: el dato del INDEC está cada vez más cerca y los alimentos muestran dos señales contrapuestas",
-      "url": "https://www.cronista.com/economia-politica/inflacion-el-dato-del-indec-esta-cada-vez-mas-cerca-y-los-alimentos-muestran-dos-senales-contrapuestas/",
-      "fecha": "2026-12-12T12:24:09.000Z"
+      "titulo": "Luis Caputo celebró la renovación del swap y analiza recomprar deuda",
+      "url": "https://www.ambito.com/economia/luis-caputo-celebro-la-renovacion-del-swap-y-analiza-recomprar-deuda-n6356315",
+      "fecha": "2026-12-16T01:25:00.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "Inversores moderados: cómo funciona la estrategia de Cocos para buscar rendimientos en dólares y diversificar los ahorros en 2027",
+    "titulo": "El FMI advirtió que la debilidad económica podría presionar al dólar en 2027 y detalló el plan de intervención oficial",
     "notas": [
      {
-      "medio": "El Cronista",
-      "titulo": "Inversores moderados: cómo funciona la estrategia de Cocos para buscar rendimientos en dólares y diversificar los ahorros en 2027",
-      "url": "https://www.cronista.com/finanzas-mercados/inversores-moderados-como-funciona-la-estrategia-de-cocos-para-buscar-rendimientos-en-dolares-y-diversificar-los-ahorros-en-2027/",
-      "fecha": "2026-12-12T11:05:00.000Z"
+      "medio": "La Nación",
+      "titulo": "El FMI advirtió que la debilidad económica podría presionar al dólar en 2027 y detalló el plan de intervención oficial",
+      "url": "https://www.lanacion.com.ar/economia/el-fmi-advirtio-que-la-debilidad-economica-podria-presionar-al-dolar-en-2027-y-detallo-el-plan-de-nid15122026/",
+      "fecha": "2026-12-16T01:17:01.000Z"
      }
     ]
    },
    {
-    "tema": "Tasas",
-    "titulo": "Las tasas de la polémica. Nueve claves sobre los caminos rurales de la provincia de Buenos Aires",
+    "tema": "Inflación",
+    "titulo": "El fantasma de la inflación, la maquinita y el plan platita: el video hecho con IA con el que Milei festejó la inflación de 1,5%",
     "notas": [
      {
-      "medio": "La Nación",
-      "titulo": "Las tasas de la polémica. Nueve claves sobre los caminos rurales de la provincia de Buenos Aires",
-      "url": "https://www.lanacion.com.ar/economia/campo/las-tasas-de-la-polemica-nueve-claves-sobre-los-caminos-de-la-provincia-de-buenos-aires-nid12122026/",
-      "fecha": "2026-12-12T10:47:23.000Z"
+      "medio": "Infobae",
+      "titulo": "El fantasma de la inflación, la maquinita y el plan platita: el video hecho con IA con el que Milei festejó la inflación de 1,5%",
+      "url": "https://www.infobae.com/economia/2026/12/15/el-fantasma-de-la-inflacion-la-maquinita-y-el-plan-platita-el-video-hecho-con-ia-con-el-que-milei-festejo-la-inflacion-de-15/",
+      "fecha": "2026-12-16T01:07:18.000Z"
      }
     ]
    },
    {
     "tema": "Bonos y riesgo país",
-    "titulo": "Coparticipación: a 30 años de una deuda constitucional, qué provincias ganan y cuáles pierden con el actual reparto",
+    "titulo": "El FMI le otorgó un waiver a la Argentina por no cumplir las metas fiscales de junio",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Coparticipación: a 30 años de una deuda constitucional, qué provincias ganan y cuáles pierden con el actual reparto",
-      "url": "https://www.ambito.com/economia/coparticipacion-30-anos-una-deuda-constitucional-que-provincias-ganan-y-cuales-pierden-el-actual-reparto-n6355044",
-      "fecha": "2026-12-12T10:00:00.000Z"
+      "titulo": "El FMI le otorgó un waiver a la Argentina por no cumplir las metas fiscales de junio",
+      "url": "https://www.ambito.com/economia/el-fmi-le-otorgo-un-waiver-la-argentina-no-cumplir-las-metas-fiscales-junio-n6356308",
+      "fecha": "2026-12-16T00:42:00.000Z"
      }
     ]
    }
@@ -222,70 +246,94 @@
  "mundo": {
   "delDia": [
    {
-    "tema": "Actividad y empleo",
-    "titulo": "Argentina llegó al millón de barriles diarios de petróleo y la industria ya proyecta duplicarlo",
+    "tema": "BCRA y reservas",
+    "titulo": "“EEUU está plenamente comprometido con la estabilización de Argentina”: Bessent confirmó el swap y dijo que visitará el país en 2027",
     "notas": [
      {
-      "medio": "El Cronista",
-      "titulo": "Argentina llegó al millón de barriles diarios de petróleo y la industria ya proyecta duplicarlo",
-      "url": "https://www.cronista.com/economia-politica/argentina-se-encamina-al-millon-de-barriles-diarios-y-la-industria-ya-proyecta-duplicarlo/",
-      "fecha": "2026-12-11T20:32:05.000Z"
+      "medio": "Infobae",
+      "titulo": "“EEUU está plenamente comprometido con la estabilización de Argentina”: Bessent confirmó el swap y dijo que visitará el país en 2027",
+      "url": "https://www.infobae.com/economia/2026/12/15/caputo-se-reunio-con-el-secretario-del-tesoro-de-eeuu-scott-bessent-mas-tarde-daremos-precisiones/",
+      "fecha": "2026-12-16T01:35:00.000Z"
      },
      {
+      "medio": "La Nación",
+      "titulo": "Luis Caputo destacó la relación “fluida” con EE.UU. y dijo que el riesgo país sube por el “lío internacional”",
+      "url": "https://www.lanacion.com.ar/economia/luis-caputo-destaco-la-relacion-fluida-con-eeuu-y-dijo-que-el-riesgo-pais-sube-por-y-el-lio-nid15122026/",
+      "fecha": "2026-12-16T01:30:17.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Tras el encuentro de Caputo con Bessent, EE.UU. confirmó la renovación del swap con Argentina",
+      "url": "https://www.cronista.com/economia-politica/caputo-se-reunio-con-scott-bessent-en-el-g20-y-anticipo-que-mas-tarde-dara-precisiones-sobre-el-encuentro/",
+      "fecha": "2026-12-15T18:56:41.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "Peter Lamelas alimentó las expectativas de una ayuda del Tesoro de EEUU antes de la reunión entre Caputo y Bessent",
+    "notas": [
+     {
       "medio": "Infobae",
-      "titulo": "Récord histórico: la producción de petróleo alcanzó el millón de barriles diarios por el boom de Vaca Muerta",
-      "url": "https://www.infobae.com/economia/2026/12/11/record-historico-la-produccion-de-petroleo-alcanzo-el-millon-de-barriles-diarios-por-el-boom-de-vaca-muerta/",
-      "fecha": "2026-12-11T20:08:30.000Z"
+      "titulo": "Peter Lamelas alimentó las expectativas de una ayuda del Tesoro de EEUU antes de la reunión entre Caputo y Bessent",
+      "url": "https://www.infobae.com/economia/2026/12/15/peter-lamelas-alimento-las-expectativas-de-una-ayuda-del-tesoro-de-eeuu-antes-de-la-reunion-entre-caputo-y-bessent/",
+      "fecha": "2026-12-15T14:06:12.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "El embajador Peter Lamelas anticipó novedades del Tesoro de EEUU y dio una pista sobre Scott Bessent",
+      "url": "https://www.ambito.com/economia/el-embajador-peter-lamelas-anticipo-novedades-del-tesoro-eeuu-y-dio-una-pista-scott-bessent-n6355983",
+      "fecha": "2026-12-15T12:50:00.000Z"
      }
     ]
    }
   ],
   "resto": [
    {
-    "tema": "Mundo",
-    "titulo": "China convoca a GM y otros fabricantes de autos de EE.UU. por ley de vehículos conectados",
+    "tema": "Inflación",
+    "titulo": "Wall Street no encuentra piso: los temores por la inflación y la IA volvieron a golpear al mercado",
     "notas": [
      {
-      "medio": "Investing.com",
-      "titulo": "China convoca a GM y otros fabricantes de autos de EE.UU. por ley de vehículos conectados",
-      "url": "https://es.investing.com/news/stock-market-news/china-convoca-a-gm-y-otros-fabricantes-de-autos-de-eeuu-por-ley-de-vehiculos-conectados-3963353",
-      "fecha": "2026-12-12T12:30:00.000Z"
+      "medio": "Ámbito",
+      "titulo": "Wall Street no encuentra piso: los temores por la inflación y la IA volvieron a golpear al mercado",
+      "url": "https://www.ambito.com/finanzas/wall-street-busca-recuperarse-el-balance-oracle-mientras-repunta-el-oro-y-cae-el-petroleo-us84-n6355936",
+      "fecha": "2026-12-16T01:44:00.000Z"
      }
     ]
    },
    {
     "tema": "Acciones",
-    "titulo": "Las acciones europeas podrían quedarse atrás frente a EE.UU. en 2027",
+    "titulo": "Los futuros de las acciones caen por temor a subidas de tipos y pérdidas tecnológicas",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Las acciones europeas podrían quedarse atrás frente a EE.UU. en 2027",
-      "url": "https://es.investing.com/news/stock-market-news/las-acciones-europeas-podrian-rezagarse-frente-a-eeuu-en-2027-3963339",
-      "fecha": "2026-12-12T11:04:03.000Z"
+      "titulo": "Los futuros de las acciones caen por temor a subidas de tipos y pérdidas tecnológicas",
+      "url": "https://es.investing.com/news/stock-market-news/los-futuros-de-las-acciones-caen-por-temor-a-subidas-de-tipos-y-perdidas-tecnologicas-3966626",
+      "fecha": "2026-12-16T01:15:53.000Z"
      }
     ]
    },
    {
     "tema": "Mundo",
-    "titulo": "El reloj demográfico de Europa marca cada vez más fuerte",
+    "titulo": "Westpac advierte de mayores cargos por deterioro crediticio en 2027",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "El reloj demográfico de Europa marca cada vez más fuerte",
-      "url": "https://es.investing.com/news/economy-news/el-reloj-demografico-de-europa-marca-cada-vez-mas-fuerte-3963329",
-      "fecha": "2026-12-12T09:45:09.000Z"
+      "titulo": "Westpac advierte de mayores cargos por deterioro crediticio en 2027",
+      "url": "https://es.investing.com/news/stock-market-news/westpac-advierte-de-mayores-cargos-por-deterioro-crediticio-en-2027-3966602",
+      "fecha": "2026-12-15T23:48:07.000Z"
      }
     ]
    },
    {
     "tema": "Acciones",
-    "titulo": "¿Pueden las acciones de la eurozona recuperar su ventaja frente a Reino Unido y Suiza?",
+    "titulo": "Las acciones de Allstate caen un 2% tras revelar ciberataques con IA",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "¿Pueden las acciones de la eurozona recuperar su ventaja frente a Reino Unido y Suiza?",
-      "url": "https://es.investing.com/news/stock-market-news/pueden-las-acciones-de-la-eurozona-recuperar-su-ventaja-frente-a-reino-unido-y-suiza-3963296",
-      "fecha": "2026-12-12T04:57:41.000Z"
+      "titulo": "Las acciones de Allstate caen un 2% tras revelar ciberataques con IA",
+      "url": "https://es.investing.com/news/stock-market-news/las-acciones-de-allstate-caen-un-2-tras-revelar-ciberataques-con-ia-3966572",
+      "fecha": "2026-12-15T22:29:10.000Z"
      }
     ]
    }
