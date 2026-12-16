@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-16T01:47:44.088Z",
+ "actualizado": "2026-12-16T12:47:22.689Z",
  "horas": 24,
- "leidas": 117,
+ "leidas": 120,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -13,109 +13,97 @@
   "delDia": [
    {
     "tema": "Inflación",
-    "titulo": "Milei y Caputo celebraron el dato de inflación de noviembre: “Es la más baja desde mayo de 2020″",
+    "titulo": "A cuánto habría llegado la inflación de noviembre con el nuevo índice de precios que el Gobierno postergó",
     "notas": [
      {
       "medio": "Infobae",
-      "titulo": "Milei y Caputo celebraron el dato de inflación de noviembre: “Es la más baja desde mayo de 2020″",
-      "url": "https://www.infobae.com/economia/2026/12/15/milei-y-caputo-celebraron-el-dato-de-inflacion-de-noviembre-es-la-mas-baja-desde-mayo-de-2020/",
-      "fecha": "2026-12-15T22:14:00.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "Caputo celebró el descenso de la inflación en noviembre y destacó la baja de la Canasta Básica Alimentaria",
-      "url": "https://www.lanacion.com.ar/economia/caputo-celebro-el-descenso-de-la-inflacion-en-noviembre-y-destaco-la-baja-de-la-canasta-basica-nid15122026/",
-      "fecha": "2026-12-15T20:01:01.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "La inflación fue de 1,5% en noviembre, la más baja del año: en lo que va del 2026 acumula 28,3%",
-      "url": "https://www.cronista.com/economia-politica/el-indec-publica-la-inflacion-de-noviembre-que-numero-proyectan-las-consultoras/",
-      "fecha": "2026-12-15T19:54:56.000Z"
+      "titulo": "A cuánto habría llegado la inflación de noviembre con el nuevo índice de precios que el Gobierno postergó",
+      "url": "https://www.infobae.com/economia/2026/12/16/a-cuanto-habria-llegado-la-inflacion-de-noviembre-con-el-nuevo-indice-de-precios-que-el-gobierno-postergo/",
+      "fecha": "2026-12-16T11:17:09.000Z"
      },
      {
       "medio": "Ámbito",
-      "titulo": "El costo de la canasta básica alimentaria cayó 0,4% en noviembre, según el INDEC",
-      "url": "https://www.ambito.com/economia/el-costo-la-canasta-basica-alimentaria-cayo-04-noviembre-segun-el-indec-n6356178",
-      "fecha": "2026-12-15T19:24:00.000Z"
+      "titulo": "El dólar sigue en calma y en enero el ajuste de las bandas bajará de ritmo tras el dato de inflación",
+      "url": "https://www.ambito.com/finanzas/el-dolar-sigue-calma-y-enero-el-ajuste-las-bandas-bajara-ritmo-el-dato-inflacion-n6356346",
+      "fecha": "2026-12-16T10:51:00.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Inflación: tras el 1,5% de noviembre, cómo cierra 2026 y qué mirar de cara al año electoral",
+      "url": "https://www.cronista.com/economia-politica/inflacion-tras-el-15-de-noviembre-como-cierra-2026-y-que-mirar-de-cara-al-ano-electoral/",
+      "fecha": "2026-12-16T09:00:01.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "La inflación se desaceleró a 1,5% en noviembre y cerrará el año en torno al 30%",
+      "url": "https://www.lanacion.com.ar/economia/la-inflacion-se-desacelero-a-15-en-noviembre-y-cerrara-el-ano-en-torno-al-30-nid15122026/",
+      "fecha": "2026-12-16T05:51:49.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "El Banco Central realizó la mayor compra de dólares del mes y las reservas superaron los USD 50.000 millones",
+    "titulo": "Dólar: qué planteos hizo el FMI sobre la política cambiaria y la acumulación de reservas para 2027",
     "notas": [
      {
-      "medio": "Infobae",
-      "titulo": "El Banco Central realizó la mayor compra de dólares del mes y las reservas superaron los USD 50.000 millones",
-      "url": "https://www.infobae.com/economia/2026/12/15/el-banco-central-realizo-la-mayor-compra-de-dolares-del-mes-y-las-reservas-superaron-los-usd-50000-millones/",
-      "fecha": "2026-12-15T22:10:25.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "El BCRA volvió a comprar dólares y las reservas superaron los u$s 50.000 millones",
-      "url": "https://www.cronista.com/finanzas-mercados/el-bcra-volvio-a-comprar-dolares-y-las-reservas-superaron-los-us-50000-millones/",
-      "fecha": "2026-12-15T21:01:47.000Z"
+      "medio": "Ámbito",
+      "titulo": "Dólar: qué planteos hizo el FMI sobre la política cambiaria y la acumulación de reservas para 2027",
+      "url": "https://www.ambito.com/finanzas/dolar-que-planteos-hizo-el-fmi-la-politica-cambiaria-y-la-acumulacion-reservas-cara-2027-n6356357",
+      "fecha": "2026-12-16T11:47:00.000Z"
      },
      {
       "medio": "La Nación",
-      "titulo": "El Banco Central compró US$101 millones y las reservas volvieron a superar los US$50.000 millones",
-      "url": "https://www.lanacion.com.ar/economia/el-banco-central-compro-us101-millones-y-las-reservas-volvieron-a-superar-los-us50000-millones-nid15122026/",
-      "fecha": "2026-12-15T20:48:37.000Z"
+      "titulo": "Luz verde del FMI: pidió al Gobierno seguir sumando dólares a las reservas y darle flexibilidad al tipo de cambio",
+      "url": "https://www.lanacion.com.ar/economia/el-fmi-aprobo-la-tercera-revision-del-acuerdo-con-la-argentina-y-girara-us900-millones-nid15122026/",
+      "fecha": "2026-12-16T06:40:28.000Z"
      },
      {
-      "medio": "Ámbito",
-      "titulo": "El BCRA compró u$s101 millones luego de tres ruedas en pausa y las reservas superaron los u$s50.000 millones",
-      "url": "https://www.ambito.com/finanzas/el-bcra-compro-us101-millones-luego-tres-ruedas-pausa-y-las-reservas-superaron-los-us50000-millones-n6356221",
-      "fecha": "2026-12-15T20:12:00.000Z"
+      "medio": "El Cronista",
+      "titulo": "Argentina aprobó ante el FMI, pero las reservas no alcanzan: el duro planteo sobre el dólar y un “plan B”",
+      "url": "https://www.cronista.com/economia-politica/argentina-paso-el-examen-del-fmi-y-recibe-us-900-millones-pero-con-necesidades-financieras-y-riesgo-pais-en-la-mira/",
+      "fecha": "2026-12-16T00:31:47.000Z"
      }
     ]
    },
    {
-    "tema": "BCRA y reservas",
-    "titulo": "Reservas, riesgo país y un nuevo “perdón”: las claves para entender el nuevo reporte del FMI sobre la economía argentina",
+    "tema": "Dólar",
+    "titulo": "Blindar la cartera en dólares: qué ONs elegir ante el riesgo electoral",
     "notas": [
      {
+      "medio": "El Cronista",
+      "titulo": "Blindar la cartera en dólares: qué ONs elegir ante el riesgo electoral",
+      "url": "https://www.cronista.com/finanzas-mercados/blindar-la-cartera-en-dolares-que-ons-elegir-ante-el-riesgo-electoral/",
+      "fecha": "2026-12-16T11:00:00.000Z"
+     },
+     {
       "medio": "Infobae",
-      "titulo": "Reservas, riesgo país y un nuevo “perdón”: las claves para entender el nuevo reporte del FMI sobre la economía argentina",
-      "url": "https://www.infobae.com/economia/2026/12/16/reservas-riesgo-pais-y-un-nuevo-perdon-las-claves-para-entender-el-nuevo-reporte-del-fmi-sobre-la-economia-argentina/",
-      "fecha": "2026-12-16T00:20:30.000Z"
+      "titulo": "Dólar, deuda, crisis externa y tensión electoral: qué riesgos identificó el FMI para la economía argentina",
+      "url": "https://www.infobae.com/economia/2026/12/16/dolar-deuda-crisis-externa-y-tension-electoral-los-posibles-riesgos-que-identifico-el-fmi-de-cara-a-2027/",
+      "fecha": "2026-12-16T10:18:29.000Z"
      },
      {
       "medio": "Ámbito",
       "titulo": "Tras reunirse con Luis Caputo, Scott Bessent confirmó la continuidad del swap y anticipó una visita para 2027",
       "url": "https://www.ambito.com/economia/fin-la-cumbre-luis-caputo-y-scott-bessent-fue-una-excelente-reunion-n6356159",
       "fecha": "2026-12-16T00:12:00.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "Bajó el riesgo país: la cumbre Caputo-Bessent le dio un respiro a los bonos y acciones",
-      "url": "https://www.cronista.com/finanzas-mercados/bajo-del-riesgo-pais-expectativa-por-la-ayuda-de-bessent-les-dio-aire-a-los-bonos-y-acciones/",
-      "fecha": "2026-12-15T22:15:12.000Z"
      }
     ]
    },
    {
-    "tema": "Acciones",
-    "titulo": "Con el MSCI Merval en caída, las empresas argentinas aceleran la recompra de acciones",
+    "tema": "Tasas",
+    "titulo": "Pese a la baja de la inflación, volvieron a subir las tasas: cómo impacta en plazos fijos y créditos",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Con el MSCI Merval en caída, las empresas argentinas aceleran la recompra de acciones",
-      "url": "https://www.ambito.com/finanzas/con-el-msci-merval-caida-las-empresas-argentinas-aceleran-la-recompra-acciones-n6356038",
-      "fecha": "2026-12-15T14:28:00.000Z"
-     },
-     {
       "medio": "El Cronista",
-      "titulo": "Empresas que cotizan en el Merval salieron a recomprar sus acciones: cuántos millones destinaron",
-      "url": "https://www.cronista.com/finanzas-mercados/empresas-que-cotizan-en-el-merval-salieron-a-recomprar-sus-acciones-cuantos-millones-destinaron/",
-      "fecha": "2026-12-15T09:00:01.000Z"
+      "titulo": "Pese a la baja de la inflación, volvieron a subir las tasas: cómo impacta en plazos fijos y créditos",
+      "url": "https://www.cronista.com/finanzas-mercados/pese-a-la-baja-de-la-inflacion-volvieron-a-subir-las-tasas-como-impacta-en-plazos-fijos-y-creditos/",
+      "fecha": "2026-12-16T09:00:01.000Z"
      },
      {
-      "medio": "Infobae",
-      "titulo": "Tras el derrumbe bursátil, empresas argentinas salieron a recomprar sus propias acciones",
-      "url": "https://www.infobae.com/economia/2026/12/15/tras-el-derrumbe-bursatil-empresas-argentinas-salieron-a-recomprar-sus-propias-acciones/",
-      "fecha": "2026-12-15T06:10:01.000Z"
+      "medio": "La Nación",
+      "titulo": "Sturzenegger cuestionó a los bancos por las tasas de los plazos fijos UVA",
+      "url": "https://www.lanacion.com.ar/economia/sturzenegger-cuestiono-a-los-bancos-por-las-tasas-de-los-plazos-fijos-uva-nid15122026/",
+      "fecha": "2026-12-15T14:47:57.000Z"
      }
     ]
    },
@@ -138,6 +126,26 @@
     ]
    },
    {
+    "tema": "Dólar",
+    "titulo": "El Banco Central realizó la mayor compra de dólares del mes y las reservas superaron los USD 50.000 millones",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "El Banco Central realizó la mayor compra de dólares del mes y las reservas superaron los USD 50.000 millones",
+      "url": "https://www.infobae.com/economia/2026/12/15/el-banco-central-realizo-la-mayor-compra-de-dolares-del-mes-y-las-reservas-superaron-los-usd-50000-millones/",
+      "fecha": "2026-12-15T22:10:25.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "El Banco Central compró US$101 millones y las reservas volvieron a superar los US$50.000 millones",
+      "url": "https://www.lanacion.com.ar/economia/el-banco-central-compro-us101-millones-y-las-reservas-volvieron-a-superar-los-us50000-millones-nid15122026/",
+      "fecha": "2026-12-15T20:48:37.000Z"
+     }
+    ]
+   }
+  ],
+  "resto": [
+   {
     "tema": "Fiscal e impuestos",
     "titulo": "La economía del conocimiento exportó un récord de USD 10.500 millones, pero el superávit se derrumbó 46% en dos años",
     "notas": [
@@ -152,26 +160,6 @@
       "titulo": "Economía del conocimiento: crecen las exportaciones, pero cae el empleo",
       "url": "https://www.lanacion.com.ar/economia/economia-del-conocimiento-crecen-las-exportaciones-pero-cae-el-empleo-nid15122026/",
       "fecha": "2026-12-15T18:49:11.000Z"
-     }
-    ]
-   }
-  ],
-  "resto": [
-   {
-    "tema": "Dólar",
-    "titulo": "JP Morgan espera un dólar fuerte para 2027: Argentina, en otro partido",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "JP Morgan espera un dólar fuerte para 2027: Argentina, en otro partido",
-      "url": "https://www.cronista.com/finanzas-mercados/jp-morgan-espera-un-dolar-fuerte-para-2027-argentina-en-otro-partido/",
-      "fecha": "2026-12-15T15:01:55.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Dólares e inversiones: proyectan una mayor llegada de capitales a la Argentina en 2027, pero alertan por las urnas",
-      "url": "https://www.ambito.com/economia/inversiones-el-iif-proyecta-un-mayor-flujo-extranjero-argentina-2027-n6355847",
-      "fecha": "2026-12-15T10:00:00.000Z"
      }
     ]
    },
@@ -194,50 +182,50 @@
     ]
    },
    {
+    "tema": "Acciones",
+    "titulo": "Amplían la emisión del Cedear de Nvidia por aumento de la demanda en la Bolsa local",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Amplían la emisión del Cedear de Nvidia por aumento de la demanda en la Bolsa local",
+      "url": "https://www.cronista.com/finanzas-mercados/amplian-la-emision-del-cedear-de-nvidia-por-aumento-de-la-demanda-en-la-bolsa-local/",
+      "fecha": "2026-12-16T12:27:31.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Tasas",
+    "titulo": "Plazo fijo: la desaceleración de la inflación mejora el atractivo de las tasas en pesos",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Plazo fijo: la desaceleración de la inflación mejora el atractivo de las tasas en pesos",
+      "url": "https://www.ambito.com/finanzas/plazo-fijo-la-desaceleracion-la-inflacion-mejora-el-atractivo-las-tasas-pesos-n6356391",
+      "fecha": "2026-12-16T12:20:00.000Z"
+     }
+    ]
+   },
+   {
     "tema": "BCRA y reservas",
-    "titulo": "Luis Caputo celebró la renovación del swap y analiza recomprar deuda",
+    "titulo": "El BCRA ya compró casi u$s 17.000 millones: cómo enfrentará las elecciones en 2027",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Luis Caputo celebró la renovación del swap y analiza recomprar deuda",
-      "url": "https://www.ambito.com/economia/luis-caputo-celebro-la-renovacion-del-swap-y-analiza-recomprar-deuda-n6356315",
-      "fecha": "2026-12-16T01:25:00.000Z"
+      "medio": "El Cronista",
+      "titulo": "El BCRA ya compró casi u$s 17.000 millones: cómo enfrentará las elecciones en 2027",
+      "url": "https://www.cronista.com/finanzas-mercados/el-bcra-volvio-a-comprar-dolares-y-las-reservas-superaron-los-us-50000-millones/",
+      "fecha": "2026-12-16T11:56:01.000Z"
      }
     ]
    },
    {
-    "tema": "Dólar",
-    "titulo": "El FMI advirtió que la debilidad económica podría presionar al dólar en 2027 y detalló el plan de intervención oficial",
+    "tema": "Acciones",
+    "titulo": "Las acciones recuperan terreno: cuánto puede durar el rebote y las que tienen más potencial",
     "notas": [
      {
-      "medio": "La Nación",
-      "titulo": "El FMI advirtió que la debilidad económica podría presionar al dólar en 2027 y detalló el plan de intervención oficial",
-      "url": "https://www.lanacion.com.ar/economia/el-fmi-advirtio-que-la-debilidad-economica-podria-presionar-al-dolar-en-2027-y-detallo-el-plan-de-nid15122026/",
-      "fecha": "2026-12-16T01:17:01.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Inflación",
-    "titulo": "El fantasma de la inflación, la maquinita y el plan platita: el video hecho con IA con el que Milei festejó la inflación de 1,5%",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "El fantasma de la inflación, la maquinita y el plan platita: el video hecho con IA con el que Milei festejó la inflación de 1,5%",
-      "url": "https://www.infobae.com/economia/2026/12/15/el-fantasma-de-la-inflacion-la-maquinita-y-el-plan-platita-el-video-hecho-con-ia-con-el-que-milei-festejo-la-inflacion-de-15/",
-      "fecha": "2026-12-16T01:07:18.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Bonos y riesgo país",
-    "titulo": "El FMI le otorgó un waiver a la Argentina por no cumplir las metas fiscales de junio",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "El FMI le otorgó un waiver a la Argentina por no cumplir las metas fiscales de junio",
-      "url": "https://www.ambito.com/economia/el-fmi-le-otorgo-un-waiver-la-argentina-no-cumplir-las-metas-fiscales-junio-n6356308",
-      "fecha": "2026-12-16T00:42:00.000Z"
+      "medio": "El Cronista",
+      "titulo": "Las acciones recuperan terreno: cuánto puede durar el rebote y las que tienen más potencial",
+      "url": "https://www.cronista.com/finanzas-mercados/las-acciones-recuperan-terreno-cuanto-puede-durar-el-rebote-y-las-que-tienen-mas-potencial/",
+      "fecha": "2026-12-16T11:45:14.000Z"
      }
     ]
    }
@@ -246,26 +234,38 @@
  "mundo": {
   "delDia": [
    {
-    "tema": "BCRA y reservas",
-    "titulo": "“EEUU está plenamente comprometido con la estabilización de Argentina”: Bessent confirmó el swap y dijo que visitará el país en 2027",
+    "tema": "Bonos y riesgo país",
+    "titulo": "El riesgo país cayó tras el encuentro entre Caputo con Bessent y las acciones argentinas subieron hasta 7% en Wall Street",
     "notas": [
      {
       "medio": "Infobae",
-      "titulo": "“EEUU está plenamente comprometido con la estabilización de Argentina”: Bessent confirmó el swap y dijo que visitará el país en 2027",
-      "url": "https://www.infobae.com/economia/2026/12/15/caputo-se-reunio-con-el-secretario-del-tesoro-de-eeuu-scott-bessent-mas-tarde-daremos-precisiones/",
-      "fecha": "2026-12-16T01:35:00.000Z"
+      "titulo": "El riesgo país cayó tras el encuentro entre Caputo con Bessent y las acciones argentinas subieron hasta 7% en Wall Street",
+      "url": "https://www.infobae.com/economia/2026/12/15/el-riesgo-pais-cayo-tras-el-encuentro-entre-caputo-con-bessent-y-las-acciones-argentinas-subieron-hasta-7-en-wall-street/",
+      "fecha": "2026-12-15T22:17:00.000Z"
      },
      {
       "medio": "La Nación",
-      "titulo": "Luis Caputo destacó la relación “fluida” con EE.UU. y dijo que el riesgo país sube por el “lío internacional”",
-      "url": "https://www.lanacion.com.ar/economia/luis-caputo-destaco-la-relacion-fluida-con-eeuu-y-dijo-que-el-riesgo-pais-sube-por-y-el-lio-nid15122026/",
-      "fecha": "2026-12-16T01:30:17.000Z"
-     },
+      "titulo": "Las acciones argentinas escalaron hasta 7% en Wall Street y el riesgo país cedió por debajo de los 950 puntos",
+      "url": "https://www.lanacion.com.ar/economia/las-acciones-argentinas-suben-hasta-5-en-wall-street-mientras-que-el-riesgo-pais-se-acerca-a-los-980-nid15122026/",
+      "fecha": "2026-12-15T19:43:53.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "La guerra por los dólares de la IA tiene un nuevo favorito en Wall Street: cuáles son los ganadores",
+    "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "Tras el encuentro de Caputo con Bessent, EE.UU. confirmó la renovación del swap con Argentina",
-      "url": "https://www.cronista.com/economia-politica/caputo-se-reunio-con-scott-bessent-en-el-g20-y-anticipo-que-mas-tarde-dara-precisiones-sobre-el-encuentro/",
-      "fecha": "2026-12-15T18:56:41.000Z"
+      "titulo": "La guerra por los dólares de la IA tiene un nuevo favorito en Wall Street: cuáles son los ganadores",
+      "url": "https://www.cronista.com/finanzas-mercados/la-guerra-por-los-dolares-de-la-ia-tiene-un-nuevo-favorito-en-wall-street-cuales-son-los-ganadores/",
+      "fecha": "2026-12-15T21:00:00.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "El dólar global se acercó a máximos de 21 meses y Wall Street operó con señales mixtas por la IA",
+      "url": "https://www.ambito.com/uruguay/economia/el-dolar-global-se-acerco-maximos-21-meses-y-wall-street-opero-senales-mixtas-la-ia-n6355947",
+      "fecha": "2026-12-15T20:43:00.000Z"
      }
     ]
    },
@@ -290,50 +290,50 @@
   ],
   "resto": [
    {
-    "tema": "Inflación",
-    "titulo": "Wall Street no encuentra piso: los temores por la inflación y la IA volvieron a golpear al mercado",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Wall Street no encuentra piso: los temores por la inflación y la IA volvieron a golpear al mercado",
-      "url": "https://www.ambito.com/finanzas/wall-street-busca-recuperarse-el-balance-oracle-mientras-repunta-el-oro-y-cae-el-petroleo-us84-n6355936",
-      "fecha": "2026-12-16T01:44:00.000Z"
-     }
-    ]
-   },
-   {
     "tema": "Acciones",
-    "titulo": "Los futuros de las acciones caen por temor a subidas de tipos y pérdidas tecnológicas",
+    "titulo": "Las acciones de Xenon suben un 20% tras resultados positivos en ensayo de fase 3",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Los futuros de las acciones caen por temor a subidas de tipos y pérdidas tecnológicas",
-      "url": "https://es.investing.com/news/stock-market-news/los-futuros-de-las-acciones-caen-por-temor-a-subidas-de-tipos-y-perdidas-tecnologicas-3966626",
-      "fecha": "2026-12-16T01:15:53.000Z"
+      "titulo": "Las acciones de Xenon suben un 20% tras resultados positivos en ensayo de fase 3",
+      "url": "https://es.investing.com/news/stock-market-news/las-acciones-de-xenon-suben-un-20-tras-resultados-positivos-en-ensayo-de-fase-3-3967380",
+      "fecha": "2026-12-16T12:38:03.000Z"
      }
     ]
    },
    {
     "tema": "Mundo",
-    "titulo": "Westpac advierte de mayores cargos por deterioro crediticio en 2027",
+    "titulo": "Bitcoin continúa en caída libre: retrocede más de 4% y roza mínimos en tres años",
     "notas": [
      {
-      "medio": "Investing.com",
-      "titulo": "Westpac advierte de mayores cargos por deterioro crediticio en 2027",
-      "url": "https://es.investing.com/news/stock-market-news/westpac-advierte-de-mayores-cargos-por-deterioro-crediticio-en-2027-3966602",
-      "fecha": "2026-12-15T23:48:07.000Z"
+      "medio": "Ámbito",
+      "titulo": "Bitcoin continúa en caída libre: retrocede más de 4% y roza mínimos en tres años",
+      "url": "https://www.ambito.com/finanzas/bitcoin-continua-caida-libre-retrocede-mas-4-y-roza-minimos-tres-anos-n6356370",
+      "fecha": "2026-12-16T12:34:00.000Z"
      }
     ]
    },
    {
     "tema": "Acciones",
-    "titulo": "Las acciones de Allstate caen un 2% tras revelar ciberataques con IA",
+    "titulo": "Las acciones de GE Vernova suben tras doblar el dividendo y nombrar al director ejecutivo presidente",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Las acciones de Allstate caen un 2% tras revelar ciberataques con IA",
-      "url": "https://es.investing.com/news/stock-market-news/las-acciones-de-allstate-caen-un-2-tras-revelar-ciberataques-con-ia-3966572",
-      "fecha": "2026-12-15T22:29:10.000Z"
+      "titulo": "Las acciones de GE Vernova suben tras doblar el dividendo y nombrar al director ejecutivo presidente",
+      "url": "https://es.investing.com/news/stock-market-news/las-acciones-de-ge-vernova-suben-tras-doblar-el-dividendo-y-nombrar-al-director-ejecutivo-presidente-93CH-3967365",
+      "fecha": "2026-12-16T12:31:49.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Mundo",
+    "titulo": "Los futuros del TSX caen levemente ante el descenso del precio del oro",
+    "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "Los futuros del TSX caen levemente ante el descenso del precio del oro",
+      "url": "https://es.investing.com/news/stock-market-news/los-futuros-del-tsx-caen-levemente-ante-el-descenso-del-precio-del-oro-3967348",
+      "fecha": "2026-12-16T12:22:09.000Z"
      }
     ]
    }

@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T01:47:34.930Z",
+  "actualizado": "2026-12-16T12:47:00.409Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
@@ -113,8 +113,8 @@
     }
   },
   "plazo_fijo": {
-    "consultado": "2026-12-15",
-    "base_semana_anterior": "2026-12-08",
+    "consultado": "2026-12-16",
+    "base_semana_anterior": "2026-12-09",
     "fuente": "BCRA · Comparador de plazos fijos online",
     "url_fuente": "https://www.bcra.gob.ar/plazos-fijos-online/",
     "condiciones": "TNA para $100.000 a 30 días, plazo fijo online intransferible",
@@ -339,7 +339,7 @@
         "codigo": 448,
         "entidad": "BANCO DINO S.A.",
         "grupo": "otros",
-        "tna_clientes": 0.22,
+        "tna_clientes": 0.2,
         "tna_no_clientes": 0.22,
         "web": "https://bancodino.com/personas/plazo-fijo/",
         "semana_anterior": {
@@ -379,8 +379,8 @@
         "tna_no_clientes": 0.24,
         "web": "https://pfweb.mariva.com.ar/",
         "semana_anterior": {
-          "tna_clientes": 0.24,
-          "tna_no_clientes": 0.24
+          "tna_clientes": 0.2375,
+          "tna_no_clientes": 0.2375
         }
       },
       {
@@ -439,8 +439,8 @@
         "tna_no_clientes": 0.225,
         "web": "https://bibank.com.ar/plazo-fijo-personas/",
         "semana_anterior": {
-          "tna_clientes": 0.2275,
-          "tna_no_clientes": 0.2275
+          "tna_clientes": 0.2225,
+          "tna_no_clientes": 0.2225
         }
       },
       {
