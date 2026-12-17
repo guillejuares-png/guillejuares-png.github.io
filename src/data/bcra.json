@@ -1,26 +1,26 @@
 {
-  "actualizado": "2026-12-16T12:47:00.409Z",
+  "actualizado": "2026-12-17T01:39:31.240Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
       "nombre": "Dólar oficial mayorista (Com. A 3500)",
       "fuente": "BCRA",
-      "valor": 1627.9758,
-      "fecha": "2026-12-15",
+      "valor": 1620.6107,
+      "fecha": "2026-12-16",
       "anterior": {
-        "valor": 1619.0835,
-        "fecha": "2026-12-04"
+        "valor": 1624.4364,
+        "fecha": "2026-12-09"
       }
     },
     "dolar_minorista": {
       "id": 4,
       "nombre": "Dólar minorista (promedio vendedor)",
       "fuente": "BCRA",
-      "valor": 1653.98,
-      "fecha": "2026-12-15",
+      "valor": 1646.68,
+      "fecha": "2026-12-16",
       "anterior": {
-        "valor": 1643.94,
-        "fecha": "2026-12-04"
+        "valor": 1647.32,
+        "fecha": "2026-12-09"
       }
     },
     "inflacion_mensual": {
@@ -60,8 +60,8 @@
       "id": 44,
       "nombre": "TAMAR, bancos privados (TNA)",
       "fuente": "BCRA",
-      "valor": 0.253125,
-      "fecha": "2026-12-14",
+      "valor": 0.25125000000000003,
+      "fecha": "2026-12-15",
       "anterior": {
         "valor": 0.245625,
         "fecha": "2026-12-04"
@@ -71,8 +71,8 @@
       "id": 7,
       "nombre": "BADLAR, bancos privados (TNA)",
       "fuente": "BCRA",
-      "valor": 0.228125,
-      "fecha": "2026-12-14",
+      "valor": 0.236875,
+      "fecha": "2026-12-15",
       "anterior": {
         "valor": 0.22062500000000002,
         "fecha": "2026-12-04"
@@ -82,8 +82,8 @@
       "id": 12,
       "nombre": "Tasa promedio de plazo fijo a 30 días (TNA)",
       "fuente": "BCRA",
-      "valor": 0.2141,
-      "fecha": "2026-12-14",
+      "valor": 0.2231,
+      "fecha": "2026-12-15",
       "anterior": {
         "valor": 0.2072,
         "fecha": "2026-12-04"
@@ -93,8 +93,8 @@
       "id": 1193,
       "nombre": "Tasa promedio de plazo fijo en dólares (TNA)",
       "fuente": "BCRA",
-      "valor": 0.0101,
-      "fecha": "2026-12-14",
+      "valor": 0.0111,
+      "fecha": "2026-12-15",
       "anterior": {
         "valor": 0.0096,
         "fecha": "2026-12-04"
@@ -104,8 +104,8 @@
       "id": 150,
       "nombre": "Tasa de pases entre terceros a 1 día (TNA)",
       "fuente": "BCRA",
-      "valor": 0.2462,
-      "fecha": "2026-12-14",
+      "valor": 0.2472,
+      "fecha": "2026-12-15",
       "anterior": {
         "valor": 0.25980000000000003,
         "fecha": "2026-12-04"
@@ -279,8 +279,8 @@
         "codigo": 432,
         "entidad": "BANCO DE COMERCIO S.A.",
         "grupo": "otros",
-        "tna_clientes": 0.24,
-        "tna_no_clientes": 0.24,
+        "tna_clientes": 0.2415,
+        "tna_no_clientes": 0.2415,
         "web": "https://bancodecomercio.com.ar/plazo-fijo-web",
         "semana_anterior": {
           "tna_clientes": 0.24,

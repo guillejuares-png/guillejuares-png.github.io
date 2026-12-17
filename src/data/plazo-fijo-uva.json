@@ -11,8 +11,8 @@
     "url_fuente": "https://www.bcra.gob.ar/estadisticas-indicadores/principales-variables/"
   },
   "promedio": {
-    "fecha": "2026-12-14",
-    "tasa": 0.04650000000000001,
+    "fecha": "2026-12-15",
+    "tasa": 0.0102,
     "fuente": "BCRA · Tasa de interés de depósitos a plazo fijo UVA (serie 1227)"
   },
   "bancos": [
@@ -64,8 +64,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -102,7 +102,7 @@
     {
       "codigo": 309,
       "entidad": "BANCO RIOJA SOCIEDAD ANONIMA UNIPERSONAL",
-      "fecha_informacion": "2026-11-18",
+      "fecha_informacion": "2026-12-16",
       "comun": {
         "tea": 0.020099999999999996,
         "plazo_de_esa_tasa": 90,
@@ -158,9 +158,9 @@
         "monto_minimo": 1
       },
       "canales": [
+        "Línea telefónica",
         "Ventanilla de sucursal",
-        "Electrónico",
-        "Línea telefónica"
+        "Electrónico"
       ]
     },
     {
@@ -169,7 +169,7 @@
       "fecha_informacion": "2026-11-30",
       "comun": {
         "tea": 0.0151,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 1000
       },
@@ -181,7 +181,7 @@
     {
       "codigo": 44,
       "entidad": "BANCO HIPOTECARIO S.A.",
-      "fecha_informacion": "2026-11-20",
+      "fecha_informacion": "2026-12-16",
       "comun": {
         "tea": 0.015,
         "plazo_de_esa_tasa": 90,
@@ -195,8 +195,8 @@
         "monto_minimo": 10000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -211,8 +211,8 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -221,7 +221,7 @@
       "fecha_informacion": "2026-12-01",
       "comun": {
         "tea": 0.01,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 1
       },
@@ -258,8 +258,8 @@
       },
       "canales": [
         "Home banking",
-        "Cajero automático",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Cajero automático"
       ]
     },
     {
@@ -281,7 +281,7 @@
     {
       "codigo": 20,
       "entidad": "BANCO DE LA PROVINCIA DE CORDOBA S.A.",
-      "fecha_informacion": "2026-11-25",
+      "fecha_informacion": "2026-12-16",
       "comun": null,
       "precancelable": {
         "tea": 0.01,
@@ -300,7 +300,7 @@
       "comun": null,
       "precancelable": {
         "tea": 0.01,
-        "plazo_de_esa_tasa": 90,
+        "plazo_de_esa_tasa": 180,
         "plazo_minimo": 90,
         "monto_minimo": 1000
       },
@@ -386,8 +386,8 @@
         "monto_minimo": 10000
       },
       "canales": [
-        "Home banking",
         "Línea telefónica",
+        "Home banking",
         "Electrónico",
         "Ventanilla de sucursal"
       ]
@@ -404,8 +404,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Línea telefónica",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Línea telefónica"
       ]
     },
     {
@@ -436,8 +436,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Línea telefónica",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Línea telefónica"
       ]
     },
     {
@@ -488,7 +488,7 @@
     {
       "codigo": 45056,
       "entidad": "MONTEMAR COMPAÑIA FINANCIERA S.A.",
-      "fecha_informacion": "2026-11-18",
+      "fecha_informacion": "2026-12-15",
       "comun": null,
       "precancelable": {
         "tea": 0.01,
@@ -507,13 +507,13 @@
       "comun": null,
       "precancelable": {
         "tea": 0.01,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 25000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -554,18 +554,18 @@
         "monto_minimo": 3000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
       "codigo": 45072,
       "entidad": "REBA COMPAÑIA FINANCIERA S.A.",
-      "fecha_informacion": "2026-12-14",
+      "fecha_informacion": "2026-12-15",
       "comun": null,
       "precancelable": {
         "tea": 0.0001,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 1000
       },
@@ -591,8 +591,8 @@
         "monto_minimo": 100
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -601,14 +601,14 @@
       "fecha_informacion": "2026-11-24",
       "comun": {
         "tea": 0,
-        "plazo_de_esa_tasa": 90,
+        "plazo_de_esa_tasa": 180,
         "plazo_minimo": 90,
         "monto_minimo": 100
       },
       "precancelable": null,
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -629,8 +629,8 @@
       },
       "canales": [
         "Ventanilla de sucursal",
-        "Cajero automático",
-        "Home banking"
+        "Home banking",
+        "Cajero automático"
       ]
     },
     {
@@ -639,7 +639,7 @@
       "fecha_informacion": "2026-12-14",
       "comun": {
         "tea": 0,
-        "plazo_de_esa_tasa": 90,
+        "plazo_de_esa_tasa": 180,
         "plazo_minimo": 90,
         "monto_minimo": 500
       },
