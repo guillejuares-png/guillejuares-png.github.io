@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17T01:39:31.240Z",
+  "actualizado": "2026-12-17T12:44:12.854Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
@@ -113,8 +113,8 @@
     }
   },
   "plazo_fijo": {
-    "consultado": "2026-12-16",
-    "base_semana_anterior": "2026-12-09",
+    "consultado": "2026-12-17",
+    "base_semana_anterior": "2026-12-10",
     "fuente": "BCRA · Comparador de plazos fijos online",
     "url_fuente": "https://www.bcra.gob.ar/plazos-fijos-online/",
     "condiciones": "TNA para $100.000 a 30 días, plazo fijo online intransferible",
@@ -283,8 +283,8 @@
         "tna_no_clientes": 0.2415,
         "web": "https://bancodecomercio.com.ar/plazo-fijo-web",
         "semana_anterior": {
-          "tna_clientes": 0.24,
-          "tna_no_clientes": 0.24
+          "tna_clientes": 0.2415,
+          "tna_no_clientes": 0.2415
         }
       },
       {
@@ -315,8 +315,8 @@
         "codigo": 83,
         "entidad": "BANCO DEL CHUBUT S.A.",
         "grupo": "otros",
-        "tna_clientes": 0.205,
-        "tna_no_clientes": 0.205,
+        "tna_clientes": 0.215,
+        "tna_no_clientes": 0.215,
         "web": "https://www.bancochubut.com.ar/webinstitucional/personas/inversiones/inversionesbch/plazo_fijo_noclientes",
         "semana_anterior": {
           "tna_clientes": 0.205,
@@ -343,7 +343,7 @@
         "tna_no_clientes": 0.22,
         "web": "https://bancodino.com/personas/plazo-fijo/",
         "semana_anterior": {
-          "tna_clientes": 0.2,
+          "tna_clientes": 0.2415,
           "tna_no_clientes": 0.22
         }
       },
@@ -439,8 +439,8 @@
         "tna_no_clientes": 0.225,
         "web": "https://bibank.com.ar/plazo-fijo-personas/",
         "semana_anterior": {
-          "tna_clientes": 0.2225,
-          "tna_no_clientes": 0.2225
+          "tna_clientes": 0.225,
+          "tna_no_clientes": 0.225
         }
       },
       {

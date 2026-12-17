@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-17T01:39:45.776Z",
+ "actualizado": "2026-12-17T12:44:35.584Z",
  "horas": 24,
- "leidas": 107,
+ "leidas": 100,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -19,7 +19,7 @@
       "medio": "La Nación",
       "titulo": "La reacción de Luis Caputo luego de que el Indec oficializara la recesión técnica de la economía: “Vinimos a gobernar bien”",
       "url": "https://www.lanacion.com.ar/economia/la-reaccion-de-luis-caputo-luego-de-que-el-indec-oficializara-la-recesion-tecnica-del-primer-nid16122026/",
-      "fecha": "2026-12-17T00:57:07.000Z"
+      "fecha": "2026-12-17T12:22:19.000Z"
      },
      {
       "medio": "Infobae",
@@ -38,6 +38,54 @@
       "titulo": "El PBI cayó 1,6% en el tercer trimestre y se confirmó que la economía entró en recesión técnica",
       "url": "https://www.cronista.com/economia-politica/el-pbi-cayo-16-en-el-tercer-trimestre-y-se-confirmo-que-la-economia-entro-en-recesion-tecnica/",
       "fecha": "2026-12-16T19:07:54.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Dólar: a qué valor llegará el techo de las bandas cambiarias en enero de 2027",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Dólar: a qué valor llegará el techo de las bandas cambiarias en enero de 2027",
+      "url": "https://www.cronista.com/economia-politica/dolar-a-que-valor-llegara-el-techo-de-las-bandas-cambiarias-en-enero-de-2027/",
+      "fecha": "2026-12-17T12:36:45.000Z"
+     },
+     {
+      "medio": "Infobae",
+      "titulo": "A cuánto puede subir el dólar en enero sin que intervenga el Gobierno, según la nueva banda cambiaria",
+      "url": "https://www.infobae.com/economia/2026/12/17/a-cuanto-puede-subir-el-dolar-en-enero-sin-que-intervenga-el-gobierno-segun-la-nueva-banda-cambiaria/",
+      "fecha": "2026-12-17T11:21:33.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "Actualización de la banda cambiaria: a cuánto puede llegar el dólar en enero sin intervención del Banco Central",
+      "url": "https://www.lanacion.com.ar/economia/actualizacion-de-la-banda-cambiaria-a-cuanto-puede-llegar-el-dolar-en-enero-sin-intervencion-del-nid16122026/",
+      "fecha": "2026-12-16T18:33:08.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Dólar: el mercado cambiario pone a prueba la calma tras las fuertes compras de reservas del BCRA",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Dólar: el mercado cambiario pone a prueba la calma tras las fuertes compras de reservas del BCRA",
+      "url": "https://www.ambito.com/finanzas/dolar-el-mercado-cambiario-pone-prueba-la-calma-las-fuertes-compras-reservas-del-bcra-n6356811",
+      "fecha": "2026-12-17T11:12:00.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "El BCRA compró cifra más alta de dólares en dos meses y ya acumula u$s 17.000 millones en 2026",
+      "url": "https://www.cronista.com/finanzas-mercados/el-bcra-compro-cifra-mas-alta-de-dolares-en-dos-meses-y-ya-acumula-us-17000-millones-en-2026/",
+      "fecha": "2026-12-16T22:30:00.000Z"
+     },
+     {
+      "medio": "Infobae",
+      "titulo": "El Banco Central efectuó la mayor compra de dólares en dos meses y suma casi USD 17.000 millones en 2026",
+      "url": "https://www.infobae.com/economia/2026/12/16/el-banco-central-efectuo-la-mayor-compra-de-dolares-en-dos-meses-y-suma-casi-usd-17000-millones-en-2026/",
+      "fecha": "2026-12-16T20:45:52.000Z"
      }
     ]
    },
@@ -62,36 +110,6 @@
       "titulo": "El FMI alerta que el riesgo de la deuda argentina es “alto”: el plan 2027 y la recompra de Milei",
       "url": "https://www.cronista.com/economia-politica/el-fmi-alerta-que-el-riesgo-de-la-deuda-argentina-es-alto-el-plan-2027-y-la-recompra-de-milei/",
       "fecha": "2026-12-16T15:43:45.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "Dólar, deuda, crisis externa y tensión electoral: qué riesgos identificó el FMI para la economía argentina",
-      "url": "https://www.infobae.com/economia/2026/12/16/dolar-deuda-crisis-externa-y-tension-electoral-los-posibles-riesgos-que-identifico-el-fmi-de-cara-a-2027/",
-      "fecha": "2026-12-16T10:18:29.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "El BCRA compró cifra más alta de dólares en dos meses y ya acumula u$s 17.000 millones en 2026",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "El BCRA compró cifra más alta de dólares en dos meses y ya acumula u$s 17.000 millones en 2026",
-      "url": "https://www.cronista.com/finanzas-mercados/el-bcra-compro-cifra-mas-alta-de-dolares-en-dos-meses-y-ya-acumula-us-17000-millones-en-2026/",
-      "fecha": "2026-12-16T22:30:00.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Dólar: el BCRA anotó su mayor compra diaria en 2 meses y se quedó con casi el 40% de lo operado en el mercado",
-      "url": "https://www.ambito.com/finanzas/dolar-el-bcra-anoto-su-mayor-compra-diaria-2-meses-y-se-quedo-casi-el-40-lo-operado-el-mercado-n6356683",
-      "fecha": "2026-12-16T21:28:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "El Banco Central efectuó la mayor compra de dólares en dos meses y suma casi USD 17.000 millones en 2026",
-      "url": "https://www.infobae.com/economia/2026/12/16/el-banco-central-efectuo-la-mayor-compra-de-dolares-en-dos-meses-y-suma-casi-usd-17000-millones-en-2026/",
-      "fecha": "2026-12-16T20:45:52.000Z"
      }
     ]
    },
@@ -142,7 +160,9 @@
       "fecha": "2026-12-16T18:56:26.000Z"
      }
     ]
-   },
+   }
+  ],
+  "resto": [
    {
     "tema": "Inflación",
     "titulo": "Los salarios registrados aumentaron 2,1% en octubre y perdieron contra la inflación",
@@ -166,18 +186,16 @@
       "fecha": "2026-12-16T19:08:00.000Z"
      }
     ]
-   }
-  ],
-  "resto": [
+   },
    {
     "tema": "Bonos y riesgo país",
-    "titulo": "Los bonos argentinos rebotaron hasta 4% y el riesgo país cayó debajo de los 900 puntos básicos",
+    "titulo": "El FMI atribuyó gran parte de la suba del riesgo país a factores locales y no prevé un regreso a los mercados en 2027",
     "notas": [
      {
       "medio": "Infobae",
-      "titulo": "Los bonos argentinos rebotaron hasta 4% y el riesgo país cayó debajo de los 900 puntos básicos",
-      "url": "https://www.infobae.com/economia/2026/12/16/los-bonos-argentinos-rebotaron-hasta-4-y-el-riesgo-pais-cayo-debajo-de-los-900-puntos-basicos/",
-      "fecha": "2026-12-16T22:53:49.000Z"
+      "titulo": "El FMI atribuyó gran parte de la suba del riesgo país a factores locales y no prevé un regreso a los mercados en 2027",
+      "url": "https://www.infobae.com/economia/2026/12/17/el-fmi-atribuyo-gran-parte-de-la-suba-del-riesgo-pais-a-factores-locales-y-no-preve-un-regreso-a-los-mercados-en-2027/",
+      "fecha": "2026-12-17T05:44:00.000Z"
      },
      {
       "medio": "El Cronista",
@@ -206,68 +224,38 @@
     ]
    },
    {
-    "tema": "Dólar",
-    "titulo": "Luz verde del FMI: pidió al Gobierno seguir sumando dólares a las reservas y darle flexibilidad al tipo de cambio",
+    "tema": "Actividad y empleo",
+    "titulo": "“Soberanía energética”: fuerte respaldo en la agroindustria a la sanción de la nueva ley de biocombustibles",
     "notas": [
      {
       "medio": "La Nación",
-      "titulo": "Luz verde del FMI: pidió al Gobierno seguir sumando dólares a las reservas y darle flexibilidad al tipo de cambio",
-      "url": "https://www.lanacion.com.ar/economia/el-fmi-aprobo-la-tercera-revision-del-acuerdo-con-la-argentina-y-girara-us900-millones-nid15122026/",
-      "fecha": "2026-12-16T13:57:43.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Dólar: qué planteos hizo el FMI sobre la política cambiaria y la acumulación de reservas para 2027",
-      "url": "https://www.ambito.com/finanzas/dolar-que-planteos-hizo-el-fmi-la-politica-cambiaria-y-la-acumulacion-reservas-cara-2027-n6356357",
-      "fecha": "2026-12-16T11:47:00.000Z"
+      "titulo": "“Soberanía energética”: fuerte respaldo en la agroindustria a la sanción de la nueva ley de biocombustibles",
+      "url": "https://www.lanacion.com.ar/economia/campo/soberania-energetica-fuerte-respaldo-en-la-agroindustria-a-la-sancion-de-la-nueva-ley-de-nid17122026/",
+      "fecha": "2026-12-17T12:42:46.000Z"
      }
     ]
    },
    {
-    "tema": "Tasas",
-    "titulo": "Plazo fijo: la desaceleración de la inflación mejora el atractivo de las tasas en pesos",
+    "tema": "Bonos y riesgo país",
+    "titulo": "La economía mundial no depende tanto de la deuda como parece",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Plazo fijo: la desaceleración de la inflación mejora el atractivo de las tasas en pesos",
-      "url": "https://www.ambito.com/finanzas/plazo-fijo-la-desaceleracion-la-inflacion-mejora-el-atractivo-las-tasas-pesos-n6356391",
-      "fecha": "2026-12-16T12:20:00.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "¿El BCRA prefiere pesos caros? Por qué suben las tasas pese a la desaceleración de la inflación y qué pasa con el dólar",
-      "url": "https://www.cronista.com/finanzas-mercados/pese-a-la-baja-de-la-inflacion-volvieron-a-subir-las-tasas-como-impacta-en-plazos-fijos-y-creditos/",
-      "fecha": "2026-12-16T09:00:01.000Z"
+      "medio": "Infobae",
+      "titulo": "La economía mundial no depende tanto de la deuda como parece",
+      "url": "https://www.infobae.com/opinion/2026/12/17/la-economia-mundial-no-depende-tanto-de-la-deuda-como-parece/",
+      "fecha": "2026-12-17T11:58:15.000Z"
      }
     ]
    },
    {
-    "tema": "Inflación",
-    "titulo": "Inflación: tras el 1,5% de noviembre, cómo cierra 2026 y qué mirar de cara al año electoral",
+    "tema": "Mundo",
+    "titulo": "Oro verde: una empresa invirtió US$6 millones y quiere tener 2000 hectáreas de pistacho",
     "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Inflación: tras el 1,5% de noviembre, cómo cierra 2026 y qué mirar de cara al año electoral",
-      "url": "https://www.cronista.com/economia-politica/inflacion-tras-el-15-de-noviembre-como-cierra-2026-y-que-mirar-de-cara-al-ano-electoral/",
-      "fecha": "2026-12-16T09:00:01.000Z"
-     },
      {
       "medio": "La Nación",
-      "titulo": "La inflación se desaceleró a 1,5% en noviembre y cerrará el año en torno al 30%",
-      "url": "https://www.lanacion.com.ar/economia/la-inflacion-se-desacelero-a-15-en-noviembre-y-cerrara-el-ano-en-torno-al-30-nid15122026/",
-      "fecha": "2026-12-16T05:51:49.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "Dólar digital: Binance habilitó la compra y venta de USDC directamente con pesos argentinos",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Dólar digital: Binance habilitó la compra y venta de USDC directamente con pesos argentinos",
-      "url": "https://www.ambito.com/dolar-digital-binance-habilito-la-compra-y-venta-usdc-directamente-pesos-argentinos-n6356771",
-      "fecha": "2026-12-17T00:45:00.000Z"
+      "titulo": "Oro verde: una empresa invirtió US$6 millones y quiere tener 2000 hectáreas de pistacho",
+      "url": "https://www.lanacion.com.ar/economia/campo/oro-verde-una-empresa-invirtio-us6-millones-y-quiere-tener-2000-hectareas-de-pistacho-nid16122026/",
+      "fecha": "2026-12-17T11:38:00.000Z"
      }
     ]
    }
@@ -276,9 +264,15 @@
  "mundo": {
   "delDia": [
    {
-    "tema": "BCRA y reservas",
-    "titulo": "Bessent explicó por qué Estados Unidos renovó el swap con la Argentina",
+    "tema": "Bonos y riesgo país",
+    "titulo": "El apoyo explícito de Estados Unidos y el cumplimiento de una meta clave impulsaron la fuerte baja del riesgo país",
     "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "El apoyo explícito de Estados Unidos y el cumplimiento de una meta clave impulsaron la fuerte baja del riesgo país",
+      "url": "https://www.infobae.com/economia/2026/12/17/el-apoyo-explicito-de-estados-unidos-y-el-cumplimiento-de-una-meta-clave-impulsaron-la-fuerte-baja-del-riesgo-pais/",
+      "fecha": "2026-12-17T05:43:05.000Z"
+     },
      {
       "medio": "El Cronista",
       "titulo": "Bessent explicó por qué Estados Unidos renovó el swap con la Argentina",
@@ -290,18 +284,6 @@
       "titulo": "Bessent elogió a Milei y explicó las razones por las que EE.UU. decidió extender el swap con la Argentina",
       "url": "https://www.lanacion.com.ar/economia/bessent-elogio-a-milei-y-explico-las-razones-por-las-que-eeuu-decidio-extender-el-swap-con-la-nid16122026/",
       "fecha": "2026-12-16T20:25:08.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "El riesgo país cae y las acciones argentinas suben en Wall Street tras la renovación del swap con EEUU",
-      "url": "https://www.infobae.com/economia/2026/12/16/el-riesgo-pais-de-la-argentina-cae-en-respuesta-a-la-renovacion-del-swap-con-el-tesoro-de-eeuu/",
-      "fecha": "2026-12-16T18:34:33.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Swap con EEUU: cómo funciona el acuerdo por u$s20.000 millones y qué rol tendrá en el año electoral",
-      "url": "https://www.ambito.com/finanzas/swap-eeuu-como-funciona-el-acuerdo-us20000-millones-y-que-rol-tendra-el-ano-electoral-n6356481",
-      "fecha": "2026-12-16T14:38:00.000Z"
      }
     ]
    }
@@ -309,49 +291,49 @@
   "resto": [
    {
     "tema": "Mundo",
-    "titulo": "Terminó el G20 y Trump hizo su balance: uno por uno, los acuerdos y proyectos con la Argentina que destacó",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Terminó el G20 y Trump hizo su balance: uno por uno, los acuerdos y proyectos con la Argentina que destacó",
-      "url": "https://www.cronista.com/economia-politica/termino-el-g20-y-trump-hizo-su-balance-uno-por-uno-los-acuerdos-y-proyectos-con-la-argentina-que-destaco/",
-      "fecha": "2026-12-17T01:38:53.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Mundo",
-    "titulo": "Trump anuncia que Microsoft y Amazon se unen al acuerdo de IA de la Casa Blanca",
-    "notas": [
-     {
-      "medio": "Investing.com",
-      "titulo": "Trump anuncia que Microsoft y Amazon se unen al acuerdo de IA de la Casa Blanca",
-      "url": "https://es.investing.com/news/stock-market-news/trump-anuncia-que-microsoft-y-amazon-se-unen-al-acuerdo-de-ia-de-la-casa-blanca-3968239",
-      "fecha": "2026-12-17T01:01:37.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Acciones",
-    "titulo": "Los futuros de las acciones de EE.UU. suben tras el rebote tecnológico",
-    "notas": [
-     {
-      "medio": "Investing.com",
-      "titulo": "Los futuros de las acciones de EE.UU. suben tras el rebote tecnológico",
-      "url": "https://es.investing.com/news/stock-market-news/los-futuros-de-las-acciones-de-eeuu-suben-tras-el-rebote-tecnologico-3968222",
-      "fecha": "2026-12-17T00:15:48.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Acciones",
-    "titulo": "Wall Street repuntó de la mano de las tecnológicas y el Nasdaq saltó casi 1,5%",
+    "titulo": "Bitcoin rebota más de 4% y llega hasta los u$s45.000 en una rueda positiva para los mercados globales",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Wall Street repuntó de la mano de las tecnológicas y el Nasdaq saltó casi 1,5%",
-      "url": "https://www.ambito.com/finanzas/las-bolsas-europa-y-asia-caen-pero-wall-street-anticipa-un-repunte-n6356352",
-      "fecha": "2026-12-16T23:29:00.000Z"
+      "titulo": "Bitcoin rebota más de 4% y llega hasta los u$s45.000 en una rueda positiva para los mercados globales",
+      "url": "https://www.ambito.com/finanzas/bitcoin-rebota-mas-4-y-llega-los-us45000-una-rueda-positiva-los-mercados-globales-n6356824",
+      "fecha": "2026-12-17T12:43:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Acciones",
+    "titulo": "Las acciones de Moderna se disparan con datos alentadores de vacuna contra el cáncer de vejiga",
+    "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "Las acciones de Moderna se disparan con datos alentadores de vacuna contra el cáncer de vejiga",
+      "url": "https://es.investing.com/news/stock-market-news/las-acciones-de-moderna-se-disparan-con-datos-alentadores-de-vacuna-contra-el-cancer-de-vejiga-3968753",
+      "fecha": "2026-12-17T12:18:27.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Tasas",
+    "titulo": "El Banco de Inglaterra vota por estrecho margen mantener los tipos de interés inalterados",
+    "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "El Banco de Inglaterra vota por estrecho margen mantener los tipos de interés inalterados",
+      "url": "https://es.investing.com/news/economy-news/el-banco-de-inglaterra-vota-por-estrecho-margen-mantener-los-tipos-de-interes-inalterados-3968695",
+      "fecha": "2026-12-17T12:05:45.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Fiscal e impuestos",
+    "titulo": "Sin acuerdo por el tratado con Estados Unidos, el Senado busca avanzar con el Presupuesto 2027 y el Súper RIGI",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Sin acuerdo por el tratado con Estados Unidos, el Senado busca avanzar con el Presupuesto 2027 y el Súper RIGI",
+      "url": "https://www.cronista.com/economia-politica/sin-acuerdo-por-el-tratado-con-estados-unidos-el-senado-busca-avanzar-con-el-presupuesto-2027-y-el-super-rigi/",
+      "fecha": "2026-12-17T11:42:58.000Z"
      }
     ]
    }
