@@ -37,7 +37,8 @@ const REGLAS = {
 const CATEGORIAS = {
   money_market_clasico: { nombre: 'Money market clásico', moneda: 'ARS', cumple: (f) => f.seccion === 'Mercado de Dinero Peso Argentina' && f.tipo_dinero === 'Clásico' },
   money_market_dinamico: { nombre: 'Money market dinámico', moneda: 'ARS', cumple: (f) => f.seccion === 'Mercado de Dinero Peso Argentina' && f.tipo_dinero === 'Dinámico' },
-  renta_fija_t1: { nombre: 'Renta fija en pesos, corto plazo, T+1', moneda: 'ARS', cumple: (f) => f.seccion === 'Renta Fija Peso Argentina' && f.horizonte === 'Cor' && f.plazo_rescate_dias === 1 },
+  // id histórico «renta_fija_t1» (lo usan enlaces): desde dic-2026 incluye también las clases con rescate en el día (T+0)
+  renta_fija_t1: { nombre: 'Renta fija en pesos, corto plazo (T+0 y T+1)', moneda: 'ARS', cumple: (f) => f.seccion === 'Renta Fija Peso Argentina' && f.horizonte === 'Cor' && f.plazo_rescate_dias <= 1 },
   renta_fija_mediano: { nombre: 'Renta fija en pesos, mediano plazo', moneda: 'ARS', cumple: (f) => f.seccion === 'Renta Fija Peso Argentina' && f.horizonte === 'Med' && f.plazo_rescate_dias <= 3 },
   money_market_usd: { nombre: 'Money market en dólares', moneda: 'USD', cumple: (f) => /^Mercado de Dinero Dolar/.test(f.seccion) },
   renta_fija_usd_corto: { nombre: 'Renta fija en dólares, corto plazo', moneda: 'USD', cumple: (f) => /^Renta Fija Dolar/.test(f.seccion) && f.horizonte === 'Cor' },

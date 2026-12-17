@@ -549,12 +549,12 @@
       ]
     },
     "renta_fija_t1": {
-      "nombre": "Renta fija en pesos, corto plazo, T+1",
+      "nombre": "Renta fija en pesos, corto plazo (T+0 y T+1)",
       "moneda": "ARS",
-      "clases": 360,
-      "clases_validas": 165,
-      "patrimonio": 9731736400102.195,
-      "flujo_dia": 31802220900.22798,
+      "clases": 400,
+      "clases_validas": 182,
+      "patrimonio": 10487720740106.617,
+      "flujo_dia": 28439805318.986534,
       "flujos_gestoras": [
         {
           "gestora": "Pellegrini",
@@ -567,14 +567,19 @@
           "patrimonio": 260476255170.77997
         },
         {
-          "gestora": "Allaria Fondos Administrados",
-          "flujo_dia": 3945384717.9175634,
-          "patrimonio": 281290889701.4
+          "gestora": "Ciclo Nova Asset Management",
+          "flujo_dia": 3786838049.239104,
+          "patrimonio": 115931524507.62
         },
         {
           "gestora": "Bancor Fondos",
           "flujo_dia": 2757783096.041989,
           "patrimonio": 154455636615.24
+        },
+        {
+          "gestora": "Provinfondos",
+          "flujo_dia": 2353310929.620229,
+          "patrimonio": 299709742918.02
         },
         {
           "gestora": "Mariva Asset Management",
@@ -587,11 +592,6 @@
           "patrimonio": 25692771497.18
         },
         {
-          "gestora": "Provinfondos",
-          "flujo_dia": 1725903536.8417625,
-          "patrimonio": 265053626536.18
-        },
-        {
           "gestora": "Grupo SS",
           "flujo_dia": 1415416409.206875,
           "patrimonio": 16273679539.859999
@@ -602,9 +602,9 @@
           "patrimonio": 25876262184.199997
         },
         {
-          "gestora": "SBS Asset Management",
-          "flujo_dia": 944488855.358814,
-          "patrimonio": 102510883539.84
+          "gestora": "Allaria Fondos Administrados",
+          "flujo_dia": 916979588.6726911,
+          "patrimonio": 382480277326.41003
         },
         {
           "gestora": "Proahorro Administradora de Activos",
@@ -619,7 +619,7 @@
         {
           "gestora": "Schroder",
           "flujo_dia": 91399633.35645488,
-          "patrimonio": 366397845235.81
+          "patrimonio": 466306639481.12
         },
         {
           "gestora": "Ualá Fondos",
@@ -657,6 +657,11 @@
           "patrimonio": 33673251502.29
         },
         {
+          "gestora": "Max Capital Asset Management",
+          "flujo_dia": -10112654.627961278,
+          "patrimonio": 241081738573.83997
+        },
+        {
           "gestora": "MEGA QM",
           "flujo_dia": -113126188.55931792,
           "patrimonio": 150456883925.44998
@@ -682,11 +687,6 @@
           "patrimonio": 6944932654.179999
         },
         {
-          "gestora": "Max Capital Asset Management",
-          "flujo_dia": -404834130.5395523,
-          "patrimonio": 147410074232.12
-        },
-        {
           "gestora": "Bull Market Asset Management",
           "flujo_dia": -407302525.3261932,
           "patrimonio": 14723102341.529999
@@ -697,6 +697,11 @@
           "patrimonio": 31850409662.559998
         },
         {
+          "gestora": "Ciudad Administradora de Activos",
+          "flujo_dia": -544610079.3268067,
+          "patrimonio": 262427621462.93002
+        },
+        {
           "gestora": "Wise Capital Asset Management",
           "flujo_dia": -766500000.0048695,
           "patrimonio": 15344826867.29
@@ -705,6 +710,11 @@
           "gestora": "Adcap Asset Management",
           "flujo_dia": -1064954870.7518487,
           "patrimonio": 329136711383.28
+        },
+        {
+          "gestora": "Tandem Capital",
+          "flujo_dia": -1108350704.0160725,
+          "patrimonio": 19233196533.15
         },
         {
           "gestora": "Consultatio Asset Management",
@@ -732,6 +742,11 @@
           "patrimonio": 343745565718.49005
         },
         {
+          "gestora": "SBS Asset Management",
+          "flujo_dia": -2545527731.224043,
+          "patrimonio": 116032422914.68999
+        },
+        {
           "gestora": "Patagonia Inversora",
           "flujo_dia": -4160856907.648649,
           "patrimonio": 126114101831.26001
@@ -744,7 +759,7 @@
         {
           "gestora": "Delta Asset Management",
           "flujo_dia": -4759916839.962213,
-          "patrimonio": 463876699258.20996
+          "patrimonio": 463885409537.14996
         },
         {
           "gestora": "Investis Asset Management",
@@ -1678,12 +1693,12 @@
     }
   },
   "exclusiones": {
-    "Cuotaparte sin cambios": 341,
-    "Sin dato del día ni del anterior": 118,
-    "Patrimonio chico": 311,
-    "Mínimo de inversión alto (institucional)": 32,
+    "Cuotaparte sin cambios": 354,
+    "Sin dato del día ni del anterior": 121,
+    "Patrimonio chico": 316,
+    "Mínimo de inversión alto (institucional)": 33,
     "Sin rendimiento del mes": 33,
-    "Solo inversores calificados": 22,
+    "Solo inversores calificados": 23,
     "Salto diario (para revisar)": 4,
     "Clase institucional": 4
   },
