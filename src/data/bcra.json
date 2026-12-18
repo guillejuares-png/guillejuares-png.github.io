@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-18T01:40:16.681Z",
+  "actualizado": "2026-12-18T12:44:48.431Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
@@ -113,8 +113,8 @@
     }
   },
   "plazo_fijo": {
-    "consultado": "2026-12-17",
-    "base_semana_anterior": "2026-12-10",
+    "consultado": "2026-12-18",
+    "base_semana_anterior": "2026-12-11",
     "fuente": "BCRA · Comparador de plazos fijos online",
     "url_fuente": "https://www.bcra.gob.ar/plazos-fijos-online/",
     "condiciones": "TNA para $100.000 a 30 días, plazo fijo online intransferible",
@@ -187,7 +187,7 @@
         "tna_no_clientes": null,
         "web": null,
         "semana_anterior": {
-          "tna_clientes": 0.2,
+          "tna_clientes": 0.2025,
           "tna_no_clientes": null
         }
       },
@@ -343,7 +343,7 @@
         "tna_no_clientes": 0.22,
         "web": "https://bancodino.com/personas/plazo-fijo/",
         "semana_anterior": {
-          "tna_clientes": 0.2415,
+          "tna_clientes": 0.22,
           "tna_no_clientes": 0.22
         }
       },
@@ -379,8 +379,8 @@
         "tna_no_clientes": 0.24,
         "web": "https://pfweb.mariva.com.ar/",
         "semana_anterior": {
-          "tna_clientes": 0.2375,
-          "tna_no_clientes": 0.2375
+          "tna_clientes": 0.24,
+          "tna_no_clientes": 0.24
         }
       },
       {
