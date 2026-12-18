@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-17T12:44:35.584Z",
+ "actualizado": "2026-12-18T01:40:27.075Z",
  "horas": 24,
- "leidas": 100,
+ "leidas": 103,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -12,32 +12,160 @@
  "local": {
   "delDia": [
    {
-    "tema": "Actividad y empleo",
-    "titulo": "La reacción de Luis Caputo luego de que el Indec oficializara la recesión técnica de la economía: “Vinimos a gobernar bien”",
+    "tema": "Bonos y riesgo país",
+    "titulo": "Alianzas en el mercado, más emisores y otras novedades fuera del riesgo país",
     "notas": [
      {
-      "medio": "La Nación",
-      "titulo": "La reacción de Luis Caputo luego de que el Indec oficializara la recesión técnica de la economía: “Vinimos a gobernar bien”",
-      "url": "https://www.lanacion.com.ar/economia/la-reaccion-de-luis-caputo-luego-de-que-el-indec-oficializara-la-recesion-tecnica-del-primer-nid16122026/",
-      "fecha": "2026-12-17T12:22:19.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "Qué dijo Caputo tras la confirmación oficial de la recesión técnica del tercer trimestre",
-      "url": "https://www.infobae.com/economia/2026/12/16/que-dijo-caputo-tras-la-confirmacion-oficial-de-la-recesion-tecnica-del-tercer-trimestre/",
-      "fecha": "2026-12-16T21:29:39.000Z"
+      "medio": "El Cronista",
+      "titulo": "Alianzas en el mercado, más emisores y otras novedades fuera del riesgo país",
+      "url": "https://www.cronista.com/finanzas-mercados/alianzas-en-el-mercado-mas-emisores-y-otras-novedades-fuera-del-riesgo-pais/",
+      "fecha": "2026-12-17T23:57:20.000Z"
      },
      {
       "medio": "Ámbito",
-      "titulo": "Recesión confirmada: el PBI cayó 1,6% en el tercer trimestre, con un nuevo desplome en la inversión",
-      "url": "https://www.ambito.com/economia/recesion-confirmada-el-pbi-cayo-16-el-tercer-trimestre-un-nuevo-desplome-la-inversion-n6356636",
-      "fecha": "2026-12-16T19:20:00.000Z"
+      "titulo": "Los bonos extendieron su rally, el riesgo país perforó los 820 puntos y el Merval tocó máximos en 6 semanas",
+      "url": "https://www.ambito.com/finanzas/los-bonos-dolares-pierden-impulso-respaldo-eeuu-pero-el-riesgo-pais-sigue-debajo-los-900-puntos-n6356905",
+      "fecha": "2026-12-17T22:04:00.000Z"
+     },
+     {
+      "medio": "Infobae",
+      "titulo": "Los bonos argentinos subieron por tercer día seguido y el riesgo país cayó a su nivel más bajo en seis semanas",
+      "url": "https://www.infobae.com/economia/2026/12/17/los-bonos-argentinos-suben-por-tercer-dia-seguido-y-el-riesgo-pais-cae-a-su-nivel-mas-bajo-en-un-mes/",
+      "fecha": "2026-12-17T21:07:13.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "BCRA y reservas",
+    "titulo": "El BCRA suspendió la operatoria de un banco regional por 30 días: qué tienen que saber sus clientes",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "El BCRA suspendió la operatoria de un banco regional por 30 días: qué tienen que saber sus clientes",
+      "url": "https://www.infobae.com/economia/2026/12/17/el-bcra-suspendio-la-operatoria-de-un-banco-regional-por-30-dias-que-tienen-que-saber-sus-clientes/",
+      "fecha": "2026-12-17T23:34:15.000Z"
      },
      {
       "medio": "El Cronista",
-      "titulo": "El PBI cayó 1,6% en el tercer trimestre y se confirmó que la economía entró en recesión técnica",
-      "url": "https://www.cronista.com/economia-politica/el-pbi-cayo-16-en-el-tercer-trimestre-y-se-confirmo-que-la-economia-entro-en-recesion-tecnica/",
-      "fecha": "2026-12-16T19:07:54.000Z"
+      "titulo": "El BCRA suspendió un banco: qué pasará con los depósitos de sus clientes",
+      "url": "https://www.cronista.com/finanzas-mercados/el-bcra-suspendio-un-banco-que-pasara-con-los-depositos-de-sus-clientes/",
+      "fecha": "2026-12-17T22:39:10.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "El BCRA suspendió al Banco Masventas por 30 días y el Galicia se hará cargo de sus depósitos",
+      "url": "https://www.ambito.com/finanzas/el-bcra-suspendio-al-banco-masventas-30-dias-y-el-galicia-se-hara-cargo-sus-depositos-n6357188",
+      "fecha": "2026-12-17T22:36:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Inflación",
+    "titulo": "La inflación mayorista desaceleró fuerte y cerró noviembre en 0 por ciento",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "La inflación mayorista desaceleró fuerte y cerró noviembre en 0 por ciento",
+      "url": "https://www.infobae.com/economia/2026/12/17/la-inflacion-mayorista-en-noviembre-fue-0-y-acumulo-277-en-los-ultimos-doce-meses/",
+      "fecha": "2026-12-17T20:34:43.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "La inflación mayorista volvió a bajar en noviembre y cerró el mes en 0%",
+      "url": "https://www.lanacion.com.ar/economia/la-inflacion-mayorista-volvio-a-desacelerar-en-noviembre-y-cerro-el-mes-en-cero-nid17122026/",
+      "fecha": "2026-12-17T19:14:28.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Inflación mayorista: los precios se estancaron en noviembre y marcaron un mínimo en 18 meses",
+      "url": "https://www.cronista.com/economia-politica/inflacion-mayorista-los-precios-cayeron-en-noviembre-y-dos-sectores-fueron-clave-para-perforar-el-piso-del-0/",
+      "fecha": "2026-12-17T19:01:55.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Fiscal e impuestos",
+    "titulo": "El Gobierno volvió a tener superávit fiscal en noviembre",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "El Gobierno volvió a tener superávit fiscal en noviembre",
+      "url": "https://www.infobae.com/economia/2026/12/17/el-gobierno-volvio-a-tener-superavit-fiscal-en-noviembre/",
+      "fecha": "2026-12-17T17:46:49.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "El Gobierno obtuvo superávit fiscal en noviembre y acumula un saldo positivo de 0,4% del PBI en el año",
+      "url": "https://www.lanacion.com.ar/economia/el-gobierno-obtuvo-superavit-en-noviembre-y-acumula-un-saldo-positivo-de-04-del-pbi-en-el-ano-nid17122026/",
+      "fecha": "2026-12-17T16:57:50.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "Luis Caputo informó que en noviembre hubo un superávit fiscal primario de $2 billones",
+      "url": "https://www.ambito.com/economia/luis-caputo-informo-que-noviembre-hubo-un-superavit-fiscal-primario-2-billones-n6357012",
+      "fecha": "2026-12-17T16:48:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Inflación",
+    "titulo": "La inflación se desaceleró en todo el país: qué provincias quedaron por encima del IPC nacional",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "La inflación se desaceleró en todo el país: qué provincias quedaron por encima del IPC nacional",
+      "url": "https://www.ambito.com/economia/la-inflacion-se-desacelero-todo-el-pais-que-provincias-quedaron-encima-del-ipc-nacional-n6356998",
+      "fecha": "2026-12-17T16:44:00.000Z"
+     },
+     {
+      "medio": "Infobae",
+      "titulo": "La inflación perdió fuerza en todo el país: el ranking de las provincias y los rubros que más aumentaron",
+      "url": "https://www.infobae.com/economia/2026/12/17/la-inflacion-perdio-fuerza-en-todo-el-pais-el-ranking-de-las-provincias-y-los-rubros-que-mas-aumentaron/",
+      "fecha": "2026-12-17T15:34:10.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "El FMI reclamó la actualización del IPC y una ley para fortalecer la independencia del Indec",
+      "url": "https://www.lanacion.com.ar/economia/el-fmi-reclamo-la-actualizacion-del-ipc-y-una-ley-para-fortalecer-la-independencia-del-indec-nid17122026/",
+      "fecha": "2026-12-17T14:25:35.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Inflación",
+    "titulo": "Dólar, inflación, salarios y actividad: las claves del proyecto de Presupuesto 2027 que aprobó el Senado",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Dólar, inflación, salarios y actividad: las claves del proyecto de Presupuesto 2027 que aprobó el Senado",
+      "url": "https://www.infobae.com/economia/2026/12/18/dolar-inflacion-salarios-y-actividad-las-claves-del-proyecto-de-presupuesto-2027-que-aprobo-el-senado/",
+      "fecha": "2026-12-18T00:35:42.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Presupuesto 2027: dólar, inflación y universidades, los puntos clave del proyecto que tratará el Senado",
+      "url": "https://www.cronista.com/economia-politica/presupuesto-2027-dolar-inflacion-y-universidades-los-puntos-clave-del-proyecto-que-tratara-el-senado/",
+      "fecha": "2026-12-17T14:19:54.000Z"
+     }
+    ]
+   }
+  ],
+  "resto": [
+   {
+    "tema": "Inflación",
+    "titulo": "Milei celebró la baja en la inflación mayorista y sugirió que podría dar otro recital: “Debería llamar a la banda presidencial”",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "Milei celebró la baja en la inflación mayorista y sugirió que podría dar otro recital: “Debería llamar a la banda presidencial”",
+      "url": "https://www.lanacion.com.ar/politica/el-gobierno-celebro-la-baja-en-la-inflacion-mayorista-deberia-llamar-a-la-banda-presidencial-nid17122026/",
+      "fecha": "2026-12-17T22:18:53.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Milei y Caputo celebraron el 0% de inflación mayorista: “No más palabras, señor juez”",
+      "url": "https://www.cronista.com/economia-politica/milei-y-caputo-celebraron-el-0-de-inflacion-mayorista-de-noviembre-no-mas-palabras-senor-juez/",
+      "fecha": "2026-12-17T19:55:01.000Z"
      }
     ]
    },
@@ -56,206 +184,54 @@
       "titulo": "A cuánto puede subir el dólar en enero sin que intervenga el Gobierno, según la nueva banda cambiaria",
       "url": "https://www.infobae.com/economia/2026/12/17/a-cuanto-puede-subir-el-dolar-en-enero-sin-que-intervenga-el-gobierno-segun-la-nueva-banda-cambiaria/",
       "fecha": "2026-12-17T11:21:33.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "Actualización de la banda cambiaria: a cuánto puede llegar el dólar en enero sin intervención del Banco Central",
-      "url": "https://www.lanacion.com.ar/economia/actualizacion-de-la-banda-cambiaria-a-cuanto-puede-llegar-el-dolar-en-enero-sin-intervencion-del-nid16122026/",
-      "fecha": "2026-12-16T18:33:08.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "Dólar: el mercado cambiario pone a prueba la calma tras las fuertes compras de reservas del BCRA",
+    "titulo": "Marín aseguró que el GNL de YPF está blindado del riesgo electoral: los dólares de 2027 y qué pasará con el precio de la nafta",
     "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Dólar: el mercado cambiario pone a prueba la calma tras las fuertes compras de reservas del BCRA",
-      "url": "https://www.ambito.com/finanzas/dolar-el-mercado-cambiario-pone-prueba-la-calma-las-fuertes-compras-reservas-del-bcra-n6356811",
-      "fecha": "2026-12-17T11:12:00.000Z"
-     },
      {
       "medio": "El Cronista",
-      "titulo": "El BCRA compró cifra más alta de dólares en dos meses y ya acumula u$s 17.000 millones en 2026",
-      "url": "https://www.cronista.com/finanzas-mercados/el-bcra-compro-cifra-mas-alta-de-dolares-en-dos-meses-y-ya-acumula-us-17000-millones-en-2026/",
-      "fecha": "2026-12-16T22:30:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "El Banco Central efectuó la mayor compra de dólares en dos meses y suma casi USD 17.000 millones en 2026",
-      "url": "https://www.infobae.com/economia/2026/12/16/el-banco-central-efectuo-la-mayor-compra-de-dolares-en-dos-meses-y-suma-casi-usd-17000-millones-en-2026/",
-      "fecha": "2026-12-16T20:45:52.000Z"
+      "titulo": "Marín aseguró que el GNL de YPF está blindado del riesgo electoral: los dólares de 2027 y qué pasará con el precio de la nafta",
+      "url": "https://www.cronista.com/economia-politica/marin-aseguro-que-el-gnl-de-ypf-esta-blindado-del-riesgo-electoral-los-dolares-de-2027-y-que-pasara-con-el-precio-de-la-nafta/",
+      "fecha": "2026-12-17T23:19:21.000Z"
      }
     ]
    },
-   {
-    "tema": "Bonos y riesgo país",
-    "titulo": "Kristalina Georgieva celebró los avances de Argentina tras la revisión del FMI",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Kristalina Georgieva celebró los avances de Argentina tras la revisión del FMI",
-      "url": "https://www.ambito.com/economia/kristalina-georgieva-celebro-los-avances-argentina-la-revision-del-fmi-n6356761",
-      "fecha": "2026-12-17T00:00:00.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "Elogios, advertencias por el dólar y riesgo 2027: qué dice la letra chica de la última revisión del FMI sobre la economía argentina",
-      "url": "https://www.lanacion.com.ar/economia/elogios-advertencias-por-el-dolar-y-riesgo-2027-que-dice-la-letra-chica-de-la-ultima-revision-del-nid16122026/",
-      "fecha": "2026-12-16T21:56:11.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "El FMI alerta que el riesgo de la deuda argentina es “alto”: el plan 2027 y la recompra de Milei",
-      "url": "https://www.cronista.com/economia-politica/el-fmi-alerta-que-el-riesgo-de-la-deuda-argentina-es-alto-el-plan-2027-y-la-recompra-de-milei/",
-      "fecha": "2026-12-16T15:43:45.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "El empleo privado formal cayó por 16° mes seguido en septiembre: en ese lapso se perdieron casi 180.000 puestos",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "El empleo privado formal cayó por 16° mes seguido en septiembre: en ese lapso se perdieron casi 180.000 puestos",
-      "url": "https://www.ambito.com/economia/el-empleo-privado-formal-cayo-16-mes-seguido-septiembre-ese-lapso-se-perdieron-casi-180000-puestos-n6356624",
-      "fecha": "2026-12-16T22:28:00.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "El empleo privado en blanco volvió a caer en septiembre y acumula 16 meses de retroceso",
-      "url": "https://www.lanacion.com.ar/economia/el-empleo-privado-en-blanco-volvio-a-caer-en-septiembre-y-acumula-16-meses-de-retroceso-nid16122026/",
-      "fecha": "2026-12-16T18:27:27.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "El empleo privado formal perdió 7.500 puestos de trabajo en septiembre y lleva 16 meses consecutivos a la baja",
-      "url": "https://www.infobae.com/economia/2026/12/16/el-empleo-privado-formal-perdio-7500-puestos-de-trabajo-en-septiembre-y-lleva-16-meses-consecutivos-a-la-baja/",
-      "fecha": "2026-12-16T14:42:24.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "El jefe del BID respaldó a Javier Milei con otros u$s6.000 millones, pero advirtió por el crecimiento: \"Todavía no llegó\"",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "El jefe del BID respaldó a Javier Milei con otros u$s6.000 millones, pero advirtió por el crecimiento: \"Todavía no llegó\"",
-      "url": "https://www.ambito.com/economia/el-jefe-del-bid-respaldo-javier-milei-otros-us6000-millones-pero-advirtio-el-crecimiento-todavia-no-llego-n6356708",
-      "fecha": "2026-12-16T21:46:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "El presidente del BID defendió el rumbo económico de Milei pero aseguró que “el crecimiento aún no llegó”",
-      "url": "https://www.infobae.com/economia/2026/12/16/el-presidente-del-bid-defendio-el-rumbo-economico-de-milei-pero-aseguro-que-el-crecimiento-aun-no-llego/",
-      "fecha": "2026-12-16T21:06:31.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "El presidente del BID elogió los logros del Gobierno, aunque advirtió que “el crecimiento todavía no llegó”",
-      "url": "https://www.lanacion.com.ar/economia/el-presidente-del-bid-elogio-los-logros-del-gobierno-aunque-advirtio-que-el-crecimiento-todavia-no-nid16122026/",
-      "fecha": "2026-12-16T18:56:26.000Z"
-     }
-    ]
-   }
-  ],
-  "resto": [
    {
     "tema": "Inflación",
-    "titulo": "Los salarios registrados aumentaron 2,1% en octubre y perdieron contra la inflación",
+    "titulo": "Los precios mayoristas cayeron en noviembre, por primera vez en un año y medio",
     "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Los salarios registrados aumentaron 2,1% en octubre y perdieron contra la inflación",
-      "url": "https://www.infobae.com/economia/2026/12/16/los-salarios-registrados-aumentaron-21-en-octubre-y-perdieron-contra-la-inflacion/",
-      "fecha": "2026-12-16T20:22:19.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "Los salarios privados registrados perdieron contra la inflación en octubre",
-      "url": "https://www.lanacion.com.ar/economia/los-salarios-privados-registrados-perdieron-contra-la-inflacion-en-octubre-nid16122026/",
-      "fecha": "2026-12-16T19:27:45.000Z"
-     },
      {
       "medio": "Ámbito",
-      "titulo": "El salario registrado perdió contra la inflación en octubre: acumula caída de 7,1% en la era de Javier Milei",
-      "url": "https://www.ambito.com/economia/el-salario-registrado-volvio-perder-terreno-contra-la-inflacion-octubre-n6356637",
-      "fecha": "2026-12-16T19:08:00.000Z"
+      "titulo": "Los precios mayoristas cayeron en noviembre, por primera vez en un año y medio",
+      "url": "https://www.ambito.com/economia/los-precios-mayoristas-cayeron-noviembre-primera-vez-un-ano-y-medio-n6357084",
+      "fecha": "2026-12-17T22:18:00.000Z"
      }
     ]
    },
    {
-    "tema": "Bonos y riesgo país",
-    "titulo": "El FMI atribuyó gran parte de la suba del riesgo país a factores locales y no prevé un regreso a los mercados en 2027",
+    "tema": "Actividad y empleo",
+    "titulo": "Tres de cada 10 trabajadores tiene más de un empleo: más de la mitad lo hace porque no llegan a fin de mes",
     "notas": [
      {
       "medio": "Infobae",
-      "titulo": "El FMI atribuyó gran parte de la suba del riesgo país a factores locales y no prevé un regreso a los mercados en 2027",
-      "url": "https://www.infobae.com/economia/2026/12/17/el-fmi-atribuyo-gran-parte-de-la-suba-del-riesgo-pais-a-factores-locales-y-no-preve-un-regreso-a-los-mercados-en-2027/",
-      "fecha": "2026-12-17T05:44:00.000Z"
-     },
+      "titulo": "Tres de cada 10 trabajadores tiene más de un empleo: más de la mitad lo hace porque no llegan a fin de mes",
+      "url": "https://www.infobae.com/economia/2026/12/17/tres-de-cada-10-trabajadores-tiene-mas-de-un-empleo-mas-de-la-mitad-lo-hace-porque-no-llegan-a-fin-de-mes/",
+      "fecha": "2026-12-17T21:26:55.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Tasas",
+    "titulo": "Banco debuta con su primera Obligación Negociable: cuánto levantó y a qué tasa",
+    "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "Riesgo país perforó los 900 puntos y los bonos argentinos treparon más de 2%",
-      "url": "https://www.cronista.com/finanzas-mercados/cae-el-riesgo-pais-y-suben-los-bonos-argentinos-tras-guinos-de-bessent-que-espera-ahora-el-mercado/",
-      "fecha": "2026-12-16T21:37:42.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "Informe: el consumo de carne vacuna cayó a 44,4 kilos por habitante y marcó el nivel más bajo en más de 20 años",
-    "notas": [
-     {
-      "medio": "La Nación",
-      "titulo": "Informe: el consumo de carne vacuna cayó a 44,4 kilos por habitante y marcó el nivel más bajo en más de 20 años",
-      "url": "https://www.lanacion.com.ar/economia/campo/informe-el-consumo-de-carne-vacuna-cayo-a-444-kilos-por-habitante-y-marco-el-nivel-mas-bajo-en-mas-nid16122026/",
-      "fecha": "2026-12-16T22:19:28.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "El consumo de carne vacuna cayó 10,9% en el año y tocó el nivel más bajo de las últimas dos décadas",
-      "url": "https://www.infobae.com/economia/2026/12/16/el-consumo-de-carne-vacuna-cayo-109-en-el-ano-y-toco-el-nivel-mas-bajo-de-las-ultimas-dos-decadas/",
-      "fecha": "2026-12-16T15:44:13.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "“Soberanía energética”: fuerte respaldo en la agroindustria a la sanción de la nueva ley de biocombustibles",
-    "notas": [
-     {
-      "medio": "La Nación",
-      "titulo": "“Soberanía energética”: fuerte respaldo en la agroindustria a la sanción de la nueva ley de biocombustibles",
-      "url": "https://www.lanacion.com.ar/economia/campo/soberania-energetica-fuerte-respaldo-en-la-agroindustria-a-la-sancion-de-la-nueva-ley-de-nid17122026/",
-      "fecha": "2026-12-17T12:42:46.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Bonos y riesgo país",
-    "titulo": "La economía mundial no depende tanto de la deuda como parece",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "La economía mundial no depende tanto de la deuda como parece",
-      "url": "https://www.infobae.com/opinion/2026/12/17/la-economia-mundial-no-depende-tanto-de-la-deuda-como-parece/",
-      "fecha": "2026-12-17T11:58:15.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Mundo",
-    "titulo": "Oro verde: una empresa invirtió US$6 millones y quiere tener 2000 hectáreas de pistacho",
-    "notas": [
-     {
-      "medio": "La Nación",
-      "titulo": "Oro verde: una empresa invirtió US$6 millones y quiere tener 2000 hectáreas de pistacho",
-      "url": "https://www.lanacion.com.ar/economia/campo/oro-verde-una-empresa-invirtio-us6-millones-y-quiere-tener-2000-hectareas-de-pistacho-nid16122026/",
-      "fecha": "2026-12-17T11:38:00.000Z"
+      "titulo": "Banco debuta con su primera Obligación Negociable: cuánto levantó y a qué tasa",
+      "url": "https://www.cronista.com/finanzas-mercados/nuevo-banco-debuta-con-su-primera-obligacion-negociable-cuanto-levanto-y-a-que-tasa/",
+      "fecha": "2026-12-17T21:03:14.000Z"
      }
     ]
    }
@@ -264,76 +240,106 @@
  "mundo": {
   "delDia": [
    {
-    "tema": "Bonos y riesgo país",
-    "titulo": "El apoyo explícito de Estados Unidos y el cumplimiento de una meta clave impulsaron la fuerte baja del riesgo país",
+    "tema": "Dólar",
+    "titulo": "Luis Caputo aclaró que el swap de EEUU es solo para intervenir en el dólar y no para recomprar deuda",
     "notas": [
      {
-      "medio": "Infobae",
-      "titulo": "El apoyo explícito de Estados Unidos y el cumplimiento de una meta clave impulsaron la fuerte baja del riesgo país",
-      "url": "https://www.infobae.com/economia/2026/12/17/el-apoyo-explicito-de-estados-unidos-y-el-cumplimiento-de-una-meta-clave-impulsaron-la-fuerte-baja-del-riesgo-pais/",
-      "fecha": "2026-12-17T05:43:05.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "Bessent explicó por qué Estados Unidos renovó el swap con la Argentina",
-      "url": "https://www.cronista.com/economia-politica/bessent-explico-por-que-estados-unidos-renovo-el-swap-con-la-argentina-es-una-muestra-de-confianza/",
-      "fecha": "2026-12-16T21:58:30.000Z"
+      "medio": "Ámbito",
+      "titulo": "Luis Caputo aclaró que el swap de EEUU es solo para intervenir en el dólar y no para recomprar deuda",
+      "url": "https://www.ambito.com/economia/luis-caputo-aclaro-que-el-swap-eeuu-es-solo-intervenir-el-dolar-n6357039",
+      "fecha": "2026-12-17T18:31:00.000Z"
      },
      {
       "medio": "La Nación",
-      "titulo": "Bessent elogió a Milei y explicó las razones por las que EE.UU. decidió extender el swap con la Argentina",
-      "url": "https://www.lanacion.com.ar/economia/bessent-elogio-a-milei-y-explico-las-razones-por-las-que-eeuu-decidio-extender-el-swap-con-la-nid16122026/",
-      "fecha": "2026-12-16T20:25:08.000Z"
+      "titulo": "Caputo aclaró que el swap con Estados Unidos es solo para el tipo de cambio y no se usará para recomprar deuda",
+      "url": "https://www.lanacion.com.ar/economia/caputo-aclaro-que-el-swap-con-estados-unidos-es-solo-para-el-tipo-de-cambio-y-no-se-usara-para-nid17122026/",
+      "fecha": "2026-12-17T17:57:04.000Z"
+     },
+     {
+      "medio": "Infobae",
+      "titulo": "Caputo aclaró que el swap con EEUU es solo para el tipo de cambio y negocian otro mecanismo para la recompra de deuda",
+      "url": "https://www.infobae.com/economia/2026/12/17/caputo-aclaro-que-el-swap-con-eeuu-es-solo-para-el-tipo-de-cambio-y-que-negocian-otro-mecanismo-para-la-recompra-de-deuda/",
+      "fecha": "2026-12-17T17:43:55.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Caputo aclaró qué pasará con el swap de Estados Unidos y anticipó otro mecanismo para recomprar deuda",
+      "url": "https://www.cronista.com/economia-politica/caputo-aclaro-que-pasara-con-el-swap-de-estados-unidos-y-anticipo-otro-mecanismo-para-recomprar-deuda/",
+      "fecha": "2026-12-17T17:02:06.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "El riesgo país cayó 7% y quedó cerca de los 800 puntos, mientras las acciones argentinas se dispararon hasta 8% en Wall Street",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "El riesgo país cayó 7% y quedó cerca de los 800 puntos, mientras las acciones argentinas se dispararon hasta 8% en Wall Street",
+      "url": "https://www.infobae.com/economia/2026/12/17/el-riesgo-pais-cayo-7-y-quedo-cerca-de-los-800-puntos-mientras-las-acciones-argentinas-se-dispararon-hasta-8-en-wall-street/",
+      "fecha": "2026-12-17T21:58:28.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "El riesgo país volvió a bajar y las acciones argentinas rebotaron hasta casi 7% en Wall Street",
+      "url": "https://www.lanacion.com.ar/economia/el-riesgo-pais-sigue-bajando-y-las-acciones-argentinas-rebotan-hasta-casi-6-en-wall-street-tras-la-nid17122026/",
+      "fecha": "2026-12-17T18:29:30.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Suben las acciones impulsadas por las tecnológicas en Wall Street, pero aún no se recuperan de las pérdidas",
+      "url": "https://www.cronista.com/finanzas-mercados/suben-las-acciones-impulsadas-por-las-tecnologicas-en-wall-street/",
+      "fecha": "2026-12-17T15:20:30.000Z"
      }
     ]
    }
   ],
   "resto": [
    {
-    "tema": "Mundo",
-    "titulo": "Bitcoin rebota más de 4% y llega hasta los u$s45.000 en una rueda positiva para los mercados globales",
+    "tema": "Acciones",
+    "titulo": "¿Por qué las acciones de Pro Medicus se disparan hoy?",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Bitcoin rebota más de 4% y llega hasta los u$s45.000 en una rueda positiva para los mercados globales",
-      "url": "https://www.ambito.com/finanzas/bitcoin-rebota-mas-4-y-llega-los-us45000-una-rueda-positiva-los-mercados-globales-n6356824",
-      "fecha": "2026-12-17T12:43:00.000Z"
+      "medio": "Investing.com",
+      "titulo": "¿Por qué las acciones de Pro Medicus se disparan hoy?",
+      "url": "https://es.investing.com/news/stock-market-news/por-que-las-acciones-de-pro-medicus-se-disparan-hoy-93CH-3969580",
+      "fecha": "2026-12-18T00:48:51.000Z"
      }
     ]
    },
    {
     "tema": "Acciones",
-    "titulo": "Las acciones de Moderna se disparan con datos alentadores de vacuna contra el cáncer de vejiga",
+    "titulo": "Los futuros de las acciones de EE.UU. caen; Micron retrocede pese a buenos resultados",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Las acciones de Moderna se disparan con datos alentadores de vacuna contra el cáncer de vejiga",
-      "url": "https://es.investing.com/news/stock-market-news/las-acciones-de-moderna-se-disparan-con-datos-alentadores-de-vacuna-contra-el-cancer-de-vejiga-3968753",
-      "fecha": "2026-12-17T12:18:27.000Z"
+      "titulo": "Los futuros de las acciones de EE.UU. caen; Micron retrocede pese a buenos resultados",
+      "url": "https://es.investing.com/news/stock-market-news/los-futuros-de-las-acciones-de-eeuu-caen-micron-retrocede-pese-a-buenos-resultados-3969578",
+      "fecha": "2026-12-18T00:42:52.000Z"
      }
     ]
    },
    {
-    "tema": "Tasas",
-    "titulo": "El Banco de Inglaterra vota por estrecho margen mantener los tipos de interés inalterados",
+    "tema": "Dólar",
+    "titulo": "Senadores demócratas cuestionan el trato a SpaceX en fondo de banda ancha de 42.500 millones de dólares",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "El Banco de Inglaterra vota por estrecho margen mantener los tipos de interés inalterados",
-      "url": "https://es.investing.com/news/economy-news/el-banco-de-inglaterra-vota-por-estrecho-margen-mantener-los-tipos-de-interes-inalterados-3968695",
-      "fecha": "2026-12-17T12:05:45.000Z"
+      "titulo": "Senadores demócratas cuestionan el trato a SpaceX en fondo de banda ancha de 42.500 millones de dólares",
+      "url": "https://es.investing.com/news/stock-market-news/senadores-democratas-cuestionan-el-trato-a-spacex-en-fondo-de-banda-ancha-de-42500-millones-de-dolares-3969574",
+      "fecha": "2026-12-18T00:38:42.000Z"
      }
     ]
    },
    {
-    "tema": "Fiscal e impuestos",
-    "titulo": "Sin acuerdo por el tratado con Estados Unidos, el Senado busca avanzar con el Presupuesto 2027 y el Súper RIGI",
+    "tema": "Mundo",
+    "titulo": "Bitcoin: qué balance hacen los principales exchanges de criptomonedas sobre 2026 y qué esperan para 2027",
     "notas": [
      {
-      "medio": "El Cronista",
-      "titulo": "Sin acuerdo por el tratado con Estados Unidos, el Senado busca avanzar con el Presupuesto 2027 y el Súper RIGI",
-      "url": "https://www.cronista.com/economia-politica/sin-acuerdo-por-el-tratado-con-estados-unidos-el-senado-busca-avanzar-con-el-presupuesto-2027-y-el-super-rigi/",
-      "fecha": "2026-12-17T11:42:58.000Z"
+      "medio": "Ámbito",
+      "titulo": "Bitcoin: qué balance hacen los principales exchanges de criptomonedas sobre 2026 y qué esperan para 2027",
+      "url": "https://www.ambito.com/finanzas/bitcoin-que-balance-hacen-los-principales-exchanges-criptomonedas-2026-y-que-esperan-2027-n6356111",
+      "fecha": "2026-12-18T00:02:00.000Z"
      }
     ]
    }

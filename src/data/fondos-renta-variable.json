@@ -1,22 +1,22 @@
 {
- "fecha": "2026-12-16",
+ "fecha": "2026-12-17",
  "fuente": "CAFCI · Planilla diaria",
  "url_fuente": "https://www.cafci.org.ar/",
  "periodos": {
   "rmes": {
    "nombre": "30 días",
    "desde": "2026-10-30",
-   "dias": 47
+   "dias": 48
   },
   "rytd": {
    "nombre": "En el año",
    "desde": "2025-12-30",
-   "dias": 351
+   "dias": 352
   },
   "r12m": {
    "nombre": "12 meses",
    "desde": "2025-11-28",
-   "dias": 383
+   "dias": 384
   }
  },
  "reglas": {
@@ -46,9 +46,9 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 183260208211.86,
+    "patrimonio": 189798881091.24,
     "horizonte": "Sasig",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
     "rmes": null,
     "rytd": null,
@@ -62,13 +62,13 @@
     "moneda": "ARS",
     "rescate": 2,
     "minimo": 1000,
-    "patrimonio": 141140062369.88,
+    "patrimonio": 145876560008.3,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.10309048509999996,
-    "rytd": -0.15251,
-    "r12m": -0.15197
+    "rmes": -0.06427446700000006,
+    "rytd": -0.11583,
+    "r12m": -0.11539999999999999
    },
    {
     "codigo": 51,
@@ -78,13 +78,13 @@
     "moneda": "ARS",
     "rescate": 2,
     "minimo": 1000,
-    "patrimonio": 94173701501.45,
+    "patrimonio": 97180788945.88,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.04968365499999994,
-    "rytd": -0.19521,
-    "r12m": -0.19210000000000002
+    "rmes": -0.014505968799999991,
+    "rytd": -0.16542,
+    "r12m": -0.16515000000000002
    },
    {
     "codigo": 2249,
@@ -94,13 +94,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 56237479852.55,
+    "patrimonio": 58543815022.11,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.11602900989999998,
-    "rytd": -0.10886,
-    "r12m": -0.11061
+    "rmes": -0.07977693340000003,
+    "rytd": -0.07231,
+    "r12m": -0.06416000000000001
    },
    {
     "codigo": 21,
@@ -110,13 +110,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 45248080488.58,
+    "patrimonio": 46828917691.9,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.043825563599999895,
-    "rytd": -0.22275999999999999,
-    "r12m": -0.21975999999999998
+    "rmes": -0.010568778799999956,
+    "rytd": -0.19573000000000002,
+    "r12m": -0.19264
    },
    {
     "codigo": 814,
@@ -126,13 +126,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 37061729305.64,
+    "patrimonio": 38302960505.28,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.05012205670000003,
-    "rytd": -0.18866,
-    "r12m": -0.18539000000000003
+    "rmes": -0.01763215659999995,
+    "rytd": -0.1609,
+    "r12m": -0.16097999999999998
    },
    {
     "codigo": 6181,
@@ -142,29 +142,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 0,
-    "patrimonio": 31708196009.89,
+    "patrimonio": 32864222285.7,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.05159434780000005,
+    "rmes": -0.01706838129999988,
     "rytd": null,
     "r12m": null
-   },
-   {
-    "codigo": 41,
-    "fondo": "1822 Raices Valores Negociables",
-    "clase": null,
-    "gestora": "Provinfondos",
-    "moneda": "ARS",
-    "rescate": 1,
-    "minimo": 1000,
-    "patrimonio": 31243856134.88,
-    "horizonte": "Lar",
-    "fecha": "2026-12-16",
-    "atrasada": false,
-    "rmes": -0.04746128949999995,
-    "rytd": -0.20234000000000002,
-    "r12m": -0.19458999999999999
    },
    {
     "codigo": 22,
@@ -174,13 +158,29 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 30863797141.96,
+    "patrimonio": 31973013836.88,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.06480965080000001,
-    "rytd": -0.20282,
-    "r12m": -0.19729
+    "rmes": -0.030635242600000057,
+    "rytd": -0.17369,
+    "r12m": -0.16792
+   },
+   {
+    "codigo": 41,
+    "fondo": "1822 Raices Valores Negociables",
+    "clase": null,
+    "gestora": "Provinfondos",
+    "moneda": "ARS",
+    "rescate": 1,
+    "minimo": 1000,
+    "patrimonio": 31884934753.77,
+    "horizonte": "Lar",
+    "fecha": "2026-12-17",
+    "atrasada": false,
+    "rmes": -0.016645420000000022,
+    "rytd": -0.17654,
+    "r12m": -0.16878
    },
    {
     "codigo": 772,
@@ -190,13 +190,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 29342321475.67,
+    "patrimonio": 30337992928.82,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.06001515360000009,
-    "rytd": -0.18335,
-    "r12m": -0.17707
+    "rmes": -0.02681177300000004,
+    "rytd": -0.1545,
+    "r12m": -0.14851
    },
    {
     "codigo": 1217,
@@ -206,13 +206,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1000,
-    "patrimonio": 28409586117.22,
+    "patrimonio": 29596737227.34,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.06020560549999998,
-    "rytd": -0.18678,
-    "r12m": -0.1788
+    "rmes": -0.02093480449999996,
+    "rytd": -0.1528,
+    "r12m": -0.14465
    },
    {
     "codigo": 275,
@@ -222,13 +222,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 5000,
-    "patrimonio": 25454409355.87,
+    "patrimonio": 26727936803.73,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.07322895900000004,
-    "rytd": -0.19879000000000002,
-    "r12m": -0.19355
+    "rmes": -0.03762429900000008,
+    "rytd": -0.16802,
+    "r12m": -0.16167
    },
    {
     "codigo": 1400,
@@ -238,13 +238,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1000,
-    "patrimonio": 25019764053.7,
+    "patrimonio": 25822780624.35,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.04227409840000007,
-    "rytd": -0.18898,
-    "r12m": -0.18323
+    "rmes": -0.011505692800000022,
+    "rytd": -0.16293,
+    "r12m": -0.15506
    },
    {
     "codigo": 1728,
@@ -254,13 +254,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1000,
-    "patrimonio": 23867188620.52,
+    "patrimonio": 24982389276.59,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.05139836800000008,
-    "rytd": -0.18472999999999998,
-    "r12m": -0.18008
+    "rmes": -0.007071712000000119,
+    "rytd": -0.14664,
+    "r12m": -0.1434
    },
    {
     "codigo": 39,
@@ -270,13 +270,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 23272642190.98,
+    "patrimonio": 24030500248.89,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.057721128999999816,
-    "rytd": -0.21336,
-    "r12m": -0.20785
+    "rmes": -0.022315956999999997,
+    "rytd": -0.18381,
+    "r12m": -0.18209
    },
    {
     "codigo": 118,
@@ -286,13 +286,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1000,
-    "patrimonio": 21532074318.37,
+    "patrimonio": 22299708809.25,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.050650104699999865,
-    "rytd": -0.20215,
-    "r12m": -0.19493
+    "rmes": -0.017347376499999956,
+    "rytd": -0.17416,
+    "r12m": -0.17079999999999998
    },
    {
     "codigo": 3932,
@@ -302,29 +302,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1000,
-    "patrimonio": 19370214017.19,
+    "patrimonio": 19961765057.28,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.06167123750000003,
-    "rytd": -0.13001,
-    "r12m": -0.12369
-   },
-   {
-    "codigo": 216,
-    "fondo": "Consultatio Acciones Argentina",
-    "clase": "B",
-    "gestora": "Consultatio Asset Management",
-    "moneda": "ARS",
-    "rescate": 1,
-    "minimo": 1000,
-    "patrimonio": 17286994202.85,
-    "horizonte": "Lar",
-    "fecha": "2026-12-16",
-    "atrasada": false,
-    "rmes": -0.04845743019999993,
-    "rytd": -0.17076,
-    "r12m": -0.16652
+    "rmes": -0.03205298870000006,
+    "rytd": -0.10255,
+    "r12m": -0.09430999999999999
    },
    {
     "codigo": 1215,
@@ -334,13 +318,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 16893472782.29,
+    "patrimonio": 17564558013.61,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.055375529199999995,
-    "rytd": -0.17679999999999998,
-    "r12m": -0.16876000000000002
+    "rmes": -0.017728656600000003,
+    "rytd": -0.14400000000000002,
+    "r12m": -0.13917
    },
    {
     "codigo": 851,
@@ -350,13 +334,29 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 16665249624.18,
+    "patrimonio": 17260977976.63,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.06313199079999998,
-    "rytd": -0.14572,
-    "r12m": -0.14326
+    "rmes": -0.03097467800000009,
+    "rytd": -0.11639,
+    "r12m": -0.11380000000000001
+   },
+   {
+    "codigo": 216,
+    "fondo": "Consultatio Acciones Argentina",
+    "clase": "B",
+    "gestora": "Consultatio Asset Management",
+    "moneda": "ARS",
+    "rescate": 1,
+    "minimo": 1000,
+    "patrimonio": 16702301229.76,
+    "horizonte": "Lar",
+    "fecha": "2026-12-17",
+    "atrasada": false,
+    "rmes": -0.01212370169999999,
+    "rytd": -0.13909000000000002,
+    "r12m": -0.13436
    },
    {
     "codigo": 5404,
@@ -366,13 +366,13 @@
     "moneda": "ARS",
     "rescate": 2,
     "minimo": 1,
-    "patrimonio": 15415529316.31,
+    "patrimonio": 15763510322.11,
     "horizonte": "Med",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.057494193100000146,
-    "rytd": 0.04945,
-    "r12m": 0.01427
+    "rmes": -0.0362150254000001,
+    "rytd": 0.07314,
+    "r12m": 0.05589
    },
    {
     "codigo": 590,
@@ -382,13 +382,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 14019553102.4,
+    "patrimonio": 14530096481.88,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.04107636430000017,
-    "rytd": -0.19649999999999998,
-    "r12m": -0.19389
+    "rmes": -0.007974886299999984,
+    "rytd": -0.16876000000000002,
+    "r12m": -0.16771
    },
    {
     "codigo": 820,
@@ -398,29 +398,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 13514330257.15,
+    "patrimonio": 14032634622.99,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.052511247999999955,
-    "rytd": -0.21028,
-    "r12m": -0.20898
-   },
-   {
-    "codigo": 693,
-    "fondo": "FBA Acciones Latinoamericana",
-    "clase": "A",
-    "gestora": "BBVA Asset Management Argentina",
-    "moneda": "ARS",
-    "rescate": 1,
-    "minimo": 1,
-    "patrimonio": 13186118757.07,
-    "horizonte": "Lar",
-    "fecha": "2026-12-16",
-    "atrasada": false,
-    "rmes": -0.10296082629999992,
-    "rytd": 0.10314,
-    "r12m": 0.10658
+    "rmes": -0.017202834999999972,
+    "rytd": -0.18085,
+    "r12m": -0.18297
    },
    {
     "codigo": 3685,
@@ -430,13 +414,29 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 13153975065.04,
+    "patrimonio": 13791610311.97,
     "horizonte": "Flex",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.05182831680000011,
-    "rytd": -0.13271,
-    "r12m": -0.13876
+    "rmes": -0.005868307199999978,
+    "rytd": -0.09067,
+    "r12m": -0.09934
+   },
+   {
+    "codigo": 693,
+    "fondo": "FBA Acciones Latinoamericana",
+    "clase": "A",
+    "gestora": "BBVA Asset Management Argentina",
+    "moneda": "ARS",
+    "rescate": 1,
+    "minimo": 1,
+    "patrimonio": 13620018133.05,
+    "horizonte": "Lar",
+    "fecha": "2026-12-17",
+    "atrasada": false,
+    "rmes": -0.07339558150000003,
+    "rytd": 0.13949,
+    "r12m": 0.15889
    },
    {
     "codigo": 594,
@@ -446,13 +446,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 11281759556.89,
+    "patrimonio": 11599618521.48,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.05005731189999996,
-    "rytd": -0.22599,
-    "r12m": -0.22655
+    "rmes": -0.01601375269999994,
+    "rytd": -0.19824999999999998,
+    "r12m": -0.19820000000000002
    },
    {
     "codigo": 1294,
@@ -462,13 +462,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 11103182945.4,
+    "patrimonio": 11524188332.29,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.06159242400000009,
-    "rytd": -0.2066,
-    "r12m": -0.19908
+    "rmes": -0.02647501200000013,
+    "rytd": -0.17690999999999998,
+    "r12m": -0.17033
    },
    {
     "codigo": 835,
@@ -478,29 +478,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 10045692375.55,
+    "patrimonio": 10394922983.15,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.059098354600000014,
-    "rytd": -0.21431,
-    "r12m": -0.20897
-   },
-   {
-    "codigo": 6489,
-    "fondo": "BAVSA Renta Balanceado X",
-    "clase": "C",
-    "gestora": "BAVSA Fondos",
-    "moneda": "ARS",
-    "rescate": 1,
-    "minimo": 1000,
-    "patrimonio": 9306659498.52,
-    "horizonte": "Flex",
-    "fecha": "2026-12-16",
-    "atrasada": false,
-    "rmes": 0.027833093399999953,
-    "rytd": null,
-    "r12m": null
+    "rmes": -0.02582635430000002,
+    "rytd": -0.18652000000000002,
+    "r12m": -0.18475000000000003
    },
    {
     "codigo": 2408,
@@ -510,13 +494,29 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 9292222395.91,
+    "patrimonio": 9717519086.27,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
     "rmes": null,
-    "rytd": -0.15978,
-    "r12m": -0.16385000000000002
+    "rytd": -0.13173,
+    "r12m": -0.13293
+   },
+   {
+    "codigo": 6489,
+    "fondo": "BAVSA Renta Balanceado X",
+    "clase": "C",
+    "gestora": "BAVSA Fondos",
+    "moneda": "ARS",
+    "rescate": 1,
+    "minimo": 1000,
+    "patrimonio": 9310964762.43,
+    "horizonte": "Flex",
+    "fecha": "2026-12-17",
+    "atrasada": false,
+    "rmes": 0.02831092359999987,
+    "rytd": null,
+    "r12m": null
    },
    {
     "codigo": 1255,
@@ -526,13 +526,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 8892041520.92,
+    "patrimonio": 9190182646,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.08101516399999997,
-    "rytd": -0.19957999999999998,
-    "r12m": -0.19782
+    "rmes": -0.048995659999999996,
+    "rytd": -0.17169,
+    "r12m": -0.17286
    },
    {
     "codigo": 343,
@@ -542,13 +542,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 8820622074.82,
+    "patrimonio": 9132480139.33,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.029479237600000152,
-    "rytd": -0.15170999999999998,
-    "r12m": -0.15376
+    "rmes": 0.004835790899999859,
+    "rytd": -0.12171,
+    "r12m": -0.12409
    },
    {
     "codigo": 5716,
@@ -558,13 +558,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 8466247594.62,
+    "patrimonio": 8694911416.23,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.0023737833999999403,
-    "rytd": -0.12246,
-    "r12m": -0.10622999999999999
+    "rmes": 0.024578270299999927,
+    "rytd": -0.09875,
+    "r12m": -0.08965999999999999
    },
    {
     "codigo": 726,
@@ -574,13 +574,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 7303866271.63,
+    "patrimonio": 7616687029.76,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.08105343120000008,
-    "rytd": -0.14503,
-    "r12m": -0.15167
+    "rmes": -0.04168898139999999,
+    "rytd": -0.10842,
+    "r12m": -0.11674
    },
    {
     "codigo": 5631,
@@ -590,11 +590,11 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 6999919916.02,
+    "patrimonio": 7239656701.33,
     "horizonte": "Flex",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.057968844199999925,
+    "rmes": -0.02571949419999997,
     "rytd": null,
     "r12m": null
    },
@@ -606,13 +606,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 5574673198.83,
+    "patrimonio": 5770223923.64,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.06168080219999994,
-    "rytd": -0.19328,
-    "r12m": -0.18969000000000003
+    "rmes": -0.02718005219999986,
+    "rytd": -0.16362,
+    "r12m": -0.16127
    },
    {
     "codigo": 1021,
@@ -622,13 +622,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 2000,
-    "patrimonio": 4810591536.46,
+    "patrimonio": 4982692403.49,
     "horizonte": "Flex",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.06168460330000003,
-    "rytd": -0.192,
-    "r12m": -0.18645
+    "rmes": -0.02811781720000006,
+    "rytd": -0.16309,
+    "r12m": -0.16042
    },
    {
     "codigo": 4161,
@@ -638,13 +638,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 4786247661.41,
+    "patrimonio": 4922744222.94,
     "horizonte": "Flex",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.09268202910000001,
-    "rytd": -0.00627,
-    "r12m": 0.0014299999999999998
+    "rmes": -0.06674882290000006,
+    "rytd": 0.02214,
+    "r12m": 0.04228
    },
    {
     "codigo": 6185,
@@ -654,11 +654,11 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1000,
-    "patrimonio": 4727895431.11,
+    "patrimonio": 4867096108.49,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.038019192000000035,
+    "rmes": -0.009704392800000017,
     "rytd": null,
     "r12m": null
    },
@@ -670,13 +670,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 4694921764.5,
+    "patrimonio": 4856469278.33,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.05756459979999995,
-    "rytd": -0.19253,
-    "r12m": -0.18350000000000002
+    "rmes": -0.02486164769999999,
+    "rytd": -0.16451000000000002,
+    "r12m": -0.15524
    },
    {
     "codigo": 5273,
@@ -686,13 +686,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 4603577794.57,
+    "patrimonio": 4716430606.72,
     "horizonte": "Med",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.047279788300000014,
-    "rytd": 0.13224,
-    "r12m": 0.09404
+    "rmes": -0.02391887920000002,
+    "rytd": 0.15999,
+    "r12m": 0.14586
    },
    {
     "codigo": 789,
@@ -702,13 +702,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 4447861833.73,
+    "patrimonio": 4447792750.64,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": 0.029303228799999914,
-    "rytd": 0.30259,
-    "r12m": 0.31057
+    "rmes": 0.029282851399999865,
+    "rytd": 0.30257,
+    "r12m": 0.30894
    },
    {
     "codigo": 147,
@@ -718,13 +718,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 4069738834.67,
+    "patrimonio": 4228404625.4,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.0291936089,
-    "rytd": -0.21251,
-    "r12m": -0.20159
+    "rmes": 0.008660148299999948,
+    "rytd": -0.18181,
+    "r12m": -0.16757999999999998
    },
    {
     "codigo": 668,
@@ -734,13 +734,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 3891313603.54,
+    "patrimonio": 3981869922.52,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.08998566490000004,
-    "rytd": 0.0371,
-    "r12m": 0.02442
+    "rmes": -0.06889146489999998,
+    "rytd": 0.06114,
+    "r12m": 0.06354
    },
    {
     "codigo": 5525,
@@ -750,13 +750,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1000,
-    "patrimonio": 3807231735.6,
+    "patrimonio": 3937719370.05,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": 0.006109736600000026,
-    "rytd": -0.08571999999999999,
-    "r12m": -0.08337
+    "rmes": 0.04152917810000001,
+    "rytd": -0.053520000000000005,
+    "r12m": -0.05187
    },
    {
     "codigo": 2314,
@@ -766,13 +766,13 @@
     "moneda": "ARS",
     "rescate": 2,
     "minimo": 0,
-    "patrimonio": 3545848896.3,
+    "patrimonio": 3659325328.2,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
     "rmes": null,
-    "rytd": -0.27316,
-    "r12m": -0.26898
+    "rytd": -0.24989999999999998,
+    "r12m": -0.24786999999999998
    },
    {
     "codigo": 5618,
@@ -782,29 +782,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1000,
-    "patrimonio": 3524980326.5,
+    "patrimonio": 3592868441.58,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": 0.032526173599999986,
+    "rmes": 0.05566131619999992,
     "rytd": null,
-    "r12m": -0.06541999999999999
-   },
-   {
-    "codigo": 6492,
-    "fondo": "BAVSA Renta Balanceado XI",
-    "clase": "B",
-    "gestora": "BAVSA Fondos",
-    "moneda": "ARS",
-    "rescate": 1,
-    "minimo": 1000,
-    "patrimonio": 3511262297.64,
-    "horizonte": "Flex",
-    "fecha": "2026-12-16",
-    "atrasada": false,
-    "rmes": 0.0204776567999998,
-    "rytd": null,
-    "r12m": null
+    "r12m": -0.04449
    },
    {
     "codigo": 2385,
@@ -814,13 +798,29 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 3423271887.81,
+    "patrimonio": 3553639743.77,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.04318496820000006,
-    "rytd": -0.15108,
-    "r12m": -0.14712
+    "rmes": -0.0067511339999999365,
+    "rytd": -0.11875,
+    "r12m": -0.11962
+   },
+   {
+    "codigo": 6492,
+    "fondo": "BAVSA Renta Balanceado XI",
+    "clase": "B",
+    "gestora": "BAVSA Fondos",
+    "moneda": "ARS",
+    "rescate": 1,
+    "minimo": 1000,
+    "patrimonio": 3512440611.85,
+    "horizonte": "Flex",
+    "fecha": "2026-12-17",
+    "atrasada": false,
+    "rmes": 0.020822494999999996,
+    "rytd": null,
+    "r12m": null
    },
    {
     "codigo": 1136,
@@ -830,13 +830,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 3349481098.1,
+    "patrimonio": 3456076128.36,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.023657424000000038,
-    "rytd": -0.1907,
-    "r12m": -0.18585000000000002
+    "rmes": 0.0074150899999998465,
+    "rytd": -0.16495,
+    "r12m": -0.16218
    },
    {
     "codigo": 2592,
@@ -846,13 +846,13 @@
     "moneda": "ARS",
     "rescate": 2,
     "minimo": 1000,
-    "patrimonio": 2838191907.01,
+    "patrimonio": 2927780486.71,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.0471724188999999,
-    "rytd": -0.13425,
-    "r12m": -0.12786
+    "rmes": -0.01742937890000007,
+    "rytd": -0.10722,
+    "r12m": -0.10269
    },
    {
     "codigo": 678,
@@ -862,13 +862,13 @@
     "moneda": "ARS",
     "rescate": 2,
     "minimo": 1,
-    "patrimonio": 2784643082.06,
+    "patrimonio": 2891799950.28,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.09187822940000001,
-    "rytd": -0.14107,
-    "r12m": -0.1285
+    "rmes": -0.06438570280000011,
+    "rytd": -0.11506999999999999,
+    "r12m": -0.10204
    },
    {
     "codigo": 4528,
@@ -878,13 +878,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1000,
-    "patrimonio": 2641965939.28,
+    "patrimonio": 2639819256.1,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.0031624084000000385,
-    "rytd": 0.10496,
-    "r12m": 0.10981
+    "rmes": 0.0012053590999998587,
+    "rytd": 0.10980000000000001,
+    "r12m": 0.12101
    },
    {
     "codigo": 1214,
@@ -894,13 +894,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 2388034978.08,
+    "patrimonio": 2482401356.21,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.05710144400000006,
-    "rytd": -0.188,
-    "r12m": -0.18051999999999999
+    "rmes": -0.019564381400000053,
+    "rytd": -0.15567999999999999,
+    "r12m": -0.15134
    },
    {
     "codigo": 804,
@@ -910,13 +910,13 @@
     "moneda": "ARS",
     "rescate": 2,
     "minimo": 100,
-    "patrimonio": 2371025030.64,
+    "patrimonio": 2454239965.75,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.056156838399999964,
-    "rytd": -0.19512000000000002,
-    "r12m": -0.1852
+    "rmes": -0.023025987200000042,
+    "rytd": -0.16687000000000002,
+    "r12m": -0.16021000000000002
    },
    {
     "codigo": 3471,
@@ -926,13 +926,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1000,
-    "patrimonio": 1759616277.39,
+    "patrimonio": 1819552809.67,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
     "rmes": null,
-    "rytd": -0.19085999999999997,
-    "r12m": -0.18321
+    "rytd": null,
+    "r12m": null
    },
    {
     "codigo": 4449,
@@ -942,13 +942,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1000,
-    "patrimonio": 1427559040.49,
+    "patrimonio": 1477933175.11,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.05360838219999997,
-    "rytd": -0.20526,
-    "r12m": -0.19774999999999998
+    "rmes": -0.01864622530000004,
+    "rytd": -0.17589,
+    "r12m": -0.1718
    },
    {
     "codigo": 5434,
@@ -958,13 +958,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 1338050529.81,
+    "patrimonio": 1386189326.12,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.05034582250000008,
-    "rytd": -0.19858,
-    "r12m": -0.1932
+    "rmes": -0.017624080000000042,
+    "rytd": -0.17098,
+    "r12m": -0.17012
    },
    {
     "codigo": 5313,
@@ -974,13 +974,13 @@
     "moneda": "ARS",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 1273662581.66,
+    "patrimonio": 1317236293.47,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
     "rmes": null,
-    "rytd": -0.19174,
-    "r12m": -0.1864
+    "rytd": -0.16408999999999999,
+    "r12m": -0.16222999999999999
    }
   ]
  },
@@ -995,13 +995,13 @@
     "moneda": "USD",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 70732010.4,
+    "patrimonio": 72519173.07,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.03235629139999996,
-    "rytd": -0.07496,
-    "r12m": -0.07174
+    "rmes": -0.0098375785,
+    "rytd": -0.05343,
+    "r12m": -0.04868
    },
    {
     "codigo": 689,
@@ -1011,13 +1011,13 @@
     "moneda": "USD",
     "rescate": 5,
     "minimo": 1000,
-    "patrimonio": 37267652.22,
+    "patrimonio": 38262516.53,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.09899038400000004,
-    "rytd": -0.10851000000000001,
-    "r12m": -0.09678
+    "rmes": -0.07715016880000003,
+    "rytd": -0.08691,
+    "r12m": -0.05268
    },
    {
     "codigo": 791,
@@ -1027,13 +1027,13 @@
     "moneda": "USB",
     "rescate": 2,
     "minimo": 1,
-    "patrimonio": 24589772.61,
+    "patrimonio": 23433358.83,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.016015276800000033,
-    "rytd": 0.011970000000000001,
-    "r12m": 0.0163
+    "rmes": -0.017004915199999915,
+    "rytd": 0.01095,
+    "r12m": 0.015300000000000001
    },
    {
     "codigo": 3423,
@@ -1043,13 +1043,13 @@
     "moneda": "USD",
     "rescate": 1,
     "minimo": 1,
-    "patrimonio": 15027750.59,
+    "patrimonio": 15435790.31,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.07776504219999991,
-    "rytd": -0.11800000000000001,
-    "r12m": -0.12048
+    "rmes": -0.05228333679999997,
+    "rytd": -0.09364,
+    "r12m": -0.07666
    },
    {
     "codigo": 213,
@@ -1059,13 +1059,13 @@
     "moneda": "USD",
     "rescate": 5,
     "minimo": 1,
-    "patrimonio": 3030480.16,
+    "patrimonio": 3097067.36,
     "horizonte": "Lar",
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "atrasada": false,
-    "rmes": -0.11709255519999995,
-    "rytd": -0.09534000000000001,
-    "r12m": -0.08528000000000001
+    "rmes": -0.09769717,
+    "rytd": -0.07546,
+    "r12m": -0.04954
    }
   ]
  }

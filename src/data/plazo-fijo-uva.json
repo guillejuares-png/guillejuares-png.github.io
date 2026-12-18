@@ -64,8 +64,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -90,7 +90,7 @@
       "fecha_informacion": "2026-12-01",
       "comun": {
         "tea": 0.0202,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 25000
       },
@@ -142,8 +142,8 @@
         "monto_minimo": 25000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -158,9 +158,9 @@
         "monto_minimo": 1
       },
       "canales": [
-        "Línea telefónica",
         "Ventanilla de sucursal",
-        "Electrónico"
+        "Electrónico",
+        "Línea telefónica"
       ]
     },
     {
@@ -169,7 +169,7 @@
       "fecha_informacion": "2026-11-30",
       "comun": {
         "tea": 0.0151,
-        "plazo_de_esa_tasa": 90,
+        "plazo_de_esa_tasa": 180,
         "plazo_minimo": 90,
         "monto_minimo": 1000
       },
@@ -195,8 +195,8 @@
         "monto_minimo": 10000
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -257,8 +257,8 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Home banking",
         "Ventanilla de sucursal",
+        "Home banking",
         "Cajero automático"
       ]
     },
@@ -274,8 +274,8 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -296,13 +296,13 @@
     {
       "codigo": 83,
       "entidad": "BANCO DEL CHUBUT S.A.",
-      "fecha_informacion": "2026-11-30",
+      "fecha_informacion": "2026-12-17",
       "comun": null,
       "precancelable": {
         "tea": 0.01,
         "plazo_de_esa_tasa": 180,
         "plazo_minimo": 90,
-        "monto_minimo": 1000
+        "monto_minimo": 1500
       },
       "canales": [
         "Ventanilla de sucursal"
@@ -325,8 +325,8 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -386,10 +386,10 @@
         "monto_minimo": 10000
       },
       "canales": [
-        "Línea telefónica",
-        "Home banking",
         "Electrónico",
-        "Ventanilla de sucursal"
+        "Home banking",
+        "Ventanilla de sucursal",
+        "Línea telefónica"
       ]
     },
     {
@@ -420,8 +420,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Ventanilla de sucursal",
-        "Línea telefónica"
+        "Línea telefónica",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -436,8 +436,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Ventanilla de sucursal",
-        "Línea telefónica"
+        "Línea telefónica",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -473,7 +473,7 @@
     {
       "codigo": 15,
       "entidad": "INDUSTRIAL AND COMMERCIAL BANK OF CHINA (ARGENTINA) S.A.U.",
-      "fecha_informacion": "2026-12-14",
+      "fecha_informacion": "2026-12-17",
       "comun": {
         "tea": 0.01,
         "plazo_de_esa_tasa": 360,
@@ -554,8 +554,8 @@
         "monto_minimo": 3000
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -565,7 +565,7 @@
       "comun": null,
       "precancelable": {
         "tea": 0.0001,
-        "plazo_de_esa_tasa": 90,
+        "plazo_de_esa_tasa": 180,
         "plazo_minimo": 90,
         "monto_minimo": 1000
       },
@@ -591,8 +591,8 @@
         "monto_minimo": 100
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -601,14 +601,14 @@
       "fecha_informacion": "2026-11-24",
       "comun": {
         "tea": 0,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 100
       },
       "precancelable": null,
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -629,8 +629,8 @@
       },
       "canales": [
         "Ventanilla de sucursal",
-        "Home banking",
-        "Cajero automático"
+        "Cajero automático",
+        "Home banking"
       ]
     },
     {
@@ -639,15 +639,15 @@
       "fecha_informacion": "2026-12-14",
       "comun": {
         "tea": 0,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 360,
         "plazo_minimo": 90,
         "monto_minimo": 500
       },
       "precancelable": null,
       "canales": [
-        "Home banking",
         "Línea telefónica",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     }
   ],
