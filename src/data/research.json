@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-19T01:39:53.987Z",
+ "actualizado": "2026-12-19T12:39:27.642Z",
  "horas": 24,
- "leidas": 79,
+ "leidas": 68,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -13,8 +13,14 @@
   "delDia": [
    {
     "tema": "Bonos y riesgo país",
-    "titulo": "El riesgo país cayó 14,4% en la semana a casi 800 puntos y el Merval tocó su mayor nivel en un mes y medio",
+    "titulo": "El riesgo país argentino, bajo la lupa: versión “pura”, manejo de pasivos y el contundente informe de reconocido economista",
     "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "El riesgo país argentino, bajo la lupa: versión “pura”, manejo de pasivos y el contundente informe de reconocido economista",
+      "url": "https://www.infobae.com/economia/2026/12/19/el-riesgo-pais-argentino-bajo-la-lupa-version-pura-manejo-de-pasivos-y-el-contundente-informe-de-reconocido-economista/",
+      "fecha": "2026-12-19T04:40:41.000Z"
+     },
      {
       "medio": "Ámbito",
       "titulo": "El riesgo país cayó 14,4% en la semana a casi 800 puntos y el Merval tocó su mayor nivel en un mes y medio",
@@ -26,12 +32,6 @@
       "titulo": "El riesgo país bajó a 805 puntos y los ADR subieron hasta 9%: por qué el mercado “se dio vuelta”",
       "url": "https://www.cronista.com/finanzas-mercados/el-riesgo-pais-perforo-los-800-puntos-y-ya-cayo-20-en-lo-que-va-de-diciembre/",
       "fecha": "2026-12-18T21:41:29.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "Los bonos argentinos subieron por quinta rueda seguida y el riesgo país quedó cerca de los 800 puntos básicos",
-      "url": "https://www.infobae.com/economia/2026/12/18/los-bonos-argentinos-suben-por-quinta-rueda-seguida-y-el-riesgo-pais-rompe-el-piso-de-los-800-puntos-basicos/",
-      "fecha": "2026-12-18T21:28:05.000Z"
      },
      {
       "medio": "La Nación",
@@ -62,30 +62,6 @@
       "titulo": "El superávit comercial volvió a superar los u$s3.000 millones en noviembre, apoyado en efecto precio",
       "url": "https://www.ambito.com/economia/el-superavit-comercial-volvio-superar-los-us3000-millones-noviembre-pese-caida-mensual-las-exportaciones-n6357530",
       "fecha": "2026-12-18T19:30:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "El desempleo subió en el tercer trimestre y llegó al 8,3%",
-    "notas": [
-     {
-      "medio": "La Nación",
-      "titulo": "El desempleo subió en el tercer trimestre y llegó al 8,3%",
-      "url": "https://www.lanacion.com.ar/economia/el-desempleo-subio-en-el-tercer-trimestre-y-llego-al-83-segun-el-indec-nid18122026/",
-      "fecha": "2026-12-18T19:21:51.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "El desempleo saltó a 8,3% en el tercer trimestre y afectó a 1,9 millones de argentinos",
-      "url": "https://www.ambito.com/economia/el-desempleo-salto-83-el-tercer-trimestre-y-toco-un-nuevo-maximo-la-pandemia-n6357526",
-      "fecha": "2026-12-18T19:08:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "La deuda pública francesa subió al 119,6% del PBI en el tercer trimestre de 2026",
-      "url": "https://www.infobae.com/america/mundo/2026/12/18/la-deuda-publica-francesa-subio-al-1196-del-pbi-en-el-tercer-trimestre-de-2026/",
-      "fecha": "2026-12-18T11:11:04.000Z"
      }
     ]
    },
@@ -122,6 +98,24 @@
       "titulo": "“Menos Brutos”: un empresario pyme convocó a juntar 100.000 firmas y a un cacerolazo contra los 4 peores impuestos",
       "url": "https://www.infobae.com/economia/2026/12/18/menos-brutos-un-empresario-pyme-convoco-a-juntar-mas-de-100000-firmas-y-a-un-cacerolazo-contra-los-4-peores-impuestos/",
       "fecha": "2026-12-18T13:01:34.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "El desempleo subió en el tercer trimestre y llegó al 8,3%",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "El desempleo subió en el tercer trimestre y llegó al 8,3%",
+      "url": "https://www.lanacion.com.ar/economia/el-desempleo-subio-en-el-tercer-trimestre-y-llego-al-83-segun-el-indec-nid18122026/",
+      "fecha": "2026-12-18T19:21:51.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "El desempleo saltó a 8,3% en el tercer trimestre y afectó a 1,9 millones de argentinos",
+      "url": "https://www.ambito.com/economia/el-desempleo-salto-83-el-tercer-trimestre-y-toco-un-nuevo-maximo-la-pandemia-n6357526",
+      "fecha": "2026-12-18T19:08:00.000Z"
      }
     ]
    },
@@ -164,62 +158,62 @@
     ]
    },
    {
-    "tema": "Acciones",
-    "titulo": "Alerta Cedears: el dividendo de Nike ya vale más que sus ganancias proyectadas, ¿de dónde saldrá el dinero?",
+    "tema": "Actividad y empleo",
+    "titulo": "Invertir en inteligencia artificial: cuáles son las empresas que incluye Cocos en su estrategia para aprovechar el crecimiento tecnológico en 2027",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Alerta Cedears: el dividendo de Nike ya vale más que sus ganancias proyectadas, ¿de dónde saldrá el dinero?",
-      "url": "https://www.ambito.com/finanzas/alerta-cedears-el-dividendo-nike-ya-vale-mas-que-sus-ganancias-proyectadas-de-donde-saldra-el-dinero-n6357504",
-      "fecha": "2026-12-19T00:29:00.000Z"
+      "medio": "El Cronista",
+      "titulo": "Invertir en inteligencia artificial: cuáles son las empresas que incluye Cocos en su estrategia para aprovechar el crecimiento tecnológico en 2027",
+      "url": "https://www.cronista.com/finanzas-mercados/invertir-en-inteligencia-artificial-cuales-son-las-empresas-que-incluye-cocos-en-su-estrategia-para-aprovechar-el-crecimiento-tecnologico-en-2027/",
+      "fecha": "2026-12-19T11:35:00.000Z"
      }
     ]
    },
    {
-    "tema": "Actividad y empleo",
-    "titulo": "El nuevo mapa de la desocupación: cuáles son las ciudades con más y menos personas sin empleo",
+    "tema": "Bonos y riesgo país",
+    "titulo": "El año de Mahiques: los nombramientos judiciales con acuerdo del peronismo y la deuda para el 2027",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "El año de Mahiques: los nombramientos judiciales con acuerdo del peronismo y la deuda para el 2027",
+      "url": "https://www.cronista.com/economia-politica/el-ano-de-mahiques-los-nombramientos-judiciales-con-acuerdo-del-peronismo-y-la-deuda-para-el-2027/",
+      "fecha": "2026-12-19T09:00:01.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "El mercado se volvió a ilusionar: cuáles son los bonos que pueden subir hasta 47%",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "El mercado se volvió a ilusionar: cuáles son los bonos que pueden subir hasta 47%",
+      "url": "https://www.cronista.com/finanzas-mercados/el-mercado-se-volvio-a-ilusionar-cuales-son-los-bonos-que-pueden-subir-hasta-47/",
+      "fecha": "2026-12-19T09:00:01.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Acciones",
+    "titulo": "Cedears: lo que tiene que rendir una inversión para recuperar una pérdida del 30%",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Cedears: lo que tiene que rendir una inversión para recuperar una pérdida del 30%",
+      "url": "https://www.cronista.com/finanzas-mercados/cedears-lo-que-tiene-que-rendir-una-inversion-para-recuperar-una-perdida-del-30/",
+      "fecha": "2026-12-19T09:00:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "El año electoral amenaza con recalentar la demanda de dólares: qué hacen los argentinos con los billetes que compran",
     "notas": [
      {
       "medio": "Infobae",
-      "titulo": "El nuevo mapa de la desocupación: cuáles son las ciudades con más y menos personas sin empleo",
-      "url": "https://www.infobae.com/economia/2026/12/18/el-nuevo-mapa-de-la-desocupacion-cuales-son-las-ciudades-con-mas-y-menos-personas-sin-empleo/",
-      "fecha": "2026-12-18T21:21:07.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "Tregua en el dólar: el minorista registró su primera baja semanal en más de dos meses",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Tregua en el dólar: el minorista registró su primera baja semanal en más de dos meses",
-      "url": "https://www.ambito.com/finanzas/el-dolar-mayorista-se-encamina-su-primera-baja-semanal-un-mes-y-se-aleja-del-techo-la-banda-n6357355",
-      "fecha": "2026-12-18T21:14:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "BCRA y reservas",
-    "titulo": "Las compras del BCRA sobrepasaron los u$s17.000 millones en el año y las reservas marcaron otro récord desde 2019",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Las compras del BCRA sobrepasaron los u$s17.000 millones en el año y las reservas marcaron otro récord desde 2019",
-      "url": "https://www.ambito.com/finanzas/las-compras-del-bcra-superaron-los-us17000-millones-el-ano-y-las-reservas-marcaron-otro-record-2019-n6357572",
-      "fecha": "2026-12-18T20:52:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "El dólar blue cayó por tercera rueda consecutiva, pero subió en la semana a contramano del oficial",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "El dólar blue cayó por tercera rueda consecutiva, pero subió en la semana a contramano del oficial",
-      "url": "https://www.ambito.com/finanzas/el-dolar-blue-cayo-tercera-rueda-consecutiva-pero-subio-la-semana-contramano-del-oficial-n6357551",
-      "fecha": "2026-12-18T20:39:00.000Z"
+      "titulo": "El año electoral amenaza con recalentar la demanda de dólares: qué hacen los argentinos con los billetes que compran",
+      "url": "https://www.infobae.com/economia/2026/12/19/el-ano-electoral-amenaza-con-recalentar-la-demanda-de-dolares-que-hacen-los-argentinos-con-los-billetes-que-compran/",
+      "fecha": "2026-12-19T04:42:16.000Z"
      }
     ]
    }
@@ -229,6 +223,42 @@
   "delDia": [],
   "resto": [
    {
+    "tema": "Mundo",
+    "titulo": "China extiende aranceles antidumping sobre caucho sintético de EE.UU., UE y Corea del Sur",
+    "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "China extiende aranceles antidumping sobre caucho sintético de EE.UU., UE y Corea del Sur",
+      "url": "https://es.investing.com/news/economy-news/china-extiende-aranceles-antidumping-sobre-caucho-sintetico-de-eeuu-ue-y-corea-del-sur-3970734",
+      "fecha": "2026-12-19T09:49:13.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "Semana financiera: el riesgo país cayó 140 puntos y las acciones argentinas escalaron hasta 15% tras el respaldo de EEUU",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Semana financiera: el riesgo país cayó 140 puntos y las acciones argentinas escalaron hasta 15% tras el respaldo de EEUU",
+      "url": "https://www.infobae.com/economia/2026/12/19/semana-financiera-el-riesgo-pais-cayo-140-puntos-y-las-acciones-argentinas-escalaron-hasta-15-tras-el-respaldo-de-eeuu/",
+      "fecha": "2026-12-19T04:41:04.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Mundo",
+    "titulo": "La Administración Trump avanza casi 7.000 millones en ventas de armas a Israel",
+    "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "La Administración Trump avanza casi 7.000 millones en ventas de armas a Israel",
+      "url": "https://es.investing.com/news/economy-news/la-administracion-trump-avanza-casi-7000-millones-en-ventas-de-armas-a-israel-3970675",
+      "fecha": "2026-12-19T03:41:56.000Z"
+     }
+    ]
+   },
+   {
     "tema": "Acciones",
     "titulo": "La SEC elimina una norma histórica de negociación de acciones en una gran reforma del mercado",
     "notas": [
@@ -237,42 +267,6 @@
       "titulo": "La SEC elimina una norma histórica de negociación de acciones en una gran reforma del mercado",
       "url": "https://es.investing.com/news/stock-market-news/la-sec-elimina-una-norma-historica-de-negociacion-de-acciones-en-una-gran-reforma-del-mercado-3970619",
       "fecha": "2026-12-18T23:58:22.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Acciones",
-    "titulo": "Wall Street extendió su rally y el Nasdaq ganó más del 5% en la semana, pese al traspié de Micron",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Wall Street extendió su rally y el Nasdaq ganó más del 5% en la semana, pese al traspié de Micron",
-      "url": "https://www.ambito.com/finanzas/las-bolsas-europa-y-asia-operan-al-alza-mientras-wall-street-anticipa-una-rueda-negativa-n6357269",
-      "fecha": "2026-12-18T23:53:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Inflación",
-    "titulo": "Stellantis planea subir precios en EE.UU. en enero por el alza en los costes de chips",
-    "notas": [
-     {
-      "medio": "Investing.com",
-      "titulo": "Stellantis planea subir precios en EE.UU. en enero por el alza en los costes de chips",
-      "url": "https://es.investing.com/news/stock-market-news/stellantis-planea-subir-precios-en-eeuu-en-enero-por-el-alza-en-los-costes-de-chips-3970560",
-      "fecha": "2026-12-18T22:18:40.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Bonos y riesgo país",
-    "titulo": "El riesgo país cayó por cuarto día consecutivo y las acciones argentinas repuntaron con el impulso de Wall Street",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "El riesgo país cayó por cuarto día consecutivo y las acciones argentinas repuntaron con el impulso de Wall Street",
-      "url": "https://www.infobae.com/economia/2026/12/18/el-riesgo-pais-cayo-por-cuarto-dia-consecutivo-y-las-acciones-argentinas-repuntaron-con-el-impulso-de-wall-street/",
-      "fecha": "2026-12-18T21:45:05.000Z"
      }
     ]
    }
