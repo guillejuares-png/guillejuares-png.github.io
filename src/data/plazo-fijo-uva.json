@@ -11,8 +11,8 @@
     "url_fuente": "https://www.bcra.gob.ar/estadisticas-indicadores/principales-variables/"
   },
   "promedio": {
-    "fecha": "2026-12-15",
-    "tasa": 0.0102,
+    "fecha": "2026-12-17",
+    "tasa": 0.0105,
     "fuente": "BCRA · Tasa de interés de depósitos a plazo fijo UVA (serie 1227)"
   },
   "bancos": [
@@ -33,8 +33,8 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -64,8 +64,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -90,7 +90,7 @@
       "fecha_informacion": "2026-12-01",
       "comun": {
         "tea": 0.0202,
-        "plazo_de_esa_tasa": 90,
+        "plazo_de_esa_tasa": 180,
         "plazo_minimo": 90,
         "monto_minimo": 25000
       },
@@ -126,8 +126,8 @@
         "monto_minimo": 25000
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -142,8 +142,8 @@
         "monto_minimo": 25000
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -158,9 +158,9 @@
         "monto_minimo": 1
       },
       "canales": [
+        "Línea telefónica",
         "Ventanilla de sucursal",
-        "Electrónico",
-        "Línea telefónica"
+        "Electrónico"
       ]
     },
     {
@@ -169,7 +169,7 @@
       "fecha_informacion": "2026-11-30",
       "comun": {
         "tea": 0.0151,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 1000
       },
@@ -211,8 +211,8 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -325,8 +325,8 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -386,10 +386,10 @@
         "monto_minimo": 10000
       },
       "canales": [
-        "Electrónico",
         "Home banking",
-        "Ventanilla de sucursal",
-        "Línea telefónica"
+        "Línea telefónica",
+        "Electrónico",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -565,7 +565,7 @@
       "comun": null,
       "precancelable": {
         "tea": 0.0001,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 1000
       },
@@ -577,7 +577,7 @@
     {
       "codigo": 7,
       "entidad": "BANCO DE GALICIA Y BUENOS AIRES S.A.",
-      "fecha_informacion": "2026-11-26",
+      "fecha_informacion": "2026-12-18",
       "comun": {
         "tea": 0,
         "plazo_de_esa_tasa": 90,
@@ -601,14 +601,14 @@
       "fecha_informacion": "2026-11-24",
       "comun": {
         "tea": 0,
-        "plazo_de_esa_tasa": 90,
+        "plazo_de_esa_tasa": 180,
         "plazo_minimo": 90,
         "monto_minimo": 100
       },
       "precancelable": null,
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -629,8 +629,8 @@
       },
       "canales": [
         "Ventanilla de sucursal",
-        "Cajero automático",
-        "Home banking"
+        "Home banking",
+        "Cajero automático"
       ]
     },
     {
@@ -639,14 +639,14 @@
       "fecha_informacion": "2026-12-14",
       "comun": {
         "tea": 0,
-        "plazo_de_esa_tasa": 360,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 500
       },
       "precancelable": null,
       "canales": [
-        "Línea telefónica",
         "Ventanilla de sucursal",
+        "Línea telefónica",
         "Home banking"
       ]
     }
