@@ -1,0 +1,19 @@
+---
+// Pestañas entre las dos páginas de fondos: el ranking de corto y mediano plazo, y renta variable (va aparte).
+interface Props { actual: 'plazo' | 'variable' }
+const { actual } = Astro.props;
+const ITEMS = [
+  { id: 'plazo', href: '/fondos', titulo: 'Corto y mediano plazo' },
+  { id: 'variable', href: '/fondos/renta-variable', titulo: 'Renta variable' },
+];
+---
+<nav class="fn" aria-label="Fondos">
+  {ITEMS.map((i) => <a href={i.href} aria-current={i.id === actual ? 'page' : undefined}>{i.titulo}</a>)}
+</nav>
+
+<style>
+  .fn { display: flex; gap: 20px; border-bottom: 1px solid var(--color-border); }
+  .fn a { min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--color-text-muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .fn a:hover { color: var(--color-text); }
+  .fn a[aria-current='page'] { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+</style>

@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Icono from '../../components/Icono.astro';
 import Termino from '../../components/Termino.astro';
+import FondosNav from '../../components/FondosNav.astro';
 import clasesJson from '../../data/fondos-clases.json';
 import { fondos, referencias, mes } from '../../lib/datos';
 import { mapaLogosGestoras } from '../../data/logos';
@@ -82,28 +83,28 @@ const pasos = [
     <section class="intro">
       <p class="eyebrow">Fondos · datos de CAFCI del {fecha(datos.fecha)}</p>
       <h1>Ranking de fondos</h1>
-      <p class="bajada">
-        Los fondos comunes de inversión de corto y mediano plazo que más rindieron, por categoría.
-        Nunca se mezclan categorías distintas: un money market y un fondo de renta fija tienen riesgos diferentes.
-      </p>
-      <p class="fuente">Los fondos de renta variable (acciones) no son de corto plazo y van aparte: <a href="/fondos/renta-variable">ver fondos de renta variable</a>.</p>
+      <p class="bajada">Cuánto rindió cada fondo, comparado solo con los de su misma categoría: cada una tiene riesgos distintos.</p>
+      <FondosNav actual="plazo" />
     </section>
 
-    <!-- Controles -->
+    <!-- Controles: a la vista lo que más se usa; el resto en «Más filtros», con lo elegido siempre visible -->
     <section class="controles" aria-label="Filtros del ranking">
       <fieldset class="grupo-ctrl">
         <legend>Categoría</legend>
-        <div class="chips" id="chips-categoria"></div>
+        <div class="chips chips-cat" id="chips-categoria"></div>
       </fieldset>
       <fieldset class="grupo-ctrl" id="g-tipo">
-        <legend>Tipo de fondo <span class="leg-ayuda">según en qué invierte (composición de cartera, CNV)</span></legend>
-        <div class="chips" id="chips-tipo"></div>
+        <legend>Tipo de fondo <span class="leg-ayuda">según en qué invierte</span></legend>
+        <div class="chips chips-min" id="chips-tipo"></div>
       </fieldset>
-      <fieldset class="grupo-ctrl">
-        <legend>Período</legend>
-        <div class="chips" id="chips-periodo"></div>
-      </fieldset>
-      <div class="filtros">
+      <div class="fila-periodo">
+        <fieldset class="grupo-ctrl">
+          <legend>Período</legend>
+          <div class="chips chips-min" id="chips-periodo"></div>
+        </fieldset>
+        <button type="button" class="btn btn-sec" id="abrir-filtros" aria-expanded="false" aria-controls="mas-filtros">Más filtros</button>
+      </div>
+      <div class="filtros caja" id="mas-filtros" hidden>
         <label>
           Rescate
           <select id="f-rescate">
@@ -132,15 +133,16 @@ const pasos = [
           Solo la mejor clase de cada fondo
         </label>
       </div>
+      <div class="puestos" id="puestos" aria-label="Filtros puestos" hidden></div>
     </section>
 
     <!-- Ranking -->
     <section aria-labelledby="t-ranking" class="ranking">
       <div class="cabeza">
         <h2 id="t-ranking">Ranking</h2>
-        <p class="sub" id="sub-ranking" aria-live="polite"></p>
-        <p class="nota-atraso" id="nota-atraso" hidden></p>
-        <p class="fuente">Ordenados de mayor a menor rendimiento en el período elegido. Rendimiento pasado: no garantiza resultados futuros. Neto de honorarios, no de comisiones de ingreso o rescate.</p>
+        <p class="principal-dato" id="dato-ranking" aria-live="polite"></p>
+        <p class="sub" id="sub-ranking"></p>
+        <p class="nota-atraso" id="nota-atraso" hidden><span id="atraso-texto"></span> <a href="#notas-fondos">Ver por qué</a></p>
       </div>
       <div class="tabla-caja">
         <table>
@@ -159,7 +161,7 @@ const pasos = [
               <th scope="col" class="solo-analisis">Comisiones</th>
               <th scope="col" class="solo-analisis">Depositaria</th>
               <th scope="col" class="solo-analisis">Calificación</th>
-              <th scope="col" class="c-comp"><span class="visually-hidden">Comparar</span></th>
+              <th scope="col" class="c-comp">Comparar</th>
             </tr>
           </thead>
           <tbody id="filas"></tbody>
@@ -167,12 +169,15 @@ const pasos = [
         <p class="vacio" id="vacio" hidden>No hay fondos con estos filtros.</p>
         <button type="button" class="btn btn-sec ver-mas" id="ver-mas" hidden>Ver todos</button>
       </div>
+      <p class="fuente">
+        <strong>Rendimiento pasado: no garantiza resultados futuros.</strong> Neto de honorarios, no de comisiones de ingreso o rescate.
+        Marcá «Comparar» en hasta 3 fondos para verlos lado a lado.
+      </p>
     </section>
 
     <!-- Comparador -->
-    <section aria-labelledby="t-comp" class="comparador" id="comparador">
+    <section aria-labelledby="t-comp" class="comparador" id="comparador" hidden>
       <h2 id="t-comp">Comparador</h2>
-      <p class="sub" id="comp-ayuda">Marcá «Comparar» en hasta 3 fondos del ranking para verlos lado a lado.</p>
       <div class="comp-grid" id="comp-grid"></div>
     </section>
 
@@ -180,26 +185,45 @@ const pasos = [
     <section aria-labelledby="t-flujos" class="flujos">
       <h2 id="t-flujos">¿Entra o sale plata?</h2>
       <p class="sub" id="flujos-sub"></p>
-      <div class="flujos-cols">
+      <details class="notas">
+        <summary>Ver por gestora</summary>
         <div>
-          <h3>Más ingresos</h3>
-          <ul class="barras" id="flujos-in"></ul>
+          <div class="flujos-cols">
+            <div>
+              <h3>Más ingresos</h3>
+              <ul class="barras" id="flujos-in"></ul>
+            </div>
+            <div>
+              <h3>Más salidas</h3>
+              <ul class="barras" id="flujos-out"></ul>
+            </div>
+          </div>
+          <p class="fuente">
+            Flujo neto del último día hábil ({fecha(datos.fecha_anterior)} al {fecha(datos.fecha)}), estimado como la variación de
+            cuotapartes por el valor de la cuotaparte. Incluye todas las clases de la categoría.
+          </p>
         </div>
-        <div>
-          <h3>Más salidas</h3>
-          <ul class="barras" id="flujos-out"></ul>
-        </div>
-      </div>
-      <p class="fuente">
-        Flujo neto del último día hábil ({fecha(datos.fecha_anterior)} al {fecha(datos.fecha)}), estimado como la variación de
-        cuotapartes por el valor de la cuotaparte. Incluye todas las clases de la categoría. Los flujos semanales y mensuales
-        se van a poder calcular cuando haya más días de historial. <a href="/mercado#t-flujos">Ver los flujos de todos los fondos, día por día</a>.
-      </p>
+      </details>
+      <p class="fuente"><a href="/mercado#t-flujos">Ver los flujos de todos los fondos, día por día</a>.</p>
     </section>
 
-    <section class="metodo" aria-label="Metodología">
-      <details>
+    <section class="metodo" aria-label="Notas y metodología">
+      <details class="notas" id="notas-fondos">
+        <summary>Cómo leer estos datos</summary>
+        <div>
+          <p><strong>Orden.</strong> De mayor a menor rendimiento en el período elegido.</p>
+          <p><strong>TEM.</strong> El rendimiento del período llevado a 30 días, para compararlo con la inflación mensual. Para el año y 12 meses no se muestra la referencia, porque es un dato de un solo mes.</p>
+          <p><strong>Tipo de fondo.</strong> Sale de la composición de cartera que informa la CNV. Los dólar linked se comparan con el dólar oficial y los TAMAR, con la TAMAR.</p>
+          <p>
+            <strong>Fondos con un día de atraso.</strong> Algunas gestoras (por ejemplo Galicia con los Fima o Patagonia con los Pionero)
+            informan a CAFCI con un día hábil de atraso y sin rendimientos. Los calculamos con el valor de la cuotaparte que guardamos cada día, y se
+            marcan con «dato al» y la fecha. Si nuestro historial todavía no llega al período elegido, no aparecen: probá con «7 días» o «1 día».
+          </p>
+        </div>
+      </details>
+      <details class="notas">
         <summary>¿Qué fondos quedan afuera del ranking?</summary>
+        <div>
         <p>El ranking busca comparar opciones de corto y mediano plazo a las que puede acceder cualquier persona. Se llega en tres pasos:</p>
         <ol class="embudo">
           {pasos.map((p) => (
@@ -228,10 +252,9 @@ const pasos = [
           Para verlas todas, destildá «Solo la mejor clase de cada fondo».
         </p>
         <p class="fuente">
-          Datos de CAFCI al {fecha(datos.fecha)}. Algunas gestoras (por ejemplo Galicia con los Fima o Patagonia con los Pionero)
-          informan con un día hábil de atraso. Esos fondos sí entran: calculamos su rendimiento con el valor de la cuotaparte
-          que guardamos cada día, y se marcan con «dato al» y la fecha.
+          Datos de CAFCI al {fecha(datos.fecha)}. Los fondos que informan con un día hábil de atraso sí entran.
         </p>
+        </div>
       </details>
     </section>
   </div>
@@ -363,13 +386,13 @@ const pasos = [
       }
     }
   }
-  const LIMITE = 25;
+  const LIMITE = 10;
   const PERIODOS_LARGOS = ['rytd', 'r12m'];
   const porCodigo = new Map(cfg.clases.map((c) => [c.codigo, c]));
 
   // ---------- Controles ----------
   function chip(grupo: string, valor: string, texto: string, activo: boolean, deshabilitado = false, ayuda = '') {
-    return `<button type="button" class="chip" data-grupo="${grupo}" data-valor="${valor}" aria-pressed="${activo}" ${deshabilitado ? 'disabled' : ''} ${ayuda ? `title="${esc(ayuda)}"` : ''}>${esc(texto)}</button>`;
+    return `<button type="button" class="${grupo === 'categoria' ? 'chip' : 'chip-min'}" data-grupo="${grupo}" data-valor="${valor}" aria-pressed="${activo}" ${deshabilitado ? 'disabled' : ''} ${ayuda ? `title="${esc(ayuda)}"` : ''}>${esc(texto)}</button>`;
   }
   function pintarControles() {
     const moneda = html.dataset.moneda === 'USD' ? 'USD' : 'ARS';
@@ -399,7 +422,7 @@ const pasos = [
     // Botones por tipo, con la cantidad de clases; «Sin clasificar» solo en el modo análisis
     $('chips-tipo').innerHTML = chip('base', '', `Todos (${totalFondos})`, estado.base === '') + Object.keys(cfg.bases)
       .filter((b) => conteo.has(b))
-      .map((b) => chip('base', b, `${cfg.bases[b]} (${conteo.get(b)})`, b === estado.base, false, cfg.basesDef[b]).replace('class="chip"', `class="chip${b === 'sin_clasificar' ? ' solo-analisis' : ''}"`)).join('');
+      .map((b) => chip('base', b, `${cfg.bases[b]} (${conteo.get(b)})`, b === estado.base, false, cfg.basesDef[b]).replace('class="chip-min"', `class="chip-min${b === 'sin_clasificar' ? ' solo-analisis' : ''}"`)).join('');
 
     const minimo = $<HTMLSelectElement>('f-minimo');
     for (const o of Array.from(minimo.options)) o.hidden = !!o.dataset.moneda && o.dataset.moneda !== moneda;
@@ -438,7 +461,16 @@ const pasos = [
     $('th-ref').textContent = cat.moneda === 'USD'
       ? `vs. plazo fijo US$ (${pct(ref.tem, 2)})`
       : `vs. inflación (${pct(ref.tem, 1)})`;
-    $('sub-ranking').textContent = `${cat.nombre} · ${l.length} ${l.length === 1 ? 'fondo' : 'fondos'} · rendimiento del ${fechaCorta(p.desde)} al ${fechaCorta(cfg.fecha)} (${p.dias} ${p.dias === 1 ? 'día' : 'días'}) · ${conRef ? `referencia: ${ref.texto}` : 'sin referencia para períodos largos'}`;
+    $('t-ranking').textContent = cat.nombre;
+    // Dato principal: entre qué valores rindieron los fondos de la lista (por mes en períodos cortos; el total en los largos)
+    const valores = l.map((c) => (conRef ? temDe(c[k] as number, p.dias)! : (c[k] as number)));
+    const [lo, hi] = [Math.min(...valores), Math.max(...valores)].map((v) => pct(v, conRef ? 2 : 1));
+    const cuanto = lo === hi ? `<strong>${hi}</strong>` : `entre <strong>${lo}</strong> y <strong>${hi}</strong>`;
+    $('dato-ranking').innerHTML = l.length
+      ? `${l.length === 1 ? 'Rindió' : 'Rindieron'} ${cuanto} ${conRef ? 'por mes' : estado.periodo === 'rytd' ? 'en lo que va del año' : 'en 12 meses'}.${conRef ? ` Para comparar: ${esc(ref.texto)}, <strong>${pct(ref.tem, cat.moneda === 'USD' ? 2 : 1)}</strong>.` : ''}`
+      : '';
+    $('sub-ranking').textContent = `${l.length} ${estado.unaClase ? (l.length === 1 ? 'fondo' : 'fondos') : (l.length === 1 ? 'clase' : 'clases')} · del ${fechaCorta(p.desde)} al ${fechaCorta(cfg.fecha)} (${p.dias} ${p.dias === 1 ? 'día' : 'días'})`;
+    pintarPuestos();
 
     const visibles = estado.todos ? l : l.slice(0, LIMITE);
     // Fondos que CAFCI publica con un día hábil de atraso y que todavía no tienen este período calculado
@@ -447,7 +479,7 @@ const pasos = [
     const nota = $('nota-atraso');
     nota.hidden = !nombresAtraso.length;
     if (nombresAtraso.length) {
-      nota.textContent = `${nombresAtraso.slice(0, 3).join(', ')}${nombresAtraso.length > 3 ? ` y ${nombresAtraso.length - 3} más` : ''}: CAFCI los publica con un día de atraso y sin rendimientos, así que los calculamos con nuestro historial, que todavía no llega a este período. Aparecen si elegís «7 días» o «1 día».`;
+      $('atraso-texto').textContent = `En este período ${nombresAtraso.length === 1 ? 'falta' : 'faltan'} ${nombresAtraso.slice(0, 3).join(', ')}${nombresAtraso.length > 3 ? ` y ${nombresAtraso.length - 3} más` : ''}.`;
     }
 
     $('filas').innerHTML = visibles.map((c, i) => {
@@ -465,10 +497,10 @@ const pasos = [
           if (!conRef) return '';
           const rf = refDe(c, estado.periodo);
           if (!rf) return '';
-          return etiquetaRef(tem, rf.tem, rf.nombre) + (rf.corto ? `<span class="ref-otra">${rf.corto} (${pct(rf.tem, 1)})</span>` : '');
+          return etiquetaRef(tem, rf.tem, rf.nombre) + (rf.corto ? `<span class="ref-otra">${rf.corto} (${pct(rf.tem, 1)})</span>` : `<span class="etq"> vs. ${cat.moneda === 'USD' ? 'plazo fijo US$' : 'inflación'}</span>`);
         })()}</td>
         <td class="c-resc">${rescateTxt(c.rescate)}</td>
-        <td class="num c-min"><span class="etq">Mínimo </span>${dinero(c.minimo, c.moneda)}</td>
+        <td class="num c-min"><span class="etq">Mín. </span>${dinero(c.minimo, c.moneda)}</td>
         <td class="num solo-analisis c-a"><span class="etq">Patrimonio </span>${dinero(c.patrimonio, c.moneda)}</td>
         <td class="num solo-analisis c-a ${c.flujo_dia && c.flujo_dia > 0 ? 'sube' : c.flujo_dia && c.flujo_dia < 0 ? 'baja' : ''}"><span class="etq">Flujo del día </span>${dinero(c.flujo_dia, c.moneda)}</td>
         <td class="num solo-analisis c-a"><span class="etq">Honorarios </span>${nf(2).format(c.hon)}% anual</td>
@@ -478,7 +510,7 @@ const pasos = [
         <td class="c-comp">
           <label class="comp-check">
             <input type="checkbox" data-comparar="${c.codigo}" ${sel ? 'checked' : ''} ${lleno ? 'disabled' : ''} />
-            Comparar<span class="visually-hidden"> ${esc(c.nombre)}</span>
+            <span class="comp-txt">Comparar</span><span class="visually-hidden"> ${esc(c.nombre)}</span>
           </label>
         </td>
       </tr>`;
@@ -486,7 +518,28 @@ const pasos = [
     $('vacio').hidden = l.length > 0;
     const verMas = $<HTMLButtonElement>('ver-mas');
     verMas.hidden = l.length <= LIMITE;
-    verMas.textContent = estado.todos ? `Ver solo los primeros ${LIMITE}` : `Ver los ${l.length} fondos`;
+    verMas.textContent = estado.todos ? `Ver solo los primeros ${LIMITE}` : `Ver los ${l.length} ${estado.unaClase ? 'fondos' : 'clases'}`;
+  }
+
+  // ---------- Filtros puestos (los de «Más filtros»), para verlos y sacarlos aunque el panel esté cerrado ----------
+  const SELECTS = { rescate: 'f-rescate', gestora: 'f-gestora', minimo: 'f-minimo' } as const;
+  function pintarPuestos() {
+    const texto = (id: string) => $<HTMLSelectElement>(id).selectedOptions[0]?.textContent ?? '';
+    const puestos: [string, string][] = [];
+    if (estado.rescate !== '') puestos.push(['rescate', `Rescate: ${texto('f-rescate')}`]);
+    if (estado.gestora !== '') puestos.push(['gestora', estado.gestora]);
+    if (estado.minimo !== '') puestos.push(['minimo', `Mínimo: ${texto('f-minimo')}`]);
+    if (!estado.unaClase) puestos.push(['una', 'Todas las clases']);
+    $('puestos').hidden = !puestos.length;
+    $('puestos').innerHTML = puestos.map(([v, t]) => `<button type="button" class="puesto" data-grupo="quitar" data-valor="${v}" aria-label="Quitar filtro ${esc(t)}">${esc(t)}${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button>`).join('')
+      + (puestos.length > 1 ? '<button type="button" class="puesto puesto-todo" data-grupo="quitar" data-valor="todo">Quitar todos</button>' : '');
+    $('abrir-filtros').textContent = puestos.length ? `Más filtros (${puestos.length})` : 'Más filtros';
+  }
+  function quitarFiltro(cual: string) {
+    for (const [k, id] of Object.entries(SELECTS)) if (cual === k || cual === 'todo') { estado[k as keyof typeof SELECTS] = ''; $<HTMLSelectElement>(id).value = ''; }
+    if (cual === 'una' || cual === 'todo') { estado.unaClase = true; $<HTMLInputElement>('f-una').checked = true; }
+    pintarRanking();
+    $('abrir-filtros').focus();
   }
 
   // ---------- Comparador ----------
@@ -494,7 +547,7 @@ const pasos = [
     const sel = estado.seleccion.map((c) => porCodigo.get(c)!).filter(Boolean);
     $('barra-comp').hidden = sel.length === 0;
     $('barra-texto').textContent = `${sel.length} de 3 para comparar`;
-    $('comp-ayuda').hidden = sel.length > 0;
+    $('comparador').hidden = sel.length === 0;
     if (!sel.length) { $('comp-grid').innerHTML = ''; return; }
 
     const filasComp: [string, (c: Clase) => string][] = [
@@ -559,13 +612,24 @@ const pasos = [
 
   // ---------- Eventos ----------
   document.querySelector('.controles')!.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.chip');
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-grupo]');
     if (!b || b.disabled) return;
     if (b.dataset.grupo === 'categoria') { estado.categoria = b.dataset.valor!; estado.todos = false; }
+    if (b.dataset.grupo === 'quitar') { quitarFiltro(b.dataset.valor!); return; }
     if (b.dataset.grupo === 'periodo') estado.periodo = b.dataset.valor!;
     if (b.dataset.grupo === 'base') { estado.base = b.dataset.valor!; estado.todos = false; }
     todo();
   });
+  $('abrir-filtros').addEventListener('click', () => {
+    const abrir = $('mas-filtros').hidden;
+    $('mas-filtros').hidden = !abrir;
+    $('abrir-filtros').setAttribute('aria-expanded', String(abrir));
+  });
+  // «Ver por qué» abre las notas
+  const abrirNotas = () => { if (location.hash === '#notas-fondos') $<HTMLDetailsElement>('notas-fondos').open = true; };
+  window.addEventListener('hashchange', abrirNotas);
+  document.querySelector('.nota-atraso a')!.addEventListener('click', () => { $<HTMLDetailsElement>('notas-fondos').open = true; });
+  abrirNotas();
   $('f-rescate').addEventListener('change', (e) => { estado.rescate = (e.target as HTMLSelectElement).value; pintarRanking(); });
   $('f-gestora').addEventListener('change', (e) => { estado.gestora = (e.target as HTMLSelectElement).value; pintarRanking(); });
   $('f-minimo').addEventListener('change', (e) => { estado.minimo = (e.target as HTMLSelectElement).value; pintarRanking(); });
@@ -592,8 +656,8 @@ const pasos = [
 </script>
 
 <style>
-  .pagina { display: flex; flex-direction: column; gap: 32px; }
-  .intro { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+  .pagina { display: flex; flex-direction: column; gap: 28px; }
+  .intro { display: flex; flex-direction: column; gap: 10px; }
   .bajada { font-size: 16px; line-height: 1.55; color: var(--texto-2); }
   .sub { color: var(--texto-2); font-size: 14px; margin-top: 4px; }
 
@@ -604,7 +668,16 @@ const pasos = [
   .leg-ayuda { font-weight: 400; }
   .grupo-ctrl legend { font-size: 13px; font-weight: 600; color: var(--color-text-muted); margin-bottom: 8px; padding: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .filtros { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
+  .chips-min { gap: 4px; }
+  .fila-periodo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; }
+  .fila-periodo .btn { font-size: 14px; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; padding: 16px; }
+  .filtros[hidden], .puestos[hidden], .comparador[hidden] { display: none; }
+  .puestos { display: flex; flex-wrap: wrap; gap: 8px; }
+  .puestos :global(.puesto) { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 0; border-radius: var(--radius-pill); background: var(--color-accent-tint); color: var(--color-accent); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .puestos :global(.puesto-todo) { background: none; text-decoration: underline; }
+  .ranking { display: flex; flex-direction: column; gap: 14px; }
+  .principal-dato { font-size: 17px; line-height: 1.5; margin-top: 6px; }
   .filtros label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--color-text-muted); }
   .filtros select {
     min-height: 44px; min-width: 170px; max-width: 100%; border: 1px solid var(--color-input-border);
@@ -612,7 +685,6 @@ const pasos = [
   }
   .filtros .check { flex-direction: row; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; color: var(--color-text); }
   .filtros .check input { width: 20px; height: 20px; accent-color: var(--color-accent); }
-  .nota-plazo { font-size: 13px; color: var(--texto-2); }
 
   .tabla-caja :global(.con-logo) { display: flex; align-items: center; gap: 12px; }
   .tabla-caja :global(.con-logo > div) { min-width: 0; }
@@ -638,7 +710,7 @@ const pasos = [
     display: inline-block; margin: 4px 6px 0 0; font-size: 11px; font-weight: 600; line-height: 1.6; padding: 0 8px;
     border-radius: var(--radius-pill); background: var(--color-bg); border: 1px dashed var(--color-border); color: var(--color-text-muted);
   }
-  .nota-atraso { font-size: 13px; color: var(--texto-2); line-height: 1.5; }
+  .nota-atraso { max-width: none; margin-top: 4px; font-size: 13px; color: var(--texto-2); line-height: 1.5; }
   tbody :global(.base-tag.base-sin_clasificar) { font-weight: 500; border-style: dashed; }
   .c-pos, tbody :global(.c-pos) { width: 36px; color: var(--texto-3); font-weight: 600; text-align: center; }
   tbody :global(.c-nombre a) { color: var(--texto); font-weight: 600; text-decoration: none; }
@@ -651,6 +723,8 @@ const pasos = [
   tbody :global(.etq) { display: none; }
   tbody :global(.comp-check) { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 13px; cursor: pointer; white-space: nowrap; }
   tbody :global(.comp-check input) { width: 18px; height: 18px; accent-color: var(--color-accent); }
+  .c-comp, tbody :global(.c-comp) { text-align: center; }
+  tbody :global(.comp-txt) { display: none; }
   .vacio { padding: 20px; color: var(--texto-2); }
   .ver-mas { margin: 12px 16px 16px; }
 
@@ -659,13 +733,13 @@ const pasos = [
     thead { display: none; }
     table, tbody { display: block; }
     tbody :global(tr) {
-      display: grid; grid-template-columns: 26px 1fr auto;
-      grid-template-areas: 'pos nombre rend' 'pos ref tem' 'pos meta meta' 'pos a a' 'pos comp comp';
-      gap: 6px 12px; padding: 16px; border-bottom: 1px solid var(--color-row-divider);
+      display: grid; grid-template-columns: 18px auto 1fr auto;
+      grid-template-areas: 'pos nombre nombre rend' 'pos ref ref tem' 'pos resc min comp';
+      align-items: center; gap: 4px 10px; padding: 12px 14px; border-bottom: 1px solid var(--color-row-divider);
     }
     tbody :global(tr:last-child) { border-bottom: 0; }
     tbody :global(td) { padding: 0; border: 0; }
-    tbody :global(.c-pos) { grid-area: pos; }
+    tbody :global(.c-pos) { grid-area: pos; align-self: start; width: auto; }
     tbody :global(.c-nombre) { grid-area: nombre; min-width: 0; }
     tbody :global(.con-logo) { align-items: flex-start; gap: 10px; }
     tbody :global(.con-logo .logo) { width: 32px; height: 32px; padding: 3px; border-radius: 8px; font-size: 11px; }
@@ -674,13 +748,16 @@ const pasos = [
     tbody :global(.c-tem) { grid-area: tem; font-size: 13px; color: var(--texto-2); }
     tbody :global(.c-tem .etq) { display: inline; }
     tbody :global(.c-ref) { grid-area: ref; text-align: left; }
+    tbody :global(.c-ref .etq) { display: inline; font-size: 12px; color: var(--texto-3); }
+    tbody :global(.c-ref .ref-otra) { display: inline; margin-left: 4px; }
     tbody :global(.c-pos) { text-align: left; }
-    tbody :global(.c-resc), tbody :global(.c-min) { grid-area: meta; font-size: 13px; }
-    tbody :global(.c-min) { justify-self: end; }
+    tbody :global(.c-resc) { grid-area: resc; font-size: 13px; }
+    tbody :global(.c-min) { grid-area: min; font-size: 13px; text-align: left; }
     tbody :global(.c-min .etq) { display: inline; color: var(--texto-3); }
     tbody :global(.c-a) { grid-area: auto; grid-column: 2 / -1; text-align: left; font-size: 13px; color: var(--texto-2); }
     tbody :global(.c-a .etq) { display: inline; color: var(--texto-3); }
-    tbody :global(.c-comp) { grid-area: comp; }
+    tbody :global(.c-comp) { grid-area: comp; text-align: right; }
+    tbody :global(.comp-txt) { display: inline; }
   }
 
   /* Comparador */
@@ -698,7 +775,8 @@ const pasos = [
   .comp-grid :global(dd small) { font-weight: 400; color: var(--texto-3); }
 
   /* Flujos */
-  .flujos { display: flex; flex-direction: column; gap: 12px; }
+  .flujos { display: flex; flex-direction: column; gap: 8px; }
+  .flujos .notas { border-top: 0; }
   .flujos-cols { display: grid; grid-template-columns: 1fr; gap: 20px; }
   @media (min-width: 760px) { .flujos-cols { grid-template-columns: 1fr 1fr; gap: 32px; } }
   .flujos-cols > div { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 16px; }
@@ -713,8 +791,9 @@ const pasos = [
   .barras :global(.b-relleno.out) { background: var(--color-accent-soft); }
   .barras :global(.b-vacio) { color: var(--texto-3); }
 
-  .metodo details { border-top: 1px solid var(--borde); padding-top: 12px; }
-  .metodo summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+  .metodo .notas:last-child { border-bottom: 1px solid var(--color-border); }
+  .metodo .notas { scroll-margin-top: 90px; }
+  @media (max-width: 640px) { .chips-cat { display: grid; grid-template-columns: 1fr 1fr; } .chips-cat :global(.chip) { padding: 6px 10px; font-size: 13px; line-height: 1.25; } .filtros label, .filtros select { width: 100%; } #chips-periodo { gap: 2px; } #chips-periodo :global(.chip-min) { padding: 0 8px; } }
   .metodo ul { margin: 8px 0; padding-left: 20px; color: var(--texto-2); }
   .metodo p { color: var(--texto-2); }
   .metodo h3 { font-size: 15px; margin: 16px 0 4px; }

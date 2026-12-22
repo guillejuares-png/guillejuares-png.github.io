@@ -224,6 +224,12 @@ html[data-modo='analisis'] .barra-infl .relleno.gana { background: var(--color-a
 .chip[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
 .chip:disabled { opacity: .55; cursor: not-allowed; }
 
+/* Chip chico: opciones secundarias (período, tipo) */
+.chip-min { min-height: 36px; padding: 0 12px; border-radius: var(--radius-pill); border: 1px solid transparent; background: none; font-size: 13px; font-weight: 600; color: var(--color-text-muted); cursor: pointer; }
+.chip-min:hover { color: var(--color-text); }
+.chip-min[aria-pressed='true'] { background: var(--color-accent-tint); color: var(--color-accent); }
+.chip-min:disabled { opacity: .55; cursor: not-allowed; }
+
 /* Botones */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;

@@ -6,11 +6,13 @@ import Base from '../../layouts/Base.astro';
 import rvJson from '../../data/fondos-renta-variable.json';
 import historiaJson from '../../data/bcra-historia.json';
 import { fecha, numero } from '../../lib/formato';
+import FondosNav from '../../components/FondosNav.astro';
+import Icono from '../../components/Icono.astro';
 import Logo from '../../components/Logo.astro';
 import Termino from '../../components/Termino.astro';
 import { logoGestora } from '../../data/logos';
 
-type Fondo = { codigo: number; fondo: string; clase: string | null; gestora: string; moneda: string; rescate: number | null; minimo: number | null; patrimonio: number; horizonte: string | null; rmes: number | null; rytd: number | null; r12m: number | null };
+type Fondo = { codigo: number; fondo: string; clase: string | null; gestora: string; moneda: string; rescate: number | null; minimo: number | null; patrimonio: number; fecha: string; atrasada?: boolean; horizonte: string | null; rmes: number | null; rytd: number | null; r12m: number | null };
 type Periodo = { nombre: string; desde: string; dias: number } | null;
 const R = rvJson as unknown as {
   fecha: string; fuente: string; url_fuente: string; periodos: { rmes: Periodo; rytd: Periodo; r12m: Periodo };
@@ -41,38 +43,44 @@ const excluidas = Object.entries(R.exclusiones).sort((a, b) => b[1] - a[1]);
       <p class="eyebrow"><a href="/fondos">Fondos</a> · datos de CAFCI del {fecha(R.fecha)}</p>
       <h1>Fondos de renta variable</h1>
       <p class="bajada">
-        <Termino id="renta-variable" def="Fondos que invierten sobre todo en acciones. Su valor sube y baja con el precio de esas acciones y se puede perder plata.">Fondos que invierten en acciones</Termino>. Van aparte de los rankings porque no son para plata de corto plazo:
-        acá no hay ranking, se ordenan por tamaño (patrimonio) y se muestra cuánto rindió cada uno en distintos plazos.
+        <Termino id="renta-variable" def="Fondos que invierten sobre todo en acciones. Su valor sube y baja con el precio de esas acciones y se puede perder plata.">Fondos que invierten en acciones</Termino>. No son para plata de corto plazo, por eso van aparte y sin ranking.
       </p>
+      <FondosNav actual="variable" />
     </section>
 
-    <aside class="caja aviso" aria-label="Antes de mirar los números">
-      <strong>Antes de mirar los números</strong>
-      <p>
-        El valor de la cuotaparte sube y baja todos los días con el precio de las acciones: se puede perder plata,
-        también en plazos largos. Lo que rindió un fondo no dice lo que va a rendir. Por eso se suelen usar pensando
-        en varios años, no en meses.
-      </p>
-    </aside>
+    <p class="aviso-muestra aviso" role="note">
+      <Icono nombre="info" size={18} />
+      <span>
+        <strong>Se puede perder plata, también en plazos largos.</strong> El valor de la cuotaparte sube y baja todos los días con el
+        precio de las acciones, y lo que rindió un fondo no dice lo que va a rendir. Se suelen usar pensando en varios años, no en meses.
+      </span>
+    </p>
 
     <section aria-labelledby="t-lista" class="bloque">
-      <div class="cabecera">
-        <h2 id="t-lista">Los fondos</h2>
+      <h2 id="t-lista">Los fondos</h2>
+      <div class="controles">
         <div class="pastillas" role="group" aria-label="Moneda">
           <input type="radio" name="rv-moneda" id="rv-ars" value="ARS" checked /><label for="rv-ars">En pesos</label>
           <input type="radio" name="rv-moneda" id="rv-usd" value="USD" /><label for="rv-usd">En dólares</label>
         </div>
+        <label class="campo-rv buscar">Buscar<input type="search" id="rv-buscar" placeholder="Fondo o gestora" autocomplete="off" /></label>
+        <label class="campo-rv">Ordenar por
+          <select id="rv-orden">
+            <option value="patrimonio">Patrimonio</option>
+            {columnas.map((c) => <option value={c.k}>Rend. {c.titulo.toLowerCase()}</option>)}
+          </select>
+        </label>
       </div>
 
       {(['ARS', 'USD'] as const).map((mon) => (
         <div class="vista" data-moneda={mon} hidden={mon !== 'ARS'}>
           {mon === 'ARS' ? (
             <p class="referencia">
-              Para comparar: la inflación de los últimos 12 meses publicados ({mesCorto(infl[0][0])} a {mesCorto(infl.at(-1)![0])}){' '}fue{' '}
-              <strong>{numero(infl12 * 100, 1)}%</strong> (INDEC). No es exactamente el mismo período que la columna de 12 meses.
+              Para comparar: la inflación de 12 meses ({mesCorto(infl[0][0])} a {mesCorto(infl.at(-1)![0])}) fue{' '}
+              <strong>{numero(infl12 * 100, 1)}%</strong>.
             </p>
           ) : (
-            <p class="referencia">Fondos que se suscriben y rescatan en dólares. Los rendimientos están medidos en dólares.</p>
+            <p class="referencia">Se suscriben y rescatan en dólares. Los rendimientos están medidos en dólares.</p>
           )}
           <div class="caja tabla-caja">
             <table data-tabla={mon}>
@@ -82,13 +90,13 @@ const excluidas = Object.entries(R.exclusiones).sort((a, b) => b[1] - a[1]);
                   {columnas.map((c) => (
                     <th scope="col" class="num"><button type="button" class="orden" data-orden={c.k}>{c.titulo}</button><span class="th-ayuda">{c.ayuda}</span></th>
                   ))}
-                  <th scope="col" class="num secundaria"><button type="button" class="orden activo" data-orden="patrimonio" aria-pressed="true">Patrimonio</button><span class="th-ayuda">Tamaño del fondo</span></th>
-                  <th scope="col" class="secundaria"><Termino id="t1" def="Cuántos días hábiles tarda en llegar la plata cuando rescatás.">Rescate</Termino></th>
+                  <th scope="col" class="num"><button type="button" class="orden activo" data-orden="patrimonio" aria-pressed="true">Patrimonio</button><span class="th-ayuda">Tamaño del fondo</span></th>
+                  <th scope="col"><Termino id="t1" def="Cuántos días hábiles tarda en llegar la plata cuando rescatás.">Rescate</Termino></th>
                 </tr>
               </thead>
               <tbody>
                 {R[mon].fondos.map((f) => (
-                  <tr data-patrimonio={f.patrimonio} data-r12m={f.r12m ?? ''} data-rytd={f.rytd ?? ''} data-rmes={f.rmes ?? ''}>
+                  <tr data-buscar={`${f.fondo} ${f.gestora}`} data-patrimonio={f.patrimonio} data-r12m={f.r12m ?? ''} data-rytd={f.rytd ?? ''} data-rmes={f.rmes ?? ''}>
                     <td>
                       <div class="con-logo">
                         <Logo src={logoGestora(f.gestora)} nombre={f.gestora} />
@@ -99,25 +107,34 @@ const excluidas = Object.entries(R.exclusiones).sort((a, b) => b[1] - a[1]);
                         </div>
                       </div>
                     </td>
-                    {columnas.map((c) => <td class:list={['num', { sindato: f[c.k] === null }]}>{rend(f[c.k])}</td>)}
-                    <td class="num secundaria">{millones(f.patrimonio, mon)}</td>
-                    <td class="secundaria sinsalto">{rescate(f.rescate)}</td>
+                    {columnas.map((c) => <td class:list={['num', 'c-rend', { sindato: f[c.k] === null }]} data-et={c.titulo}>{rend(f[c.k])}</td>)}
+                    <td class="num c-pat" data-et="Patrimonio">{millones(f.patrimonio, mon)}</td>
+                    <td class="c-resc sinsalto" data-et="Rescate">{rescate(f.rescate)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            <p class="vacio" hidden>No hay fondos con ese nombre.</p>
+            <button type="button" class="btn btn-sec ver-mas">Ver los {R[mon].fondos.length} fondos</button>
           </div>
-          <p class="fuente">{R[mon].fondos.length} fondos, una clase por fondo (la de mayor patrimonio).</p>
         </div>
       ))}
 
       <p class="fuente">
         Fuente: <a href={R.url_fuente} target="_blank" rel="noopener noreferrer">CAFCI</a>, planilla diaria del {fecha(R.fecha)}.
-        Rendimientos de la cuotaparte publicados por CAFCI, sin TEM ni comparación entre fondos. Tocá el nombre de una
-        columna para ordenar por ella.
       </p>
-      <details class="metodo">
+      <div>
+      <details class="notas">
+        <summary>Cómo leer estos datos</summary>
+        <div>
+          <p>Los rendimientos de la cuotaparte son los que publica CAFCI. Se muestra una clase por fondo: la de mayor patrimonio.</p>
+          <p>La lista empieza ordenada por tamaño. Podés cambiar el orden arriba o tocando el nombre de una columna; no es una recomendación.</p>
+          <p>La inflación sale del INDEC y son los últimos 12 meses publicados: no es exactamente el mismo período que la columna de 12 meses.</p>
+        </div>
+      </details>
+      <details class="notas">
         <summary>¿Qué fondos quedan afuera?</summary>
+        <div>
         <p>Para mostrar opciones a las que puede acceder cualquier persona, se excluyen clases con:</p>
         <ul>{excluidas.map(([m, n]) => <li>{m}: {n}</li>)}</ul>
         <p class="fuente">
@@ -125,7 +142,9 @@ const excluidas = Object.entries(R.exclusiones).sort((a, b) => b[1] - a[1]);
           Mínimo de inversión máximo: ${numero(R.reglas.minimoInversionMaximo.ARS, 0)} o US$ {numero(R.reglas.minimoInversionMaximo.USD, 0)}.
           A diferencia de los rankings de corto plazo, no se sacan los saltos grandes: en renta variable son parte del instrumento.
         </p>
+        </div>
       </details>
+      </div>
     </section>
   </div>
 </Base>
@@ -135,31 +154,54 @@ const excluidas = Object.entries(R.exclusiones).sort((a, b) => b[1] - a[1]);
   document.querySelectorAll<HTMLInputElement>('input[name="rv-moneda"]').forEach((r) => r.addEventListener('change', () => {
     document.querySelectorAll<HTMLElement>('.vista').forEach((v) => { v.hidden = v.dataset.moneda !== r.value; });
   }));
-  // Ordenar por columna (de mayor a menor; los «Sin dato» al final)
-  document.querySelectorAll<HTMLTableElement>('table[data-tabla]').forEach((tabla) => {
-    const botones = tabla.querySelectorAll<HTMLButtonElement>('button.orden');
-    botones.forEach((b) => b.addEventListener('click', () => {
-      const k = b.dataset.orden!;
-      const cuerpo = tabla.tBodies[0];
-      const filas = [...cuerpo.rows].sort((x, y) => {
-        const a = x.dataset[k] === '' ? -Infinity : Number(x.dataset[k]);
-        const c = y.dataset[k] === '' ? -Infinity : Number(y.dataset[k]);
-        return c - a;
-      });
-      filas.forEach((f) => cuerpo.appendChild(f));
-      botones.forEach((o) => { o.classList.toggle('activo', o === b); o.setAttribute('aria-pressed', String(o === b)); });
-    }));
+  // Orden, búsqueda y «Ver todos»: se muestran 10 filas hasta que se pide el resto o se busca algo
+  const LIMITE = 10;
+  const sinTildes = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const buscar = document.getElementById('rv-buscar') as HTMLInputElement;
+  const orden = document.getElementById('rv-orden') as HTMLSelectElement;
+  const vistas = [...document.querySelectorAll<HTMLElement>('.vista')].map((v) => ({
+    cuerpo: v.querySelector('tbody')!, vacio: v.querySelector<HTMLElement>('.vacio')!, boton: v.querySelector<HTMLButtonElement>('.ver-mas')!,
+    botones: v.querySelectorAll<HTMLButtonElement>('button.orden'), todos: false,
+  }));
+  const pintar = () => {
+    const k = orden.value;
+    const q = sinTildes(buscar.value.trim());
+    for (const v of vistas) {
+      // De mayor a menor; los «Sin dato» al final
+      const valor = (f: HTMLTableRowElement) => (f.dataset[k] === '' ? -Infinity : Number(f.dataset[k]));
+      const filas = [...v.cuerpo.rows].sort((a, b) => { const x = valor(a), y = valor(b); return x === y ? 0 : y - x; });
+      filas.forEach((f) => v.cuerpo.appendChild(f));
+      const cumplen = filas.filter((f) => sinTildes(f.dataset.buscar!).includes(q));
+      const visibles = new Set(v.todos || q ? cumplen : cumplen.slice(0, LIMITE));
+      filas.forEach((f) => { f.hidden = !visibles.has(f); });
+      v.vacio.hidden = cumplen.length > 0;
+      v.boton.hidden = !!q || filas.length <= LIMITE;
+      v.boton.textContent = v.todos ? `Ver solo los primeros ${LIMITE}` : `Ver los ${filas.length} fondos`;
+      v.botones.forEach((o) => { const si = o.dataset.orden === k; o.classList.toggle('activo', si); o.setAttribute('aria-pressed', String(si)); });
+    }
+  };
+  vistas.forEach((v) => {
+    v.boton.addEventListener('click', () => { v.todos = !v.todos; pintar(); });
+    v.botones.forEach((b) => b.addEventListener('click', () => { orden.value = b.dataset.orden!; pintar(); }));
   });
+  buscar.addEventListener('input', pintar);
+  orden.addEventListener('change', pintar);
+  pintar();
 </script>
 
 <style>
   .pagina { display: flex; flex-direction: column; gap: 28px; max-width: 980px; }
   .intro { display: flex; flex-direction: column; gap: 12px; }
   .bloque { display: flex; flex-direction: column; gap: 12px; }
-  .cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  .cabecera h2 { margin: 0; }
-  .aviso { padding: 16px 18px; border-left: 4px solid var(--color-accent); display: flex; flex-direction: column; gap: 6px; }
-  .aviso p { margin: 0; color: var(--color-text-muted); line-height: 1.55; max-width: 75ch; }
+  .aviso { max-width: none; }
+  .controles { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; }
+  .campo-rv { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--color-text-muted); }
+  .campo-rv input, .campo-rv select { min-height: 44px; padding: 0 12px; border: 1px solid var(--color-input-border); border-radius: var(--radius-control); background: var(--color-surface); font-size: 14px; color: var(--color-text); min-width: 0; width: 100%; }
+  .buscar { flex: 1 1 220px; }
+  .vista[hidden], tr[hidden] { display: none !important; }
+  .vacio { padding: 20px; color: var(--color-text-muted); }
+  .ver-mas { margin: 12px 16px 16px; }
+  .ver-mas[hidden] { display: none; }
   .vista { display: flex; flex-direction: column; gap: 10px; }
   .referencia { font-size: 14px; color: var(--color-text-muted); line-height: 1.55; margin: 0; }
   .referencia strong { color: var(--color-text); }
@@ -182,12 +224,20 @@ const excluidas = Object.entries(R.exclusiones).sort((a, b) => b[1] - a[1]);
   .orden { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--color-text); cursor: pointer; }
   .orden:hover, .orden.activo { color: var(--color-accent); text-decoration: underline; }
   .th-ayuda { display: block; font-size: 11px; font-weight: 400; color: var(--color-text-muted); }
-  .metodo summary { cursor: pointer; font-weight: 600; color: var(--color-accent); width: fit-content; }
-  .metodo ul { margin: 8px 0; }
 
   @media (max-width: 640px) {
-    .secundaria { display: none; }
-    td:first-child { min-width: 190px; }
+    /* Cada fondo como tarjeta: nombre arriba, los tres rendimientos en fila y tamaño y rescate abajo */
+    .pastillas { width: 100%; }
+    .pastillas label { flex: 1; }
+    .campo-rv { flex: 1 1 140px; }
+    thead { display: none; }
+    table, tbody { display: block; }
+    tbody tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 12px; padding: 14px; border-bottom: 1px solid var(--color-row-divider); }
+    tbody td { padding: 0 !important; border: 0; text-align: left; }
+    td:first-child { grid-column: 1 / -1; min-width: 0; }
+    td[data-et]::before { content: attr(data-et); display: block; font-size: 12px; font-weight: 400; color: var(--color-text-muted); }
+    .c-rend { font-weight: 600; }
+    .c-resc { grid-column: 2 / -1; }
     .con-logo { align-items: flex-start; gap: 10px; }
     .con-logo :global(.logo) { width: 32px; height: 32px; padding: 3px; border-radius: 8px; font-size: 11px; }
     th, td { padding: 10px 8px; font-size: 13px; }
