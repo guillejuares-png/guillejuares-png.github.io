@@ -143,7 +143,7 @@ const FORMULAS = [
         cualquier persona, quedan afuera las clases:
       </p>
       <ul class="reglas">
-        <li>sin dato del día o con el valor de la cuotaparte sin cambios;</li>
+        <li>sin dato del último día hábil ni del anterior, sin rendimiento del mes informado o con el valor de la cuotaparte sin cambios;</li>
         <li>con patrimonio menor a ${numero(reglas.patrimonioMinimo.ARS / 1e6)} millones (en pesos) o US$ {numero(reglas.patrimonioMinimo.USD / 1e6)} millón (en dólares);</li>
         <li>con un mínimo de inversión mayor a ${numero(reglas.minimoInversionMaximo.ARS)} o US$ {numero(reglas.minimoInversionMaximo.USD)}, o indicadas como institucionales o solo para inversores calificados;</li>
         <li>con valores atípicos: más de {pct(reglas.atipicoMensual, 0)} en el mes o un salto de más de {pct(reglas.atipicoDiario, 0)} en un día. Estas se revisan a mano.</li>

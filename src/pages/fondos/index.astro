@@ -6,7 +6,7 @@ import Termino from '../../components/Termino.astro';
 import clasesJson from '../../data/fondos-clases.json';
 import { fondos, referencias, mes } from '../../lib/datos';
 import { mapaLogosGestoras } from '../../data/logos';
-import { fecha } from '../../lib/formato';
+import { fecha, numero } from '../../lib/formato';
 import { baseDeFondo, BASES, temDolar, tamarTem } from '../../lib/bases';
 
 type Clase = (typeof clasesJson.clases)[number];
@@ -54,7 +54,28 @@ const config = {
     tamar: { tem: tamarTem, nombre: 'la TAMAR', corto: 'vs. TAMAR' },
   },
 };
-const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).sort((a, b) => b[1] - a[1]);
+// Nota «¿Qué fondos quedan afuera?»: los motivos de procesar.mjs, en lenguaje simple (varios pueden ir juntos)
+const MOTIVOS: { claves: string[]; titulo: string; que: string }[] = [
+  { claves: ['Cuotaparte sin cambios'], titulo: 'El valor no se movió en el día', que: 'Casi siempre son clases que no tienen plata invertida.' },
+  { claves: ['Patrimonio chico'], titulo: 'Fondo muy chico', que: 'La clase tiene menos de $1.000 millones, o de US$ 1 millón.' },
+  { claves: ['Sin dato del día ni del anterior'], titulo: 'Dato viejo', que: 'CAFCI no publicó su valor ni del último día hábil ni del anterior.' },
+  { claves: ['Sin rendimiento del mes'], titulo: 'Sin rendimiento del mes', que: 'CAFCI no lo informa, así que no se puede comparar.' },
+  { claves: ['Mínimo de inversión alto (institucional)', 'Clase institucional'], titulo: 'Para empresas o grandes inversores', que: 'Piden más de $1.000.000 o US$ 10.000 para entrar, o son clases institucionales.' },
+  { claves: ['Solo inversores calificados'], titulo: 'Solo para inversores calificados', que: 'No las puede comprar cualquier persona.' },
+  { claves: ['Salto diario (para revisar)', 'Valor atípico (para revisar)'], titulo: 'Salto fuera de lo común', que: 'Más de 1% en un día o de 15% en el mes. Se revisan a mano antes de mostrarlas.' },
+];
+const exclusiones = fondos.exclusiones as Record<string, number>;
+const conocidos = MOTIVOS.flatMap((m) => m.claves);
+const excluidas = [
+  ...MOTIVOS.map((m) => ({ ...m, n: m.claves.reduce((t, k) => t + (exclusiones[k] ?? 0), 0) })),
+  ...Object.entries(exclusiones).filter(([k]) => !conocidos.includes(k)).map(([k, n]) => ({ claves: [k], titulo: k, que: '', n })),
+].filter((m) => m.n > 0).sort((a, b) => b.n - a.n);
+const pasos = [
+  { n: fondos.clases_planilla, texto: 'clases de fondos publica CAFCI' },
+  { n: datos.clases.length, texto: 'son de los tipos que compara esta página' },
+  { n: validas.length, texto: 'pasan los filtros de calidad' },
+  { n: new Set(validas.map((v) => `${v.gestora}|${v.fondo}`)).size, texto: 'fondos distintos, con una clase de cada uno' },
+];
 ---
 <Base titulo="Fondos" descripcion="Ranking de fondos comunes de inversión de corto y mediano plazo por categoría, con datos oficiales de CAFCI." activo="fondos">
   <div class="pagina">
@@ -182,17 +203,37 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
     <section class="metodo" aria-label="Metodología">
       <details>
         <summary>¿Qué fondos quedan afuera del ranking?</summary>
-        <p>Para que el ranking compare opciones a las que puede acceder cualquier persona, se excluyen clases con:</p>
-        <ul>
-          {excluidas.map(([motivo, n]) => <li>{motivo}: {n}</li>)}
+        <p>El ranking busca comparar opciones de corto y mediano plazo a las que puede acceder cualquier persona. Se llega en tres pasos:</p>
+        <ol class="embudo">
+          {pasos.map((p) => (
+            <li><strong>{numero(p.n, 0)}</strong><span>{p.texto}</span></li>
+          ))}
+        </ol>
+
+        <h3>1. Por tipo de fondo</h3>
+        <p>
+          Esta página compara money market, renta fija en pesos de corto y mediano plazo, y renta fija en dólares de corto plazo.
+          No están la renta mixta, la renta fija de plazos más largos, PyMEs, infraestructura ni retorno total. La renta
+          variable tiene <a href="/fondos/renta-variable">su propia página</a>. Tampoco entran las clases en pesos de fondos en
+          dólares (ni al revés), ni las que tardan más en pagar el rescate que el resto de su categoría.
+        </p>
+
+        <h3>2. Por filtros de calidad</h3>
+        <ul class="motivos">
+          {excluidas.map((m) => (
+            <li><span class="m-n">{numero(m.n, 0)}</span><span><strong>{m.titulo}.</strong> {m.que}</span></li>
+          ))}
         </ul>
+
+        <h3>3. Una clase por fondo</h3>
+        <p>
+          Un mismo fondo suele tener varias clases, con distintos costos o mínimos. Se muestra la que más rindió de cada uno.
+          Para verlas todas, destildá «Solo la mejor clase de cada fondo».
+        </p>
         <p class="fuente">
-          Algunas gestoras (por ejemplo Galicia con los Fima o Patagonia con los Pionero) le informan a CAFCI con un día
-          hábil de atraso, y CAFCI los publica sin rendimientos. Esos fondos sí entran: calculamos sus rendimientos con el
-          valor de la cuotaparte que guardamos cada día, y se marcan con «dato al» y la fecha. Quedan afuera los que tienen
-          datos más viejos que eso.
-          Patrimonio mínimo: $1.000 millones en pesos y US$ 1 millón en dólares. Mínimo de inversión máximo: $1.000.000
-          o US$ 10.000. Los saltos atípicos se revisan a mano antes de volver a incluirlos.
+          Datos de CAFCI al {fecha(datos.fecha)}. Algunas gestoras (por ejemplo Galicia con los Fima o Patagonia con los Pionero)
+          informan con un día hábil de atraso. Esos fondos sí entran: calculamos su rendimiento con el valor de la cuotaparte
+          que guardamos cada día, y se marcan con «dato al» y la fecha.
         </p>
       </details>
     </section>
@@ -680,6 +721,15 @@ const excluidas = Object.entries(fondos.exclusiones as Record<string, number>).s
   .metodo summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
   .metodo ul { margin: 8px 0; padding-left: 20px; color: var(--texto-2); }
   .metodo p { color: var(--texto-2); }
+  .metodo h3 { font-size: 15px; margin: 16px 0 4px; }
+  .metodo .embudo { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 720px) { .metodo .embudo { grid-template-columns: repeat(4, 1fr); } }
+  .embudo li { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; font-size: 13px; }
+  .embudo strong { font-size: 20px; color: var(--color-text); font-variant-numeric: tabular-nums; }
+  .metodo .motivos { list-style: none; padding: 0; }
+  .motivos li { display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 6px 0; font-size: 14px; }
+  .motivos strong { color: var(--color-text); }
+  .m-n { text-align: right; font-weight: 700; color: var(--color-text); font-variant-numeric: tabular-nums; }
 
   /* Barra flotante */
   .barra-comp {

@@ -381,6 +381,7 @@ const salida = {
   dias_en_historial: dias.length,
   reglas: REGLAS,
   categorias,
+  clases_planilla: ultimo.filas.length, // todas las que publica CAFCI ese día, de cualquier tipo
   exclusiones,
   revisar,
 };
