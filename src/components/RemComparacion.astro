@@ -1,0 +1,78 @@
+---
+// Lo que esperaba el REM (BCRA) y el dato oficial que salió después, para una variable (inflación o dólar oficial).
+// Los datos los arma scripts/contexto/rem.mjs; el bloque ya calculado viene de mercado.astro.
+import SerieInteractiva from './SerieInteractiva.astro';
+import Termino from './Termino.astro';
+import { fecha } from '../lib/formato';
+
+type Fila = { mes: string; rem: string; esperado: number; real: number | null };
+interface Props {
+  b: {
+    clave: string; titulo: string; formato: 'tna' | 'pesos'; esInfl: boolean;
+    val: (v: number) => string; dif: (e: number, r: number) => string;
+    ultimo: Fila; proximo: Fila | null; anio: Fila | null; tabla: Fila[];
+    series: { id: string; nombre: string; color: string; puntos: [string, number][]; notas?: (string | null)[] }[];
+  };
+  rem: { ultimo_rem: string; fuente_rem: string; url_rem: string };
+}
+const { b, rem } = Astro.props;
+const mesLargo = (m: string) => new Intl.DateTimeFormat('es-AR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${m}-01T12:00:00Z`));
+---
+<div class="rem-bloque">
+  <p class="rem-frase">
+    Para {mesLargo(b.ultimo.mes)}, el <Termino id="rem" def="Relevamiento de Expectativas de Mercado: encuesta mensual del BCRA a consultoras, bancos y centros de estudio. Se muestra la mediana de las respuestas.">REM</Termino> esperaba{" "}
+    <strong>{b.val(b.ultimo.esperado)}</strong> y fue <strong>{b.val(b.ultimo.real!)}</strong>.{" "}
+    {b.proximo && <>Para {mesLargo(b.proximo.mes)} espera <strong>{b.val(b.proximo.esperado)}</strong>.</>}
+  </p>
+  <p class="rem-nota">Cada punto es el mes al que se refiere el dato. En los saltos bruscos, la línea del REM suele llegar un mes tarde.</p>
+  <SerieInteractiva id={`g-rem-${b.clave}`} titulo={b.titulo} formato={b.formato} desdeInicial="2022-01"
+    permitirLog={!b.esInfl} series={b.series} mensual />
+  <div class="caja">
+    <table class="rem-tabla">
+      <caption>Últimos 6 meses</caption>
+      <thead><tr><th scope="col">Mes</th><th scope="col" class="num">Esperaba el REM</th><th scope="col" class="num">Dato oficial</th><th scope="col" class="num">Diferencia</th></tr></thead>
+      <tbody>
+        {b.tabla.map((x) => (
+          <tr><td>{mesLargo(x.mes)}</td><td class="num">{b.val(x.esperado)}</td><td class="num">{b.val(x.real!)}</td><td class="num">{b.dif(x.esperado, x.real!)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="fuente">
+    Expectativas: <a href={rem.url_rem} target="_blank" rel="noopener noreferrer">{rem.fuente_rem}</a>, relevamiento del {fecha(rem.ultimo_rem)}.
+    Dato oficial: {b.esInfl ? 'INDEC, vía BCRA (series 27 y 28)' : 'BCRA, dólar mayorista Com. A 3500 (serie 5)'}.
+  </p>
+  <details class="notas">
+    <summary>Cómo leer esta comparación</summary>
+    <div>
+      <p>Todos los meses el BCRA les pregunta a consultoras, bancos y centros de estudio qué esperan. Sirve para ver cuánto se suele acertar, no para adivinar lo que viene.</p>
+      <p>
+        Para cada mes se toma el REM hecho a fin del mes anterior.
+        {b.esInfl ? ' El INDEC publica la inflación a mediados del mes siguiente. La diferencia va en puntos porcentuales (dato oficial menos lo esperado).'
+          : ' El dato oficial es el promedio del mes, que es lo que pronostica el REM. La diferencia es cuánto más o menos fue el dato oficial.'}
+      </p>
+      {b.anio && (
+        <p>
+          <strong>Un año antes.</strong> El REM del {fecha(b.anio.rem)} esperaba {b.val(b.anio.esperado)} de {b.esInfl ? 'inflación interanual' : 'dólar promedio'} para {mesLargo(b.anio.mes)}. Fue {b.val(b.anio.real!)}.
+        </p>
+      )}
+      <p>La comparación arranca en enero de 2017, cuando el INDEC ya publicaba el IPC nacional.</p>
+    </div>
+  </details>
+</div>
+
+<style>
+  .rem-bloque { display: flex; flex-direction: column; gap: 12px; }
+  .rem-frase { font-size: 16px; line-height: 1.55; }
+  .rem-nota { font-size: 13px; color: var(--texto-2); line-height: 1.5; }
+  .rem-bloque :global(figure) { margin: 0; }
+  .rem-tabla { width: 100%; border-collapse: collapse; }
+  .rem-tabla caption { text-align: left; font-size: 14px; font-weight: 600; padding: 12px 12px 4px; }
+  .rem-tabla th, .rem-tabla td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--color-row-divider); font-size: 14px; }
+  .rem-tabla tbody tr:last-child td { border-bottom: 0; }
+  .rem-tabla .num { text-align: right; white-space: nowrap; }
+  @media (max-width: 560px) {
+    .rem-tabla th { white-space: normal; padding: 8px 5px; }
+    .rem-tabla td { font-size: 13px; padding: 8px 5px; }
+  }
+</style>

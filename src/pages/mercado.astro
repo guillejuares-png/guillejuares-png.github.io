@@ -11,6 +11,7 @@ import SerieGrafico from '../components/SerieGrafico.astro';
 import SerieInteractiva from '../components/SerieInteractiva.astro';
 import historiaJson from '../data/bcra-historia.json';
 import InflacionGobiernos from '../components/InflacionGobiernos.astro';
+import RemComparacion from '../components/RemComparacion.astro';
 import flujosJson from '../data/flujos.json';
 import resultadosJson from '../../datos/elecciones-resultados.json';
 import contextoJson from '../data/contexto.json';
@@ -162,186 +163,199 @@ const subas = cambiosFed.filter((c) => c.cambio_pb > 0).length;
 const bajas = cambiosFed.filter((c) => c.cambio_pb < 0).length;
 const ultFed = X.fed.ultimo;
 const badlarHoy = X.badlar_semanal.at(-1)!;
+
+// Tarjetas de cada tema: el dato principal, su cambio y su fecha
+const [cDolar, cReservas, cDepositos, cInfl] = resumen.map((r) => ({ ...r, pie: r.id === 'inflacion' ? mesDe(r.fecha) : `Al ${fecha(r.fecha)}` }));
+const remInfl = bloquesRem.find((b) => b.clave === 'inflacion')!;
+const tarjetaTasa = (id: string, nombre: string, s: SerieH, def: string) => ({ id, nombre, def, valor: pct(s.ultimo.v, 1), unidad: 'TNA', cambio: `${difPp(difTasa(s, 30))} en 30 días`, pie: `Al ${fecha(s.ultimo.f)}` });
+const tarjetas: Record<string, { id: string; nombre: string; def: string; valor: string; unidad?: string; cambio: string; pie: string }[]> = {
+  dolar: [cDolar, cReservas, cDepositos],
+  inflacion: [
+    { ...cInfl, cambio: remInfl.ultimo.mes === cInfl.fecha.slice(0, 7) ? `Se esperaba ${pct1(remInfl.ultimo.esperado)}` : 'IPC del INDEC' },
+    { id: 'inflacion', nombre: 'En los últimos 12 meses', def: 'Inflación acumulada de los últimos 12 meses, según el IPC del INDEC.', valor: pct(infl12, 1), cambio: `Se espera ${pct(S.inflacion_esperada_12m.ultimo.v, 1)} para los próximos 12`, pie: mesDe(cInfl.fecha) },
+    ...(remInfl.proximo ? [{ id: 'rem', nombre: `Se espera para ${mesLargo(remInfl.proximo.mes)}`, def: 'Mediana de lo que esperan consultoras, bancos y centros de estudio, según el Relevamiento de Expectativas de Mercado (REM) del BCRA.', valor: pct1(remInfl.proximo.esperado), cambio: 'Todavía no hay dato oficial', pie: `REM del ${fecha(remInfl.proximo.rem)}` }] : []),
+  ],
+  tasas: [
+    tarjetaTasa('tamar', 'TAMAR', S.tamar, 'Tasa que pagan los bancos privados por plazos fijos muy grandes.'),
+    tarjetaTasa('badlar', 'BADLAR', S.badlar, 'Tasa que pagan los bancos privados por depósitos grandes.'),
+    tarjetaTasa('plazo-fijo', 'Plazo fijo a 30 días', S.plazo_fijo_promedio, 'Promedio de lo que pagan los bancos a las personas por un plazo fijo de 30 a 35 días.'),
+  ],
+};
 ---
-<Base titulo="Mercado" descripcion="Contexto local y externo: dólar, reservas, tasas, inflación, el dólar y las tasas en las elecciones, flujos de los fondos y la tasa de la Reserva Federal." activo="mercado">
+<Base controles={['analisis']} titulo="Mercado" descripcion="Contexto local y externo: dólar, reservas, tasas, inflación, el dólar y las tasas en las elecciones, flujos de los fondos y la tasa de la Reserva Federal." activo="mercado">
   <div class="pagina">
     <section class="intro">
       <p class="eyebrow">Mercado · datos al {fecha(H.actualizado)}</p>
       <h1>El contexto, en datos</h1>
-      <p class="bajada">
-        Lo que pasa en el país (dólar, reservas, tasas, inflación, elecciones y flujos de los fondos) y afuera
-        (la tasa de la Reserva Federal de EE.UU.).
-      </p>
-      <div class="pastillas vistas" role="group" aria-label="Contexto">
-        <input type="radio" name="vista-mercado" id="v-local" value="local" checked /><label for="v-local">Contexto local</label>
-        <input type="radio" name="vista-mercado" id="v-externo" value="externo" /><label for="v-externo">Contexto externo</label>
+      <p class="bajada">Lo que pasa con la economía, un tema por vez. Elegí por dónde empezar.</p>
+      <div class="temas" role="tablist" aria-label="Temas">
+        <button type="button" role="tab" id="tab-dolar" aria-controls="dolar" aria-selected="true" tabindex="0">Dólar<span class="solo-ancho">&nbsp;y reservas</span></button>
+        <button type="button" role="tab" id="tab-inflacion" aria-controls="inflacion" aria-selected="false" tabindex="-1">Inflación</button>
+        <button type="button" role="tab" id="tab-tasas" aria-controls="tasas" aria-selected="false" tabindex="-1">Tasas</button>
+        <button type="button" role="tab" id="tab-elecciones" aria-controls="elecciones" aria-selected="false" tabindex="-1">Elecciones</button>
+        <button type="button" role="tab" id="tab-flujos" aria-controls="flujos" aria-selected="false" tabindex="-1">Fondos</button>
+        <button type="button" role="tab" id="tab-externo" aria-controls="externo" aria-selected="false" tabindex="-1">Exterior</button>
       </div>
     </section>
 
-    <div class="panel" id="panel-local">
-
-    <!-- Resumen: un número por tarjeta -->
-    <section aria-label="Resumen" class="resumen">
-      {resumen.map((r) => (
-        <article class="tarjeta-dato caja">
-          <h2 class="td-nombre"><Termino id={`m-${r.id}`} def={r.def}>{r.nombre}</Termino></h2>
-          <p class="td-valor">{r.valor}{r.unidad && <span class="td-unidad"> {r.unidad}</span>}</p>
-          <p class="td-cambio">{r.cambio}</p>
-          <p class="fuente">{r.id === 'inflacion' ? mesDe(r.fecha) : `Al ${fecha(r.fecha)}`}</p>
-        </article>
-      ))}
-    </section>
-
-    <!-- Modo análisis: tabla de variaciones -->
-    <section class="solo-analisis bloque" aria-labelledby="t-var">
-      <h2 id="t-var">Variaciones</h2>
-      <p class="sub">
-        Niveles: variación porcentual. Tasas: diferencia en puntos porcentuales (pp). En los últimos 12 meses el dólar
-        oficial varió {conSigno(dolar12)} y la inflación acumulada fue {pct(infl12, 1)} (12 meses hasta {mesDe(S.inflacion_mensual.ultimo.f)}).
-      </p>
-      <div class="caja tabla-caja">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Serie</th><th scope="col" class="num">Último</th><th scope="col" class="num">30 días</th>
-              <th scope="col" class="num">90 días</th><th scope="col" class="num">12 meses</th><th scope="col" class="num">En el año</th>
-            </tr>
-          </thead>
-          <tbody>
-            {detalle.map((d) => (
-              <tr>
-                <td><strong>{d.nombre}</strong><span class="det">Serie {d.id} del BCRA · {fecha(d.fecha)}</span></td>
-                <td class="num">{d.ultimo}</td><td class="num">{d.v30}</td><td class="num">{d.v90}</td><td class="num">{d.v365}</td><td class="num">{d.anio}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Gráficos -->
-    <section aria-labelledby="t-graf" class="bloque">
-      <div class="cabecera-graf">
-        <h2 id="t-graf">Evolución</h2>
-        <div class="rangos" role="group" aria-label="Período de los gráficos">
-          <button type="button" class="chip" data-rango="3m" aria-pressed="false">3 meses</button>
-          <button type="button" class="chip" data-rango="1a" aria-pressed="true">1 año</button>
-          <button type="button" class="chip" data-rango="todo" aria-pressed="false">Desde 2024</button>
+    <section class="tema" role="tabpanel" id="dolar" aria-labelledby="tab-dolar">
+        <h2 id="t-dolar">El dólar y las reservas</h2>
+        <div class="resumen resumen-3">
+          {tarjetas.dolar.map((r) => (
+          <article class="tarjeta-dato caja">
+            <h3 class="td-nombre"><Termino id={r.id} def={r.def}>{r.nombre}</Termino></h3>
+            <p class="td-valor">{r.valor}{r.unidad && <span class="td-unidad"> {r.unidad}</span>}</p>
+            <p class="td-cambio">{r.cambio}</p>
+            <p class="fuente">{r.pie}</p>
+          </article>
+          ))}
         </div>
-      </div>
-
-      <div class="graficos">
-        <SerieGrafico id="g-dolar" titulo="Dólar oficial mayorista, en pesos" formato="pesos"
+        <div class="fila-sub">
+          <div class="subtemas" role="tablist" aria-label="Dólar y reservas">
+            <button type="button" role="tab" id="tab-dolar-oficial" aria-controls="dolar-oficial" aria-selected="true" tabindex="0">Dólar</button>
+            <button type="button" role="tab" id="tab-dolar-reservas" aria-controls="dolar-reservas" aria-selected="false" tabindex="-1">Reservas</button>
+            <button type="button" role="tab" id="tab-dolar-depositos" aria-controls="dolar-depositos" aria-selected="false" tabindex="-1">Depósitos</button>
+            <button type="button" role="tab" id="tab-dolar-esperado" aria-controls="dolar-esperado" aria-selected="false" tabindex="-1">Esperado y real</button>
+          </div>
+          <div class="rangos" data-ocultar-en="dolar-esperado" role="group" aria-label="Período del gráfico">
+            <button type="button" class="chip-min" data-rango="3m" aria-pressed="false">3 meses</button>
+            <button type="button" class="chip-min" data-rango="1a" aria-pressed="true">1 año</button>
+            <button type="button" class="chip-min" data-rango="todo" aria-pressed="false">Desde 2024</button>
+          </div>
+        </div>
+        <div class="subpanel" role="tabpanel" id="dolar-oficial" aria-labelledby="tab-dolar-oficial">
+          <SerieGrafico id="g-dolar" titulo="Dólar oficial mayorista, en pesos" formato="pesos"
           series={[{ id: 'd', nombre: 'Dólar A 3500', puntos: S.dolar_a3500.puntos }]} />
-        <SerieGrafico id="g-reservas" titulo="Reservas del BCRA, en millones de dólares" formato="musd"
+        </div>
+        <div class="subpanel" role="tabpanel" id="dolar-reservas" aria-labelledby="tab-dolar-reservas" hidden>
+          <SerieGrafico id="g-reservas" titulo="Reservas del BCRA, en millones de dólares" formato="musd"
           series={[{ id: 'r', nombre: 'Reservas', puntos: S.reservas.puntos }]} />
-        <SerieGrafico id="g-depositos" titulo="Depósitos en dólares del sector privado, en millones de dólares" formato="musd"
+        </div>
+        <div class="subpanel" role="tabpanel" id="dolar-depositos" aria-labelledby="tab-dolar-depositos" hidden>
+          <SerieGrafico id="g-depositos" titulo="Depósitos en dólares del sector privado, en millones de dólares" formato="musd"
           series={[{ id: 'p', nombre: 'Depósitos US$', puntos: S.depositos_usd_privados.puntos }]} />
+        </div>
+        <div class="subpanel" role="tabpanel" id="dolar-esperado" aria-labelledby="tab-dolar-esperado" hidden>
+          <RemComparacion b={bloquesRem.find((b) => b.clave === 'dolar')!} rem={R} />
+        </div>
+        <div class="caja tabla-caja solo-analisis">
+          <table>
+            <caption class="cap-tabla">Variaciones</caption>
+            <thead><tr><th scope="col">Serie</th><th scope="col" class="num">Último</th><th scope="col" class="num">30 días</th><th scope="col" class="num">90 días</th><th scope="col" class="num">12 meses</th><th scope="col" class="num">En el año</th></tr></thead>
+            <tbody>
+              {detalle.slice(0, 3).map((d) => (
+                <tr>
+                  <td><strong>{d.nombre}</strong><span class="det">Serie {d.id} del BCRA · {fecha(d.fecha)}</span></td>
+                  <td class="num">{d.ultimo}</td><td class="num">{d.v30}</td><td class="num">{d.v90}</td><td class="num">{d.v365}</td><td class="num">{d.anio}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="fuente">Fuente: <a href="https://www.bcra.gob.ar/Catalogo/apis.asp?fileName=principales-variables-v4" target="_blank" rel="noopener noreferrer">{H.fuente}</a>.</p>
+        <details class="notas">
+          <summary>Cómo leer estos datos</summary>
+          <div>
+            <p>Los gráficos muestran un dato por semana: el del último día hábil.</p>
+            <p class="solo-analisis">Variaciones: en porcentaje. En los últimos 12 meses el dólar oficial varió {conSigno(dolar12)} y la inflación acumulada fue {pct(infl12, 1)} (12 meses hasta {mesDe(S.inflacion_mensual.ultimo.f)}).</p>
+          </div>
+        </details>
+    </section>
+
+    <section class="tema" role="tabpanel" id="inflacion" aria-labelledby="tab-inflacion" hidden>
+        <h2 id="t-inflacion">La inflación</h2>
+        <div class="resumen resumen-3">
+          {tarjetas.inflacion.map((r) => (
+          <article class="tarjeta-dato caja">
+            <h3 class="td-nombre"><Termino id={r.id} def={r.def}>{r.nombre}</Termino></h3>
+            <p class="td-valor">{r.valor}{r.unidad && <span class="td-unidad"> {r.unidad}</span>}</p>
+            <p class="td-cambio">{r.cambio}</p>
+            <p class="fuente">{r.pie}</p>
+          </article>
+          ))}
+        </div>
+        <div class="subtemas" role="tablist" aria-label="Inflación">
+            <button type="button" role="tab" id="tab-t-infl" aria-controls="t-infl" aria-selected="true" tabindex="0">Mes a mes</button>
+            <button type="button" role="tab" id="tab-infl-gobiernos" aria-controls="infl-gobiernos" aria-selected="false" tabindex="-1">Por gobierno</button>
+            <button type="button" role="tab" id="tab-t-rem" aria-controls="t-rem" aria-selected="false" tabindex="-1">Esperado y real</button>
+          </div>
+        <div class="subpanel" role="tabpanel" id="t-infl" aria-labelledby="tab-t-infl">
+          <div class="caja barras-mes" role="img" aria-label={`Inflación mensual: ${S.inflacion_mensual.puntos.slice(-12).map(([f, v]) => `${mesDe(f)} ${pct(v, 1)}`).join('; ')}`}>
+        {S.inflacion_mensual.puntos.slice(-12).map(([f, v]) => {
+          const max = Math.max(...S.inflacion_mensual.puntos.slice(-12).map((p) => p[1]));
+          return (
+            <div class="bm" title={`${mesDe(f)}: ${pct(v, 1)}`}>
+              <span class="bm-val">{numero(v * 100, 1)}</span>
+              <span class="bm-barra" style={`height:${Math.round((v / max) * 124)}px`}></span>
+              <span class="bm-mes">{mesDe(f).slice(0, 3)}</span>
+            </div>
+          );
+        })}
+      </div>
+          <p class="fuente">Variación mensual del IPC, en %. Últimos 12 meses. Fuente: INDEC, vía BCRA (serie 27).</p>
+        </div>
+        <div class="subpanel" role="tabpanel" id="infl-gobiernos" aria-labelledby="tab-infl-gobiernos" hidden>
+          {S.inflacion_mensual_larga && <InflacionGobiernos puntos={S.inflacion_mensual_larga.puntos} />}
+        </div>
+        <div class="subpanel" role="tabpanel" id="t-rem" aria-labelledby="tab-t-rem" hidden>
+          <RemComparacion b={bloquesRem.find((b) => b.clave === 'inflacion')!} rem={R} />
+        </div>
+    </section>
+
+    <section class="tema" role="tabpanel" id="tasas" aria-labelledby="tab-tasas" hidden>
+        <h2 id="t-tasas">Las tasas de los bancos</h2>
+        <div class="resumen resumen-3">
+          {tarjetas.tasas.map((r) => (
+          <article class="tarjeta-dato caja">
+            <h3 class="td-nombre"><Termino id={r.id} def={r.def}>{r.nombre}</Termino></h3>
+            <p class="td-valor">{r.valor}{r.unidad && <span class="td-unidad"> {r.unidad}</span>}</p>
+            <p class="td-cambio">{r.cambio}</p>
+            <p class="fuente">{r.pie}</p>
+          </article>
+          ))}
+        </div>
+        <div class="fila-sub fila-der">
+          <div class="rangos" role="group" aria-label="Período del gráfico">
+            <button type="button" class="chip-min" data-rango="3m" aria-pressed="false">3 meses</button>
+            <button type="button" class="chip-min" data-rango="1a" aria-pressed="true">1 año</button>
+            <button type="button" class="chip-min" data-rango="todo" aria-pressed="false">Desde 2024</button>
+          </div>
+        </div>
         <SerieGrafico id="g-tasas" titulo="Tasas de los bancos (TNA)" formato="tna"
           series={[
             { id: 't', nombre: 'TAMAR', color: '#257de0', puntos: S.tamar.puntos },
             { id: 'b', nombre: 'BADLAR', color: '#f47230', puntos: S.badlar.puntos },
             { id: 'pf', nombre: 'Plazo fijo 30 días', color: '#00b894', puntos: S.plazo_fijo_promedio.puntos },
           ]} />
-      </div>
-      <p class="fuente">
-        Fuente: <a href="https://www.bcra.gob.ar/Catalogo/apis.asp?fileName=principales-variables-v4" target="_blank" rel="noopener noreferrer">{H.fuente}</a>.
-        Un dato por semana (el último hábil). TAMAR y BADLAR: bancos privados. Plazo fijo: promedio de 30 a 35 días, personas.
-      </p>
-    </section>
-
-    <!-- Inflación mensual -->
-    <section aria-labelledby="t-infl" class="bloque">
-      <h2 id="t-infl">Inflación mes a mes</h2>
-      <div class="caja barras-mes" role="img" aria-label={`Inflación mensual: ${S.inflacion_mensual.puntos.slice(-12).map(([f, v]) => `${mesDe(f)} ${pct(v, 1)}`).join('; ')}`}>
-        {S.inflacion_mensual.puntos.slice(-12).map(([f, v]) => {
-          const max = Math.max(...S.inflacion_mensual.puntos.slice(-12).map((p) => p[1]));
-          return (
-            <div class="bm" title={`${mesDe(f)}: ${pct(v, 1)}`}>
-              <span class="bm-val">{numero(v * 100, 1)}</span>
-              <span class="bm-barra" style={`height:${(v / max) * 100}%`}></span>
-              <span class="bm-mes">{mesDe(f).slice(0, 3)}</span>
-            </div>
-          );
-        })}
-      </div>
-      <p class="fuente">Variación mensual del IPC, en %. Últimos 12 meses. Fuente: INDEC, vía BCRA (serie 27).</p>
-      {S.inflacion_mensual_larga && <InflacionGobiernos puntos={S.inflacion_mensual_larga.puntos} />}
-    </section>
-
-    <!-- REM vs. datos oficiales -->
-    <section aria-labelledby="t-rem" class="bloque">
-      <h2 id="t-rem">Lo que esperaba el mercado y lo que pasó</h2>
-      <p class="sub">
-        Todos los meses el BCRA les pregunta a consultoras, bancos y centros de estudio qué inflación y qué dólar esperan:
-        es el <Termino id="rem" def="Relevamiento de Expectativas de Mercado: encuesta mensual del BCRA a analistas. Se muestra la mediana de las respuestas.">REM</Termino>.
-        Acá se compara lo que esperaban con el dato oficial que salió después. Sirve para ver cuánto se suele acertar, no para
-        adivinar lo que viene.
-      </p>
-      {bloquesRem.map((b) => (
-        <div class="rem-bloque">
-          <h3 class="elec-sub">{b.esInfl ? 'Inflación' : 'Dólar oficial'}</h3>
-          <div class="rem-resumen">
-            <div class="tarjeta">
-              <p class="rem-et">Dato oficial de {mesLargo(b.ultimo.mes)}</p>
-              <p class="rem-val">{b.val(b.ultimo.real!)}</p>
-              <p class="fuente">El REM esperaba {b.val(b.ultimo.esperado)} · diferencia {b.dif(b.ultimo.esperado, b.ultimo.real!)}</p>
-            </div>
-            {b.proximo && (
-              <div class="tarjeta">
-                <p class="rem-et">Lo que espera para {mesLargo(b.proximo.mes)}</p>
-                <p class="rem-val">{b.val(b.proximo.esperado)}</p>
-                <p class="fuente">REM del {fecha(b.proximo.rem)} · todavía no hay dato oficial</p>
-              </div>
-            )}
-            {b.anio && (
-              <div class="tarjeta">
-                <p class="rem-et">Un año antes</p>
-                <p class="rem-val">{b.val(b.anio.esperado)} <span>esperado</span></p>
-                <p class="fuente">
-                  {b.esInfl ? 'Inflación interanual' : 'Dólar promedio'} de {mesLargo(b.anio.mes)} según el REM del {fecha(b.anio.rem)}. Fue {b.val(b.anio.real!)}.
-                </p>
-              </div>
-            )}
-          </div>
-          <p class="rem-nota">
-            Cada punto es el mes al que se refiere el dato. El REM se releva a fin del mes anterior y el
-            {b.esInfl ? ' INDEC publica la inflación a mediados del mes siguiente' : ' dólar es el promedio del mes'}: por eso,
-            cuando hay un salto brusco, la línea del REM suele llegar un mes tarde.
-          </p>
-          <SerieInteractiva id={`g-rem-${b.clave}`} titulo={b.titulo} formato={b.formato} desdeInicial="2022-01"
-            permitirLog={!b.esInfl} series={b.series} mensual />
-          <div class="caja tabla-caja">
-            <table class="rem-tabla">
-              <caption class="cap-tabla">Últimos 6 meses</caption>
-              <thead><tr><th scope="col">Mes</th><th scope="col" class="num">Esperaba el REM</th><th scope="col" class="num">Dato oficial</th><th scope="col" class="num">Diferencia</th></tr></thead>
-              <tbody>
-                {b.tabla.map((x) => (
-                  <tr><td>{mesLargo(x.mes)}</td><td class="num">{b.val(x.esperado)}</td><td class="num">{b.val(x.real!)}</td><td class="num">{b.dif(x.esperado, x.real!)}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+        <div class="caja tabla-caja solo-analisis">
+          <table>
+            <caption class="cap-tabla">Variaciones</caption>
+            <thead><tr><th scope="col">Serie</th><th scope="col" class="num">Último</th><th scope="col" class="num">30 días</th><th scope="col" class="num">90 días</th><th scope="col" class="num">12 meses</th></tr></thead>
+            <tbody>
+              {detalle.slice(3).map((d) => (
+                <tr>
+                  <td><strong>{d.nombre}</strong><span class="det">Serie {d.id} del BCRA · {fecha(d.fecha)}</span></td>
+                  <td class="num">{d.ultimo}</td><td class="num">{d.v30}</td><td class="num">{d.v90}</td><td class="num">{d.v365}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      ))}
-      <p class="fuente">
-        Expectativas: <a href={R.url_rem} target="_blank" rel="noopener noreferrer">{R.fuente_rem}</a>, último relevamiento del {fecha(R.ultimo_rem)}.
-        Para cada mes se toma el REM hecho el mes anterior; «un año antes», lo que esperaba el REM de hace doce meses para los
-        doce meses siguientes. Datos oficiales: inflación del INDEC (vía BCRA, series 27 y 28) y dólar mayorista Com. A 3500 del
-        BCRA (serie 5), promedio de cada mes, que es lo que pronostica el REM. Diferencia: en la inflación, puntos
-        porcentuales (dato oficial menos lo esperado); en el dólar, cuánto más o menos fue el dato oficial. La comparación
-        arranca en enero de 2017, cuando el INDEC ya publicaba el IPC nacional.
-      </p>
+        <p class="fuente">Fuente: <a href="https://www.bcra.gob.ar/Catalogo/apis.asp?fileName=principales-variables-v4" target="_blank" rel="noopener noreferrer">{H.fuente}</a>.</p>
+        <details class="notas">
+          <summary>Cómo leer estos datos</summary>
+          <div>
+            <p>TAMAR y BADLAR son lo que pagan los bancos privados por depósitos grandes. Plazo fijo: promedio de 30 a 35 días, personas.</p>
+            <p>El gráfico muestra un dato por semana: el del último día hábil.</p>
+            <p class="solo-analisis">Variaciones: diferencia en puntos porcentuales (pp).</p>
+          </div>
+        </details>
     </section>
 
-    <!-- Elecciones -->
-    <section aria-labelledby="t-elec" class="bloque">
-      <h2 id="t-elec">El dólar y las tasas en las elecciones</h2>
-      <p class="sub">
-        El dólar oficial, el dólar MEP y la tasa BADLAR desde 2011, con cada elección nacional marcada. Elegí una elección
-        para ver los meses de alrededor, o el período que quieras. Es un panorama: cada elección tuvo su propio contexto.
-      </p>
-      <label class="elec-sel">
+    <section class="tema" role="tabpanel" id="elecciones" aria-labelledby="tab-elecciones" hidden>
+        <h2 id="t-elec">El dólar y las tasas en las elecciones</h2>
+        <p class="sub">Elegí una elección para ver qué pasó en los meses de alrededor. Cada una tuvo su propio contexto.</p>
+        <label class="elec-sel">
         <span>Elección</span>
         <select id="f-eleccion">
           {anios.map((a) => (
@@ -405,22 +419,26 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
           })()}
         </div>
       ))}
-
-      <h3 class="elec-sub">El dólar</h3>
-      <SerieInteractiva id="g-dolar-hist" titulo="Dólar oficial mayorista y MEP, en pesos" formato="pesos"
+        <div class="subtemas" role="tablist" aria-label="Elecciones">
+            <button type="button" role="tab" id="tab-elec-dolar" aria-controls="elec-dolar" aria-selected="true" tabindex="0">El dólar</button>
+            <button type="button" role="tab" id="tab-elec-badlar" aria-controls="elec-badlar" aria-selected="false" tabindex="-1">La tasa BADLAR</button>
+            <button type="button" role="tab" id="tab-elec-todas" aria-controls="elec-todas" aria-selected="false" tabindex="-1">Todas las elecciones</button>
+          </div>
+        <div class="subpanel" role="tabpanel" id="elec-dolar" aria-labelledby="tab-elec-dolar">
+          <SerieInteractiva id="g-dolar-hist" titulo="Dólar oficial mayorista y MEP, en pesos" formato="pesos"
         selectorGuia="f-eleccion" guias={guiasElec} permitirLog logInicial
         series={[
           { id: 'o', nombre: 'Oficial', color: '#257de0', puntos: X.oficial_diaria },
-          { id: 'm', nombre: 'MEP', color: '#f47230', puntos: X.mep_diaria },
+          { id: 'm', nombre: 'MEP (fuente no oficial)', color: '#f47230', puntos: X.mep_diaria },
         ]} />
-
-      <h3 class="elec-sub">La BADLAR</h3>
-      <p class="sub">La tasa que pagan los bancos privados por depósitos grandes.</p>
-      <SerieInteractiva id="g-badlar-hist" titulo="BADLAR de bancos privados (TNA)" formato="tna"
+        </div>
+        <div class="subpanel" role="tabpanel" id="elec-badlar" aria-labelledby="tab-elec-badlar" hidden>
+          <SerieInteractiva id="g-badlar-hist" titulo="BADLAR de bancos privados (TNA)" formato="tna"
         selectorGuia="f-eleccion" guias={guiasElec}
         series={[{ id: 'b', nombre: 'BADLAR', color: 'var(--color-accent)', puntos: X.badlar_diaria }]} />
-
-      <div class="caja tabla-caja tabla-ancha">
+        </div>
+        <div class="subpanel" role="tabpanel" id="elec-todas" aria-labelledby="tab-elec-todas" hidden>
+          <div class="caja tabla-caja tabla-ancha">
         <table>
           <caption class="cap-tabla" id="t-elec-tabla">Todas las elecciones: variación desde el último día hábil antes de la elección</caption>
           <thead>
@@ -451,37 +469,36 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
           </tbody>
         </table>
       </div>
-      <p class="fuente">
-        Dólar: variación porcentual. BADLAR: diferencia en puntos porcentuales (pp) de la tasa nominal anual. «Día
-        siguiente»: primer día hábil después de la elección; «a {X.ventana_dias} días»: último dato a {X.ventana_dias} días
-        corridos. <span class="solo-analisis">«Días previos»: desde {X.ventana_dias} días antes hasta la víspera.</span>
-        Con cepo (oct-2011 a dic-2015 y sep-2019 a abr-2025) el oficial lo administraba el BCRA y casi no reaccionaba: la
-        reacción se ve en el MEP.
-        Fuentes: <a href={X.fuentes.oficial.url} target="_blank" rel="noopener noreferrer">BCRA</a> (dólar A 3500 y BADLAR),
-        <a href={X.fuentes.mep.url} target="_blank" rel="noopener noreferrer">ArgentinaDatos</a> (dólar MEP: <strong>fuente no
-        oficial</strong>, datos desde octubre de 2018) y
-        <a href={X.fuentes.elecciones.url} target="_blank" rel="noopener noreferrer">Dirección Nacional Electoral</a> (fechas).
-        En 2025 no hubo PASO nacionales.
-      </p>
+        </div>
+        <p class="fuente">
+          Fuentes: <a href={X.fuentes.oficial.url} target="_blank" rel="noopener noreferrer">BCRA</a> (dólar A 3500 y BADLAR),
+          <a href={X.fuentes.mep.url} target="_blank" rel="noopener noreferrer">ArgentinaDatos</a> (dólar MEP: <strong>fuente no
+          oficial</strong>) y <a href={X.fuentes.elecciones.url} target="_blank" rel="noopener noreferrer">Dirección Nacional Electoral</a> (fechas).
+        </p>
+        <details class="notas">
+          <summary>Cómo leer estos datos</summary>
+          <div>
+            <p><strong>Con cepo</strong> (oct-2011 a dic-2015 y sep-2019 a abr-2025) el dólar oficial lo administraba el BCRA y casi no reaccionaba: la reacción se ve en el MEP, que tiene datos desde octubre de 2018.</p>
+            <p><strong>BADLAR:</strong> la tasa que pagan los bancos privados por depósitos grandes.</p>
+            <p>
+              <strong>Tabla de todas las elecciones.</strong> Dólar: variación porcentual. BADLAR: diferencia en puntos porcentuales (pp) de la
+              tasa nominal anual. «Día siguiente»: primer día hábil después de la elección; «a {X.ventana_dias} días»: último dato
+              a {X.ventana_dias} días corridos. <span class="solo-analisis">«Días previos»: desde {X.ventana_dias} días antes hasta la víspera.</span>
+            </p>
+            <p>En 2025 no hubo PASO nacionales.</p>
+          </div>
+        </details>
     </section>
 
-    <!-- Flujos -->
-    <section aria-labelledby="t-flujos" class="bloque">
-      <h2 id="t-flujos">Cuánta plata entra y sale de los fondos</h2>
-      <p class="sub">
-        Suscripciones menos rescates de todos los fondos comunes de inversión, día por día. Los fondos en pesos y en
-        dólares se muestran por separado, cada uno en su moneda.
-      </p>
-      <p class="aviso-muestra" role="note">
-        <Icono nombre="info" size={18} />
-        <span>
-          <strong>El historial empieza el {fecha(F.inicio_historial)}.</strong> CAFCI solo deja descargar el día, así
-          que la serie se arma acá día a día: con el tiempo se va a ver la tendencia (por ejemplo, si la plata pasa de
-          pesos a dólares). Hoy hay {diasF.length} días.
-        </span>
-      </p>
-
-      <div class="flujos-grid">
+    <section class="tema" role="tabpanel" id="flujos" aria-labelledby="tab-flujos" hidden>
+        <h2 id="t-flujos">Cuánta plata entra y sale de los fondos</h2>
+        <p class="sub">Suscripciones menos rescates de todos los fondos comunes de inversión, desde el {fecha(F.inicio_historial)}.</p>
+        <div class="subtemas" role="tablist" aria-label="Fondos">
+            <button type="button" role="tab" id="tab-flujos-dia" aria-controls="flujos-dia" aria-selected="true" tabindex="0">Día por día</button>
+            <button type="button" role="tab" id="tab-flujos-tipo" aria-controls="flujos-tipo" aria-selected="false" tabindex="-1">Por tipo de fondo</button>
+          </div>
+        <div class="subpanel" role="tabpanel" id="flujos-dia" aria-labelledby="tab-flujos-dia">
+          <div class="flujos-grid">
         {([['ARS', 'Fondos en pesos', maxArs, montoArs], ['USD', 'Fondos en dólares', maxUsd, montoUsd]] as const).map(([m, tit, max, fmt]) => (
           <div class="caja flujo-caja">
             <h3>{tit}</h3>
@@ -504,8 +521,9 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
         <span class="ley-ev"><span class="ley-dot entra" aria-hidden="true"></span>Entró más de lo que salió</span>
         <span class="ley-ev"><span class="ley-dot sale" aria-hidden="true"></span>Salió más de lo que entró</span>
       </p>
-
-      <div class="caja tabla-caja">
+        </div>
+        <div class="subpanel" role="tabpanel" id="flujos-tipo" aria-labelledby="tab-flujos-tipo" hidden>
+          <div class="caja tabla-caja">
         <table>
           <caption class="cap-tabla">Por tipo de fondo: acumulado desde el {fecha(diasF[0].fecha)} y patrimonio al {fecha(ultimoF.fecha)}</caption>
           <thead>
@@ -535,24 +553,21 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
           </tbody>
         </table>
       </div>
-      <p class="fuente">
-        Fuente: CAFCI, planilla diaria (historial propio, {ultimoF.clases} clases el último día). Flujo neto ≈ variación de
-        cuotapartes × valor de la cuotaparte. Es una estimación: no separa suscripciones de rescates.
-        <span class="solo-analisis">Los tipos siguen la sección de CAFCI (mercado de dinero, renta fija, mixta, variable y el resto). La moneda es la del fondo según CAFCI, no la de cada clase.</span>
-      </p>
+        </div>
+        <p class="fuente">Fuente: CAFCI, planilla diaria (historial propio, {ultimoF.clases} clases el último día). Es una estimación.</p>
+        <details class="notas">
+          <summary>Cómo leer estos datos</summary>
+          <div>
+            <p>Flujo neto ≈ variación de cuotapartes × valor de la cuotaparte. No separa suscripciones de rescates.</p>
+            <p>CAFCI solo deja descargar el día, así que la serie se arma acá día a día: hoy hay {diasF.length} días. Con el tiempo se va a ver la tendencia (por ejemplo, si la plata pasa de pesos a dólares).</p>
+            <p class="solo-analisis">Los tipos siguen la sección de CAFCI (mercado de dinero, renta fija, mixta, variable y el resto). La moneda es la del fondo según CAFCI, no la de cada clase.</p>
+          </div>
+        </details>
     </section>
 
-    </div>
-
-    <div class="panel" id="panel-externo" hidden>
-      <section aria-labelledby="t-fed" class="bloque">
+    <section class="tema" role="tabpanel" id="externo" aria-labelledby="tab-externo" hidden>
         <h2 id="t-fed">La tasa de la Reserva Federal de EE.UU.</h2>
-        <p class="sub">
-          Cada cambio oficial de la tasa de referencia de EE.UU. desde 2015, y debajo la BADLAR local en el mismo período,
-          para ver los dos movimientos en paralelo. Cuando la Fed sube la tasa, el dólar tiende a fortalecerse en el mundo
-          y a los países emergentes les cuesta más conseguir financiamiento; en la Argentina pesan además los factores
-          locales (inflación, cepo, cambios de régimen), así que es un panorama, no una relación directa.
-        </p>
+        <p class="sub">Los cambios de la tasa de referencia de EE.UU. desde 2015 y la BADLAR local en el mismo período.</p>
         <div class="resumen resumen-3">
           <article class="tarjeta-dato caja">
             <h3 class="td-nombre">Tasa de la Fed</h3>
@@ -573,13 +588,14 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
             <p class="fuente">Al {fecha(badlarHoy[0])}</p>
           </article>
         </div>
-        <div class="graficos">
+        <div class="subtemas" role="tablist" aria-label="Exterior">
+            <button type="button" role="tab" id="tab-ext-fed" aria-controls="ext-fed" aria-selected="true" tabindex="0">Tasa de la Fed</button>
+            <button type="button" role="tab" id="tab-ext-badlar" aria-controls="ext-badlar" aria-selected="false" tabindex="-1">BADLAR local</button>
+          </div>
+        <div class="subpanel" role="tabpanel" id="ext-fed" aria-labelledby="tab-ext-fed">
           <SerieGrafico id="g-fed" fijo formato="tasa2" titulo="Tasa de la Reserva Federal (techo del rango objetivo)"
             series={[{ id: 'f', nombre: 'Fed', puntos: X.fed.serie }]} />
-          <SerieGrafico id="g-badlar-largo" fijo formato="tna" titulo="BADLAR de bancos privados (TNA), mismo período"
-            series={[{ id: 'b', nombre: 'BADLAR', puntos: X.badlar_semanal }]} />
-        </div>
-        <details class="ag-mas">
+          <details class="ag-mas">
           <summary>Ver los {cambiosFed.length} cambios de tasa desde 2015</summary>
           <div class="caja tabla-caja">
             <table>
@@ -596,20 +612,34 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
             </table>
           </div>
         </details>
+        </div>
+        <div class="subpanel" role="tabpanel" id="ext-badlar" aria-labelledby="tab-ext-badlar" hidden>
+          <SerieGrafico id="g-badlar-largo" fijo formato="tna" titulo="BADLAR de bancos privados (TNA), mismo período"
+            series={[{ id: 'b', nombre: 'BADLAR', puntos: X.badlar_semanal }]} />
+        </div>
         <p class="fuente">
-          Fuentes: <a href={X.fuentes.fed.url} target="_blank" rel="noopener noreferrer">Reserva Federal de EE.UU.</a>
-          (cambios del rango objetivo de la tasa de fondos federales; el gráfico usa el techo del rango) y
-          <a href={X.fuentes.badlar.url} target="_blank" rel="noopener noreferrer">BCRA</a> (BADLAR, un dato por semana).
-          Las próximas reuniones de la Fed están en la <a href="/research#t-agenda">agenda económica de Research</a>. Actualizado al {fecha(X.actualizado)}.
+          Fuentes: <a href={X.fuentes.fed.url} target="_blank" rel="noopener noreferrer">Reserva Federal de EE.UU.</a> y
+          <a href={X.fuentes.badlar.url} target="_blank" rel="noopener noreferrer">BCRA</a>, al {fecha(X.actualizado)}.
+          Las próximas reuniones están en la <a href="/research#t-agenda">agenda económica</a>.
         </p>
-      </section>
-    </div>
+        <details class="notas">
+          <summary>Cómo leer estos datos</summary>
+          <div>
+            <p>
+              Cuando la Fed sube la tasa, el dólar tiende a fortalecerse en el mundo y a los países emergentes les cuesta más conseguir
+              financiamiento. En la Argentina pesan además los factores locales (inflación, cepo, cambios de régimen), así que es un
+              panorama, no una relación directa.
+            </p>
+            <p>El gráfico de la Fed usa el techo del rango objetivo de la tasa de fondos federales. BADLAR: un dato por semana.</p>
+          </div>
+        </details>
+    </section>
   </div>
 </Base>
 
 <script>
   // Selector de período: muestra la misma ventana en todos los gráficos. Se recuerda en el navegador.
-  const botones = document.querySelectorAll<HTMLButtonElement>('.rangos .chip');
+  const botones = document.querySelectorAll<HTMLButtonElement>('.rangos button');
   const elegir = (r: string) => {
     botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.rango === r)));
     document.querySelectorAll<HTMLElement>('.sg-vista:not([data-rango="fijo"])').forEach((v) => { v.hidden = v.dataset.rango !== r; });
@@ -618,20 +648,45 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
   botones.forEach((b) => b.addEventListener('click', () => elegir(b.dataset.rango!)));
   try { const r = localStorage.getItem('rinde-rango'); if (r && ['3m', '1a', 'todo'].includes(r)) elegir(r); } catch { /* nada */ }
 
-  // Pestañas Local / Externo. #externo en la dirección abre la externa; un enlace a algo de la local (#t-flujos) abre la local.
-  const panel = (v: string) => {
-    document.getElementById('panel-local')!.hidden = v !== 'local';
-    document.getElementById('panel-externo')!.hidden = v !== 'externo';
-    (document.getElementById(`v-${v}`) as HTMLInputElement).checked = true;
+  // Pestañas: los temas de arriba y las vistas de cada tema. Con #id en la dirección se abre la que contiene ese elemento.
+  const tabsDe = (lista: HTMLElement) => [...lista.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const activar = (tab: HTMLButtonElement) => {
+    for (const t of tabsDe(tab.closest<HTMLElement>('[role="tablist"]')!)) {
+      const si = t === tab;
+      t.setAttribute('aria-selected', String(si));
+      t.tabIndex = si ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !si;
+    }
+    // El selector de período solo aparece en las vistas que lo usan
+    const rangos = tab.closest('.fila-sub')?.querySelector<HTMLElement>('[data-ocultar-en]');
+    if (rangos) rangos.hidden = rangos.dataset.ocultarEn === tab.getAttribute('aria-controls');
   };
-  document.querySelectorAll<HTMLInputElement>('input[name="vista-mercado"]').forEach((i) => i.addEventListener('change', () => {
-    panel(i.value);
-    history.replaceState(null, '', i.value === 'externo' ? '#externo' : location.pathname + location.search);
-  }));
+  document.querySelectorAll<HTMLElement>('[role="tablist"]').forEach((lista) => {
+    const tabs = tabsDe(lista);
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        activar(tab);
+        history.replaceState(null, '', `#${tab.getAttribute('aria-controls')}`);
+      });
+      tab.addEventListener('keydown', (e) => {
+        const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+        if (n === null) return;
+        e.preventDefault();
+        const otra = tabs[(n + tabs.length) % tabs.length];
+        otra.focus(); otra.click();
+      });
+    });
+  });
   const desdeHash = () => {
-    const h = location.hash.slice(1);
-    if (h === 'externo' || (h && document.getElementById('panel-externo')!.querySelector(`#${CSS.escape(h)}`))) panel('externo');
-    else panel('local');
+    const destino = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (!destino) return;
+    for (let p: HTMLElement | null = destino; p; p = p.parentElement) {
+      if (p.getAttribute('role') !== 'tabpanel') continue;
+      const tab = document.querySelector<HTMLButtonElement>(`[role="tab"][aria-controls="${p.id}"]`);
+      if (tab) activar(tab);
+    }
+    // Un tema abre desde arriba, con las pestañas a la vista; lo demás, en su lugar
+    destino.scrollIntoView();
   };
   desdeHash();
   window.addEventListener('hashchange', desdeHash);
@@ -647,14 +702,35 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
 <style>
   .pagina { display: flex; flex-direction: column; gap: 36px; max-width: 980px; }
   .intro { display: flex; flex-direction: column; gap: 12px; }
-  .bloque { display: flex; flex-direction: column; gap: 12px; }
   .sub { color: var(--color-text-muted); line-height: 1.6; }
 
   .resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .resumen-3 { grid-template-columns: repeat(3, 1fr); }
-  .vistas { align-self: flex-start; margin-top: 4px; }
-  .panel { display: flex; flex-direction: column; gap: 36px; }
-  .panel[hidden] { display: none; }
+  .pagina { gap: 28px; }
+  .tema, .subpanel { display: flex; flex-direction: column; gap: 16px; }
+  .subpanel { gap: 12px; scroll-margin-top: 460px; }
+  .tema { scroll-margin-top: 400px; }
+  #t-elec-tabla { scroll-margin-top: 130px; }
+  .subpanel :global(figure), .tema > :global(figure) { margin: 0; }
+  .temas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .temas button {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--color-chip-border);
+    background: var(--color-surface); font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .temas button:hover { border-color: var(--color-accent); }
+  .temas button[aria-selected='true'] { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+  .fila-sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+  .fila-der { justify-content: flex-end; }
+  .subtemas { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .subtemas button {
+    min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; cursor: pointer;
+    font-size: 15px; font-weight: 600; color: var(--color-text-muted);
+  }
+  .subtemas button:hover { color: var(--color-text); }
+  .subtemas button[aria-selected='true'] { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+  .chip-min { min-height: 36px; padding: 0 12px; border-radius: var(--radius-pill); border: 1px solid transparent; background: none; font-size: 13px; font-weight: 600; color: var(--color-text-muted); cursor: pointer; }
+  .chip-min:hover { color: var(--color-text); }
+  .chip-min[aria-pressed='true'] { background: var(--color-accent-tint); color: var(--color-accent); }
   .elec-sel { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--color-text-muted); max-width: 340px; }
   .elec-sel select { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--color-chip-border); background: var(--color-surface); font: inherit; color: var(--color-text); }
   .elec-graf[hidden] { display: none; }
@@ -680,19 +756,17 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
   .td-unidad { display: block; font-family: 'Inter', system-ui, sans-serif; font-size: 12px; font-weight: 500; color: var(--color-text-muted); }
   .td-cambio { font-size: 13px; color: var(--color-text-muted); }
 
-  .cabecera-graf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  .rangos { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rangos { display: flex; gap: 4px; }
   .ley-flujo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; }
   .ley-ev { display: inline-flex; align-items: center; gap: 6px; }
   .ley-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
   .ley-dot.entra { background: var(--color-accent); }
   .ley-dot.sale { background: var(--color-text-muted); }
-  .graficos { display: flex; flex-direction: column; gap: 16px; }
 
   .barras-mes { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; align-items: end; height: 200px; padding: 16px 16px 12px; }
   .bm { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
   .bm-val { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .bm-barra { width: 70%; max-width: 32px; background: var(--color-accent); border-radius: 4px 4px 0 0; min-height: 2px; }
+  .bm-barra { flex: none; width: 70%; max-width: 32px; background: var(--color-accent); border-radius: 4px 4px 0 0; min-height: 2px; }
   .bm-mes { font-size: 12px; color: var(--color-text-muted); }
 
   .flujos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -721,32 +795,25 @@ const badlarHoy = X.badlar_semanal.at(-1)!;
   .ag-mas summary { cursor: pointer; font-weight: 600; color: var(--color-accent); margin-bottom: 12px; width: fit-content; }
 
   @media (max-width: 900px) {
-    .resumen, .resumen-3 { grid-template-columns: 1fr 1fr; }
     .flujos-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
-    .td-valor { font-size: 18px; }
+    .temas { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .temas button { padding: 0 6px; }
+    .solo-ancho { display: none; }
+    .subtemas { gap: 0 14px; }
+    .subtemas button { font-size: 14px; }
+    /* Tarjetas en fila: nombre y cambio a la izquierda, valor y fecha a la derecha */
+    .resumen, .resumen-3 { grid-template-columns: 1fr; gap: 8px; }
+    .tarjeta-dato { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 12px 14px; }
+    .td-valor { font-size: 18px; margin: 0; text-align: right; }
+    .td-unidad { font-size: 11px; }
+    .tarjeta-dato .fuente { text-align: right; }
     th, td { padding: 10px 8px; font-size: 13px; }
     .secundaria { display: none; }
     .barras-mes { gap: 3px; padding: 12px 8px; }
     .bm-val { font-size: 10px; }
     .bm-mes { font-size: 11px; }
     .flujo-dias li { grid-template-columns: 62px 1fr 112px; gap: 8px; font-size: 12px; }
-  }
-  .rem-bloque { display: flex; flex-direction: column; gap: 12px; }
-  .rem-resumen { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  @media (min-width: 640px) { .rem-resumen { grid-template-columns: repeat(3, 1fr); } }
-  .rem-et { font-size: 12px; font-weight: 500; color: var(--texto-2); }
-  .rem-val { font-size: 24px; font-weight: 700; letter-spacing: -.5px; }
-  .rem-val span { font-size: 13px; font-weight: 600; color: var(--texto-3); }
-  .rem-nota { font-size: 13px; color: var(--texto-2); line-height: 1.5; }
-  .rem-tabla { width: 100%; border-collapse: collapse; }
-  .rem-tabla th { text-align: left; font-size: 13px; padding: 9px 10px; border-bottom: 1px solid var(--color-border); }
-  .rem-tabla td { padding: 9px 10px; border-bottom: 1px solid var(--color-border); font-size: 14px; }
-  .rem-tabla tbody tr:last-child td { border-bottom: 0; }
-  .rem-tabla .num { text-align: right; white-space: nowrap; }
-  @media (max-width: 560px) {
-    .rem-tabla th { white-space: normal; font-size: 12px; padding: 8px 5px; }
-    .rem-tabla td { font-size: 13px; padding: 8px 5px; }
   }
 </style>

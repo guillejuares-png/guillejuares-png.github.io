@@ -34,11 +34,12 @@ const fmt = (v: number) =>
         : `${numero(v * 100, 1)}%`;
 const fmtEje = (v: number) =>
   formato === 'pesos' ? `$${numero(v, 0)}`
-    : formato === 'musd' ? `${numero(v / 1000, v % 1000 === 0 ? 0 : 1)} mil M`
+    : formato === 'musd' ? numero(v, 0) // el título ya dice «en millones de dólares»
       : `${numero(v * 100, 0)}%`;
 
 const multi = series.length > 1;
-const G = { w: 720, h: 300, izq: 78, der: multi ? 96 : 24, arr: 16, aba: 64 };
+const aba = eventos.length ? 64 : 34; // lugar para las marcas del calendario solo si hay
+const G = { w: 720, h: 236 + aba, izq: 84, der: multi ? 96 : 24, arr: 16, aba };
 const t = (f: string) => Date.parse(`${f}T12:00:00Z`);
 const ultimaFecha = series.map((s) => s.puntos.at(-1)![0]).sort().at(-1)!;
 const restar = (dias: number) => new Date(t(ultimaFecha) - dias * 86_400_000).toISOString().slice(0, 10);

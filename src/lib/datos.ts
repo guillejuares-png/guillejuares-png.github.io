@@ -177,7 +177,8 @@ const opcionesBilleteras: Opcion[] = billeteras
   .filter((b) => b.tem !== null)
   .map((b) => ({
     id: `bill-${b.id}`, moneda: b.moneda as Moneda, nombre: b.nombre,
-    tipo: b.tipo === 'fondo' ? `Billetera · invierte en ${b.fondo?.nombre}` : 'Billetera · cuenta remunerada',
+    tipo: b.tipo !== 'fondo' ? 'Billetera · cuenta remunerada'
+      : b.fondo?.nombre ? `Billetera · invierte en ${b.fondo.nombre}` : 'Billetera · invierte en un fondo que no informa',
     tope: b.tope ? `Hasta $${numero(b.tope)}` : undefined,
     seccion: 'billeteras',
     logo: logoBilletera(b.id), entidad: b.nombre,

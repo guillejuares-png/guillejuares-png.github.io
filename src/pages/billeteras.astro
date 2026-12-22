@@ -21,7 +21,7 @@ const enDolares = ranking.filter((b) => b.moneda === 'USD');
 const fuera = billeteras.filter((b) => b.tem === null);
 const dm = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 ---
-<Base titulo="Billeteras" descripcion="Ranking de billeteras virtuales por lo que rinde tu saldo, comparado con la inflación: rendimiento real del fondo según CAFCI o tasa publicada por la billetera." activo="billeteras">
+<Base controles={['moneda', 'analisis']} titulo="Billeteras" descripcion="Ranking de billeteras virtuales por lo que rinde tu saldo, comparado con la inflación: rendimiento real del fondo según CAFCI o tasa publicada por la billetera." activo="billeteras">
   <div class="pagina">
     <section class="intro">
       <p class="eyebrow">Billeteras</p>

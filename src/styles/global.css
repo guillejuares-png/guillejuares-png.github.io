@@ -109,7 +109,7 @@ html:not([data-moneda='USD']) [data-solo-moneda='USD'] { display: none !importan
   color: var(--color-accent);
 }
 .bajada { font-size: 16px; line-height: 1.55; color: var(--color-text-muted); max-width: 66ch; }
-.fuente { font-size: 12px; line-height: 1.4; color: var(--color-text-muted); }
+.fuente { font-size: 12px; line-height: 1.4; text-wrap: pretty; color: var(--color-text-muted); }
 
 .tarjeta {
   background: var(--color-surface);
@@ -118,6 +118,14 @@ html:not([data-moneda='USD']) [data-solo-moneda='USD'] { display: none !importan
   box-shadow: var(--shadow-card);
   padding: 16px;
 }
+
+/* Notas de una sección: metodología y aclaraciones, plegadas. Los avisos de riesgo no van acá: quedan a la vista */
+.notas { border-top: 1px solid var(--color-border); }
+.notas summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--color-accent); width: fit-content; list-style: none; }
+.notas summary::-webkit-details-marker { display: none; }
+.notas summary::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); }
+.notas[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+.notas > div { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; font-size: 14px; line-height: 1.55; color: var(--color-text-muted); }
 
 /* Caja de tabla: superficie blanca con borde y sombra, en vez de línea negra gruesa */
 .caja {

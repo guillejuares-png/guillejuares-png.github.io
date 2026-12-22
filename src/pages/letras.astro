@@ -49,7 +49,7 @@ const ticksX = [0, 90, 180, 270, 360, 450, 540].filter((d) => d <= maxDias * 1.0
 // Etiqueta solo el más corto, el más largo y la tasa más alta (no todos)
 const etiquetados = new Set([puntos[0]?.ticker, puntos.at(-1)?.ticker, [...puntos].sort((a, b) => b.tem! - a.tem!)[0]?.ticker]);
 ---
-<Base titulo="Letras y bonos" descripcion="Tasas de corte de las letras y bonos del Tesoro en las últimas licitaciones: tasa fija, CER, TAMAR y dólar linked." activo="letras">
+<Base controles={['analisis']} titulo="Letras y bonos" descripcion="Tasas de corte de las letras y bonos del Tesoro en las últimas licitaciones: tasa fija, CER, TAMAR y dólar linked." activo="letras">
   <div class="pagina">
     <section class="intro">
       <p class="eyebrow">Letras y bonos · última licitación del {fecha(L.ultima.fecha)}</p>

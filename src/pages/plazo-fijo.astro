@@ -53,7 +53,7 @@ const grupos = [
   { id: 'top10', titulo: 'Bancos más grandes, solo para clientes', filas: filas.filter((f) => !f.noClientes) },
 ];
 ---
-<Base titulo="Plazo fijo" descripcion="Tasas de plazo fijo banco por banco, tradicional y UVA, con datos oficiales del BCRA y la inflación como referencia." activo="plazo-fijo">
+<Base controles={['moneda', 'analisis']} titulo="Plazo fijo" descripcion="Tasas de plazo fijo banco por banco, tradicional y UVA, con datos oficiales del BCRA y la inflación como referencia." activo="plazo-fijo">
   <div class="pagina">
     <section class="intro">
       <p class="eyebrow">Plazo fijo · datos del {fecha(pf.consultado)}</p>

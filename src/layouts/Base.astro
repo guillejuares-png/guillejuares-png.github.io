@@ -10,8 +10,11 @@ interface Props {
   titulo?: string;
   descripcion?: string;
   activo: string; // slug de la sección actual ('' = Hoy)
+  /** Controles de la barra superior: solo los que cambian algo en esta página */
+  controles?: ('moneda' | 'plazo' | 'analisis')[];
 }
-const { titulo, descripcion = SITIO.bajada, activo } = Astro.props;
+const { titulo, descripcion = SITIO.bajada, activo, controles = [] } = Astro.props;
+const con = (c: 'moneda' | 'plazo' | 'analisis') => controles.includes(c);
 const tituloPagina = titulo ? `${titulo} · ${SITIO.nombre}` : `${SITIO.nombre} · ${SITIO.bajada}`;
 
 // Celular: barra inferior con 5 accesos; el resto en "Más"
@@ -19,7 +22,12 @@ const enCelular = new Set(NAV_CELULAR.flatMap((n) => n.activo));
 const enMas = SECCIONES.filter((s) => !enCelular.has(s.slug));
 const masActivo = enMas.some((s) => s.slug === activo);
 
-// Escritorio: menú lateral con todas las secciones (spec §4.1)
+// Escritorio: menú lateral con todas las secciones (spec §4.1), agrupadas en el orden de config.ts
+const grupos: { nombre?: string; items: typeof SECCIONES }[] = [];
+for (const s of SECCIONES) {
+  if (grupos.length && grupos.at(-1)!.nombre === s.grupo) grupos.at(-1)!.items.push(s);
+  else grupos.push({ nombre: s.grupo, items: [s] });
+}
 ---
 <!doctype html>
 <html lang="es-AR" data-moneda="ARS" data-plazo={PLAZO_POR_DEFECTO} data-modo="simple">
@@ -56,51 +64,56 @@ const masActivo = enMas.some((s) => s.slug === activo);
   <aside class="lateral" aria-label="Secciones">
     <a class="marca" href="/"><Marca /></a>
     <nav>
-      <ul>
-        {SECCIONES.map((s) => (
-          <li>
-            <a href={`/${s.slug}`} aria-current={s.slug === activo ? 'page' : undefined}>
-              <Icono nombre={s.icono} size={19} />
-              {s.titulo}
-            </a>
-          </li>
-        ))}
-      </ul>
+      {grupos.map((g, i) => (
+        <div class="grupo-menu">
+          {g.nombre && <p class="grupo-nombre" id={`gm-${i}`}>{g.nombre}</p>}
+          <ul aria-labelledby={g.nombre ? `gm-${i}` : undefined}>
+            {g.items.map((s) => (
+              <li>
+                <a href={`/${s.slug}`} aria-current={s.slug === activo ? 'page' : undefined}>
+                  <Icono nombre={s.icono} size={19} />
+                  {s.titulo}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </nav>
     <p class="lateral-pie">Datos oficiales · sin recomendaciones</p>
   </aside>
 
   <div class="columna">
-  <header class="superior">
+  <header class:list={['superior', !controles.length && 'sin-controles', !con('plazo') && 'sin-plazo']}>
     <!-- Fila 1: logo (solo celular) y moneda -->
     <div class="fila-menu">
       <div class="contenedor fila-menu-int">
         <a class="marca marca-celular" href="/"><Marca /></a>
-        <fieldset class="pastillas moneda" aria-label="Moneda">
+        {con('moneda') && <fieldset class="pastillas moneda" aria-label="Moneda">
           <legend class="visually-hidden">Moneda</legend>
           <input type="radio" name="moneda" id="m-ars" value="ARS" /><label for="m-ars">Pesos</label>
           <input type="radio" name="moneda" id="m-usd" value="USD" /><label for="m-usd">Dólares</label>
-        </fieldset>
+        </fieldset>}
       </div>
     </div>
 
-    <!-- Fila 2: controles que cambian el contenido de todo el sitio -->
+    <!-- Fila 2: controles que cambian el contenido de la página -->
     <div class="fila-controles">
       <div class="contenedor fila-controles-int">
-        <fieldset class="pastillas plazos" aria-label="Plazo">
+        {con('plazo') && <fieldset class="pastillas plazos" aria-label="Plazo">
           <legend class="visually-hidden">¿Para cuándo necesitás la plata?</legend>
           {PLAZOS.map((p) => (
             <>
               <input type="radio" name="plazo" id={`p-${p.id}`} value={p.id} />
-              <label for={`p-${p.id}`}>{p.titulo}</label>
+              <label for={`p-${p.id}`} aria-label={p.titulo}><span class="pl-largo">{p.titulo}</span><span class="pl-corto">{p.corto}</span></label>
             </>
           ))}
-        </fieldset>
+        </fieldset>}
 
-        <button type="button" class="modo" role="switch" aria-checked="false" id="modo">
+        {con('analisis') && <button type="button" class="modo" role="switch" aria-checked="false" id="modo">
           <span class="modo-pista" aria-hidden="true"></span>
           Modo análisis
-        </button>
+        </button>}
 
         <p class="actualizado">
           Actualizado <time datetime={actualizado}>{fechaHora(actualizado)}</time>
@@ -148,16 +161,21 @@ const masActivo = enMas.some((s) => s.slug === activo);
       <h2 id="mas-titulo">Más secciones</h2>
       <button type="button" id="cerrar-mas" aria-label="Cerrar"><Icono nombre="cerrar" /></button>
     </div>
-    <ul>
-      {enMas.map((s) => (
-        <li>
-          <a href={`/${s.slug}`} aria-current={s.slug === activo ? 'page' : undefined}>
-            <span class="hoja-icono"><Icono nombre={s.icono} /></span>
-            <span class="hoja-texto"><strong>{s.titulo}</strong><small>{s.descripcion}</small></span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    {grupos.map((g) => ({ ...g, items: g.items.filter((s) => enMas.includes(s)) })).filter((g) => g.items.length).map((g) => (
+      <>
+        {g.nombre && <p class="hoja-grupo">{g.nombre}</p>}
+        <ul>
+          {g.items.map((s) => (
+            <li>
+              <a href={`/${s.slug}`} aria-current={s.slug === activo ? 'page' : undefined}>
+                <span class="hoja-icono"><Icono nombre={s.icono} /></span>
+                <span class="hoja-texto"><strong>{s.titulo}</strong><small>{s.descripcion}</small></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
   </dialog>
 
   <script>
@@ -219,8 +237,11 @@ const masActivo = enMas.some((s) => s.slug === activo);
   .marca:hover { color: var(--color-accent-hover); }
 
   /* ----- Encabezado ----- */
-  .superior { position: sticky; top: 0; z-index: 20; }
-  .fila-menu { background: var(--color-surface); border-bottom: 1px solid var(--color-border); position: relative; z-index: 2; }
+  /* Celular: queda fija solo la primera fila (logo y moneda); los demás controles se van con la página */
+  .superior { display: contents; }
+  .fila-menu { background: var(--color-surface); border-bottom: 1px solid var(--color-border); position: sticky; top: 0; z-index: 20; }
+  .sin-controles .fila-controles { display: none; }
+  .pl-largo { display: none; }
   .fila-menu-int { display: flex; align-items: center; gap: 16px; min-height: 60px; }
   .moneda { margin-left: auto; }
 
@@ -228,7 +249,9 @@ const masActivo = enMas.some((s) => s.slug === activo);
   .lateral { display: none; }
   .columna { min-width: 0; }
 
-  .fila-controles { background: rgba(248, 247, 244, 0.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--color-border); }
+  /* Sin borde ni fondo: en el celular acompaña al título de la página */
+  .fila-controles { margin-bottom: -20px; }
+  .fila-controles .modo { margin-left: -8px; }
   .fila-controles-int { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 8px; padding-bottom: 8px; }
   fieldset { margin: 0; border: 0; min-width: 0; }
   .plazos { flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; max-width: 100%; }
@@ -292,6 +315,7 @@ const masActivo = enMas.some((s) => s.slug === activo);
   .hoja-cabeza { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .hoja-cabeza h2 { font-size: 18px; }
   .hoja-cabeza button { width: 44px; height: 44px; border: 0; background: none; cursor: pointer; border-radius: var(--radius-control); }
+  .hoja-grupo { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--color-text-muted); }
   .hoja ul { list-style: none; margin: 0; padding: 0; }
   .hoja a {
     display: flex; gap: 12px; align-items: flex-start; padding: 12px 6px; border-radius: 12px;
@@ -313,9 +337,11 @@ const masActivo = enMas.some((s) => s.slug === activo);
       padding: 22px 14px; background: var(--color-surface); border-right: 1px solid var(--color-border);
     }
     .lateral .marca { padding: 4px 12px; }
-    .lateral ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+    .lateral ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+    .grupo-menu + .grupo-menu { margin-top: 12px; }
+    .grupo-nombre { padding: 0 12px 4px; font-size: 13px; font-weight: 600; color: var(--color-text-muted); }
     .lateral nav a {
-      display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px;
+      display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px;
       border-radius: var(--radius-control); color: var(--color-text-muted); text-decoration: none;
       font-weight: 600; font-size: 15px;
     }
@@ -325,12 +351,20 @@ const masActivo = enMas.some((s) => s.slug === activo);
 
     /* Barra superior: una sola fila con moneda, plazo, modo y actualización */
     .superior {
+      position: sticky; top: 0; z-index: 20; min-height: 64px;
       display: flex; align-items: center; gap: 12px; padding: 10px 32px;
       background: rgba(248, 247, 244, 0.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--color-border);
     }
     .superior .contenedor { max-width: none; margin: 0; padding: 0; }
-    .fila-menu, .fila-controles { background: none; border: 0; backdrop-filter: none; }
-    .fila-controles { flex: 1; min-width: 0; }
+    .fila-menu, .fila-controles { background: none; border: 0; }
+    .fila-menu { position: static; }
+    .sin-controles .fila-controles { display: block; }
+    .pl-largo { display: inline; }
+    .pl-corto { display: none; }
+    .fila-controles { flex: 1; min-width: 0; margin-bottom: 0; }
+    .sin-plazo .fila-menu:not(:has(.moneda)) { display: none; }
+    .fila-menu:not(:has(.moneda)) + .fila-controles .modo { margin-left: -8px; }
+    .fila-menu:has(.moneda) + .fila-controles .modo { margin-left: 0; }
     .fila-menu-int { min-height: 0; }
     .marca-celular { display: none; }
     .moneda { margin-left: 0; }
@@ -343,10 +377,8 @@ const masActivo = enMas.some((s) => s.slug === activo);
     main { padding-top: 32px; }
     .pie-int { padding-bottom: 32px; }
   }
-  /* Escritorio chico: los plazos pasan a una segunda fila */
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    .superior { flex-wrap: wrap; }
-    .fila-controles-int { flex-wrap: wrap; }
-    .actualizado { display: none; }
+  /* Escritorio chico: con todos los controles no entra la fecha (cada página ya la muestra arriba del título) */
+  @media (min-width: 1024px) and (max-width: 1399px) {
+    .superior:not(.sin-plazo) .actualizado { display: none; }
   }
 </style>

@@ -60,7 +60,7 @@ const conSigno = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${numero(Mat
 
 const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
 ---
-<Base activo="">
+<Base controles={['moneda', 'plazo', 'analisis']} activo="">
   <div class="hoy">
     <section class="intro">
       <p class="eyebrow">Hoy · {fechaAR(actualizado)}</p>

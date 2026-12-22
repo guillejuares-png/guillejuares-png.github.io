@@ -70,7 +70,7 @@ const hermanas = datos.clases
 const sinDatoHoy = c.fecha !== datos.fecha;
 const cartera = carteraDe(c.fondo);
 ---
-<Base titulo={c.nombre} descripcion={`${c.nombre}: rendimiento, costos y datos oficiales de CAFCI.`} activo="fondos">
+<Base controles={['analisis']} titulo={c.nombre} descripcion={`${c.nombre}: rendimiento, costos y datos oficiales de CAFCI.`} activo="fondos">
   <article class="ficha">
     <nav aria-label="Ruta" class="ruta"><a href="/fondos">Fondos</a> › {categoria.nombre}</nav>
 
