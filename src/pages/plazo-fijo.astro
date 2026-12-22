@@ -42,16 +42,16 @@ const filasUva = U.bancos.map((b) => ({
   logo: logoBanco(b.codigo),
   web: webBanco.get(b.codigo) ?? null,
 }));
-const VISIBLES_UVA = 10;
+const VISIBLES = 10; // filas a la vista antes de «Ver los N bancos»
 const enCero = filasUva.filter((b) => Math.max(b.comun?.tea ?? 0, b.precancelable?.tea ?? 0) === 0).length;
 
 const mejorNoClientes = filas[0];
 const conMejor = filas.filter((f) => f.noClientes === mejorNoClientes.noClientes);
 const temMejor = temDesdeTna(mejorNoClientes.noClientes ?? 0, 30);
 const grupos = [
-  { id: 'otros', titulo: 'Bancos que aceptan no clientes', filas: filas.filter((f) => f.noClientes) },
-  { id: 'top10', titulo: 'Bancos más grandes, solo para clientes', filas: filas.filter((f) => !f.noClientes) },
-];
+  { id: 'otros', titulo: 'Sin ser cliente', filas: filas.filter((f) => f.noClientes) },
+  { id: 'top10', titulo: 'Solo para clientes', filas: filas.filter((f) => !f.noClientes) },
+].filter((g) => g.filas.length > 0);
 ---
 <Base controles={['moneda', 'analisis']} titulo="Plazo fijo" descripcion="Tasas de plazo fijo banco por banco, tradicional y UVA, con datos oficiales del BCRA y la inflación como referencia." activo="plazo-fijo">
   <div class="pagina">
@@ -60,18 +60,24 @@ const grupos = [
       <h1>Plazo fijo banco por banco</h1>
       <p class="bajada">
         Cuánto paga cada banco por un plazo fijo online a 30 días, según lo que informan al BCRA.
-        Muchos bancos aceptan que lo hagas aunque no seas cliente. Más abajo, el <a href="#uva">plazo fijo UVA</a>, que ajusta por inflación.
+        Muchos bancos aceptan que lo hagas aunque no seas cliente.
       </p>
     </section>
 
-    <!-- Pesos -->
+    <!-- Pesos: tradicional o UVA, de a uno por vez -->
     <div data-solo-moneda="ARS" class="bloque">
+      <div class="temas" role="tablist" aria-label="Tipo de plazo fijo">
+        <button type="button" role="tab" id="tab-tradicional" aria-controls="tradicional" aria-selected="true" tabindex="0">Tradicional</button>
+        <button type="button" role="tab" id="tab-uva" aria-controls="uva" aria-selected="false" tabindex="-1">UVA (ajusta por inflación)</button>
+      </div>
+
+      <section class="tema" role="tabpanel" id="tradicional" aria-labelledby="tab-tradicional">
       <section class="resumen" aria-label="Resumen">
         <div class="tarjeta">
           <p class="r-nombre">Mejor tasa para no clientes</p>
           <p class="r-valor">{pct(mejorNoClientes.noClientes ?? 0)} <span>TNA</span></p>
           <p class="fuente">
-            {pct(temMejor)} por mes ·
+            {pct(temMejor)} por mes ·{' '}
             {conMejor.length === 1 ? conMejor[0].entidad : `${conMejor.length} bancos`}
           </p>
         </div>
@@ -87,18 +93,15 @@ const grupos = [
         </div>
       </section>
 
-      <p class="explica">
-        Para comparar con la inflación hay que pasar la <Termino id="tna" def="Tasa nominal anual: la que publican los bancos. No sirve para comparar sin pasarla a TEM.">TNA</Termino>{' '}
-        a <Termino id="tem" def="Tasa efectiva mensual: lo que efectivamente gana tu plata en un mes. Se compara con la inflación mensual.">TEM</Termino>.
-        Un plazo fijo de 30 días al {pct(mejorNoClientes.noClientes ?? 0, 0)} anual rinde {pct(temMejor)} en el mes.
-        La inflación de referencia es la de {mes(infl.fecha)}: la del mes en curso todavía no se conoce.
-      </p>
-
-      {grupos.map((g) => g.filas.length > 0 && (
-        <section class="grupo" aria-labelledby={`g-${g.id}`}>
-          <h2 id={`g-${g.id}`}>{g.titulo}</h2>
+        <div class="subtemas" role="tablist" aria-label="Quién lo puede hacer">
+          {grupos.map((g, i) => (
+            <button type="button" role="tab" id={`tab-g-${g.id}`} aria-controls={`g-${g.id}`} aria-selected={String(i === 0)} tabindex={i ? -1 : 0}>{g.titulo} ({g.filas.length})</button>
+          ))}
+        </div>
+        {grupos.map((g, i) => (
+        <div class="subpanel" role="tabpanel" id={`g-${g.id}`} aria-labelledby={`tab-g-${g.id}`} hidden={i > 0}>
           <div class="caja tabla-caja">
-            <table>
+            <table id={`pf-${g.id}`} class="recortada">
               <thead>
                 <tr>
                   <th scope="col">Banco</th>
@@ -110,8 +113,8 @@ const grupos = [
                 </tr>
               </thead>
               <tbody>
-                {g.filas.map((f) => (
-                  <tr>
+                {g.filas.map((f, i) => (
+                  <tr class:list={[{ extra: i >= VISIBLES }]}>
                     <td>
                       <div class="con-logo">
                         <Logo src={f.logo} nombre={f.entidad} tam="medio" />
@@ -136,20 +139,33 @@ const grupos = [
               </tbody>
             </table>
           </div>
-        </section>
-      ))}
-
-      <!-- Plazo fijo UVA -->
-      <section class="grupo uva" id="uva" aria-labelledby="g-uva">
-        <h2 id="g-uva">Plazo fijo UVA</h2>
-        <p class="explica">
-          Es un plazo fijo que <Termino id="plazo-fijo-uva" def="Plazo fijo que ajusta por inflación (a través de la UVA, que sigue al CER) y además paga una tasa.">ajusta por inflación</Termino>:
-          tu plata se convierte en UVA el día que lo hacés y, al vencimiento, se devuelve al valor de la UVA de ese día.
-          Encima de ese ajuste, el banco paga una tasa. El plazo mínimo es de {U.normativa.plazo_minimo} días.
-          Algunos bancos ofrecen la versión <strong>precancelable</strong>: también es a {U.normativa.precancelable_plazo_minimo} días como mínimo,
-          pero podés retirar la plata a partir del día {U.normativa.precancelable_desde_dia}, con la tasa que fije el contrato para ese caso.
+          {g.filas.length > VISIBLES && <button type="button" class="btn btn-sec ver-mas" data-ver-mas={`pf-${g.id}`} aria-controls={`pf-${g.id}`} aria-expanded="false">Ver los {g.filas.length} bancos</button>}
+        </div>
+        ))}
+        <p class="fuente">
+          Fuente: <a href={pf.url_fuente} target="_blank" rel="noopener noreferrer">{pf.fuente}</a>, consultado el {fecha(pf.consultado)}.
+          La tasa puede ser distinta para otros montos o plazos.
         </p>
+        <details class="notas">
+          <summary>Cómo leer estos datos</summary>
+          <div>
+            <p>
+              Para comparar con la inflación hay que pasar la <Termino id="tna" def="Tasa nominal anual: la que publican los bancos. No sirve para comparar sin pasarla a TEM.">TNA</Termino>{' '}
+              a <Termino id="tem" def="Tasa efectiva mensual: lo que efectivamente gana tu plata en un mes. Se compara con la inflación mensual.">TEM</Termino>.
+              Un plazo fijo de 30 días al {pct(mejorNoClientes.noClientes ?? 0, 0)} anual rinde {pct(temMejor)} en el mes.
+              Si el banco paga distinto a clientes y no clientes, la comparación usa la tasa más alta.
+            </p>
+            <p>La inflación de referencia es la de {mes(infl.fecha)}: la del mes en curso todavía no se conoce.</p>
+            <p>{pf.condiciones}. Los bancos informan estas tasas al BCRA (Régimen Informativo de Transparencia).</p>
+          </div>
+        </details>
+      </section>
 
+      <section class="tema" role="tabpanel" id="uva" aria-labelledby="tab-uva" hidden>
+        <p class="explica">
+          <Termino id="plazo-fijo-uva" def="Plazo fijo que ajusta por inflación (a través de la UVA, que sigue al CER) y además paga una tasa.">Ajusta por inflación</Termino>{' '}
+          y encima el banco paga una tasa. El plazo mínimo es de {U.normativa.plazo_minimo} días.
+        </p>
         <div class="resumen">
           <div class="tarjeta">
             <p class="r-nombre">Valor de la UVA</p>
@@ -168,13 +184,7 @@ const grupos = [
           </div>
         </div>
 
-        <p class="explica">
-          ¿Cuándo conviene más que el tradicional? Depende de la inflación de los próximos meses, que nadie conoce:
-          si es más alta que la tasa del plazo fijo tradicional, el UVA rinde más; si es más baja, rinde menos.
-          La UVA sigue a la inflación con un rezago de unos 45 días.
-        </p>
-
-        <h3 class="sub">Lo que informa cada banco</h3>
+        <h2 class="sub">Lo que informa cada banco</h2>
         <div class="caja tabla-caja">
           <table id="tabla-uva" class="recortada">
             <thead>
@@ -187,7 +197,7 @@ const grupos = [
             </thead>
             <tbody>
               {filasUva.map((b, i) => (
-                <tr class:list={[{ extra: i >= VISIBLES_UVA }]}>
+                <tr class:list={[{ extra: i >= VISIBLES }]}>
                   <td>
                     <div class="con-logo">
                       <Logo src={b.logo} nombre={b.nombre} tam="medio" />
@@ -217,19 +227,39 @@ const grupos = [
             </tbody>
           </table>
         </div>
-        {filasUva.length > VISIBLES_UVA && (
-          <button type="button" class="ver-mas" id="ver-mas-uva" aria-controls="tabla-uva" aria-expanded="false">
-            Ver los otros {filasUva.length - VISIBLES_UVA} bancos
-          </button>
+        {filasUva.length > VISIBLES && (
+          <button type="button" class="btn btn-sec ver-mas" data-ver-mas="tabla-uva" aria-controls="tabla-uva" aria-expanded="false">Ver los {filasUva.length} bancos</button>
         )}
         <p class="fuente">
-          Tasa efectiva anual <strong>mínima</strong> que cada banco declara al BCRA para su plazo fijo UVA (la mayor que informa, y a qué plazo);
-          se suma al ajuste por UVA. El banco puede pagar más: confirmá la tasa en el banco antes de invertir.
-          {enCero > 0 && <> {enCero} {enCero === 1 ? 'banco informa' : 'bancos informan'} 0%: solo garantizan el ajuste por UVA.</>}
-          {' '}Fuente: <a href={U.url_fuente_bancos} target="_blank" rel="noopener noreferrer">{U.fuente_bancos}</a>, consultado el {fecha(U.consultado)}.
-          No se muestran ofertas con un mínimo de más de ${numero(U.monto_maximo)}.
-          Valor de la UVA y tasa promedio: BCRA. Condiciones: <a href={U.normativa.url} target="_blank" rel="noopener noreferrer">{U.normativa.texto}</a>, puntos 1.12.3, 2.3.1.2 y 2.3.2.
+          Tasa efectiva anual <strong>mínima</strong> que cada banco declara al BCRA; se suma al ajuste por UVA. El banco puede pagar más: confirmala antes de invertir.
+          Fuente: <a href={U.url_fuente_bancos} target="_blank" rel="noopener noreferrer">{U.fuente_bancos}</a>, consultado el {fecha(U.consultado)}.
         </p>
+        <details class="notas">
+          <summary>Cómo funciona y cómo leer estos datos</summary>
+          <div>
+            <p>
+              Tu plata se convierte en UVA el día que hacés el plazo fijo y, al vencimiento, se devuelve al valor de la UVA de ese día.
+              Encima de ese ajuste, el banco paga una tasa.
+            </p>
+            <p>
+              <strong>Precancelable.</strong> También es a {U.normativa.precancelable_plazo_minimo} días como mínimo, pero podés retirar la plata
+              a partir del día {U.normativa.precancelable_desde_dia}, con la tasa que fije el contrato para ese caso.
+            </p>
+            <p>
+              <strong>¿Cuándo conviene más que el tradicional?</strong> Depende de la inflación de los próximos meses, que nadie conoce:
+              si es más alta que la tasa del plazo fijo tradicional, el UVA rinde más; si es más baja, rinde menos.
+              La UVA sigue a la inflación con un rezago de unos 45 días.
+            </p>
+            <p>
+              De cada banco se muestra la tasa mínima más alta que informa, y a qué plazo.
+              {enCero > 0 && <> {enCero} {enCero === 1 ? 'banco informa' : 'bancos informan'} 0%: solo garantizan el ajuste por UVA.</>}
+              {' '}No se muestran ofertas con un mínimo de más de ${numero(U.monto_maximo)}.
+            </p>
+            <p>
+              Valor de la UVA y tasa promedio: BCRA. Condiciones: <a href={U.normativa.url} target="_blank" rel="noopener noreferrer">{U.normativa.texto}</a>, puntos 1.12.3, 2.3.1.2 y 2.3.2.
+            </p>
+          </div>
+        </details>
       </section>
     </div>
 
@@ -248,32 +278,20 @@ const grupos = [
       </p>
     </section>
 
-    <section class="notas" aria-label="Aclaraciones">
-      <p class="aviso-muestra" role="note">
-        <Icono nombre="info" size={18} />
-        <span>
-          Los depósitos en bancos tienen seguro de depósitos hasta un tope por persona y por banco. Consultá el tope
-          vigente en el sitio del BCRA. Las tasas pueden cambiar sin aviso.
-        </span>
-      </p>
-      <p class="fuente">
-        Fuente: <a href={pf.url_fuente} target="_blank" rel="noopener noreferrer">{pf.fuente}</a>, consultado el {fecha(pf.consultado)}.
-        {pf.condiciones}; la tasa puede ser distinta para otros montos o plazos. Los bancos informan estas tasas al BCRA
-        (Régimen Informativo de Transparencia).
-      </p>
-    </section>
+    <p class="aviso-muestra" role="note">
+      <Icono nombre="info" size={18} />
+      <span>
+        Los depósitos en bancos tienen seguro de depósitos hasta un tope por persona y por banco. Consultá el tope
+        vigente en el sitio del BCRA. Las tasas pueden cambiar sin aviso.
+      </span>
+    </p>
   </div>
 </Base>
 
 <script>
-  const boton = document.getElementById('ver-mas-uva');
-  const tabla = document.getElementById('tabla-uva');
-  boton?.addEventListener('click', () => {
-    const abierta = tabla!.classList.toggle('recortada') === false;
-    boton.setAttribute('aria-expanded', String(abierta));
-    boton.textContent = abierta ? 'Ver menos bancos' : boton.dataset.texto!;
-  });
-  if (boton) boton.dataset.texto = boton.textContent!.trim();
+  import { iniciarPestanas, iniciarVerMas } from '../lib/pestanas';
+  iniciarPestanas();
+  iniciarVerMas();
 </script>
 
 <style>
@@ -288,10 +306,15 @@ const grupos = [
   .r-valor { font-size: 25px; font-weight: 700; letter-spacing: -.5px; }
   .r-valor span { font-size: 14px; font-weight: 600; color: var(--texto-3); }
   .r-valor.acento { color: var(--acento); }
+  @media (max-width: 639px) {
+    /* Tarjetas en fila: nombre y detalle a la izquierda, valor a la derecha */
+    .resumen { gap: 8px; }
+    .resumen .tarjeta { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 12px 14px; }
+    .resumen .r-valor { grid-column: 2; grid-row: 1 / 3; font-size: 20px; text-align: right; }
+    .resumen .r-valor span { display: block; font-size: 12px; letter-spacing: 0; }
+  }
   .explica { color: var(--texto-2); line-height: 1.6; }
 
-  .grupo { display: flex; flex-direction: column; gap: 12px; }
-  .grupo h2 { font-size: 20px; }
   table { width: 100%; border-collapse: collapse; }
   th { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--color-border); }
   td { padding: 12px; border-bottom: 1px solid var(--color-row-divider); vertical-align: middle; font-size: 15px; }
@@ -316,12 +339,10 @@ const grupos = [
   }
 
   .sub { font-size: 16px; }
-  .recortada .extra { display: none; }
-  .ver-mas { align-self: flex-start; font: inherit; font-weight: 600; font-size: 14px; color: var(--acento); background: none; border: 1px solid var(--color-border); border-radius: 999px; padding: 8px 16px; min-height: 40px; cursor: pointer; }
-  .uva { scroll-margin-top: 90px; }
+  .ver-mas { align-self: flex-start; }
+  .tema { scroll-margin-top: 400px; }
+  .aviso-muestra { max-width: none; }
   .unidad { font-size: 12px; font-weight: 600; color: var(--texto-3); }
   @media (max-width: 560px) { .secundaria { display: none; } }
 
-  .notas { display: flex; flex-direction: column; gap: 10px; }
-  .notas .fuente { line-height: 1.6; }
 </style>

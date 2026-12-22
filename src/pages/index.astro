@@ -58,6 +58,9 @@ const DIAS_SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes
 const diaSem = (f: string) => DIAS_SEM[new Date(`${f}T12:00:00Z`).getUTCDay()];
 const conSigno = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${numero(Math.abs(x) * 100, 1)}%`;
 
+// Filtro del ranking: las secciones que tienen alguna opción
+const tipos = SECCIONES.filter((s) => s.slug && opciones.some((o) => o.seccion.split('/')[0] === s.slug));
+
 const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
 ---
 <Base controles={['moneda', 'plazo', 'analisis']} activo="">
@@ -66,8 +69,8 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
       <p class="eyebrow">Hoy · {fechaAR(actualizado)}</p>
       <h1>¿Cuánto rinde la plata hoy?</h1>
       <p class="bajada">
-        Compará fondos, billeteras, plazos fijos, cauciones y letras con datos oficiales. En pesos o en dólares,
-        según tu plazo, y con la inflación como referencia. Información para decidir mejor, no recomendaciones.
+        Fondos, billeteras, plazos fijos, cauciones y letras, con datos oficiales y la inflación como referencia.
+        Información para decidir mejor, no recomendaciones.
       </p>
       {notaMuestra && (
         <p class="aviso-muestra" role="note">
@@ -77,61 +80,29 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
       )}
     </section>
 
-    <!-- 0. En tres líneas -->
-    <section aria-labelledby="t-resumen" class="resumen-dia caja">
-      <h2 id="t-resumen" class="visually-hidden">En tres líneas</h2>
-      <ul>
-        <li>
-          <span class="rd-dato">{pct(Math.min(...temsArs), 2)} a {pct(Math.max(...temsArs), 2)} por mes</span>
-          rinden las opciones en pesos de esta página. La inflación de {mes(referencias.ARS.fecha)} fue {pct(referencias.ARS.tem, 1)}.
-        </li>
-        <li>
-          <span class="rd-dato">{pesos(dolarH.ultimo.v)}</span>
-          el dólar oficial mayorista al {fecha(dolarH.ultimo.f)}{dolarVar !== null && <>, {conSigno(dolarVar)} en 30 días</>}.{' '}
-          <a href="/mercado">Ver el contexto</a>
-        </li>
-        {proximo && (
-          <li>
-            <span class="rd-dato">{diaSem(proximo.fecha)} {fecha(proximo.fecha).slice(0, 5)}</span>
-            en la agenda: {proximo.titulo}{proximo.titulo.includes(proximo.fuente.split(',')[0]) ? '' : ` (${proximo.fuente.split(',')[0]})`}.{' '}
-            <a href="/research#t-agenda">Ver la agenda</a>
-          </li>
-        )}
-      </ul>
-    </section>
-
-    <!-- 1. Indicadores del día -->
-    <section aria-labelledby="t-indicadores">
-      <h2 id="t-indicadores">Indicadores del día</h2>
-      <div class="indicadores">
-        {indicadores.map((i) => (
-          <div class="tarjeta indicador">
-            <p class="ind-nombre">{i.nombre}</p>
-            <p class:list={['ind-valor', { destacado: i.destacado }]}>{indicador(i.valor, i.formato)}</p>
-            <p class="ind-fuente">{i.detalle}</p>
-            <p class="ind-fuente">
-              Fuente: {i.fuente} · {fechaIndicador(i)}
-              {i.muestra && <span class="etiqueta-ejemplo">Ejemplo</span>}
-            </p>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <!-- 2. Ranking unificado -->
+    <!-- 1. Ranking unificado: la respuesta a la pregunta del título -->
     <section aria-labelledby="t-ranking" class="ranking">
       <div class="ranking-cabeza">
         <h2 id="t-ranking">Ranking de hoy</h2>
+        <p class="principal-dato" id="dato-hoy" aria-live="polite"
+          data-ref-ars={`inflación de ${mes(referencias.ARS.fecha)}, <strong>${pct(referencias.ARS.tem, 1)}</strong>`}
+          data-ref-usd={`plazo fijo en dólares promedio, <strong>${pct(referencias.USD.tem, 2)}</strong>`}>
+          Rinden entre <strong>{pct(Math.min(...temsArs), 2)}</strong> y <strong>{pct(Math.max(...temsArs), 2)}</strong> por mes.
+          Para comparar: inflación de {mes(referencias.ARS.fecha)}, <strong>{pct(referencias.ARS.tem, 1)}</strong>.
+        </p>
         <p class="ranking-sub">
-          <span data-solo-moneda="ARS">En pesos</span><span data-solo-moneda="USD">En dólares</span>
-          · <span id="plazo-texto">{PLAZOS.find((p) => p.id === '30')?.titulo}</span>
-          · ordenado por <Termino id="tem" def="Tasa efectiva mensual: lo que efectivamente gana tu inversión en un mes. Es la forma correcta de compararla con la inflación mensual.">TEM</Termino>
+          <span data-solo-moneda="ARS">En pesos</span><span data-solo-moneda="USD">En dólares</span>{' · '}<span id="plazo-texto">{PLAZOS.find((p) => p.id === '30')?.titulo}</span>{' · '}ordenado por <Termino id="tem" def="Tasa efectiva mensual: lo que efectivamente gana tu inversión en un mes. Es la forma correcta de compararla con la inflación mensual.">TEM</Termino>
         </p>
         <p class="leyenda" aria-hidden="true">
           <span class="leyenda-marca"></span>
           <span data-solo-moneda="ARS">La rayita es la inflación ({pct(referencias.ARS.tem, 1)})</span>
           <span data-solo-moneda="USD">La rayita es el plazo fijo en dólares ({pct(referencias.USD.tem, 2)})</span>
         </p>
+      </div>
+
+      <div class="tipos" role="group" aria-label="Tipo de opción" id="tipos">
+        <button type="button" class="chip-min" data-tipo="" aria-pressed="true">Todas</button>
+        {tipos.map((s) => <button type="button" class="chip-min" data-tipo={s.slug} aria-pressed="false">{s.titulo}</button>)}
       </div>
 
       <div class="caja tabla-caja">
@@ -146,8 +117,7 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
               <th scope="col" class="num">TEM</th>
               <th scope="col" class="num solo-analisis">TEA</th>
               <th scope="col" class="num solo-analisis">Var. semana</th>
-              <th scope="col">Disponibilidad</th>
-              <th scope="col">Riesgo</th>
+              <th scope="col">Disponibilidad y riesgo</th>
               <th scope="col" class="c-ref-th">
                 <span data-solo-moneda="ARS">
                   <Termino id="inflacion" def={`Inflación de ${mes(referencias.ARS.fecha)} (${fechaReferencia('ARS')}), último dato publicado. Fuente: INDEC.`}>vs. inflación ({pct(referencias.ARS.tem, 1)})</Termino>
@@ -161,7 +131,7 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
             {filas.map((f) =>
               f.kind === 'marca' ? (
                 <tr class="marca" data-kind="marca" data-moneda={f.moneda}>
-                  <td colspan="10">
+                  <td colspan="9">
                     <span class="marca-linea" aria-hidden="true"></span>
                     <span class="marca-texto">
                       {referencias[f.moneda].texto} <strong>{pct(f.tem, f.moneda === 'ARS' ? 1 : 2)}</strong>
@@ -170,7 +140,7 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
                   </td>
                 </tr>
               ) : (
-                <tr data-kind="fila" data-moneda={f.moneda} data-plazo={f.plazo_dias}>
+                <tr data-kind="fila" data-moneda={f.moneda} data-plazo={f.plazo_dias} data-tipo={f.seccion.split('/')[0]} data-tem={f.tem}>
                   <td class="c-pos"><span class="pos"></span></td>
                   <td class="c-nombre">
                     <div class="con-logo">
@@ -193,13 +163,12 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
                   <td class:list={['num solo-analisis c-var', f.varSemana && f.varSemana > 0 ? 'sube' : '']}>
                     <span class="etq">Semana </span>{f.varSemana === null ? 'sin historial aún' : f.varSemana === 0 ? 'sin cambios' : pp(f.varSemana)}
                   </td>
-                  <td class="c-disp">{f.disponibilidad}</td>
-                  <td class="c-riesgo">Riesgo {f.riesgo.toLowerCase()}</td>
+                  <td class="c-disp"><span>{f.disponibilidad}</span><span class="c-riesgo">Riesgo {f.riesgo.toLowerCase()}</span></td>
                   <td class="c-ref">
-                    <RefInflacion tem={f.tem} referencia={referencias[f.moneda].tem} nombreRef={nombreRef[f.moneda]} />
+                    <RefInflacion tem={f.tem} referencia={referencias[f.moneda].tem} nombreRef={nombreRef[f.moneda]} /><span class="etq"> vs. {f.moneda === 'ARS' ? 'inflación' : 'plazo fijo US$'}</span>
                   </td>
                   <td class="c-fuente fuente">
-                    {f.fuente} · {fecha(f.fecha)}
+                    {f.fuente}<span class="f-sep"> · </span><span class="f-fecha">{fecha(f.fecha)}</span>
                     {f.muestra && <span class="etiqueta-ejemplo">Ejemplo</span>}
                   </td>
                 </tr>
@@ -207,18 +176,59 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
             )}
           </tbody>
         </table>
-        <p id="ranking-vacio" class="vacio" hidden>No hay opciones cargadas para esta moneda y este plazo.</p>
+        <p id="ranking-vacio" class="vacio" hidden>No hay opciones con esta moneda, este plazo y este tipo.</p>
+        <button type="button" class="btn btn-sec ver-todas" id="ver-todas" hidden>Ver todas</button>
       </div>
       <p class="fuente nota-ranking">
-        Fuente: CAFCI, BCRA, INDEC y Secretaría de Finanzas · Actualizado {fechaHora(actualizado)}.
-        Letras: tasa de corte en su última licitación, no precio de mercado.
-        Fondos: mejor clase de cada categoría según la variación de la cuotaparte en los últimos {fondos.dias_mes} días
-        (del {fecha(fondos.base_mes)} al {fecha(fondos.fecha)}), neta de honorarios pero no de comisiones de ingreso o rescate.
-        Es rendimiento pasado: no garantiza el futuro. Resto: TEM calculada a partir de la TNA publicada.
-        <span data-solo-moneda="ARS">La última columna es la diferencia con la inflación, en puntos porcentuales (pp).</span>
-        <span data-solo-moneda="USD">Referencia: tasa promedio de plazo fijo en dólares.</span>
-        La inflación es la del último dato publicado. <a href="/metodologia">Ver metodología</a>
+        Fuente: CAFCI, BCRA, INDEC y Secretaría de Finanzas · Actualizado {fechaHora(actualizado)}.{' '}
+        <strong>En los fondos es rendimiento pasado: no garantiza el futuro.</strong>
       </p>
+      <details class="notas">
+        <summary>Cómo leer estos datos</summary>
+        <div>
+          <p>
+            <strong>Fondos.</strong> Mejor clase de cada categoría según la variación de la cuotaparte en los últimos {fondos.dias_mes} días
+            (del {fecha(fondos.base_mes)} al {fecha(fondos.fecha)}), neta de honorarios pero no de comisiones de ingreso o rescate.
+          </p>
+          <p><strong>Letras.</strong> Tasa de corte en su última licitación, no precio de mercado.</p>
+          <p><strong>Resto.</strong> TEM calculada a partir de la TNA publicada.</p>
+          <p data-solo-moneda="ARS">La última comparación es la diferencia con la inflación, en puntos porcentuales (pp). La inflación es la del último dato publicado.</p>
+          <p data-solo-moneda="USD">Referencia: tasa promedio de plazo fijo en dólares.</p>
+          <p><a href="/metodologia">Ver metodología</a></p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 2. El contexto del día: indicadores, dólar y agenda -->
+    <section aria-labelledby="t-indicadores">
+      <h2 id="t-indicadores">Indicadores del día</h2>
+      <div class="indicadores">
+        {indicadores.map((i) => (
+          <div class="tarjeta indicador">
+            <p class="ind-nombre">{i.nombre}</p>
+            <p class:list={['ind-valor', { destacado: i.destacado }]}>{indicador(i.valor, i.formato)}</p>
+            <p class="ind-fuente">{i.detalle}</p>
+            <p class="ind-fuente">
+              Fuente: {i.fuente} · {fechaIndicador(i)}
+              {i.muestra && <span class="etiqueta-ejemplo">Ejemplo</span>}
+            </p>
+          </div>
+        ))}
+      </div>
+      <ul class="resumen-dia caja">
+        <li>
+          <span class="rd-dato">{pesos(dolarH.ultimo.v)}</span>
+          el dólar oficial mayorista al {fecha(dolarH.ultimo.f)}{dolarVar !== null && <>, {conSigno(dolarVar)} en 30 días</>}.{' '}
+          <a href="/mercado">Ver el contexto</a>
+        </li>
+        {proximo && (
+          <li>
+            <span class="rd-dato">{diaSem(proximo.fecha)} {fecha(proximo.fecha).slice(0, 5)}</span>
+            en la agenda: {proximo.titulo}{proximo.titulo.includes(proximo.fuente.split(',')[0]) ? '' : ` (${proximo.fuente.split(',')[0]})`}.{' '}
+            <a href="/research#t-agenda">Ver la agenda</a>
+          </li>
+        )}
+      </ul>
     </section>
 
     <!-- 3. Qué cambió -->
@@ -247,7 +257,6 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
             <span class="acceso-icono"><Icono nombre={s.icono} /></span>
             <span class="acceso-texto">
               <strong>{s.titulo}</strong>
-              <small>{s.descripcion}</small>
             </span>
           </a>
         ))}
@@ -278,35 +287,64 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
   const vacio = document.getElementById('ranking-vacio')!;
   const plazoTexto = document.getElementById('plazo-texto')!;
 
+  const verTodas = document.getElementById('ver-todas') as HTMLButtonElement;
+  const dato = document.getElementById('dato-hoy')!;
+  const botonesTipo = [...document.querySelectorAll<HTMLButtonElement>('#tipos button')];
+  const REF: Record<string, string> = { ARS: dato.dataset.refArs!, USD: dato.dataset.refUsd! };
+  const LIMITE = 10;
+  let tipo = '';
+  let todas = false;
+  const pct = (x: number) => `${new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x * 100)}%`;
+
   function aplicar() {
-    const moneda = html.dataset.moneda ?? 'ARS';
+    const moneda = html.dataset.moneda === 'USD' ? 'USD' : 'ARS';
     const plazo = PLAZOS.find((p) => p.id === html.dataset.plazo) ?? PLAZOS[2];
     plazoTexto.textContent = plazo.titulo;
 
+    // Tipos sin opciones en esta moneda y plazo: no se ofrecen
+    const enPlazo = filas.filter((tr) => tr.dataset.kind === 'fila' && tr.dataset.moneda === moneda && Number(tr.dataset.plazo) <= plazo.dias);
+    if (tipo && !enPlazo.some((tr) => tr.dataset.tipo === tipo)) tipo = '';
+    for (const b of botonesTipo) {
+      b.hidden = !!b.dataset.tipo && !enPlazo.some((tr) => tr.dataset.tipo === b.dataset.tipo);
+      b.setAttribute('aria-pressed', String(b.dataset.tipo === tipo));
+    }
+
+    const cumplen = new Set(enPlazo.filter((tr) => !tipo || tr.dataset.tipo === tipo));
     let n = 0;
     for (const tr of filas) {
-      const esMarca = tr.dataset.kind === 'marca';
-      const visible = tr.dataset.moneda === moneda && (esMarca || Number(tr.dataset.plazo) <= plazo.dias);
-      tr.hidden = !visible;
-      if (visible && !esMarca) tr.querySelector('.pos')!.textContent = String(++n);
+      if (tr.dataset.kind === 'marca') { tr.hidden = tr.dataset.moneda !== moneda || (!todas && n >= LIMITE && cumplen.size > LIMITE); continue; }
+      if (!cumplen.has(tr)) { tr.hidden = true; continue; }
+      n++;
+      tr.querySelector('.pos')!.textContent = String(n);
+      tr.hidden = !todas && n > LIMITE;
     }
     vacio.hidden = n > 0;
+    verTodas.hidden = n <= LIMITE;
+    verTodas.textContent = todas ? `Ver solo las primeras ${LIMITE}` : `Ver las ${n} opciones`;
+    const tems = [...cumplen].map((tr) => Number(tr.dataset.tem));
+    const [lo, hi] = [pct(Math.min(...tems)), pct(Math.max(...tems))];
+    dato.innerHTML = n ? `${n === 1 ? 'Rinde' : 'Rinden'} ${lo === hi ? `<strong>${hi}</strong>` : `entre <strong>${lo}</strong> y <strong>${hi}</strong>`} por mes. Para comparar: ${REF[moneda]}.` : '';
     // Sin opciones, la línea de referencia sola no tiene sentido
     if (n === 0) filas.forEach((tr) => (tr.hidden = true));
   }
 
+  botonesTipo.forEach((b) => b.addEventListener('click', () => { tipo = b.dataset.tipo!; todas = false; aplicar(); }));
+  verTodas.addEventListener('click', () => { todas = !todas; aplicar(); });
   document.addEventListener('preferencias', aplicar);
   aplicar();
 </script>
 
 <style>
-  .resumen-dia { padding: 16px 20px; }
-  .resumen-dia ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .tipos { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tipos [hidden] { display: none; }
+  .ver-todas { margin: 12px 16px 16px; }
+  .ver-todas[hidden] { display: none; }
+  .resumen-dia { padding: 14px 20px; list-style: none; margin: 0; display: flex; flex-direction: column; gap: 10px; }
   .resumen-dia li { font-size: 15px; line-height: 1.5; color: var(--color-text-muted); max-width: none; }
   .rd-dato { font-weight: 700; color: var(--color-text); font-variant-numeric: tabular-nums; margin-right: 4px; }
   .resumen-dia a { font-weight: 600; white-space: nowrap; }
 
-  .hoy { display: flex; flex-direction: column; gap: 40px; }
+  .hoy { display: flex; flex-direction: column; gap: 36px; }
   section { display: flex; flex-direction: column; gap: 16px; }
   .intro { gap: 12px; }
 
@@ -332,7 +370,7 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
   tbody tr:last-child td { border-bottom: 0; }
   .num { text-align: right; }
   .c-pos { width: 36px; color: var(--color-text-muted); font-weight: 600; text-align: center; }
-  .c-nombre { min-width: 280px; }
+  .c-nombre { min-width: 250px; }
   .con-logo { display: flex; align-items: center; gap: 12px; }
   .con-logo > div { min-width: 0; }
   .c-nombre a { color: var(--color-text); font-weight: 600; text-decoration: none; }
@@ -342,7 +380,11 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
   .c-tem .barra-infl { display: block; margin-top: 8px; margin-left: auto; width: 96px; }
   .c-ref, .c-ref-th { text-align: right; }
   .c-disp, .c-riesgo { font-size: 14px; color: var(--color-text-muted); }
-  .c-fuente { white-space: nowrap; }
+  .c-disp span { display: block; }
+  .c-riesgo { font-size: 13px; }
+  .f-sep { display: none; }
+  .f-fecha { display: block; }
+  td.c-fuente { min-width: 84px; font-size: 12px; }
   .sube { color: var(--color-positive); }
   .etq { display: none; }
 
@@ -381,10 +423,11 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
     .c-tem .etq { display: none; }
     .c-tem .barra-infl { grid-area: barra; width: 100%; margin: 4px 0 2px; }
     .c-ref { grid-area: ref; text-align: left; }
-    .c-tna, .c-disp, .c-riesgo { grid-area: meta; }
+    .c-ref .etq { display: inline; font-size: 12px; color: var(--color-text-muted); }
+    .c-tna, .c-disp { grid-area: meta; }
     .c-tna { display: none; }
-    .c-disp, .c-riesgo { display: inline; font-size: 13px; }
-    .c-riesgo { justify-self: end; }
+    .c-disp { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+    .f-sep, .f-fecha { display: inline; }
     .c-tea, .c-var { grid-area: analisis; font-size: 13px; text-align: left; }
     .c-var { justify-self: end; }
     .c-tea .etq, .c-var .etq { display: inline; color: var(--color-text-muted); }
@@ -401,18 +444,16 @@ const accesos = SECCIONES.filter((s) => s.slug && s.slug !== 'sobre-mi');
   @media (min-width: 760px) { .cambios { grid-template-columns: repeat(2, 1fr); } }
 
   /* Accesos */
-  .accesos { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  .acceso { display: flex; gap: 14px; align-items: flex-start; color: var(--color-text); text-decoration: none; transition: border-color .12s, box-shadow .12s; }
+  .accesos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .acceso { display: flex; gap: 10px; align-items: center; padding: 10px 12px; color: var(--color-text); text-decoration: none; transition: border-color .12s, box-shadow .12s; }
   .acceso:hover { border-color: var(--color-accent); color: var(--color-text); }
   .acceso-texto { display: flex; flex-direction: column; gap: 2px; }
-  .acceso strong { font-family: var(--font-titulos); font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
-  .acceso small { font-size: 14px; line-height: 1.45; color: var(--color-text-muted); }
+  .acceso strong { font-family: var(--font-titulos); font-weight: 700; font-size: 15px; line-height: 1.25; letter-spacing: -0.01em; }
   .acceso-icono {
-    flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
     background: var(--color-accent-tint); color: var(--color-accent);
   }
-  @media (min-width: 640px) { .accesos { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { .accesos { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 760px) { .accesos { grid-template-columns: repeat(5, 1fr); } }
 
   /* Newsletter */
   .newsletter {

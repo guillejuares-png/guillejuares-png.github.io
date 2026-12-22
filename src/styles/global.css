@@ -224,6 +224,31 @@ html[data-modo='analisis'] .barra-infl .relleno.gana { background: var(--color-a
 .chip[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
 .chip:disabled { opacity: .55; cursor: not-allowed; }
 
+/* ---------- Pestañas (lib/pestanas.ts): temas de una página y vistas dentro de un tema ---------- */
+.tema, .subpanel { display: flex; flex-direction: column; gap: 16px; }
+.tema[hidden], .subpanel[hidden] { display: none; }
+.temas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.temas button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--color-chip-border);
+  background: var(--color-surface); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.temas button:hover { border-color: var(--color-accent); }
+.temas button[aria-selected='true'] { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.subtemas { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.subtemas button {
+  min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; cursor: pointer;
+  font-size: 15px; font-weight: 600; color: var(--color-text-muted);
+}
+.subtemas button:hover { color: var(--color-text); }
+.subtemas button[aria-selected='true'] { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+@media (max-width: 640px) { .subtemas { gap: 0 14px; } .subtemas button { font-size: 14px; } }
+
+/* Dato principal de una lista o un tema */
+.principal-dato { font-size: 17px; line-height: 1.5; }
+
+/* Listas de 10 con «Ver todos» */
+.recortada .extra { display: none; }
+
 /* Chip chico: opciones secundarias (período, tipo) */
 .chip-min { min-height: 36px; padding: 0 12px; border-radius: var(--radius-pill); border: 1px solid transparent; background: none; font-size: 13px; font-weight: 600; color: var(--color-text-muted); cursor: pointer; }
 .chip-min:hover { color: var(--color-text); }
