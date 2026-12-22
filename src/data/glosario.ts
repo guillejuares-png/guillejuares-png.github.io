@@ -3,6 +3,14 @@
 
 export type Entrada = { id: string; termino: string; def: string; ejemplo?: string; ver?: string[] };
 
+// Grupos del glosario, en el orden en que se muestran. Un término sin grupo cae en «Otros».
+export const GRUPOS: { id: string; titulo: string; terminos: string[] }[] = [
+  { id: 'tasas', titulo: 'Tasas y rendimiento', terminos: ['tna', 'tem', 'tea', 'interes-compuesto', 'tasa-real', 'tamar', 'tir'] },
+  { id: 'economia', titulo: 'Inflación y economía', terminos: ['inflacion', 'rem', 'riesgo-pais'] },
+  { id: 'fondos', titulo: 'Fondos', terminos: ['fci', 'cuotaparte', 'clase', 'money-market', 'renta-variable', 't1', 'honorarios', 'flujos', 'sociedad-gerente', 'sociedad-depositaria'] },
+  { id: 'instrumentos', titulo: 'Plazo fijo, letras y bonos', terminos: ['plazo-fijo', 'plazo-fijo-uva', 'caucion', 'lecap', 'boncap', 'cer', 'dolar-linked', 'duration'] },
+];
+
 export const GLOSARIO: Entrada[] = [
   {
     id: 'tna', termino: 'TNA (tasa nominal anual)',

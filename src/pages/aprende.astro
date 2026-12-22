@@ -3,9 +3,15 @@
 // BORRADOR: textos para revisar por la autora antes de publicar.
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
-import { GLOSARIO } from '../data/glosario';
+import { GLOSARIO, GRUPOS } from '../data/glosario';
 
 const nombre = Object.fromEntries(GLOSARIO.map((g) => [g.id, g.termino.split(' (')[0]]));
+
+const agrupados = new Set(GRUPOS.flatMap((g) => g.terminos));
+const grupos = [
+  ...GRUPOS.map((g) => ({ ...g, entradas: GLOSARIO.filter((e) => g.terminos.includes(e.id)) })),
+  { id: 'otros', titulo: 'Otros', terminos: [], entradas: GLOSARIO.filter((e) => !agrupados.has(e.id)) },
+].filter((g) => g.entradas.length > 0);
 
 const GUIA = [
   {
@@ -84,16 +90,17 @@ const FAQ = [
       <p class="bajada">
         Qué opciones hay según cuándo necesitás la plata, qué significa cada término y cómo leer los datos del sitio.
       </p>
-      <nav class="indice" aria-label="En esta página">
-        <a href="#guia">Guía por plazo</a>
-        <a href="#glosario">Glosario</a>
-        <a href="#como-leer">Cómo leer los datos</a>
-        <a href="#preguntas">Preguntas frecuentes</a>
-      </nav>
     </section>
 
+    <div class="temas" role="tablist" aria-label="Qué querés aprender">
+      <button type="button" role="tab" id="tab-guia" aria-controls="guia" aria-selected="true" tabindex="0">Guía por plazo</button>
+      <button type="button" role="tab" id="tab-glosario" aria-controls="glosario" aria-selected="false" tabindex="-1">Glosario</button>
+      <button type="button" role="tab" id="tab-leer" aria-controls="como-leer" aria-selected="false" tabindex="-1">Cómo leer los datos</button>
+      <button type="button" role="tab" id="tab-preguntas" aria-controls="preguntas" aria-selected="false" tabindex="-1">Preguntas frecuentes</button>
+    </div>
+
     <!-- Guía por plazo -->
-    <section id="guia" aria-labelledby="t-guia" class="bloque">
+    <section id="guia" role="tabpanel" aria-labelledby="tab-guia" class="tema">
       <h2 id="t-guia">¿Para cuándo necesitás la plata?</h2>
       <p class="sub">
         Lo primero es el plazo: cuanto antes la necesites, más importa poder sacarla rápido y que su valor no baje.
@@ -116,31 +123,40 @@ const FAQ = [
     </section>
 
     <!-- Glosario -->
-    <section id="glosario" aria-labelledby="t-glosario" class="bloque">
+    <section id="glosario" role="tabpanel" aria-labelledby="tab-glosario" class="tema" hidden>
       <h2 id="t-glosario">Glosario</h2>
       <label class="buscar">
         <span class="visually-hidden">Buscar un término</span>
         <input type="search" id="buscar" placeholder="Buscar un término, por ejemplo «TEM»" autocomplete="off" />
       </label>
+      <div class="filtro" role="group" aria-label="Tema del glosario">
+        <button type="button" class="chip-min" data-grupo="" aria-pressed="true">Todos ({GLOSARIO.length})</button>
+        {grupos.map((g) => <button type="button" class="chip-min" data-grupo={g.id} aria-pressed="false">{g.titulo} ({g.entradas.length})</button>)}
+      </div>
       <p class="sub" id="buscar-estado" aria-live="polite"></p>
-      <dl class="glosario">
-        {GLOSARIO.map((g) => (
-          <div class="entrada" id={g.id} data-texto={`${g.termino} ${g.def}`.toLowerCase()}>
-            <dt><a href={`#${g.id}`} class="ancla">{g.termino}</a></dt>
-            <dd>
-              <p>{g.def}</p>
-              {g.ejemplo && <p class="ejemplo">{g.ejemplo}</p>}
-              {g.ver && (
-                <p class="ver">Ver también: {g.ver.map((v, i) => <>{i > 0 && ', '}<a href={`#${v}`}>{nombre[v]}</a></>)}</p>
-              )}
-            </dd>
+      {grupos.map((g) => (
+        <section class="grupo" data-grupo={g.id} aria-labelledby={`g-${g.id}`}>
+          <h3 id={`g-${g.id}`}>{g.titulo}</h3>
+          <div class="glosario">
+            {g.entradas.map((e) => (
+              <details class="entrada" id={e.id} data-texto={`${e.termino} ${e.def}`.toLowerCase()}>
+                <summary>{e.termino}</summary>
+                <div>
+                  <p>{e.def}</p>
+                  {e.ejemplo && <p class="ejemplo">{e.ejemplo}</p>}
+                  {e.ver && (
+                    <p class="ver">Ver también: {e.ver.map((v, i) => <>{i > 0 && ', '}<a href={`#${v}`}>{nombre[v]}</a></>)}</p>
+                  )}
+                </div>
+              </details>
+            ))}
           </div>
-        ))}
-      </dl>
+        </section>
+      ))}
     </section>
 
     <!-- Cómo leer -->
-    <section id="como-leer" aria-labelledby="t-leer" class="bloque">
+    <section id="como-leer" role="tabpanel" aria-labelledby="tab-leer" class="tema" hidden>
       <h2 id="t-leer">Cómo leer los datos del sitio</h2>
       <div class="leer">
         <article>
@@ -192,7 +208,7 @@ const FAQ = [
     </section>
 
     <!-- Preguntas frecuentes -->
-    <section id="preguntas" aria-labelledby="t-faq" class="bloque">
+    <section id="preguntas" role="tabpanel" aria-labelledby="tab-preguntas" class="tema" hidden>
       <h2 id="t-faq">Preguntas frecuentes</h2>
       <div class="faq">
         {FAQ.map((f) => (
@@ -207,45 +223,52 @@ const FAQ = [
 </Base>
 
 <script>
+  import { iniciarPestanas } from '../lib/pestanas';
+
   // Buscador del glosario
   const input = document.getElementById('buscar') as HTMLInputElement;
   const estado = document.getElementById('buscar-estado')!;
   const entradas = Array.from(document.querySelectorAll<HTMLElement>('.entrada'));
   const normalizar = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const textos = entradas.map((e) => normalizar(e.dataset.texto ?? ''));
-  input.addEventListener('input', () => {
+  const grupos = Array.from(document.querySelectorAll<HTMLElement>('.grupo'));
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.filtro button'));
+  let grupo = '';
+  function filtrar() {
     const q = normalizar(input.value.trim());
     let n = 0;
     entradas.forEach((e, i) => {
-      const ok = !q || textos[i].includes(q);
-      e.hidden = !ok;
-      if (ok) n++;
+      e.hidden = (!!q && !textos[i].includes(q)) || (!!grupo && e.closest<HTMLElement>('.grupo')!.dataset.grupo !== grupo);
+      if (!e.hidden) n++;
     });
+    grupos.forEach((g) => { g.hidden = !g.querySelector('.entrada:not([hidden])'); });
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.grupo === grupo)));
     estado.textContent = q ? (n ? `${n} ${n === 1 ? 'término' : 'términos'}` : 'No encontramos ese término.') : '';
-  });
+  }
+  // Al buscar se busca en todo el glosario
+  input.addEventListener('input', () => { grupo = ''; filtrar(); });
+  chips.forEach((c) => c.addEventListener('click', () => { grupo = c.dataset.grupo!; input.value = ''; filtrar(); }));
 
-  // Si se llega con #termino (desde un tooltip), resaltarlo
+  // Si se llega con #termino (desde un tooltip o «Ver también»): mostrarlo abierto y resaltado
   function resaltar() {
     const id = decodeURIComponent(location.hash.slice(1));
-    entradas.forEach((e) => e.classList.toggle('destacada', e.id === id));
+    const destino = entradas.find((e) => e.id === id) as HTMLDetailsElement | undefined;
+    entradas.forEach((e) => e.classList.toggle('destacada', e === destino));
+    if (!destino) return;
+    if (destino.hidden) { grupo = ''; input.value = ''; filtrar(); }
+    destino.open = true;
   }
-  window.addEventListener('hashchange', resaltar);
   resaltar();
+  window.addEventListener('hashchange', resaltar);
+  iniciarPestanas(); // después de resaltar: así se desplaza con el término ya abierto
 </script>
 
 <style>
-  .pagina { display: flex; flex-direction: column; gap: 48px; max-width: 900px; }
+  .pagina { display: flex; flex-direction: column; gap: 24px; max-width: 900px; }
   .intro { display: flex; flex-direction: column; gap: 12px; }
   .bajada { font-size: 16px; line-height: 1.55; color: var(--texto-2); }
   .sub { color: var(--texto-2); line-height: 1.6; }
-  .bloque { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 140px; }
-  .indice { display: flex; flex-wrap: wrap; gap: 8px; }
-  .indice a {
-    min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: var(--radius-pill);
-    border: 1px solid var(--color-chip-border); background: var(--color-surface); color: var(--color-text);
-    text-decoration: none; font-size: 14px; font-weight: 600;
-  }
-  .indice a:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .tema { scroll-margin-top: 170px; }
 
   /* Guía */
   .guia { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -274,13 +297,23 @@ const FAQ = [
     margin: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card);
     box-shadow: var(--shadow-card); overflow: hidden;
   }
-  .entrada { padding: 16px 18px; border-bottom: 1px solid var(--color-row-divider); scroll-margin-top: 150px; transition: background .3s; }
+  .filtro { display: flex; flex-wrap: wrap; gap: 4px; }
+  #buscar-estado:empty { display: none; }
+  .grupo { display: flex; flex-direction: column; gap: 8px; }
+  .grupo h3 { font-size: 16px; }
+  .entrada { border-bottom: 1px solid var(--color-row-divider); scroll-margin-top: 150px; transition: background .3s; }
   .entrada:last-child { border-bottom: 0; }
   .entrada.destacada { background: var(--color-accent-tint); }
-  .entrada dt { font-weight: 700; font-size: 16px; }
-  .ancla { color: var(--texto); text-decoration: none; }
-  .ancla:hover { text-decoration: underline; }
-  .entrada dd { margin: 6px 0 0; display: flex; flex-direction: column; gap: 6px; color: var(--texto-2); line-height: 1.6; }
+  .entrada summary, .faq summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 18px;
+    cursor: pointer; font-weight: 600; font-size: 15px; list-style: none;
+  }
+  .entrada summary::-webkit-details-marker, .faq summary::-webkit-details-marker { display: none; }
+  .entrada summary::after, .faq summary::after { content: ''; flex: none; width: 8px; height: 8px; border: solid var(--color-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .entrada[open] summary::after, .faq details[open] summary::after { transform: rotate(225deg); }
+  .entrada summary:hover, .faq summary:hover { color: var(--color-accent); }
+  .entrada summary:focus-visible, .faq summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+  .entrada > div { padding: 0 18px 16px; display: flex; flex-direction: column; gap: 6px; color: var(--texto-2); line-height: 1.6; }
   .ejemplo { font-size: 14px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: 8px 12px; color: var(--texto); }
   .ver { font-size: 14px; }
 
@@ -294,9 +327,7 @@ const FAQ = [
   .nota-modo { font-size: 14px; margin-top: 8px; }
 
   /* FAQ */
-  .faq details { border-bottom: 1px solid var(--color-row-divider); padding: 0 18px; }
+  .faq details { border-bottom: 1px solid var(--color-row-divider); }
   .faq details:last-child { border-bottom: 0; }
-  .faq summary { cursor: pointer; font-weight: 600; padding: 14px 0; min-height: 44px; list-style-position: inside; }
-  .faq summary::marker { color: var(--color-accent); }
-  .faq details p { color: var(--texto-2); line-height: 1.6; padding-bottom: 16px; }
+  .faq details p { color: var(--texto-2); line-height: 1.6; padding: 0 18px 16px; }
 </style>
