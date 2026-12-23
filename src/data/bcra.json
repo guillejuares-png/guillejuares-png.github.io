@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-23T01:46:53.856Z",
+  "actualizado": "2026-12-23T12:50:40.465Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
@@ -113,8 +113,8 @@
     }
   },
   "plazo_fijo": {
-    "consultado": "2026-12-22",
-    "base_semana_anterior": "2026-12-15",
+    "consultado": "2026-12-23",
+    "base_semana_anterior": "2026-12-16",
     "fuente": "BCRA · Comparador de plazos fijos online",
     "url_fuente": "https://www.bcra.gob.ar/plazos-fijos-online/",
     "condiciones": "TNA para $100.000 a 30 días, plazo fijo online intransferible",
@@ -183,7 +183,7 @@
         "codigo": 285,
         "entidad": "BANCO MACRO S.A.",
         "grupo": "top10",
-        "tna_clientes": 0.2025,
+        "tna_clientes": 0.23,
         "tna_no_clientes": null,
         "web": null,
         "semana_anterior": {
@@ -283,8 +283,8 @@
         "tna_no_clientes": 0.2415,
         "web": "https://bancodecomercio.com.ar/plazo-fijo-web",
         "semana_anterior": {
-          "tna_clientes": 0.24,
-          "tna_no_clientes": 0.24
+          "tna_clientes": 0.2415,
+          "tna_no_clientes": 0.2415
         }
       },
       {
@@ -343,7 +343,7 @@
         "tna_no_clientes": 0.22,
         "web": "https://bancodino.com/personas/plazo-fijo/",
         "semana_anterior": {
-          "tna_clientes": 0.22,
+          "tna_clientes": 0.2,
           "tna_no_clientes": 0.22
         }
       },
