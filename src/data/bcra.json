@@ -1,26 +1,26 @@
 {
-  "actualizado": "2026-12-22T12:50:17.990Z",
+  "actualizado": "2026-12-23T01:46:53.856Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
       "nombre": "Dólar oficial mayorista (Com. A 3500)",
       "fuente": "BCRA",
-      "valor": 1627.8935,
-      "fecha": "2026-12-21",
+      "valor": 1627.707,
+      "fecha": "2026-12-22",
       "anterior": {
-        "valor": 1629.4082,
-        "fecha": "2026-12-14"
+        "valor": 1627.9758,
+        "fecha": "2026-12-15"
       }
     },
     "dolar_minorista": {
       "id": 4,
       "nombre": "Dólar minorista (promedio vendedor)",
       "fuente": "BCRA",
-      "valor": 1652.6,
-      "fecha": "2026-12-21",
+      "valor": 1653.81,
+      "fecha": "2026-12-22",
       "anterior": {
-        "valor": 1654.51,
-        "fecha": "2026-12-14"
+        "valor": 1653.98,
+        "fecha": "2026-12-15"
       }
     },
     "inflacion_mensual": {
@@ -60,22 +60,22 @@
       "id": 44,
       "nombre": "TAMAR, bancos privados (TNA)",
       "fuente": "BCRA",
-      "valor": 0.245,
-      "fecha": "2026-12-18",
+      "valor": 0.249375,
+      "fecha": "2026-12-21",
       "anterior": {
-        "valor": 0.2525,
-        "fecha": "2026-12-11"
+        "valor": 0.253125,
+        "fecha": "2026-12-14"
       }
     },
     "badlar": {
       "id": 7,
       "nombre": "BADLAR, bancos privados (TNA)",
       "fuente": "BCRA",
-      "valor": 0.228125,
-      "fecha": "2026-12-18",
+      "valor": 0.2325,
+      "fecha": "2026-12-21",
       "anterior": {
-        "valor": 0.22875,
-        "fecha": "2026-12-11"
+        "valor": 0.228125,
+        "fecha": "2026-12-14"
       }
     },
     "plazo_fijo_promedio": {
@@ -83,32 +83,32 @@
       "nombre": "Tasa promedio de plazo fijo a 30 días (TNA)",
       "fuente": "BCRA",
       "valor": 0.219,
-      "fecha": "2026-12-18",
+      "fecha": "2026-12-21",
       "anterior": {
-        "valor": 0.2238,
-        "fecha": "2026-12-11"
+        "valor": 0.2141,
+        "fecha": "2026-12-14"
       }
     },
     "plazo_fijo_usd_promedio": {
       "id": 1193,
       "nombre": "Tasa promedio de plazo fijo en dólares (TNA)",
       "fuente": "BCRA",
-      "valor": 0.0108,
-      "fecha": "2026-12-18",
+      "valor": 0.0117,
+      "fecha": "2026-12-21",
       "anterior": {
-        "valor": 0.0121,
-        "fecha": "2026-12-11"
+        "valor": 0.0105,
+        "fecha": "2026-12-14"
       }
     },
     "rix": {
       "id": 150,
       "nombre": "Tasa de pases entre terceros a 1 día (TNA)",
       "fuente": "BCRA",
-      "valor": 0.226,
-      "fecha": "2026-12-18",
+      "valor": 0.23260000000000003,
+      "fecha": "2026-12-21",
       "anterior": {
-        "valor": 0.2465,
-        "fecha": "2026-12-11"
+        "valor": 0.2462,
+        "fecha": "2026-12-14"
       }
     }
   },

@@ -33,8 +33,8 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -64,8 +64,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -80,8 +80,8 @@
         "monto_minimo": 1500
       },
       "canales": [
-        "Electrónico",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Electrónico"
       ]
     },
     {
@@ -90,7 +90,7 @@
       "fecha_informacion": "2026-12-01",
       "comun": {
         "tea": 0.0202,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 25000
       },
@@ -142,8 +142,8 @@
         "monto_minimo": 25000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -159,8 +159,8 @@
       },
       "canales": [
         "Línea telefónica",
-        "Ventanilla de sucursal",
-        "Electrónico"
+        "Electrónico",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -195,8 +195,8 @@
         "monto_minimo": 10000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -211,8 +211,8 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -248,7 +248,7 @@
     {
       "codigo": 389,
       "entidad": "BANCO COLUMBIA S.A.",
-      "fecha_informacion": "2026-11-30",
+      "fecha_informacion": "2026-12-22",
       "comun": null,
       "precancelable": {
         "tea": 0.01,
@@ -258,8 +258,8 @@
       },
       "canales": [
         "Ventanilla de sucursal",
-        "Home banking",
-        "Cajero automático"
+        "Cajero automático",
+        "Home banking"
       ]
     },
     {
@@ -274,8 +274,8 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -300,7 +300,7 @@
       "comun": null,
       "precancelable": {
         "tea": 0.01,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 1500
       },
@@ -386,10 +386,10 @@
         "monto_minimo": 10000
       },
       "canales": [
-        "Home banking",
         "Línea telefónica",
-        "Electrónico",
-        "Ventanilla de sucursal"
+        "Home banking",
+        "Ventanilla de sucursal",
+        "Electrónico"
       ]
     },
     {
@@ -404,8 +404,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Ventanilla de sucursal",
-        "Línea telefónica"
+        "Línea telefónica",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -420,8 +420,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Línea telefónica",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Línea telefónica"
       ]
     },
     {
@@ -565,7 +565,7 @@
       "comun": null,
       "precancelable": {
         "tea": 0.0001,
-        "plazo_de_esa_tasa": 90,
+        "plazo_de_esa_tasa": 180,
         "plazo_minimo": 90,
         "monto_minimo": 1000
       },
@@ -591,14 +591,14 @@
         "monto_minimo": 100
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
       "codigo": 29,
       "entidad": "BANCO DE LA CIUDAD DE BUENOS AIRES",
-      "fecha_informacion": "2026-11-24",
+      "fecha_informacion": "2026-12-22",
       "comun": {
         "tea": 0,
         "plazo_de_esa_tasa": 180,
@@ -629,8 +629,8 @@
       },
       "canales": [
         "Ventanilla de sucursal",
-        "Home banking",
-        "Cajero automático"
+        "Cajero automático",
+        "Home banking"
       ]
     },
     {
@@ -639,7 +639,7 @@
       "fecha_informacion": "2026-12-14",
       "comun": {
         "tea": 0,
-        "plazo_de_esa_tasa": 90,
+        "plazo_de_esa_tasa": 360,
         "plazo_minimo": 90,
         "monto_minimo": 500
       },

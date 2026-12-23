@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-22T12:50:30.226Z",
+ "actualizado": "2026-12-23T01:47:17.191Z",
  "horas": 24,
- "leidas": 88,
+ "leidas": 94,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -13,285 +13,260 @@
   "delDia": [
    {
     "tema": "Bonos y riesgo país",
-    "titulo": "El Gobierno activó su plan B para garantizar el pago de la deuda en 2027 y bajar el riesgo país",
+    "titulo": "El riesgo país volvió a acercarse a los 800 puntos y las acciones argentinas extendieron su racha alcista",
     "notas": [
      {
       "medio": "Infobae",
-      "titulo": "El Gobierno activó su plan B para garantizar el pago de la deuda en 2027 y bajar el riesgo país",
-      "url": "https://www.infobae.com/economia/2026/12/22/el-gobierno-activo-su-plan-b-para-garantizar-el-pago-de-la-deuda-en-2027-y-bajar-el-riesgo-pais/",
-      "fecha": "2026-12-22T06:11:21.000Z"
+      "titulo": "El riesgo país volvió a acercarse a los 800 puntos y las acciones argentinas extendieron su racha alcista",
+      "url": "https://www.infobae.com/economia/2026/12/22/el-riesgo-pais-volvio-a-acercarse-a-los-800-puntos-y-las-acciones-argentinas-extendieron-su-racha-alcista/",
+      "fecha": "2026-12-22T21:37:19.000Z"
      },
      {
       "medio": "El Cronista",
-      "titulo": "El riesgo país perforó los 800 puntos: el mercado se entusiasmó con los dólares prestados",
-      "url": "https://www.cronista.com/finanzas-mercados/el-riesgo-pais-perfora-los-800-puntos-gracias-a-la-recuperacion-de-los-bonos/",
-      "fecha": "2026-12-21T22:01:21.000Z"
+      "titulo": "Riesgo país subió y rozó los 800 puntos: cuáles son los factores que lo impulsaron",
+      "url": "https://www.cronista.com/finanzas-mercados/bonos-y-acciones-caen-en-sintonia-con-un-wall-street-golpeado-por-la-ia/",
+      "fecha": "2026-12-22T21:31:11.000Z"
      },
      {
       "medio": "Ámbito",
-      "titulo": "Los ADRs treparon hasta 4%, mientras el riesgo país perforó los 800 puntos y tocó nuevo mínimo desde octubre",
-      "url": "https://www.ambito.com/finanzas/el-riesgo-pais-perfora-los-800-puntos-basicos-una-nueva-suba-los-bonos-dolares-n6358139",
-      "fecha": "2026-12-21T21:32:00.000Z"
+      "titulo": "El riesgo país repuntó y se acercó a los 800 puntos, pero el Merval en dólares tocó máximos desde octubre",
+      "url": "https://www.ambito.com/finanzas/los-bonos-dolares-frenan-su-repunte-luego-que-el-riesgo-pais-perfore-los-800-puntos-n6358543",
+      "fecha": "2026-12-22T21:29:00.000Z"
      },
      {
       "medio": "La Nación",
-      "titulo": "Con el pago de enero prácticamente asegurado, el riesgo país perforó los 800 puntos",
-      "url": "https://www.lanacion.com.ar/economia/dolar/mercados-con-el-pago-de-enero-practicamente-asegurado-el-riesgo-pais-perfora-los-800-puntos-nid21122026/",
-      "fecha": "2026-12-21T15:31:53.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "BCRA y reservas",
-    "titulo": "El uso del swap con China ayudó a bajar el riesgo país: qué hace falta para que siga cayendo",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "El uso del swap con China ayudó a bajar el riesgo país: qué hace falta para que siga cayendo",
-      "url": "https://www.infobae.com/economia/2026/12/22/el-uso-del-swap-con-china-ayudo-a-bajar-el-riesgo-pais-que-hace-falta-para-que-siga-cayendo/",
-      "fecha": "2026-12-22T06:11:04.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "Con el swap chino, el Gobierno ya tiene casi todos los dólares para los pagos de deuda de enero",
-      "url": "https://www.lanacion.com.ar/economia/con-el-swap-chino-el-gobierno-ya-tiene-casi-todos-los-dolares-para-los-pagos-de-deuda-de-enero-nid21122026/",
-      "fecha": "2026-12-21T13:43:01.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "El BCRA confirmó la ejecución de casi u$s1.800 millones del swap con China para pagar deuda en enero",
-      "url": "https://www.ambito.com/finanzas/el-bcra-confirmo-la-ejecucion-casi-us1800-millones-del-swap-china-n6358100",
-      "fecha": "2026-12-21T13:24:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "Qué quieren los industriales: el detalle del pacto que la UIA le propuso al ministro Luis Caputo",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Qué quieren los industriales: el detalle del pacto que la UIA le propuso al ministro Luis Caputo",
-      "url": "https://www.infobae.com/economia/2026/12/21/que-quieren-los-industriales-el-detalle-del-pacto-que-la-uia-le-propuso-al-ministro-luis-caputo/",
-      "fecha": "2026-12-21T22:35:27.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Luis Caputo y la UIA avanzan en una propuesta para bajar impuestos a las pymes industriales: qué contempla",
-      "url": "https://www.ambito.com/economia/luis-caputo-y-la-uia-avanzan-una-propuesta-bajar-impuestos-las-pymes-industriales-que-contempla-n6358278",
-      "fecha": "2026-12-21T22:34:00.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "Caputo recibió a la UIA y confirmó que evalúa la propuesta de alivio fiscal para la industria",
-      "url": "https://www.cronista.com/economia-politica/caputo-recibio-a-la-uia-y-confirmo-que-evalua-la-propuesta-de-alivio-fiscal-para-la-industria/",
-      "fecha": "2026-12-21T16:53:37.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Tasas",
-    "titulo": "Caputo suma dólares antes de fin de año: el Gobierno oficializó el crédito de la CAF y detalló a qué tasa lo pagará",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Caputo suma dólares antes de fin de año: el Gobierno oficializó el crédito de la CAF y detalló a qué tasa lo pagará",
-      "url": "https://www.cronista.com/economia-politica/caputo-suma-dolares-antes-de-fin-de-ano-el-gobierno-oficializo-el-credito-de-la-caf-y-detallo-a-que-tasa-lo-pagara/",
-      "fecha": "2026-12-22T12:35:41.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Deuda: el Gobierno aprobó un crédito de hasta u$s250 millones con la CAF",
-      "url": "https://www.ambito.com/economia/el-gobierno-aprobo-un-prestamo-la-caf-us250-millones-n6358427",
-      "fecha": "2026-12-22T12:04:00.000Z"
+      "titulo": "El riesgo país subió, pero cerró por debajo de los 800 puntos",
+      "url": "https://www.lanacion.com.ar/economia/las-acciones-y-los-bonos-argentinos-resisten-a-las-bajas-en-las-bolsas-globales-nid22122026/",
+      "fecha": "2026-12-22T17:57:23.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "Dólar: las reservas del BCRA ya sumaron más de 10 ruedas en alza y superaron los u$s52.000 millones",
+    "titulo": "Milei anunció un “muro” de USD 120.000 millones para evitar turbulencias con el dólar en 2027: los seis pilares que lo componen",
     "notas": [
      {
+      "medio": "Infobae",
+      "titulo": "Milei anunció un “muro” de USD 120.000 millones para evitar turbulencias con el dólar en 2027: los seis pilares que lo componen",
+      "url": "https://www.infobae.com/economia/2026/12/23/milei-anuncio-un-muro-de-usd-120000-millones-para-evitar-turbulencias-con-el-dolar-en-2027-los-seis-pilares-que-lo-componen/",
+      "fecha": "2026-12-23T00:10:55.000Z"
+     },
+     {
       "medio": "Ámbito",
-      "titulo": "Dólar: las reservas del BCRA ya sumaron más de 10 ruedas en alza y superaron los u$s52.000 millones",
-      "url": "https://www.ambito.com/finanzas/dolar-las-reservas-del-bcra-ya-sumaron-mas-10-ruedas-alza-y-superaron-los-us52000-millones-n6358344",
-      "fecha": "2026-12-21T21:43:00.000Z"
+      "titulo": "Javier Milei anunció un \"muro\" de u$s120.000 millones para contener al dólar en 2027: los 6 pilares de la estrategia",
+      "url": "https://www.ambito.com/economia/javier-milei-argentina-contara-us120000-millones-2027-cualquier-intento-desestabilizacion-cambiaria-n6358880",
+      "fecha": "2026-12-23T00:09:00.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Javier Milei: “En 2027, contamos con un muro a prueba de desestabilizaciones cambiarias”",
+      "url": "https://www.cronista.com/economia-politica/javier-milei-en-cadena-nacional-en-2027-los-argentinos-contamos-con-un-muro-a-prueba-de-desestabilizaciones-cambiarias/",
+      "fecha": "2026-12-23T00:00:30.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Sigue creciendo la cantidad de dólares que los argentinos guardan “debajo del colchón”",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "Sigue creciendo la cantidad de dólares que los argentinos guardan “debajo del colchón”",
+      "url": "https://www.lanacion.com.ar/economia/sigue-creciendo-la-cantidad-de-dolares-que-los-argentinos-guardan-en-bajo-el-colchon-nid22122026/",
+      "fecha": "2026-12-22T20:39:45.000Z"
      },
      {
       "medio": "Infobae",
-      "titulo": "El Banco Central volvió a comprar dólares y las reservas superaron los USD 52.000 millones por primera vez desde 2019",
-      "url": "https://www.infobae.com/economia/2026/12/21/el-banco-central-volvio-a-comprar-dolares-y-las-reservas-superaron-los-usd-52000-millones-por-primera-vez-desde-2019/",
-      "fecha": "2026-12-21T20:47:23.000Z"
+      "titulo": "Ahorrar en billetes verdes: cuántos dólares tienen los argentinos debajo del colchón",
+      "url": "https://www.infobae.com/economia/2026/12/22/ahorrar-en-billetes-verdes-cuantos-dolares-tienen-los-argentinos-debajo-del-colchon/",
+      "fecha": "2026-12-22T20:30:25.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "La deuda externa creció en el tercer trimestre, superó los u$s330.000 millones y representó el 42,5% del PBI",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "La deuda externa creció en el tercer trimestre, superó los u$s330.000 millones y representó el 42,5% del PBI",
+      "url": "https://www.ambito.com/economia/la-deuda-externa-crecio-el-tercer-trimestre-supero-los-us330000-millones-y-represento-el-425-del-pbi-n6358751",
+      "fecha": "2026-12-22T19:55:00.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "La deuda externa argentina superó los u$s 330.000 millones: qué pasó con los compromisos del Gobierno y el sector privado",
+      "url": "https://www.cronista.com/economia-politica/la-deuda-externa-argentina-supero-los-us-330000-millones-que-paso-con-los-compromisos-del-gobierno-y-el-sector-privado/",
+      "fecha": "2026-12-22T19:17:09.000Z"
      }
     ]
    },
    {
     "tema": "Actividad y empleo",
-    "titulo": "Estancamiento: tras confirmarse la recesión técnica, el índice de actividad económica marcó 0% en octubre",
+    "titulo": "El consumo masivo creció por segundo mes consecutivo en noviembre, pero acumula una caída de 1,9% en 2026",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "El consumo masivo creció por segundo mes consecutivo en noviembre, pero acumula una caída de 1,9% en 2026",
+      "url": "https://www.lanacion.com.ar/economia/el-consumo-masivo-crecio-por-segundo-mes-consecutivo-en-noviembre-pero-acumula-una-caida-de-19-en-nid22122026/",
+      "fecha": "2026-12-22T19:15:40.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "El consumo masivo marcó en noviembre su segunda suba interanual, aunque frente a octubre cayó",
+      "url": "https://www.ambito.com/economia/el-consumo-masivo-marco-noviembre-su-segunda-suba-interanual-aunque-frente-octubre-cayo-n6358711",
+      "fecha": "2026-12-22T19:12:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Inflación",
+    "titulo": "Dólar, inflación y actividad económica: las seis claves del Presupuesto 2027 que aprobó Diputados",
     "notas": [
      {
       "medio": "Infobae",
-      "titulo": "Estancamiento: tras confirmarse la recesión técnica, el índice de actividad económica marcó 0% en octubre",
-      "url": "https://www.infobae.com/economia/2026/12/21/estancamiento-tras-confirmarse-la-recesion-tecnica-el-indice-de-actividad-economica-marco-0-en-octubre/",
-      "fecha": "2026-12-21T19:25:48.000Z"
+      "titulo": "Dólar, inflación y actividad económica: las seis claves del Presupuesto 2027 que aprobó Diputados",
+      "url": "https://www.infobae.com/economia/2026/12/22/dolar-inflacion-y-actividad-economica-las-seis-claves-del-presupuesto-2027-que-aprobo-diputados/",
+      "fecha": "2026-12-22T18:52:31.000Z"
      },
      {
       "medio": "El Cronista",
-      "titulo": "Tras confirmarse la recesión técnica, la actividad económica se estancó en octubre",
-      "url": "https://www.cronista.com/economia-politica/tras-la-recesion-tecnica-el-indec-difunde-un-nuevo-dato-de-actividad-que-esperan-las-consultoras/",
-      "fecha": "2026-12-21T16:40:29.000Z"
+      "titulo": "Presupuesto 2027: punto por punto, qué dice el proyecto que se aprobó este martes",
+      "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+      "fecha": "2026-12-22T18:03:41.000Z"
      }
     ]
    }
   ],
   "resto": [
    {
-    "tema": "Tasas",
-    "titulo": "Plazo fijo: cuál es la tasa de interés banco por banco este lunes 21 de diciembre",
+    "tema": "BCRA y reservas",
+    "titulo": "Caputo confirmó que China desembolsó US$1800 millones del swap y que va a recomprar deuda",
     "notas": [
      {
       "medio": "La Nación",
-      "titulo": "Plazo fijo: cuál es la tasa de interés banco por banco este lunes 21 de diciembre",
-      "url": "https://www.lanacion.com.ar/economia/plazo-fijo-cual-es-la-tasa-de-interes-banco-por-banco-este-lunes-21-de-diciembre-nid21122026/",
-      "fecha": "2026-12-21T16:25:58.000Z"
+      "titulo": "Caputo confirmó que China desembolsó US$1800 millones del swap y que va a recomprar deuda",
+      "url": "https://www.lanacion.com.ar/economia/caputo-confirmo-que-china-le-giro-us1800-millones-del-swap-y-anuncio-que-va-a-recomprar-deuda-nid20122026/",
+      "fecha": "2026-12-22T12:48:40.000Z"
      },
      {
       "medio": "Infobae",
-      "titulo": "Plazo fijo: cuánto pagan los principales bancos por depósitos de $1 millón",
-      "url": "https://www.infobae.com/economia/2026/12/21/plazo-fijo-cuanto-pagan-los-principales-bancos-por-depositos-de-1-millon/",
-      "fecha": "2026-12-21T13:00:49.000Z"
+      "titulo": "El uso del swap con China ayudó a bajar el riesgo país: qué hace falta para que siga cayendo",
+      "url": "https://www.infobae.com/economia/2026/12/22/el-uso-del-swap-con-china-ayudo-a-bajar-el-riesgo-pais-que-hace-falta-para-que-siga-cayendo/",
+      "fecha": "2026-12-22T06:11:04.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Aysa volvió a manos privadas y Caputo sumó dólares: cómo es el plan de inversión de la empresa",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Aysa volvió a manos privadas y Caputo sumó dólares: cómo es el plan de inversión de la empresa",
+      "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+      "fecha": "2026-12-22T22:55:43.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Dólares del colchón: los argentinos atesoraron u$s11.435 millones más en un año, ¿a cuánto asciende el stock total?",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Dólares del colchón: los argentinos atesoraron u$s11.435 millones más en un año, ¿a cuánto asciende el stock total?",
+      "url": "https://www.ambito.com/economia/dolares-del-colchon-los-argentinos-atesoraron-us11435-millones-mas-un-ano-a-cuanto-asciende-el-stock-n6358839",
+      "fecha": "2026-12-22T22:43:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "La confianza de los industriales cayó a mínimos de 2026: volvieron a empeorar expectativas de demanda y producción",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "La confianza de los industriales cayó a mínimos de 2026: volvieron a empeorar expectativas de demanda y producción",
+      "url": "https://www.ambito.com/economia/la-confianza-los-industriales-cayo-minimos-2026-volvieron-empeorar-expectativas-demanda-y-produccion-n6358800",
+      "fecha": "2026-12-22T21:26:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Acciones",
+    "titulo": "La Bolsa argentina subió por cuarta rueda seguida pese a la tendencia negativa del exterior",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "La Bolsa argentina subió por cuarta rueda seguida pese a la tendencia negativa del exterior",
+      "url": "https://www.infobae.com/economia/2026/12/22/la-bolsa-argentina-sube-por-cuarta-rueda-seguida-pese-a-la-tendencia-negativa-del-exterior/",
+      "fecha": "2026-12-22T21:16:52.000Z"
      }
     ]
    },
    {
     "tema": "Tasas",
-    "titulo": "Baja la tasa para cruzar las elecciones de 2027: tocó un máximo a 45%, ahora está en 29,5%",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Baja la tasa para cruzar las elecciones de 2027: tocó un máximo a 45%, ahora está en 29,5%",
-      "url": "https://www.cronista.com/finanzas-mercados/baja-la-tasa-para-cruzar-las-elecciones-2027-toco-un-maximo-a-45-ahora-esta-en-295/",
-      "fecha": "2026-12-22T12:36:08.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "El consumidor argentino cambió: el desafío de la industria alimenticia para seguir creciendo",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "El consumidor argentino cambió: el desafío de la industria alimenticia para seguir creciendo",
-      "url": "https://www.infobae.com/opinion/2026/12/22/el-consumidor-argentino-cambio-el-desafio-de-la-industria-alimenticia-para-seguir-creciendo/",
-      "fecha": "2026-12-22T11:49:06.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "El dólar oficial vuelve a la mira de la city luego de tres subas consecutivas y en la antesala de los pagos de deuda",
+    "titulo": "Financiamiento pyme: las tasas quebraron una racha de cuatro meses de subas y volvieron al 27% anual",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "El dólar oficial vuelve a la mira de la city luego de tres subas consecutivas y en la antesala de los pagos de deuda",
-      "url": "https://www.ambito.com/finanzas/el-dolar-oficial-vuelve-la-mira-la-city-luego-tres-subas-consecutivas-y-la-antesala-los-pagos-deuda-n6358438",
-      "fecha": "2026-12-22T11:32:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "La apuesta del Gurú del Blue para 2027: el futuro del dólar y las inversiones que podrían salir ganando",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "La apuesta del Gurú del Blue para 2027: el futuro del dólar y las inversiones que podrían salir ganando",
-      "url": "https://www.cronista.com/finanzas-mercados/la-apuesta-del-guru-del-blue-para-2027-el-futuro-del-dolar-y-las-inversiones-que-podrian-salir-ganando/",
-      "fecha": "2026-12-22T11:04:13.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "Consumo deprimido: luego de otro año de caída en las ventas, los analistas no esperan un repunte en 2027",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Consumo deprimido: luego de otro año de caída en las ventas, los analistas no esperan un repunte en 2027",
-      "url": "https://www.ambito.com/economia/consumo-deprimido-luego-otro-ano-caida-las-ventas-los-analistas-no-esperan-un-repunte-2027-n6357078",
-      "fecha": "2026-12-22T10:00:00.000Z"
+      "titulo": "Financiamiento pyme: las tasas quebraron una racha de cuatro meses de subas y volvieron al 27% anual",
+      "url": "https://www.ambito.com/finanzas/financiamiento-pyme-las-tasas-quebraron-una-racha-cuatro-meses-subas-y-volvieron-al-27-anual-n6358767",
+      "fecha": "2026-12-22T21:16:00.000Z"
      }
     ]
    }
   ]
  },
  "mundo": {
-  "delDia": [
-   {
-    "tema": "Acciones",
-    "titulo": "Los futuros de Wall Street caen por nuevas restricciones a los chips y se enfrían las expectativas de un rally navideño",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Los futuros de Wall Street caen por nuevas restricciones a los chips y se enfrían las expectativas de un rally navideño",
-      "url": "https://www.ambito.com/finanzas/los-futuros-wall-street-caen-nuevas-restricciones-los-chips-y-se-enfrian-las-expectativas-un-rally-navideno-n6358478",
-      "fecha": "2026-12-22T12:10:00.000Z"
-     },
-     {
-      "medio": "Investing.com",
-      "titulo": "Los futuros del Nasdaq caen; el Congreso aprueba nuevas restricciones a la exportación de chips",
-      "url": "https://es.investing.com/news/economy-news/futuros-del-nasdaq-caen-el-congreso-aprueba-nuevas-restricciones-a-exportacion-de-chips-3972292",
-      "fecha": "2026-12-22T09:03:29.000Z"
-     }
-    ]
-   }
-  ],
+  "delDia": [],
   "resto": [
    {
-    "tema": "Fiscal e impuestos",
-    "titulo": "Súper martes en el Congreso: Diputados tratará el Presupuesto 2027 y Súper RIGI y el Senado el acuerdo con EE.UU.",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Súper martes en el Congreso: Diputados tratará el Presupuesto 2027 y Súper RIGI y el Senado el acuerdo con EE.UU.",
-      "url": "https://www.cronista.com/economia-politica/super-martes-en-el-congreso-diputados-tratara-el-presupuesto-2027-y-super-rigi-y-el-senado-el-acuerdo-con-eeuu/",
-      "fecha": "2026-12-22T12:23:53.000Z"
-     }
-    ]
-   },
-   {
     "tema": "Acciones",
-    "titulo": "¿El rally de Navidad en pausa? Los bajistas en acciones de EE. UU. no ceden",
+    "titulo": "Los futuros de las acciones de EE.UU. se estabilizan tras las caídas por restricciones a chips de IA",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "¿El rally de Navidad en pausa? Los bajistas en acciones de EE. UU. no ceden",
-      "url": "https://es.investing.com/news/stock-market-news/el-rally-de-navidad-en-pausa-los-bajistas-en-acciones-de-ee-uu-no-ceden-3972476",
-      "fecha": "2026-12-22T11:49:31.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Bonos y riesgo país",
-    "titulo": "Los rendimientos de los bonos de la eurozona suben ante las expectativas de subidas de tipos del BCE",
-    "notas": [
-     {
-      "medio": "Investing.com",
-      "titulo": "Los rendimientos de los bonos de la eurozona suben ante las expectativas de subidas de tipos del BCE",
-      "url": "https://es.investing.com/news/economy-news/los-rendimientos-de-los-bonos-de-la-eurozona-suben-ante-las-expectativas-de-subidas-de-tipos-del-bce-3972471",
-      "fecha": "2026-12-22T11:47:13.000Z"
+      "titulo": "Los futuros de las acciones de EE.UU. se estabilizan tras las caídas por restricciones a chips de IA",
+      "url": "https://es.investing.com/news/stock-market-news/los-futuros-de-las-acciones-de-eeuu-se-estabilizan-tras-las-caidas-por-restricciones-a-chips-de-ia-3973213",
+      "fecha": "2026-12-23T00:28:01.000Z"
      }
     ]
    },
    {
     "tema": "Mundo",
-    "titulo": "China amenaza con represalias a EEUU por las restricciones a la exportación de chips: ¿cómo podría responder?",
+    "titulo": "Trump muestra escepticismo ante el proyecto de ley de exportación de chips",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "China amenaza con represalias a EEUU por las restricciones a la exportación de chips: ¿cómo podría responder?",
-      "url": "https://www.ambito.com/economia/china-amenaza-represalias-eeuu-las-restricciones-la-exportacion-chips-como-podria-responder-n6358450",
-      "fecha": "2026-12-22T11:44:00.000Z"
+      "medio": "Investing.com",
+      "titulo": "Trump muestra escepticismo ante el proyecto de ley de exportación de chips",
+      "url": "https://es.investing.com/news/stock-market-news/trump-muestra-escepticismo-ante-el-proyecto-de-ley-de-exportacion-de-chips-3973157",
+      "fecha": "2026-12-22T23:01:42.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Acciones",
+    "titulo": "Las acciones cripto suben mientras Bitcoin repunta por investigación cuántica de Anthropic",
+    "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "Las acciones cripto suben mientras Bitcoin repunta por investigación cuántica de Anthropic",
+      "url": "https://es.investing.com/news/stock-market-news/las-acciones-cripto-suben-mientras-bitcoin-repunta-por-investigacion-cuantica-de-anthropic-3973132",
+      "fecha": "2026-12-22T22:34:22.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Mundo",
+    "titulo": "Vaca Muerta: YPF y Shell presentaron un RIGI por USD 23.000 millones para explotar petróleo no convencional",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Vaca Muerta: YPF y Shell presentaron un RIGI por USD 23.000 millones para explotar petróleo no convencional",
+      "url": "https://www.infobae.com/economia/2026/12/22/vaca-muerta-ypf-y-shell-presentaron-un-rigi-por-usd-23000-millones-para-explotar-petroleo-no-convencional/",
+      "fecha": "2026-12-22T22:27:39.000Z"
      }
     ]
    }
