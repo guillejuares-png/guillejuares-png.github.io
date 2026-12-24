@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-24T01:48:16.611Z",
+ "actualizado": "2026-12-24T12:49:33.916Z",
  "horas": 24,
- "leidas": 86,
+ "leidas": 71,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -13,43 +13,19 @@
   "delDia": [
    {
     "tema": "Bonos y riesgo país",
-    "titulo": "El MSCI Merval cortó una racha de 4 subas en fila y el riesgo país volvió a cerrar debajo de los 800 puntos",
+    "titulo": "¿Pasó la volatilidad del riesgo país?: las señales del mercado entre la cautela y la recuperación de los bonos",
     "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "¿Pasó la volatilidad del riesgo país?: las señales del mercado entre la cautela y la recuperación de los bonos",
+      "url": "https://www.infobae.com/economia/2026/12/24/paso-la-volatilidad-del-riesgo-pais-las-senales-del-mercado-entre-la-cautela-y-la-recuperacion-de-los-bonos/",
+      "fecha": "2026-12-24T04:57:30.000Z"
+     },
      {
       "medio": "Ámbito",
       "titulo": "El MSCI Merval cortó una racha de 4 subas en fila y el riesgo país volvió a cerrar debajo de los 800 puntos",
       "url": "https://www.ambito.com/finanzas/los-bonos-dolares-operan-disparidad-y-el-riesgo-pais-se-mantiene-al-filo-los-800-puntos-n6359058",
       "fecha": "2026-12-23T21:53:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "El riesgo país volvió a acercarse a los 800 puntos y las acciones argentinas cortaron la racha alcista",
-      "url": "https://www.infobae.com/economia/2026/12/23/el-riesgo-pais-volvio-a-acercarse-a-los-800-puntos-y-las-acciones-argentinas-cortaron-la-racha-alcista/",
-      "fecha": "2026-12-23T21:49:47.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "Caputo planea recomprar deuda y la City anticipa una drástica caída del riesgo país: los escenarios posibles",
-      "url": "https://www.cronista.com/finanzas-mercados/caputo-planea-recomprar-deuda-la-city-anticipa-drastica-caida-del-riesgo-pais-aunque-con-un-atenuante/",
-      "fecha": "2026-12-23T11:05:59.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "El Gobierno aclaró que no usará el swap con China para pagar la deuda de enero: de dónde saldrán los dólares",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "El Gobierno aclaró que no usará el swap con China para pagar la deuda de enero: de dónde saldrán los dólares",
-      "url": "https://www.ambito.com/finanzas/el-gobierno-aclaro-que-no-usara-el-swap-china-pagar-la-deuda-enero-donde-saldran-los-dolares-n6359332",
-      "fecha": "2026-12-23T23:16:00.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "Swap con China: la letra chica que el BCRA mantiene bajo llave",
-      "url": "https://www.cronista.com/finanzas-mercados/swap-con-china-la-letra-chica-que-el-bcra-mantiene-bajo-llave/",
-      "fecha": "2026-12-23T12:30:22.000Z"
      }
     ]
    },
@@ -74,74 +50,74 @@
   ],
   "resto": [
    {
-    "tema": "Tasas",
-    "titulo": "Ni plazo fijo ni dólar: cómo ganar pesos extra durante los feriados de Navidad y Año Nuevo",
+    "tema": "Acciones",
+    "titulo": "Vaca Muerta: el anuncio de Caputo que podría disparar la rentabilidad de una petrolera y duplicar el valor de sus acciones",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Ni plazo fijo ni dólar: cómo ganar pesos extra durante los feriados de Navidad y Año Nuevo",
-      "url": "https://www.ambito.com/finanzas/ni-plazo-fijo-ni-dolar-como-ganar-pesos-extra-los-feriados-navidad-y-ano-nuevo-n6359214",
-      "fecha": "2026-12-23T22:10:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "El consumo cayó 0,3% en noviembre y se contrajo casi 2% en doce meses, según la entidad que agrupa a los comerciantes",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "El consumo cayó 0,3% en noviembre y se contrajo casi 2% en doce meses, según la entidad que agrupa a los comerciantes",
-      "url": "https://www.infobae.com/economia/2026/12/23/el-consumo-cayo-03-en-noviembre-y-se-contrajo-casi-2-en-doce-meses-segun-la-entidad-que-agrupa-a-los-comerciantes/",
-      "fecha": "2026-12-23T21:40:12.000Z"
+      "medio": "El Cronista",
+      "titulo": "Vaca Muerta: el anuncio de Caputo que podría disparar la rentabilidad de una petrolera y duplicar el valor de sus acciones",
+      "url": "https://www.cronista.com/finanzas-mercados/vaca-muerta-el-anuncio-de-caputo-que-podria-disparar-la-rentabilidad-de-una-petrolera-y-duplicar-el-valor-de-sus-acciones/",
+      "fecha": "2026-12-24T12:33:51.000Z"
      }
     ]
    },
    {
     "tema": "Fiscal e impuestos",
-    "titulo": "Más presión sobre las pymes: ARCA fiscaliza retenciones a las exportaciones de servicios entre 2019 y 2021",
+    "titulo": "Se podrá solicitar la devolución del 30% de impuestos por gastos en el exterior: quiénes están habilitados y cómo hacer el trámite",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Se podrá solicitar la devolución del 30% de impuestos por gastos en el exterior: quiénes están habilitados y cómo hacer el trámite",
+      "url": "https://www.infobae.com/economia/2026/12/24/se-podra-solicitar-la-devolucion-del-30-de-impuestos-por-gastos-en-el-exterior-quienes-estan-habilitados-y-como-hacer-el-tramite/",
+      "fecha": "2026-12-24T11:15:06.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Tasas",
+    "titulo": "Mercados emergentes: anticipan un ingreso de capitales de u$s1,39 billones en 2027, pese a las mayores tasas",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Más presión sobre las pymes: ARCA fiscaliza retenciones a las exportaciones de servicios entre 2019 y 2021",
-      "url": "https://www.ambito.com/economia/mas-presion-las-pymes-arca-fiscaliza-retenciones-las-exportaciones-servicios-2019-y-2021-n6359206",
-      "fecha": "2026-12-23T21:27:00.000Z"
+      "titulo": "Mercados emergentes: anticipan un ingreso de capitales de u$s1,39 billones en 2027, pese a las mayores tasas",
+      "url": "https://www.ambito.com/finanzas/mercados-emergentes-anticipan-un-ingreso-capitales-us139-billones-2027-pese-las-mayores-tasas-n6359322",
+      "fecha": "2026-12-24T10:00:00.000Z"
      }
     ]
    },
    {
     "tema": "Acciones",
-    "titulo": "Cayeron las acciones argentinas, en el tramo final de un diciembre ganador",
+    "titulo": "Cedear: Morgan Stanley proyecta un salto de casi 56% para este titán de internet",
     "notas": [
      {
-      "medio": "Infobae",
-      "titulo": "Cayeron las acciones argentinas, en el tramo final de un diciembre ganador",
-      "url": "https://www.infobae.com/economia/2026/12/23/las-acciones-y-los-bonos-argentinos-operan-estables-en-el-tramo-final-de-un-diciembre-ganador/",
-      "fecha": "2026-12-23T21:18:36.000Z"
+      "medio": "El Cronista",
+      "titulo": "Cedear: Morgan Stanley proyecta un salto de casi 56% para este titán de internet",
+      "url": "https://www.cronista.com/finanzas-mercados/cedear-morgan-stanley-proyecta-un-salto-de-casi-56-para-este-titan-de-internet/",
+      "fecha": "2026-12-24T09:00:00.000Z"
      }
     ]
    },
    {
-    "tema": "Fiscal e impuestos",
-    "titulo": "Turismo: los viajes de argentinos al exterior cayeron un 8% en noviembre, pero se mantuvo el déficit",
+    "tema": "Dólar",
+    "titulo": "El Banco Central cierra 2026 con compra récord de dólares, pero una gran incógnita se cierne sobre el año electoral",
     "notas": [
      {
-      "medio": "La Nación",
-      "titulo": "Turismo: los viajes de argentinos al exterior cayeron un 8% en noviembre, pero se mantuvo el déficit",
-      "url": "https://www.lanacion.com.ar/economia/turismo-los-viajes-de-argentinos-al-exterior-cayeron-un-8-en-noviembre-pero-se-mantuvo-el-deficit-nid23122026/",
-      "fecha": "2026-12-23T21:07:41.000Z"
+      "medio": "Infobae",
+      "titulo": "El Banco Central cierra 2026 con compra récord de dólares, pero una gran incógnita se cierne sobre el año electoral",
+      "url": "https://www.infobae.com/economia/2026/12/24/el-banco-central-cierra-2026-con-compra-record-de-dolares-pero-una-gran-incognita-se-cierne-sobre-el-ano-electoral/",
+      "fecha": "2026-12-24T04:59:13.000Z"
      }
     ]
    },
    {
     "tema": "BCRA y reservas",
-    "titulo": "Las reservas del BCRA treparon casi u$s570 millones y tocaron otro máximo desde 2019 tras desembolso del BID",
+    "titulo": "El BCRA lanzó una moneda conmemorativa de uno de los destinos más populares del país: cómo es y dónde conseguirla",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Las reservas del BCRA treparon casi u$s570 millones y tocaron otro máximo desde 2019 tras desembolso del BID",
-      "url": "https://www.ambito.com/finanzas/las-reservas-del-bcra-treparon-casi-us570-millones-y-tocaron-otro-maximo-2019-desembolso-del-bid-n6359296",
-      "fecha": "2026-12-23T21:02:00.000Z"
+      "medio": "Infobae",
+      "titulo": "El BCRA lanzó una moneda conmemorativa de uno de los destinos más populares del país: cómo es y dónde conseguirla",
+      "url": "https://www.infobae.com/economia/2026/12/24/el-bcra-lanzo-una-moneda-conmemorativa-de-uno-de-los-destinos-mas-populares-del-pais-como-es-y-donde-conseguirla/",
+      "fecha": "2026-12-24T04:58:09.000Z"
      }
     ]
    }
@@ -150,70 +126,70 @@
  "mundo": {
   "delDia": [
    {
-    "tema": "Mundo",
-    "titulo": "China evalúa imponer nuevas restricciones a las tierras raras como respuesta a las leyes de EEUU sobre chips",
+    "tema": "Acciones",
+    "titulo": "Acciones de tierras raras caen por tregua comercial entre EE.UU. y China",
     "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "Acciones de tierras raras caen por tregua comercial entre EE.UU. y China",
+      "url": "https://es.investing.com/news/stock-market-news/acciones-de-tierras-raras-caen-por-tregua-comercial-entre-eeuu-y-china-3974266",
+      "fecha": "2026-12-24T12:17:23.000Z"
+     },
      {
       "medio": "Ámbito",
       "titulo": "China evalúa imponer nuevas restricciones a las tierras raras como respuesta a las leyes de EEUU sobre chips",
       "url": "https://www.ambito.com/economia/china-evalua-imponer-nuevas-restricciones-las-tierras-raras-como-respuesta-las-leyes-eeuu-chips-n6358991",
       "fecha": "2026-12-23T13:22:00.000Z"
-     },
-     {
-      "medio": "Investing.com",
-      "titulo": "China estudia prohibir exportaciones de tierras raras en represalia por ley de chips de EE.UU.",
-      "url": "https://es.investing.com/news/economy-news/china-estudia-prohibir-exportaciones-de-tierras-raras-en-represalia-por-ley-de-chips-de-eeuu-3973399",
-      "fecha": "2026-12-23T08:55:12.000Z"
      }
     ]
    }
   ],
   "resto": [
    {
-    "tema": "Bonos y riesgo país",
-    "titulo": "Japón planea más que duplicar la emisión de bonos minoristas en 2027",
+    "tema": "Acciones",
+    "titulo": "Los futuros de las acciones de Canadá suben en Nochebuena",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Japón planea más que duplicar la emisión de bonos minoristas en 2027",
-      "url": "https://es.investing.com/news/economy-news/japon-planea-mas-que-duplicar-la-emision-de-bonos-minoristas-en-2027-3974121",
-      "fecha": "2026-12-24T01:26:57.000Z"
+      "titulo": "Los futuros de las acciones de Canadá suben en Nochebuena",
+      "url": "https://es.investing.com/news/stock-market-news/los-futuros-de-las-acciones-de-canada-suben-en-nochebuena-3974285",
+      "fecha": "2026-12-24T12:07:37.000Z"
      }
     ]
    },
    {
     "tema": "Acciones",
-    "titulo": "Los futuros de las acciones de EE.UU. se estabilizan tras las ganancias en Wall Street",
+    "titulo": "El 92% que preocupa a Milei: dos gigantes de Wall Street ponen la lupa sobre los motores apagados de la economía",
     "notas": [
      {
-      "medio": "Investing.com",
-      "titulo": "Los futuros de las acciones de EE.UU. se estabilizan tras las ganancias en Wall Street",
-      "url": "https://es.investing.com/news/stock-market-news/los-futuros-de-las-acciones-de-eeuu-se-estabilizan-tras-las-ganancias-en-wall-street-3974114",
-      "fecha": "2026-12-24T01:13:56.000Z"
+      "medio": "El Cronista",
+      "titulo": "El 92% que preocupa a Milei: dos gigantes de Wall Street ponen la lupa sobre los motores apagados de la economía",
+      "url": "https://www.cronista.com/finanzas-mercados/el-92-que-preocupa-a-milei-dos-gigantes-de-wall-street-ponen-la-lupa-sobre-los-motores-apagados-de-la-economia/",
+      "fecha": "2026-12-24T11:08:01.000Z"
      }
     ]
    },
    {
-    "tema": "Dólar",
-    "titulo": "SK Hynix invertirá 10.000 millones de dólares en IA y semiconductores",
+    "tema": "Mundo",
+    "titulo": "El BCE probablemente pausará las subidas de tipos en su próxima reunión",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "SK Hynix invertirá 10.000 millones de dólares en IA y semiconductores",
-      "url": "https://es.investing.com/news/stock-market-news/sk-hynix-invertira-10000-millones-de-dolares-en-ia-y-semiconductores-3974071",
-      "fecha": "2026-12-23T23:58:20.000Z"
+      "titulo": "El BCE probablemente pausará las subidas de tipos en su próxima reunión",
+      "url": "https://es.investing.com/news/economy-news/el-bce-probablemente-pausara-las-subidas-de-tipos-en-su-proxima-reunion-3974224",
+      "fecha": "2026-12-24T10:37:21.000Z"
      }
     ]
    },
    {
-    "tema": "Acciones",
-    "titulo": "Rally de Papá Noel: las acciones de América Latina superan al S&P 500 y se destacan en el cierre del año",
+    "tema": "Inflación",
+    "titulo": "La inflación en EE.UU. se mantiene elevada y se prorroga la tregua comercial Washington-Pekín",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Rally de Papá Noel: las acciones de América Latina superan al S&P 500 y se destacan en el cierre del año",
-      "url": "https://www.ambito.com/finanzas/rally-papa-noel-las-acciones-america-latina-superan-al-sp-500-y-se-destacan-el-cierre-del-ano-n6359164",
-      "fecha": "2026-12-23T23:10:00.000Z"
+      "medio": "Investing.com",
+      "titulo": "La inflación en EE.UU. se mantiene elevada y se prorroga la tregua comercial Washington-Pekín",
+      "url": "https://es.investing.com/news/economy-news/la-inflacion-en-eeuu-se-mantiene-elevada-y-se-prorroga-la-tregua-comercial-washingtonpekin-3974205",
+      "fecha": "2026-12-24T09:02:51.000Z"
      }
     ]
    }
