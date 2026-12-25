@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-25T01:46:19.873Z",
+ "actualizado": "2026-12-25T12:45:03.087Z",
  "horas": 24,
- "leidas": 40,
+ "leidas": 44,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -26,24 +26,6 @@
       "titulo": "Subieron los depósitos en dólares y superaron la barrera de los US$45.000 millones",
       "url": "https://www.lanacion.com.ar/economia/los-depositos-en-dolares-subieron-en-mas-de-us2200-millones-en-poco-mas-de-un-mes-nid24122026/",
       "fecha": "2026-12-24T17:17:23.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Bonos y riesgo país",
-    "titulo": "El MSCI Merval creció, los ADRs operaron mixtos y el riesgo país se mantuvo cerca de los 800 puntos",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "El MSCI Merval creció, los ADRs operaron mixtos y el riesgo país se mantuvo cerca de los 800 puntos",
-      "url": "https://www.ambito.com/finanzas/los-adrs-operan-dispares-la-vispera-navidena-y-el-riesgo-pais-se-acerca-los-800-puntos-n6359478",
-      "fecha": "2026-12-24T20:04:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "¿Pasó la volatilidad del riesgo país?: las señales del mercado entre la cautela y la recuperación de los bonos",
-      "url": "https://www.infobae.com/economia/2026/12/24/paso-la-volatilidad-del-riesgo-pais-las-senales-del-mercado-entre-la-cautela-y-la-recuperacion-de-los-bonos/",
-      "fecha": "2026-12-24T04:57:30.000Z"
      }
     ]
    },
@@ -86,6 +68,66 @@
   ],
   "resto": [
    {
+    "tema": "Bonos y riesgo país",
+    "titulo": "¿Peor que Venezuela? La comparación que golpea a los bonos argentinos y expone el costo de la desconfianza",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "¿Peor que Venezuela? La comparación que golpea a los bonos argentinos y expone el costo de la desconfianza",
+      "url": "https://www.cronista.com/finanzas-mercados/peor-que-venezuela-la-comparacion-que-golpea-a-los-bonos-argentinos-y-expone-el-costo-de-la-desconfianza/",
+      "fecha": "2026-12-25T11:32:21.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Dólar: la triple amenaza que podría complicar los planes de Caputo para acumular reservas",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Dólar: la triple amenaza que podría complicar los planes de Caputo para acumular reservas",
+      "url": "https://www.cronista.com/finanzas-mercados/dolar-la-triple-amenaza-que-podria-complicar-los-planes-de-caputo-para-acumular-reservas/",
+      "fecha": "2026-12-25T11:21:02.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "50 frases históricas de la economía argentina que marcaron época: de \"el que apuesta al dólar pierde\" a \"no hay plata\"",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "50 frases históricas de la economía argentina que marcaron época: de \"el que apuesta al dólar pierde\" a \"no hay plata\"",
+      "url": "https://www.ambito.com/economia/50-frases-historicas-la-argentina-que-marcaron-epoca-el-que-apuesta-al-dolar-pierde-no-hay-plata-n6356132",
+      "fecha": "2026-12-25T11:00:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "Acciones y bonos cierran un año para el olvido: ¿cuáles son las chances de recuperación en 2027?",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Acciones y bonos cierran un año para el olvido: ¿cuáles son las chances de recuperación en 2027?",
+      "url": "https://www.infobae.com/economia/2026/12/25/acciones-y-bonos-cierran-un-ano-para-el-olvido-cuales-son-las-chances-de-recuperacion-en-2027/",
+      "fecha": "2026-12-25T03:37:02.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "La economía cerrará 2026 estancada y según especialistas afronta un 2027 de crecimiento acotado",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "La economía cerrará 2026 estancada y según especialistas afronta un 2027 de crecimiento acotado",
+      "url": "https://www.infobae.com/economia/2026/12/25/la-economia-cerrara-2026-estancada-y-segun-especialistas-afronta-un-2027-de-crecimiento-acotado/",
+      "fecha": "2026-12-25T03:35:34.000Z"
+     }
+    ]
+   },
+   {
     "tema": "Mundo",
     "titulo": "China pierde impulso y Argentina enciende una alerta por sus exportaciones: qué sectores pueden sentir el impacto",
     "notas": [
@@ -96,66 +138,6 @@
       "fecha": "2026-12-24T21:42:23.000Z"
      }
     ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "Industria: solo una rama logró crecer en los tres años de la gestión Milei, ¿cuál es el desafío de cara a 2027?",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Industria: solo una rama logró crecer en los tres años de la gestión Milei, ¿cuál es el desafío de cara a 2027?",
-      "url": "https://www.ambito.com/economia/industria-solo-una-rama-logro-crecer-los-tres-anos-la-gestion-milei-cual-es-el-desafio-cara-2027-n6359592",
-      "fecha": "2026-12-24T21:06:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "BCRA y reservas",
-    "titulo": "La Bolsa porteña subió en una rueda reducida y las reservas rozaron los USD 53.000 millones por primera vez desde 2019",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "La Bolsa porteña subió en una rueda reducida y las reservas rozaron los USD 53.000 millones por primera vez desde 2019",
-      "url": "https://www.infobae.com/economia/2026/12/24/la-bolsa-portena-subio-en-una-rueda-reducida-y-las-reservas-rozaron-los-usd-53000-millones-por-primera-vez-desde-2019/",
-      "fecha": "2026-12-24T20:35:03.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "Dólar: pese a nulas compras del BCRA, el oficial alcanzó los $1.630 y las reservas rozaron los u$s53.000 millones",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Dólar: pese a nulas compras del BCRA, el oficial alcanzó los $1.630 y las reservas rozaron los u$s53.000 millones",
-      "url": "https://www.ambito.com/finanzas/dolar-pese-nulas-compras-del-bcra-el-oficial-alcanzo-los-1630-y-las-reservas-rozaron-los-us53000-millones-n6359585",
-      "fecha": "2026-12-24T20:33:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "BCRA y reservas",
-    "titulo": "Las acciones argentinas extendieron el rebote y las reservas brutas del BCRA cerraron en el nivel más alto desde 2019",
-    "notas": [
-     {
-      "medio": "La Nación",
-      "titulo": "Las acciones argentinas extendieron el rebote y las reservas brutas del BCRA cerraron en el nivel más alto desde 2019",
-      "url": "https://www.lanacion.com.ar/economia/las-acciones-argentinas-extienden-el-rebote-en-una-rueda-reducida-por-nochebuena-nid24122026/",
-      "fecha": "2026-12-24T20:26:40.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Tasas",
-    "titulo": "Las tasas en pesos le volvieron a ganar al dólar por tercer año consecutivo",
-    "notas": [
-     {
-      "medio": "La Nación",
-      "titulo": "Las tasas en pesos le volvieron a ganar al dólar por tercer año consecutivo",
-      "url": "https://www.lanacion.com.ar/economia/las-tasas-en-pesos-le-volvieron-a-ganar-al-dolar-por-tercer-ano-consecutivo-nid24122026/",
-      "fecha": "2026-12-24T20:00:28.000Z"
-     }
-    ]
    }
   ]
  },
@@ -163,50 +145,50 @@
   "delDia": [],
   "resto": [
    {
-    "tema": "Acciones",
-    "titulo": "Wall Street registró ganancias en el inicio del rally navideño, tras la tregua comercial entre EEUU y China",
+    "tema": "Bonos y riesgo país",
+    "titulo": "Quiénes son los \"vigilantes de los bonos\" y por qué podrían desatar la próxima crisis en Wall Street",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Wall Street registró ganancias en el inicio del rally navideño, tras la tregua comercial entre EEUU y China",
-      "url": "https://www.ambito.com/finanzas/las-bolsas-europeas-suben-la-tregua-comercial-eeuu-y-china-y-cae-el-petroleo-n6359406",
-      "fecha": "2026-12-24T19:33:00.000Z"
+      "titulo": "Quiénes son los \"vigilantes de los bonos\" y por qué podrían desatar la próxima crisis en Wall Street",
+      "url": "https://www.ambito.com/finanzas/quienes-son-los-vigilantes-los-bonos-y-que-podrian-desatar-la-proxima-crisis-wall-street-n6357790",
+      "fecha": "2026-12-25T11:00:00.000Z"
      }
     ]
    },
    {
     "tema": "Bonos y riesgo país",
-    "titulo": "Las acciones y los bonos operaron con leves alzas, en una sesión positiva para Wall Street",
+    "titulo": "Oro rojo: el tesoro que una familia cultiva en una tierra de petróleo y minería",
     "notas": [
      {
-      "medio": "Infobae",
-      "titulo": "Las acciones y los bonos operaron con leves alzas, en una sesión positiva para Wall Street",
-      "url": "https://www.infobae.com/economia/2026/12/24/las-acciones-argentinas-operan-con-leves-alzas-en-una-sesion-positiva-para-wall-street/",
-      "fecha": "2026-12-24T19:19:42.000Z"
+      "medio": "La Nación",
+      "titulo": "Oro rojo: el tesoro que una familia cultiva en una tierra de petróleo y minería",
+      "url": "https://www.lanacion.com.ar/economia/campo/oro-rojo-el-tesoro-que-una-familia-cultiva-en-una-tierra-de-petroleo-y-mineria-nid25122026/",
+      "fecha": "2026-12-25T10:00:00.000Z"
      }
     ]
    },
    {
     "tema": "Mundo",
-    "titulo": "El dato que explica por qué el bitcoin podría llegar a repuntar el año que viene",
+    "titulo": "China advierte de \"contramedidas\" ante las nuevas normas de exportación de chips de EE.UU.",
     "notas": [
      {
-      "medio": "La Nación",
-      "titulo": "El dato que explica por qué el bitcoin podría llegar a repuntar el año que viene",
-      "url": "https://www.lanacion.com.ar/economia/IA/el-dato-que-explica-por-que-el-bitcoin-podria-llegar-a-repuntar-el-ano-que-viene-nid24122026/",
-      "fecha": "2026-12-24T18:48:24.000Z"
+      "medio": "Investing.com",
+      "titulo": "China advierte de \"contramedidas\" ante las nuevas normas de exportación de chips de EE.UU.",
+      "url": "https://es.investing.com/news/economy-news/china-advierte-de-contramedidas-ante-las-nuevas-normas-de-exportacion-de-chips-de-eeuu-3974497",
+      "fecha": "2026-12-25T08:49:48.000Z"
      }
     ]
    },
    {
-    "tema": "Acciones",
-    "titulo": "S&P 500 y acciones de chips caen tras anuncio de Trump sobre ley de exportación",
+    "tema": "Actividad y empleo",
+    "titulo": "China planea aumentar el gasto fiscal en 2027 para impulsar el crecimiento",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "S&P 500 y acciones de chips caen tras anuncio de Trump sobre ley de exportación",
-      "url": "https://es.investing.com/news/stock-market-news/sp-500-y-acciones-de-chips-caen-tras-anuncio-de-trump-sobre-ley-de-exportacion-3974454",
-      "fecha": "2026-12-24T18:05:13.000Z"
+      "titulo": "China planea aumentar el gasto fiscal en 2027 para impulsar el crecimiento",
+      "url": "https://es.investing.com/news/stock-market-news/china-planea-aumentar-el-gasto-fiscal-en-2027-para-impulsar-el-crecimiento-93CH-3974490",
+      "fecha": "2026-12-25T06:19:15.000Z"
      }
     ]
    }
