@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-24T12:49:33.916Z",
+ "actualizado": "2026-12-25T01:46:19.873Z",
  "horas": 24,
- "leidas": 71,
+ "leidas": 40,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -12,184 +12,201 @@
  "local": {
   "delDia": [
    {
-    "tema": "Bonos y riesgo país",
-    "titulo": "¿Pasó la volatilidad del riesgo país?: las señales del mercado entre la cautela y la recuperación de los bonos",
+    "tema": "Dólar",
+    "titulo": "Los depósitos privados en dólares superaron los USD 45.000 millones y marcaron un nuevo récord desde la convertibilidad",
     "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Los depósitos privados en dólares superaron los USD 45.000 millones y marcaron un nuevo récord desde la convertibilidad",
+      "url": "https://www.infobae.com/economia/2026/12/24/los-depositos-privados-en-dolares-superaron-los-usd-45000-millones-y-marcaron-un-nuevo-record-desde-la-convertibilidad/",
+      "fecha": "2026-12-24T20:34:14.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "Subieron los depósitos en dólares y superaron la barrera de los US$45.000 millones",
+      "url": "https://www.lanacion.com.ar/economia/los-depositos-en-dolares-subieron-en-mas-de-us2200-millones-en-poco-mas-de-un-mes-nid24122026/",
+      "fecha": "2026-12-24T17:17:23.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "El MSCI Merval creció, los ADRs operaron mixtos y el riesgo país se mantuvo cerca de los 800 puntos",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "El MSCI Merval creció, los ADRs operaron mixtos y el riesgo país se mantuvo cerca de los 800 puntos",
+      "url": "https://www.ambito.com/finanzas/los-adrs-operan-dispares-la-vispera-navidena-y-el-riesgo-pais-se-acerca-los-800-puntos-n6359478",
+      "fecha": "2026-12-24T20:04:00.000Z"
+     },
      {
       "medio": "Infobae",
       "titulo": "¿Pasó la volatilidad del riesgo país?: las señales del mercado entre la cautela y la recuperación de los bonos",
       "url": "https://www.infobae.com/economia/2026/12/24/paso-la-volatilidad-del-riesgo-pais-las-senales-del-mercado-entre-la-cautela-y-la-recuperacion-de-los-bonos/",
       "fecha": "2026-12-24T04:57:30.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "El MSCI Merval cortó una racha de 4 subas en fila y el riesgo país volvió a cerrar debajo de los 800 puntos",
-      "url": "https://www.ambito.com/finanzas/los-bonos-dolares-operan-disparidad-y-el-riesgo-pais-se-mantiene-al-filo-los-800-puntos-n6359058",
-      "fecha": "2026-12-23T21:53:00.000Z"
      }
     ]
    },
    {
-    "tema": "Tasas",
-    "titulo": "Plazo fijo: cuánto ganás al invertir $1.000.000 tras el aumento de las tasas",
+    "tema": "Actividad y empleo",
+    "titulo": "Salarios: Aceiteros acordó en paritaria un sueldo mínimo de $2,9 millones",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Plazo fijo: cuánto ganás al invertir $1.000.000 tras el aumento de las tasas",
-      "url": "https://www.ambito.com/economia/plazo-fijo-cuanto-ganas-al-invertir-1000000-el-aumento-las-tasas-n6358982",
-      "fecha": "2026-12-23T21:00:00.000Z"
+      "titulo": "Salarios: Aceiteros acordó en paritaria un sueldo mínimo de $2,9 millones",
+      "url": "https://www.ambito.com/economia/salarios-aceiteros-acordo-paritaria-un-sueldo-minimo-29-millones-n6359522",
+      "fecha": "2026-12-24T17:07:00.000Z"
      },
      {
       "medio": "El Cronista",
-      "titulo": "Más allá del plazo fijo: cinco inversiones que se pueden hacer con $ 10.000",
-      "url": "https://www.cronista.com/finanzas-mercados/mas-alla-del-plazo-fijo-cinco-inversiones-que-se-pueden-hacer-con-10000/",
-      "fecha": "2026-12-23T19:17:33.000Z"
+      "titulo": "Papá Noel llegó a las paritarias: el salario inicial aceitero se acerca a los $ 3 millones",
+      "url": "https://www.cronista.com/economia-politica/papa-noel-llego-a-las-paritarias-el-salario-inicial-aceitero-se-acerca-a-los-3-millones/",
+      "fecha": "2026-12-24T15:47:30.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "BCRA y reservas",
+    "titulo": "El BCRA dispuso asueto para bancos y entidades financieras el 31 de diciembre",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "El BCRA dispuso asueto para bancos y entidades financieras el 31 de diciembre",
+      "url": "https://www.ambito.com/economia/el-bcra-dispuso-feriado-bancos-y-entidades-financieras-el-31-diciembre-n6359441",
+      "fecha": "2026-12-24T14:25:00.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "BCRA dio marcha atrás: dispuso asueto para el 31 de diciembre y los bancos adhieren a la medida",
+      "url": "https://www.cronista.com/finanzas-mercados/el-bcra-dio-marcha-atras-dispuso-asueto-bancario-para-el-31-de-diciembre-e-invito-a-seguirlo/",
+      "fecha": "2026-12-24T13:50:07.000Z"
      }
     ]
    }
   ],
   "resto": [
    {
-    "tema": "Acciones",
-    "titulo": "Vaca Muerta: el anuncio de Caputo que podría disparar la rentabilidad de una petrolera y duplicar el valor de sus acciones",
+    "tema": "Mundo",
+    "titulo": "China pierde impulso y Argentina enciende una alerta por sus exportaciones: qué sectores pueden sentir el impacto",
     "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "Vaca Muerta: el anuncio de Caputo que podría disparar la rentabilidad de una petrolera y duplicar el valor de sus acciones",
-      "url": "https://www.cronista.com/finanzas-mercados/vaca-muerta-el-anuncio-de-caputo-que-podria-disparar-la-rentabilidad-de-una-petrolera-y-duplicar-el-valor-de-sus-acciones/",
-      "fecha": "2026-12-24T12:33:51.000Z"
+      "titulo": "China pierde impulso y Argentina enciende una alerta por sus exportaciones: qué sectores pueden sentir el impacto",
+      "url": "https://www.cronista.com/economia-politica/china-pierde-impulso-y-argentina-enciende-una-alerta-por-sus-exportaciones-que-sectores-pueden-sentir-el-impacto/",
+      "fecha": "2026-12-24T21:42:23.000Z"
      }
     ]
    },
    {
-    "tema": "Fiscal e impuestos",
-    "titulo": "Se podrá solicitar la devolución del 30% de impuestos por gastos en el exterior: quiénes están habilitados y cómo hacer el trámite",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Se podrá solicitar la devolución del 30% de impuestos por gastos en el exterior: quiénes están habilitados y cómo hacer el trámite",
-      "url": "https://www.infobae.com/economia/2026/12/24/se-podra-solicitar-la-devolucion-del-30-de-impuestos-por-gastos-en-el-exterior-quienes-estan-habilitados-y-como-hacer-el-tramite/",
-      "fecha": "2026-12-24T11:15:06.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Tasas",
-    "titulo": "Mercados emergentes: anticipan un ingreso de capitales de u$s1,39 billones en 2027, pese a las mayores tasas",
+    "tema": "Actividad y empleo",
+    "titulo": "Industria: solo una rama logró crecer en los tres años de la gestión Milei, ¿cuál es el desafío de cara a 2027?",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Mercados emergentes: anticipan un ingreso de capitales de u$s1,39 billones en 2027, pese a las mayores tasas",
-      "url": "https://www.ambito.com/finanzas/mercados-emergentes-anticipan-un-ingreso-capitales-us139-billones-2027-pese-las-mayores-tasas-n6359322",
-      "fecha": "2026-12-24T10:00:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Acciones",
-    "titulo": "Cedear: Morgan Stanley proyecta un salto de casi 56% para este titán de internet",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Cedear: Morgan Stanley proyecta un salto de casi 56% para este titán de internet",
-      "url": "https://www.cronista.com/finanzas-mercados/cedear-morgan-stanley-proyecta-un-salto-de-casi-56-para-este-titan-de-internet/",
-      "fecha": "2026-12-24T09:00:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "El Banco Central cierra 2026 con compra récord de dólares, pero una gran incógnita se cierne sobre el año electoral",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "El Banco Central cierra 2026 con compra récord de dólares, pero una gran incógnita se cierne sobre el año electoral",
-      "url": "https://www.infobae.com/economia/2026/12/24/el-banco-central-cierra-2026-con-compra-record-de-dolares-pero-una-gran-incognita-se-cierne-sobre-el-ano-electoral/",
-      "fecha": "2026-12-24T04:59:13.000Z"
+      "titulo": "Industria: solo una rama logró crecer en los tres años de la gestión Milei, ¿cuál es el desafío de cara a 2027?",
+      "url": "https://www.ambito.com/economia/industria-solo-una-rama-logro-crecer-los-tres-anos-la-gestion-milei-cual-es-el-desafio-cara-2027-n6359592",
+      "fecha": "2026-12-24T21:06:00.000Z"
      }
     ]
    },
    {
     "tema": "BCRA y reservas",
-    "titulo": "El BCRA lanzó una moneda conmemorativa de uno de los destinos más populares del país: cómo es y dónde conseguirla",
+    "titulo": "La Bolsa porteña subió en una rueda reducida y las reservas rozaron los USD 53.000 millones por primera vez desde 2019",
     "notas": [
      {
       "medio": "Infobae",
-      "titulo": "El BCRA lanzó una moneda conmemorativa de uno de los destinos más populares del país: cómo es y dónde conseguirla",
-      "url": "https://www.infobae.com/economia/2026/12/24/el-bcra-lanzo-una-moneda-conmemorativa-de-uno-de-los-destinos-mas-populares-del-pais-como-es-y-donde-conseguirla/",
-      "fecha": "2026-12-24T04:58:09.000Z"
+      "titulo": "La Bolsa porteña subió en una rueda reducida y las reservas rozaron los USD 53.000 millones por primera vez desde 2019",
+      "url": "https://www.infobae.com/economia/2026/12/24/la-bolsa-portena-subio-en-una-rueda-reducida-y-las-reservas-rozaron-los-usd-53000-millones-por-primera-vez-desde-2019/",
+      "fecha": "2026-12-24T20:35:03.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Dólar: pese a nulas compras del BCRA, el oficial alcanzó los $1.630 y las reservas rozaron los u$s53.000 millones",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Dólar: pese a nulas compras del BCRA, el oficial alcanzó los $1.630 y las reservas rozaron los u$s53.000 millones",
+      "url": "https://www.ambito.com/finanzas/dolar-pese-nulas-compras-del-bcra-el-oficial-alcanzo-los-1630-y-las-reservas-rozaron-los-us53000-millones-n6359585",
+      "fecha": "2026-12-24T20:33:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "BCRA y reservas",
+    "titulo": "Las acciones argentinas extendieron el rebote y las reservas brutas del BCRA cerraron en el nivel más alto desde 2019",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "Las acciones argentinas extendieron el rebote y las reservas brutas del BCRA cerraron en el nivel más alto desde 2019",
+      "url": "https://www.lanacion.com.ar/economia/las-acciones-argentinas-extienden-el-rebote-en-una-rueda-reducida-por-nochebuena-nid24122026/",
+      "fecha": "2026-12-24T20:26:40.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Tasas",
+    "titulo": "Las tasas en pesos le volvieron a ganar al dólar por tercer año consecutivo",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "Las tasas en pesos le volvieron a ganar al dólar por tercer año consecutivo",
+      "url": "https://www.lanacion.com.ar/economia/las-tasas-en-pesos-le-volvieron-a-ganar-al-dolar-por-tercer-ano-consecutivo-nid24122026/",
+      "fecha": "2026-12-24T20:00:28.000Z"
      }
     ]
    }
   ]
  },
  "mundo": {
-  "delDia": [
-   {
-    "tema": "Acciones",
-    "titulo": "Acciones de tierras raras caen por tregua comercial entre EE.UU. y China",
-    "notas": [
-     {
-      "medio": "Investing.com",
-      "titulo": "Acciones de tierras raras caen por tregua comercial entre EE.UU. y China",
-      "url": "https://es.investing.com/news/stock-market-news/acciones-de-tierras-raras-caen-por-tregua-comercial-entre-eeuu-y-china-3974266",
-      "fecha": "2026-12-24T12:17:23.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "China evalúa imponer nuevas restricciones a las tierras raras como respuesta a las leyes de EEUU sobre chips",
-      "url": "https://www.ambito.com/economia/china-evalua-imponer-nuevas-restricciones-las-tierras-raras-como-respuesta-las-leyes-eeuu-chips-n6358991",
-      "fecha": "2026-12-23T13:22:00.000Z"
-     }
-    ]
-   }
-  ],
+  "delDia": [],
   "resto": [
    {
     "tema": "Acciones",
-    "titulo": "Los futuros de las acciones de Canadá suben en Nochebuena",
+    "titulo": "Wall Street registró ganancias en el inicio del rally navideño, tras la tregua comercial entre EEUU y China",
     "notas": [
      {
-      "medio": "Investing.com",
-      "titulo": "Los futuros de las acciones de Canadá suben en Nochebuena",
-      "url": "https://es.investing.com/news/stock-market-news/los-futuros-de-las-acciones-de-canada-suben-en-nochebuena-3974285",
-      "fecha": "2026-12-24T12:07:37.000Z"
+      "medio": "Ámbito",
+      "titulo": "Wall Street registró ganancias en el inicio del rally navideño, tras la tregua comercial entre EEUU y China",
+      "url": "https://www.ambito.com/finanzas/las-bolsas-europeas-suben-la-tregua-comercial-eeuu-y-china-y-cae-el-petroleo-n6359406",
+      "fecha": "2026-12-24T19:33:00.000Z"
      }
     ]
    },
    {
-    "tema": "Acciones",
-    "titulo": "El 92% que preocupa a Milei: dos gigantes de Wall Street ponen la lupa sobre los motores apagados de la economía",
+    "tema": "Bonos y riesgo país",
+    "titulo": "Las acciones y los bonos operaron con leves alzas, en una sesión positiva para Wall Street",
     "notas": [
      {
-      "medio": "El Cronista",
-      "titulo": "El 92% que preocupa a Milei: dos gigantes de Wall Street ponen la lupa sobre los motores apagados de la economía",
-      "url": "https://www.cronista.com/finanzas-mercados/el-92-que-preocupa-a-milei-dos-gigantes-de-wall-street-ponen-la-lupa-sobre-los-motores-apagados-de-la-economia/",
-      "fecha": "2026-12-24T11:08:01.000Z"
+      "medio": "Infobae",
+      "titulo": "Las acciones y los bonos operaron con leves alzas, en una sesión positiva para Wall Street",
+      "url": "https://www.infobae.com/economia/2026/12/24/las-acciones-argentinas-operan-con-leves-alzas-en-una-sesion-positiva-para-wall-street/",
+      "fecha": "2026-12-24T19:19:42.000Z"
      }
     ]
    },
    {
     "tema": "Mundo",
-    "titulo": "El BCE probablemente pausará las subidas de tipos en su próxima reunión",
+    "titulo": "El dato que explica por qué el bitcoin podría llegar a repuntar el año que viene",
     "notas": [
      {
-      "medio": "Investing.com",
-      "titulo": "El BCE probablemente pausará las subidas de tipos en su próxima reunión",
-      "url": "https://es.investing.com/news/economy-news/el-bce-probablemente-pausara-las-subidas-de-tipos-en-su-proxima-reunion-3974224",
-      "fecha": "2026-12-24T10:37:21.000Z"
+      "medio": "La Nación",
+      "titulo": "El dato que explica por qué el bitcoin podría llegar a repuntar el año que viene",
+      "url": "https://www.lanacion.com.ar/economia/IA/el-dato-que-explica-por-que-el-bitcoin-podria-llegar-a-repuntar-el-ano-que-viene-nid24122026/",
+      "fecha": "2026-12-24T18:48:24.000Z"
      }
     ]
    },
    {
-    "tema": "Inflación",
-    "titulo": "La inflación en EE.UU. se mantiene elevada y se prorroga la tregua comercial Washington-Pekín",
+    "tema": "Acciones",
+    "titulo": "S&P 500 y acciones de chips caen tras anuncio de Trump sobre ley de exportación",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "La inflación en EE.UU. se mantiene elevada y se prorroga la tregua comercial Washington-Pekín",
-      "url": "https://es.investing.com/news/economy-news/la-inflacion-en-eeuu-se-mantiene-elevada-y-se-prorroga-la-tregua-comercial-washingtonpekin-3974205",
-      "fecha": "2026-12-24T09:02:51.000Z"
+      "titulo": "S&P 500 y acciones de chips caen tras anuncio de Trump sobre ley de exportación",
+      "url": "https://es.investing.com/news/stock-market-news/sp-500-y-acciones-de-chips-caen-tras-anuncio-de-trump-sobre-ley-de-exportacion-3974454",
+      "fecha": "2026-12-24T18:05:13.000Z"
      }
     ]
    }
