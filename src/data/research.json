@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-25T12:45:03.087Z",
+ "actualizado": "2026-12-26T01:43:05.641Z",
  "horas": 24,
- "leidas": 44,
+ "leidas": 25,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -10,140 +10,128 @@
   "Investing.com"
  ],
  "local": {
-  "delDia": [
-   {
-    "tema": "Dólar",
-    "titulo": "Los depósitos privados en dólares superaron los USD 45.000 millones y marcaron un nuevo récord desde la convertibilidad",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Los depósitos privados en dólares superaron los USD 45.000 millones y marcaron un nuevo récord desde la convertibilidad",
-      "url": "https://www.infobae.com/economia/2026/12/24/los-depositos-privados-en-dolares-superaron-los-usd-45000-millones-y-marcaron-un-nuevo-record-desde-la-convertibilidad/",
-      "fecha": "2026-12-24T20:34:14.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "Subieron los depósitos en dólares y superaron la barrera de los US$45.000 millones",
-      "url": "https://www.lanacion.com.ar/economia/los-depositos-en-dolares-subieron-en-mas-de-us2200-millones-en-poco-mas-de-un-mes-nid24122026/",
-      "fecha": "2026-12-24T17:17:23.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "Salarios: Aceiteros acordó en paritaria un sueldo mínimo de $2,9 millones",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Salarios: Aceiteros acordó en paritaria un sueldo mínimo de $2,9 millones",
-      "url": "https://www.ambito.com/economia/salarios-aceiteros-acordo-paritaria-un-sueldo-minimo-29-millones-n6359522",
-      "fecha": "2026-12-24T17:07:00.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "Papá Noel llegó a las paritarias: el salario inicial aceitero se acerca a los $ 3 millones",
-      "url": "https://www.cronista.com/economia-politica/papa-noel-llego-a-las-paritarias-el-salario-inicial-aceitero-se-acerca-a-los-3-millones/",
-      "fecha": "2026-12-24T15:47:30.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "BCRA y reservas",
-    "titulo": "El BCRA dispuso asueto para bancos y entidades financieras el 31 de diciembre",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "El BCRA dispuso asueto para bancos y entidades financieras el 31 de diciembre",
-      "url": "https://www.ambito.com/economia/el-bcra-dispuso-feriado-bancos-y-entidades-financieras-el-31-diciembre-n6359441",
-      "fecha": "2026-12-24T14:25:00.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "BCRA dio marcha atrás: dispuso asueto para el 31 de diciembre y los bancos adhieren a la medida",
-      "url": "https://www.cronista.com/finanzas-mercados/el-bcra-dio-marcha-atras-dispuso-asueto-bancario-para-el-31-de-diciembre-e-invito-a-seguirlo/",
-      "fecha": "2026-12-24T13:50:07.000Z"
-     }
-    ]
-   }
-  ],
+  "delDia": [],
   "resto": [
    {
-    "tema": "Bonos y riesgo país",
-    "titulo": "¿Peor que Venezuela? La comparación que golpea a los bonos argentinos y expone el costo de la desconfianza",
+    "tema": "Inflación",
+    "titulo": "Las acciones y los bonos consolidaron el rebote de diciembre y anotaron sus precios más altos en dos meses",
     "notas": [
      {
-      "medio": "El Cronista",
-      "titulo": "¿Peor que Venezuela? La comparación que golpea a los bonos argentinos y expone el costo de la desconfianza",
-      "url": "https://www.cronista.com/finanzas-mercados/peor-que-venezuela-la-comparacion-que-golpea-a-los-bonos-argentinos-y-expone-el-costo-de-la-desconfianza/",
-      "fecha": "2026-12-25T11:32:21.000Z"
+      "medio": "Infobae",
+      "titulo": "Las acciones y los bonos consolidaron el rebote de diciembre y anotaron sus precios más altos en dos meses",
+      "url": "https://www.infobae.com/economia/2026/12/25/las-acciones-y-los-bonos-consolidaron-el-rebote-de-diciembre-y-anotaron-sus-precios-mas-altos-en-dos-meses/",
+      "fecha": "2026-12-25T17:18:51.000Z"
      }
     ]
    },
    {
-    "tema": "Dólar",
-    "titulo": "Dólar: la triple amenaza que podría complicar los planes de Caputo para acumular reservas",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Dólar: la triple amenaza que podría complicar los planes de Caputo para acumular reservas",
-      "url": "https://www.cronista.com/finanzas-mercados/dolar-la-triple-amenaza-que-podria-complicar-los-planes-de-caputo-para-acumular-reservas/",
-      "fecha": "2026-12-25T11:21:02.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "50 frases históricas de la economía argentina que marcaron época: de \"el que apuesta al dólar pierde\" a \"no hay plata\"",
+    "tema": "Tasas",
+    "titulo": "Plazo fijo en dólares: cuánto tengo que invertir antes de fin de año para ganar u$s 100 en enero 2027",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "50 frases históricas de la economía argentina que marcaron época: de \"el que apuesta al dólar pierde\" a \"no hay plata\"",
-      "url": "https://www.ambito.com/economia/50-frases-historicas-la-argentina-que-marcaron-epoca-el-que-apuesta-al-dolar-pierde-no-hay-plata-n6356132",
-      "fecha": "2026-12-25T11:00:00.000Z"
+      "titulo": "Plazo fijo en dólares: cuánto tengo que invertir antes de fin de año para ganar u$s 100 en enero 2027",
+      "url": "https://www.ambito.com/economia/plazo-fijo-dolares-cuanto-tengo-que-invertir-antes-fin-ano-ganar-us-100-enero-2027-n6358586",
+      "fecha": "2026-12-25T17:00:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Bienes Personales: qué pasa con los dólares y las inversiones al 31 de diciembre y qué mirar antes del cierre",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Bienes Personales: qué pasa con los dólares y las inversiones al 31 de diciembre y qué mirar antes del cierre",
+      "url": "https://www.ambito.com/economia/bienes-personales-que-pasa-los-dolares-y-las-inversiones-al-31-diciembre-y-que-mirar-antes-del-cierre-n6359691",
+      "fecha": "2026-12-25T16:21:36.000Z"
      }
     ]
    },
    {
     "tema": "Bonos y riesgo país",
-    "titulo": "Acciones y bonos cierran un año para el olvido: ¿cuáles son las chances de recuperación en 2027?",
+    "titulo": "China acelera el estímulo para 2027: promete más gasto fiscal, liquidez y vigilancia de bonos",
     "notas": [
      {
-      "medio": "Infobae",
-      "titulo": "Acciones y bonos cierran un año para el olvido: ¿cuáles son las chances de recuperación en 2027?",
-      "url": "https://www.infobae.com/economia/2026/12/25/acciones-y-bonos-cierran-un-ano-para-el-olvido-cuales-son-las-chances-de-recuperacion-en-2027/",
-      "fecha": "2026-12-25T03:37:02.000Z"
+      "medio": "Ámbito",
+      "titulo": "China acelera el estímulo para 2027: promete más gasto fiscal, liquidez y vigilancia de bonos",
+      "url": "https://www.ambito.com/economia/china-acelera-el-estimulo-2027-promete-mas-gasto-fiscal-liquidez-y-vigilancia-bonos-n6359656",
+      "fecha": "2026-12-25T15:41:00.000Z"
      }
     ]
    },
    {
-    "tema": "Actividad y empleo",
-    "titulo": "La economía cerrará 2026 estancada y según especialistas afronta un 2027 de crecimiento acotado",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "La economía cerrará 2026 estancada y según especialistas afronta un 2027 de crecimiento acotado",
-      "url": "https://www.infobae.com/economia/2026/12/25/la-economia-cerrara-2026-estancada-y-segun-especialistas-afronta-un-2027-de-crecimiento-acotado/",
-      "fecha": "2026-12-25T03:35:34.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Mundo",
-    "titulo": "China pierde impulso y Argentina enciende una alerta por sus exportaciones: qué sectores pueden sentir el impacto",
+    "tema": "Inflación",
+    "titulo": "Milei aseguró que la inflación “se acerca a su inevitable final” tras el 1,5% de noviembre",
     "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "China pierde impulso y Argentina enciende una alerta por sus exportaciones: qué sectores pueden sentir el impacto",
-      "url": "https://www.cronista.com/economia-politica/china-pierde-impulso-y-argentina-enciende-una-alerta-por-sus-exportaciones-que-sectores-pueden-sentir-el-impacto/",
-      "fecha": "2026-12-24T21:42:23.000Z"
+      "titulo": "Milei aseguró que la inflación “se acerca a su inevitable final” tras el 1,5% de noviembre",
+      "url": "https://www.cronista.com/economia-politica/milei-aseguro-que-la-inflacion-se-acerca-a-su-inevitable-final-tras-el-15-de-noviembre/",
+      "fecha": "2026-12-25T15:17:37.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Fiscal e impuestos",
+    "titulo": "Los argentinos que vayan de vacaciones a Río de Janeiro deberán pagar un nuevo impuesto al turismo: cuánto costará por día",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Los argentinos que vayan de vacaciones a Río de Janeiro deberán pagar un nuevo impuesto al turismo: cuánto costará por día",
+      "url": "https://www.infobae.com/economia/2026/12/25/los-argentinos-que-vayan-de-vacaciones-a-rio-de-janeiro-deberan-pagar-un-nuevo-impuesto-al-turismo-cuanto-costara-por-dia/",
+      "fecha": "2026-12-25T14:45:22.000Z"
      }
     ]
    }
   ]
  },
  "mundo": {
-  "delDia": [],
+  "delDia": [
+   {
+    "tema": "Mundo",
+    "titulo": "Donald Trump confirmó que firmará proyecto de ley para restringir chips a China y Beijing amenazó con represalias",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Donald Trump confirmó que firmará proyecto de ley para restringir chips a China y Beijing amenazó con represalias",
+      "url": "https://www.ambito.com/economia/donald-trump-confirmo-que-firmara-proyecto-ley-restringir-chips-china-y-beijing-amenazo-represalias-n6359711",
+      "fecha": "2026-12-25T18:27:00.000Z"
+     },
+     {
+      "medio": "Investing.com",
+      "titulo": "Las acciones de tierras raras chinas suben ante el riesgo de represalias por las restricciones de chips de EE.UU.",
+      "url": "https://es.investing.com/news/stock-market-news/las-acciones-de-tierras-raras-chinas-suben-ante-el-riesgo-de-represalias-por-las-restricciones-de-chips-de-eeuu-3974484",
+      "fecha": "2026-12-25T04:24:49.000Z"
+     }
+    ]
+   }
+  ],
   "resto": [
+   {
+    "tema": "Mundo",
+    "titulo": "Criptomonedas: Bitcoin roza los u$s50.000 y las altcoins avanzan hasta 7%",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Criptomonedas: Bitcoin roza los u$s50.000 y las altcoins avanzan hasta 7%",
+      "url": "https://www.ambito.com/finanzas/bitcoin-avanza-y-roza-los-us50000-mientras-el-mercado-cripto-extiende-el-rebote-navideno-n6359642",
+      "fecha": "2026-12-25T21:51:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "Oro rojo: el tesoro que una familia cultiva en una tierra de petróleo y minería",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "Oro rojo: el tesoro que una familia cultiva en una tierra de petróleo y minería",
+      "url": "https://www.lanacion.com.ar/economia/campo/oro-rojo-el-tesoro-que-una-familia-cultiva-en-una-tierra-de-petroleo-y-mineria-nid25122026/",
+      "fecha": "2026-12-25T21:11:41.000Z"
+     }
+    ]
+   },
    {
     "tema": "Bonos y riesgo país",
     "titulo": "Quiénes son los \"vigilantes de los bonos\" y por qué podrían desatar la próxima crisis en Wall Street",
@@ -157,18 +145,6 @@
     ]
    },
    {
-    "tema": "Bonos y riesgo país",
-    "titulo": "Oro rojo: el tesoro que una familia cultiva en una tierra de petróleo y minería",
-    "notas": [
-     {
-      "medio": "La Nación",
-      "titulo": "Oro rojo: el tesoro que una familia cultiva en una tierra de petróleo y minería",
-      "url": "https://www.lanacion.com.ar/economia/campo/oro-rojo-el-tesoro-que-una-familia-cultiva-en-una-tierra-de-petroleo-y-mineria-nid25122026/",
-      "fecha": "2026-12-25T10:00:00.000Z"
-     }
-    ]
-   },
-   {
     "tema": "Mundo",
     "titulo": "China advierte de \"contramedidas\" ante las nuevas normas de exportación de chips de EE.UU.",
     "notas": [
@@ -177,18 +153,6 @@
       "titulo": "China advierte de \"contramedidas\" ante las nuevas normas de exportación de chips de EE.UU.",
       "url": "https://es.investing.com/news/economy-news/china-advierte-de-contramedidas-ante-las-nuevas-normas-de-exportacion-de-chips-de-eeuu-3974497",
       "fecha": "2026-12-25T08:49:48.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "China planea aumentar el gasto fiscal en 2027 para impulsar el crecimiento",
-    "notas": [
-     {
-      "medio": "Investing.com",
-      "titulo": "China planea aumentar el gasto fiscal en 2027 para impulsar el crecimiento",
-      "url": "https://es.investing.com/news/stock-market-news/china-planea-aumentar-el-gasto-fiscal-en-2027-para-impulsar-el-crecimiento-93CH-3974490",
-      "fecha": "2026-12-25T06:19:15.000Z"
      }
     ]
    }
