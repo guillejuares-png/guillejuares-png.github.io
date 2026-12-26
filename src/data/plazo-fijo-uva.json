@@ -1,12 +1,12 @@
 {
-  "consultado": "2026-12-25",
+  "consultado": "2026-12-26",
   "uva": {
-    "fecha": "2026-12-25",
+    "fecha": "2026-12-26",
     "valor": 2256.89,
-    "var_30d": 0.019745254587269834,
-    "desde_30d": "2026-11-25",
+    "var_30d": 0.019008574176332615,
+    "desde_30d": "2026-11-26",
     "var_12m": 0.32785573500426546,
-    "desde_12m": "2025-12-25",
+    "desde_12m": "2025-12-26",
     "fuente": "BCRA · Unidad de valor adquisitivo (serie 31)",
     "url_fuente": "https://www.bcra.gob.ar/estadisticas-indicadores/principales-variables/"
   },
