@@ -1,18 +1,18 @@
 {
-  "consultado": "2026-12-26",
+  "consultado": "2026-12-28",
   "uva": {
-    "fecha": "2026-12-26",
+    "fecha": "2026-12-28",
     "valor": 2256.89,
-    "var_30d": 0.019008574176332615,
-    "desde_30d": "2026-11-26",
-    "var_12m": 0.32785573500426546,
-    "desde_12m": "2025-12-26",
+    "var_30d": 0.01752922664911316,
+    "desde_30d": "2026-11-28",
+    "var_12m": 0.32574191122911733,
+    "desde_12m": "2025-12-28",
     "fuente": "BCRA · Unidad de valor adquisitivo (serie 31)",
     "url_fuente": "https://www.bcra.gob.ar/estadisticas-indicadores/principales-variables/"
   },
   "promedio": {
-    "fecha": "2026-12-22",
-    "tasa": 0.011200000000000002,
+    "fecha": "2026-12-24",
+    "tasa": 0.0134,
     "fuente": "BCRA · Tasa de interés de depósitos a plazo fijo UVA (serie 1227)"
   },
   "bancos": [
@@ -33,8 +33,8 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -64,8 +64,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -80,8 +80,8 @@
         "monto_minimo": 1500
       },
       "canales": [
-        "Electrónico",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Electrónico"
       ]
     },
     {
@@ -90,7 +90,7 @@
       "fecha_informacion": "2026-12-01",
       "comun": {
         "tea": 0.0202,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 25000
       },
@@ -126,8 +126,8 @@
         "monto_minimo": 25000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -169,7 +169,7 @@
       "fecha_informacion": "2026-11-30",
       "comun": {
         "tea": 0.0151,
-        "plazo_de_esa_tasa": 90,
+        "plazo_de_esa_tasa": 180,
         "plazo_minimo": 90,
         "monto_minimo": 1000
       },
@@ -195,8 +195,8 @@
         "monto_minimo": 10000
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -221,7 +221,7 @@
       "fecha_informacion": "2026-12-01",
       "comun": {
         "tea": 0.01,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 1
       },
@@ -257,9 +257,9 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Home banking",
+        "Cajero automático",
         "Ventanilla de sucursal",
-        "Cajero automático"
+        "Home banking"
       ]
     },
     {
@@ -274,8 +274,8 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -386,10 +386,10 @@
         "monto_minimo": 10000
       },
       "canales": [
-        "Ventanilla de sucursal",
+        "Electrónico",
         "Home banking",
-        "Línea telefónica",
-        "Electrónico"
+        "Ventanilla de sucursal",
+        "Línea telefónica"
       ]
     },
     {
@@ -411,7 +411,7 @@
     {
       "codigo": 277,
       "entidad": "BANCO SAENZ S.A.",
-      "fecha_informacion": "2026-11-30",
+      "fecha_informacion": "2026-12-28",
       "comun": {
         "tea": 0.01,
         "plazo_de_esa_tasa": 90,
@@ -436,8 +436,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Ventanilla de sucursal",
-        "Línea telefónica"
+        "Línea telefónica",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -554,8 +554,8 @@
         "monto_minimo": 3000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -565,7 +565,7 @@
       "comun": null,
       "precancelable": {
         "tea": 0.0001,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 1000
       },
@@ -628,8 +628,8 @@
         "monto_minimo": 5000
       },
       "canales": [
-        "Ventanilla de sucursal",
         "Cajero automático",
+        "Ventanilla de sucursal",
         "Home banking"
       ]
     },
@@ -646,8 +646,8 @@
       "precancelable": null,
       "canales": [
         "Home banking",
-        "Línea telefónica",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Línea telefónica"
       ]
     }
   ],

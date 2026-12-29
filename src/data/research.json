@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-26T12:40:59.355Z",
+ "actualizado": "2026-12-29T02:57:49.516Z",
  "horas": 24,
- "leidas": 25,
+ "leidas": 74,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -12,147 +12,226 @@
  "local": {
   "delDia": [
    {
-    "tema": "Tasas",
-    "titulo": "Plazo fijo en pesos: cuánto tengo que invertir antes de fin de año para ganar $100.000 en enero 2027",
+    "tema": "Fiscal e impuestos",
+    "titulo": "ARCA aumentó las multas para 2027: los nuevos montos por incumplimiento y cómo evitar pagar hasta $ 89 millones",
     "notas": [
      {
+      "medio": "El Cronista",
+      "titulo": "ARCA aumentó las multas para 2027: los nuevos montos por incumplimiento y cómo evitar pagar hasta $ 89 millones",
+      "url": "https://www.cronista.com/economia-politica/arca-aumento-las-multas-para-2027-los-nuevos-montos-por-incumplimiento-y-como-evitar-pagar-hasta-89-millones/",
+      "fecha": "2026-12-28T17:53:15.000Z"
+     },
+     {
       "medio": "Ámbito",
-      "titulo": "Plazo fijo en pesos: cuánto tengo que invertir antes de fin de año para ganar $100.000 en enero 2027",
-      "url": "https://www.ambito.com/economia/plazo-fijo-pesos-cuanto-tengo-que-invertir-antes-fin-ano-ganar-100000-enero-2027-n6358596",
-      "fecha": "2026-12-26T12:00:00.000Z"
+      "titulo": "ARCA actualizó los montos por evasión y las multas que regirán en 2027: por qué hay que pagar ahora las de 2026",
+      "url": "https://www.ambito.com/economia/arca-actualizo-los-montos-evasion-y-las-multas-que-regiran-2027-que-hay-que-pagar-ahora-las-2026-n6360097",
+      "fecha": "2026-12-28T14:21:00.000Z"
+     },
+     {
+      "medio": "Infobae",
+      "titulo": "Quedan pocos días para pagar las multas de ARCA sin aumento: cuáles serán los montos a partir de enero",
+      "url": "https://www.infobae.com/economia/2026/12/28/quedan-pocos-dias-para-pagar-las-multas-de-arca-sin-aumento-cuales-seran-los-montos-a-partir-de-enero/",
+      "fecha": "2026-12-28T11:54:25.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "Los activos argentinos acompañaron la cautela externa: subió el riesgo país y cayeron las acciones",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Los activos argentinos acompañaron la cautela externa: subió el riesgo país y cayeron las acciones",
+      "url": "https://www.infobae.com/economia/2026/12/28/los-activos-argentinos-acompanaron-la-cautela-externa-subio-el-riesgo-pais-y-cayeron-las-acciones/",
+      "fecha": "2026-12-28T21:45:20.000Z"
      },
      {
       "medio": "El Cronista",
-      "titulo": "Inflación en 1,5%: qué hacer con el plazo fijo, los dólares y las cuotas antes de enero",
-      "url": "https://www.cronista.com/finanzas-mercados/inflacion-en-baja-puede-una-tasa-real-positiva-cambiar-tus-decisiones-financieras/",
-      "fecha": "2026-12-26T09:00:00.000Z"
+      "titulo": "Un titán de la City marcó los seis factores que pueden mover el dólar y el riesgo país en 2027",
+      "url": "https://www.cronista.com/finanzas-mercados/un-peso-pesado-de-la-city-marco-los-seis-factores-que-pueden-mover-el-dolar-y-el-riesgo-pais-en-2027/",
+      "fecha": "2026-12-28T19:59:50.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Inflación",
+    "titulo": "La inflación de diciembre podría ser la más baja para ese mes en diez años",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "La inflación de diciembre podría ser la más baja para ese mes en diez años",
+      "url": "https://www.lanacion.com.ar/economia/la-inflacion-de-diciembre-podria-ser-la-mas-baja-para-ese-mes-en-diez-anos-nid28122026/",
+      "fecha": "2026-12-28T19:30:56.000Z"
+     },
+     {
+      "medio": "Infobae",
+      "titulo": "La inflación de diciembre viene con subas moderadas en alimentos, pero el dato anual sería casi igual al de 2025",
+      "url": "https://www.infobae.com/economia/2026/12/28/la-inflacion-de-diciembre-viene-con-subas-moderadas-en-alimentos-pero-el-dato-anual-seria-casi-igual-al-de-2025/",
+      "fecha": "2026-12-28T06:17:02.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "Señales mixtas para el consumo: crecieron las ventas en shoppings y supermercados pero cayeron en mayoristas en octubre",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Señales mixtas para el consumo: crecieron las ventas en shoppings y supermercados pero cayeron en mayoristas en octubre",
+      "url": "https://www.infobae.com/economia/2026/12/28/senales-mixtas-para-el-consumo-crecieron-las-ventas-en-shoppings-y-supermercados-pero-cayeron-en-mayoristas-en-octubre/",
+      "fecha": "2026-12-28T19:25:56.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Sin repunte: el consumo en supermercados y mayoristas anotó otra caída interanual en octubre",
+      "url": "https://www.cronista.com/economia-politica/sin-repunte-el-consumo-en-supermercados-y-mayoristas-anoto-otra-caida-interanual-en-octubre/",
+      "fecha": "2026-12-28T19:13:48.000Z"
      }
     ]
    }
   ],
   "resto": [
    {
-    "tema": "Fiscal e impuestos",
-    "titulo": "Los cinco motivos por los que el impuesto a la riqueza es “el peor de todos”, según el abogado de celebrities que inspiró a Milei",
+    "tema": "Dólar",
+    "titulo": "El dólar oficial cerró en máximos nominales, los financieros cedieron hasta 1% y la brecha perforó el 7%",
     "notas": [
      {
-      "medio": "El Cronista",
-      "titulo": "Los cinco motivos por los que el impuesto a la riqueza es “el peor de todos”, según el abogado de celebrities que inspiró a Milei",
-      "url": "https://www.cronista.com/economia-politica/los-cinco-motivos-por-los-que-el-impuesto-a-la-riqueza-es-el-peor-de-todos-segun-el-abogado-de-celebrities-que-inspiro-a-milei/",
-      "fecha": "2026-12-26T11:50:20.000Z"
+      "medio": "Ámbito",
+      "titulo": "El dólar oficial cerró en máximos nominales, los financieros cedieron hasta 1% y la brecha perforó el 7%",
+      "url": "https://www.ambito.com/finanzas/el-dolar-abre-la-ultima-semana-del-ano-la-mira-puesta-los-vencimientos-enero-n6360110",
+      "fecha": "2026-12-29T02:36:00.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "Subieron los depósitos en dólares y superaron la barrera de los US$45.000 millones",
+    "titulo": "El BCRA no compró dólares por segunda rueda al hilo y las reservas anotaron la mayor baja en casi un mes",
     "notas": [
      {
-      "medio": "La Nación",
-      "titulo": "Subieron los depósitos en dólares y superaron la barrera de los US$45.000 millones",
-      "url": "https://www.lanacion.com.ar/economia/los-depositos-en-dolares-subieron-en-mas-de-us2200-millones-en-poco-mas-de-un-mes-nid24122026/",
-      "fecha": "2026-12-26T11:31:51.000Z"
+      "medio": "Ámbito",
+      "titulo": "El BCRA no compró dólares por segunda rueda al hilo y las reservas anotaron la mayor baja en casi un mes",
+      "url": "https://www.ambito.com/finanzas/el-bcra-no-compro-dolares-segunda-rueda-al-hilo-y-las-reservas-anotaron-la-mayor-baja-casi-un-mes-n6360410",
+      "fecha": "2026-12-29T02:28:31.000Z"
      }
     ]
    },
    {
-    "tema": "Dólar",
-    "titulo": "Dólar 2027: el “muro” de Milei choca con la cuenta regresiva electoral y divide a los gurúes de la City y Wall-Street",
+    "tema": "Tasas",
+    "titulo": "Plazo fijo: cuál es la tasa de interés banco por banco este lunes 28 de diciembre",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "Plazo fijo: cuál es la tasa de interés banco por banco este lunes 28 de diciembre",
+      "url": "https://www.lanacion.com.ar/economia/plazo-fijo-cual-es-la-tasa-de-interes-banco-por-banco-este-lunes-28-de-diciembre-nid28122026/",
+      "fecha": "2026-12-28T23:16:36.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Acciones",
+    "titulo": "Las acciones argentinas sufrieron el impacto global: se sintió en la City pero más en Nueva York",
     "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "Dólar 2027: el “muro” de Milei choca con la cuenta regresiva electoral y divide a los gurúes de la City y Wall-Street",
-      "url": "https://www.cronista.com/finanzas-mercados/dolar-2027-el-muro-de-milei-choca-con-la-cuenta-regresiva-electoral-y-divide-a-los-gurues-de-la-city-y-wall-street/",
-      "fecha": "2026-12-26T11:22:40.000Z"
+      "titulo": "Las acciones argentinas sufrieron el impacto global: se sintió en la City pero más en Nueva York",
+      "url": "https://www.cronista.com/finanzas-mercados/acciones-argentinas-sufren-la-aversion-al-riesgo-global-y-caen-hasta-9-en-wall-street/",
+      "fecha": "2026-12-28T21:58:12.000Z"
      }
     ]
    },
    {
-    "tema": "Actividad y empleo",
-    "titulo": "Sin empleo formal ni refugio en la informalidad: la nueva fase del ajuste de Milei",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Sin empleo formal ni refugio en la informalidad: la nueva fase del ajuste de Milei",
-      "url": "https://www.cronista.com/economia-politica/sin-empleo-formal-ni-refugio-en-la-informalidad-la-nueva-fase-del-ajuste-de-milei/",
-      "fecha": "2026-12-26T10:00:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "El negocio que crece mientras cae la industria del juguete",
+    "tema": "Bonos y riesgo país",
+    "titulo": "Caputo suma otros US$250 millones de un organismo regional para pagar la deuda",
     "notas": [
      {
       "medio": "La Nación",
-      "titulo": "El negocio que crece mientras cae la industria del juguete",
-      "url": "https://www.lanacion.com.ar/economia/negocios/el-negocio-que-crece-mientras-se-derrumba-la-industria-del-juguete-nid26122026/",
-      "fecha": "2026-12-26T09:10:00.000Z"
+      "titulo": "Caputo suma otros US$250 millones de un organismo regional para pagar la deuda",
+      "url": "https://www.lanacion.com.ar/economia/caputo-suma-otros-us250-millones-de-un-organismo-regional-para-pagar-la-deuda-nid28122026/",
+      "fecha": "2026-12-28T21:48:47.000Z"
      }
     ]
    },
    {
-    "tema": "Inflación",
-    "titulo": "Trigo: la calidad de la nueva cosecha marca diferencias en los precios",
+    "tema": "Acciones",
+    "titulo": "Las acciones argentinas operaron con bajas, en una rueda pendiente de la renovada tensión internacional por Cuba",
     "notas": [
      {
-      "medio": "La Nación",
-      "titulo": "Trigo: la calidad de la nueva cosecha marca diferencias en los precios",
-      "url": "https://www.lanacion.com.ar/economia/campo/trigo-la-calidad-de-la-nueva-cosecha-marca-diferencias-en-los-precios-nid26122026/",
-      "fecha": "2026-12-26T08:00:00.000Z"
+      "medio": "Infobae",
+      "titulo": "Las acciones argentinas operaron con bajas, en una rueda pendiente de la renovada tensión internacional por Cuba",
+      "url": "https://www.infobae.com/economia/2026/12/28/las-acciones-y-los-bonos-argentinos-operan-con-leves-bajas-en-una-rueda-pendiente-de-la-renovada-tension-internacional-por-cuba/",
+      "fecha": "2026-12-28T21:30:07.000Z"
      }
     ]
    }
   ]
  },
  "mundo": {
-  "delDia": [],
-  "resto": [
+  "delDia": [
    {
-    "tema": "Bonos y riesgo país",
-    "titulo": "Oro rojo: el tesoro que una familia cultiva en una tierra de petróleo y minería",
+    "tema": "Acciones",
+    "titulo": "Wall Street cerró en rojo por un doble frente de tensión: el ataque a Cuba y la disputa tecnológica con China",
     "notas": [
      {
-      "medio": "La Nación",
-      "titulo": "Oro rojo: el tesoro que una familia cultiva en una tierra de petróleo y minería",
-      "url": "https://www.lanacion.com.ar/economia/campo/oro-rojo-el-tesoro-que-una-familia-cultiva-en-una-tierra-de-petroleo-y-mineria-nid25122026/",
-      "fecha": "2026-12-26T09:22:46.000Z"
+      "medio": "Ámbito",
+      "titulo": "Wall Street cerró en rojo por un doble frente de tensión: el ataque a Cuba y la disputa tecnológica con China",
+      "url": "https://www.ambito.com/finanzas/el-ataque-eeuu-cuba-sacude-los-mercados-caen-los-futuros-wall-street-y-se-fortalece-el-dolar-n6360118",
+      "fecha": "2026-12-29T02:16:00.000Z"
+     },
+     {
+      "medio": "Investing.com",
+      "titulo": "Los futuros de las acciones de EE.UU. caen por Cuba y restricciones a chips de IA",
+      "url": "https://es.investing.com/news/stock-market-news/los-futuros-de-las-acciones-de-eeuu-caen-por-cuba-y-restricciones-a-chips-de-ia-3975168",
+      "fecha": "2026-12-29T00:42:11.000Z"
+     }
+    ]
+   }
+  ],
+  "resto": [
+   {
+    "tema": "Dólar",
+    "titulo": "China Vanke planea reestructurar bonos domésticos por 1.900 millones de dólares",
+    "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "China Vanke planea reestructurar bonos domésticos por 1.900 millones de dólares",
+      "url": "https://es.investing.com/news/stock-market-news/china-vanke-planea-reestructurar-bonos-domesticos-por-1900-millones-de-dolares-3975203",
+      "fecha": "2026-12-29T02:37:37.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "El MSCI Merval y los ADRs cayeron tras el ataque de EEUU a Cuba y el riesgo país rozó los 800 puntos",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "El MSCI Merval y los ADRs cayeron tras el ataque de EEUU a Cuba y el riesgo país rozó los 800 puntos",
+      "url": "https://www.ambito.com/finanzas/los-bonos-dolares-operan-tendencia-mixta-y-el-riesgo-pais-se-ubica-debajo-los-800-puntos-n6360242",
+      "fecha": "2026-12-29T02:09:00.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "The Alaska Dividend: ¿Qué debería hacer la Argentina con los dólares del petróleo y la minería?",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "The Alaska Dividend: ¿Qué debería hacer la Argentina con los dólares del petróleo y la minería?",
-      "url": "https://www.infobae.com/opinion/2026/12/26/the-alaska-dividend-que-deberia-hacer-la-argentina-con-los-dolares-del-petroleo-y-la-mineria/",
-      "fecha": "2026-12-26T05:12:14.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Mundo",
-    "titulo": "China acelera las normas sobre datos para IA y crea un mercado nacional",
+    "titulo": "Under Armour sube tras la compra de acciones por 23,3 millones de dólares por parte de Fairfax Financial",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "China acelera las normas sobre datos para IA y crea un mercado nacional",
-      "url": "https://es.investing.com/news/economy-news/china-acelera-las-normas-sobre-datos-para-ia-y-crea-un-mercado-nacional-3974529",
-      "fecha": "2026-12-26T04:09:58.000Z"
+      "titulo": "Under Armour sube tras la compra de acciones por 23,3 millones de dólares por parte de Fairfax Financial",
+      "url": "https://es.investing.com/news/stock-market-news/under-armour-sube-tras-la-compra-de-acciones-por-233-millones-de-dolares-por-parte-de-fairfax-financial-3975131",
+      "fecha": "2026-12-28T22:56:37.000Z"
      }
     ]
    },
    {
     "tema": "Mundo",
-    "titulo": "Criptomonedas: Bitcoin roza los u$s50.000 y las altcoins avanzan hasta 7%",
+    "titulo": "Villarruel puso en duda la reelección de Milei y advirtió sobre su alineamiento con Trump: “No creo en las alianzas de rodillas”",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Criptomonedas: Bitcoin roza los u$s50.000 y las altcoins avanzan hasta 7%",
-      "url": "https://www.ambito.com/finanzas/bitcoin-avanza-y-roza-los-us50000-mientras-el-mercado-cripto-extiende-el-rebote-navideno-n6359642",
-      "fecha": "2026-12-25T21:51:00.000Z"
+      "medio": "El Cronista",
+      "titulo": "Villarruel puso en duda la reelección de Milei y advirtió sobre su alineamiento con Trump: “No creo en las alianzas de rodillas”",
+      "url": "https://www.cronista.com/economia-politica/victoria-villarruel-puso-en-duda-la-reeleccion-de-milei-y-advirtio-sobre-su-alineamiento-con-trump-no-creo-en-las-alianzas-de-rodillas/",
+      "fecha": "2026-12-28T22:50:15.000Z"
      }
     ]
    }
