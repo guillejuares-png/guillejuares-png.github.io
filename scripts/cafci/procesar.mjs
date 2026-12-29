@@ -132,11 +132,18 @@ if (!planillas.length) throw new Error('No hay planillas. Corré primero: npm ru
 for (const archivo of planillas) {
   const dia = `${archivo.slice(0, 4)}-${archivo.slice(4, 6)}-${archivo.slice(6, 8)}`;
   const destino = join(HISTORIAL, `${dia}.json.gz`);
-  if (await existe(destino)) continue;
+  // CAFCI completa la planilla del día durante la noche: la última se vuelve a leer y reemplaza a la guardada solo si trae más clases al día
+  const guardada = (await existe(destino)) ? await leerHistorial(destino) : null;
+  if (guardada && archivo !== planillas.at(-1)) continue;
   const { fechas, filas } = await leerPlanilla(join(PLANILLAS, archivo));
+  const alDia = (l) => l.filter((f) => f.vcp && f.fecha === dia).length;
+  if (guardada && alDia(filas) <= alDia(guardada.filas)) { console.log(`Sin cambios: ${dia} ya tenía ${alDia(guardada.filas)} clases al día (la planilla trae ${alDia(filas)})`); continue; }
   await guardarHistorial(destino, { fecha: dia, fuente: archivo, ...fechas, filas });
   console.log(`Historial: ${dia}.json.gz (${filas.length} clases)`);
 }
+
+// La nube guarda primero la planilla, aparte del resto de las fuentes: node scripts/cafci/procesar.mjs --solo-historial
+if (process.argv.includes('--solo-historial')) process.exit(0);
 
 // ---------- 2. Último día → src/data/fondos.json ----------
 const dias = (await readdir(HISTORIAL)).filter((f) => /^\d{4}-\d{2}-\d{2}\.json\.gz$/.test(f)).sort();

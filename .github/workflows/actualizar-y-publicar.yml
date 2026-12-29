@@ -6,6 +6,8 @@ name: Actualizar datos y publicar
 # Para volver a publicar: PUBLICAR en 'si', descomentar los titulares y activar Pages en Settings (Source: GitHub Actions).
 env:
   PUBLICAR: 'no'
+  # Los horarios de respaldo solo guardan la planilla de CAFCI
+  TAREA: ${{ contains(fromJSON('["30 2 * * 2-6","0 14 * * 1-6","0 20 * * 1-6"]'), github.event.schedule) && 'cafci' || github.event.schedule == '0 11,13,15,17,19,21,23 * * 1-5' && 'titulares' || 'todo' }}
 
 on:
   push:
@@ -13,6 +15,10 @@ on:
   schedule:
     - cron: '45 0 * * 2-6'    # lunes a viernes 21:45 (hora argentina = UTC-3)
     - cron: '0 12 * * 2-6'    # martes a sábado 9:00, por si la de la noche falló
+    # Respaldo: solo CAFCI, por si las de arriba fallaron o la planilla estaba incompleta (hay que repetirlos en TAREA)
+    - cron: '30 2 * * 2-6'    # lunes a viernes 23:30
+    - cron: '0 14 * * 1-6'    # lunes a sábado 11:00
+    - cron: '0 20 * * 1-6'    # lunes a sábado 17:00
     # - cron: '0 11,13,15,17,19,21,23 * * 1-5'   # lunes a viernes cada 2 horas de 8 a 20: solo titulares de Research
   workflow_dispatch:          # botón "Run workflow" para correrla a mano
 
@@ -41,17 +47,36 @@ jobs:
 
       - run: npm ci
 
+      # Primero y aparte: CAFCI solo deja bajar la última planilla, así que se guarda antes de tocar las demás fuentes
+      - name: Guardar la planilla de CAFCI
+        run: |
+          for i in 1 2 3; do
+            node scripts/cafci/descargar.mjs && node scripts/cafci/procesar.mjs --solo-historial && break
+            if [ "$i" = 3 ]; then echo "::error::CAFCI falló tres veces"; exit 1; fi
+            sleep 90
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add -A datos/cafci/historial
+          if git diff --cached --quiet; then
+            echo "La planilla ya estaba guardada."
+          else
+            git commit -m "CAFCI: planilla del $(ls datos/cafci/historial | tail -1 | cut -c1-10)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
       - name: Actualizar datos
-        if: github.event_name != 'push' && github.event.schedule != '0 11,13,15,17,19,21,23 * * 1-5'
+        if: github.event_name != 'push' && env.TAREA == 'todo'
         run: npm run datos
 
       # Cada 2 horas solo se renuevan los titulares (no se guardan en el repositorio: lo hace la actualización completa)
       - name: Actualizar titulares de Research
-        if: github.event.schedule == '0 11,13,15,17,19,21,23 * * 1-5'
+        if: env.TAREA == 'titulares'
         run: npm run datos:research
 
       - name: Guardar los datos nuevos en el repositorio
-        if: github.event_name != 'push' && github.event.schedule != '0 11,13,15,17,19,21,23 * * 1-5'
+        if: github.event_name != 'push' && env.TAREA == 'todo'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
@@ -60,19 +85,21 @@ jobs:
             echo "Sin datos nuevos."
           else
             git commit -m "Datos del $(TZ=America/Argentina/Buenos_Aires date +%F)"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
 
       - run: npm run build
+        if: env.TAREA != 'cafci'
 
       - uses: actions/configure-pages@v5
-        if: env.PUBLICAR == 'si'
+        if: env.PUBLICAR == 'si' && env.TAREA != 'cafci'
 
       - uses: actions/upload-pages-artifact@v3
-        if: env.PUBLICAR == 'si'
+        if: env.PUBLICAR == 'si' && env.TAREA != 'cafci'
         with:
           path: dist
 
       - id: deploy
         uses: actions/deploy-pages@v4
-        if: env.PUBLICAR == 'si'
+        if: env.PUBLICAR == 'si' && env.TAREA != 'cafci'
