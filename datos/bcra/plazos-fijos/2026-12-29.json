@@ -45,7 +45,7 @@
    "codigo": 285,
    "entidad": "BANCO MACRO S.A.",
    "grupo": "top10",
-   "tna_clientes": 0.2125,
+   "tna_clientes": 0.23,
    "tna_no_clientes": null,
    "web": null
   },
@@ -182,7 +182,7 @@
    "entidad": "BANCO MERIDIAN S.A.",
    "grupo": "otros",
    "tna_clientes": 0.2425,
-   "tna_no_clientes": 0.2425,
+   "tna_no_clientes": 0.24100000000000002,
    "web": "https://www.bancomeridian.com.ar/OnlineTermDeposit/Simulation"
   },
   {
@@ -205,8 +205,8 @@
    "codigo": 147,
    "entidad": "BIBANK S.A.",
    "grupo": "otros",
-   "tna_clientes": 0.225,
-   "tna_no_clientes": 0.225,
+   "tna_clientes": 0.23,
+   "tna_no_clientes": 0.23,
    "web": "https://bibank.com.ar/plazo-fijo-personas/"
   },
   {
