@@ -2,13 +2,18 @@
 # Corre sola en la nube: no depende de que la compu esté prendida.
 name: Actualizar datos y publicar
 
+# PUBLICACIÓN PAUSADA el 29/12/2026: el sitio está dado de baja. Los datos se siguen guardando todos los días.
+# Para volver a publicar: PUBLICAR en 'si', descomentar los titulares y activar Pages en Settings (Source: GitHub Actions).
+env:
+  PUBLICAR: 'no'
+
 on:
   push:
     branches: [main]          # cada vez que se sube un cambio, se vuelve a publicar
   schedule:
     - cron: '45 0 * * 2-6'    # lunes a viernes 21:45 (hora argentina = UTC-3)
     - cron: '0 12 * * 2-6'    # martes a sábado 9:00, por si la de la noche falló
-    - cron: '0 11,13,15,17,19,21,23 * * 1-5'   # lunes a viernes cada 2 horas de 8 a 20: solo titulares de Research
+    # - cron: '0 11,13,15,17,19,21,23 * * 1-5'   # lunes a viernes cada 2 horas de 8 a 20: solo titulares de Research
   workflow_dispatch:          # botón "Run workflow" para correrla a mano
 
 permissions:
@@ -61,10 +66,13 @@ jobs:
       - run: npm run build
 
       - uses: actions/configure-pages@v5
+        if: env.PUBLICAR == 'si'
 
       - uses: actions/upload-pages-artifact@v3
+        if: env.PUBLICAR == 'si'
         with:
           path: dist
 
       - id: deploy
         uses: actions/deploy-pages@v4
+        if: env.PUBLICAR == 'si'
