@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-29T02:57:21.994Z",
+  "actualizado": "2026-12-29T12:50:10.817Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
@@ -113,8 +113,8 @@
     }
   },
   "plazo_fijo": {
-    "consultado": "2026-12-28",
-    "base_semana_anterior": "2026-12-19",
+    "consultado": "2026-12-29",
+    "base_semana_anterior": "2026-12-22",
     "fuente": "BCRA · Comparador de plazos fijos online",
     "url_fuente": "https://www.bcra.gob.ar/plazos-fijos-online/",
     "condiciones": "TNA para $100.000 a 30 días, plazo fijo online intransferible",
@@ -391,8 +391,8 @@
         "tna_no_clientes": 0.2425,
         "web": "https://www.bancomeridian.com.ar/OnlineTermDeposit/Simulation",
         "semana_anterior": {
-          "tna_clientes": 0.24,
-          "tna_no_clientes": 0.24
+          "tna_clientes": 0.2425,
+          "tna_no_clientes": 0.2425
         }
       },
       {
@@ -436,11 +436,11 @@
         "entidad": "CRÉDITO REGIONAL COMPAÑÍA FINANCIERA S.A.U.",
         "grupo": "otros",
         "tna_clientes": 0.2375,
-        "tna_no_clientes": 0.2425,
+        "tna_no_clientes": 0.24,
         "web": "https://www.creditoregional.com.ar/solplazofijoweb.html",
         "semana_anterior": {
           "tna_clientes": 0.2375,
-          "tna_no_clientes": 0.2375
+          "tna_no_clientes": 0.24
         }
       },
       {

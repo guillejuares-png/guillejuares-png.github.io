@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-29T02:57:49.516Z",
+ "actualizado": "2026-12-29T12:50:22.987Z",
  "horas": 24,
- "leidas": 74,
+ "leidas": 72,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -12,38 +12,14 @@
  "local": {
   "delDia": [
    {
-    "tema": "Fiscal e impuestos",
-    "titulo": "ARCA aumentó las multas para 2027: los nuevos montos por incumplimiento y cómo evitar pagar hasta $ 89 millones",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "ARCA aumentó las multas para 2027: los nuevos montos por incumplimiento y cómo evitar pagar hasta $ 89 millones",
-      "url": "https://www.cronista.com/economia-politica/arca-aumento-las-multas-para-2027-los-nuevos-montos-por-incumplimiento-y-como-evitar-pagar-hasta-89-millones/",
-      "fecha": "2026-12-28T17:53:15.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "ARCA actualizó los montos por evasión y las multas que regirán en 2027: por qué hay que pagar ahora las de 2026",
-      "url": "https://www.ambito.com/economia/arca-actualizo-los-montos-evasion-y-las-multas-que-regiran-2027-que-hay-que-pagar-ahora-las-2026-n6360097",
-      "fecha": "2026-12-28T14:21:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "Quedan pocos días para pagar las multas de ARCA sin aumento: cuáles serán los montos a partir de enero",
-      "url": "https://www.infobae.com/economia/2026/12/28/quedan-pocos-dias-para-pagar-las-multas-de-arca-sin-aumento-cuales-seran-los-montos-a-partir-de-enero/",
-      "fecha": "2026-12-28T11:54:25.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Bonos y riesgo país",
-    "titulo": "Los activos argentinos acompañaron la cautela externa: subió el riesgo país y cayeron las acciones",
+    "tema": "Tasas",
+    "titulo": "El riesgo país aflojó, pero el mercado aún teme un default en 2028 y exige tasas del 16% ante las dudas electorales",
     "notas": [
      {
       "medio": "Infobae",
-      "titulo": "Los activos argentinos acompañaron la cautela externa: subió el riesgo país y cayeron las acciones",
-      "url": "https://www.infobae.com/economia/2026/12/28/los-activos-argentinos-acompanaron-la-cautela-externa-subio-el-riesgo-pais-y-cayeron-las-acciones/",
-      "fecha": "2026-12-28T21:45:20.000Z"
+      "titulo": "El riesgo país aflojó, pero el mercado aún teme un default en 2028 y exige tasas del 16% ante las dudas electorales",
+      "url": "https://www.infobae.com/economia/2026/12/29/el-riesgo-pais-aflojo-pero-el-mercado-aun-teme-un-default-en-2028-y-exige-tasas-del-16-ante-las-dudas-electorales/",
+      "fecha": "2026-12-29T05:58:35.000Z"
      },
      {
       "medio": "El Cronista",
@@ -55,19 +31,37 @@
    },
    {
     "tema": "Inflación",
-    "titulo": "La inflación de diciembre podría ser la más baja para ese mes en diez años",
+    "titulo": "Un índice privado que mide precios semana a semana marcó en diciembre la inflación más baja en 13 años",
     "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Un índice privado que mide precios semana a semana marcó en diciembre la inflación más baja en 13 años",
+      "url": "https://www.infobae.com/economia/2026/12/29/un-indice-privado-que-mide-precios-semana-a-semana-marco-en-diciembre-la-inflacion-mas-baja-en-13-anos/",
+      "fecha": "2026-12-29T05:58:17.000Z"
+     },
      {
       "medio": "La Nación",
       "titulo": "La inflación de diciembre podría ser la más baja para ese mes en diez años",
       "url": "https://www.lanacion.com.ar/economia/la-inflacion-de-diciembre-podria-ser-la-mas-baja-para-ese-mes-en-diez-anos-nid28122026/",
       "fecha": "2026-12-28T19:30:56.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "La economía de CABA cayó 2,5% interanual y entró en recesión técnica",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "La economía de CABA cayó 2,5% interanual y entró en recesión técnica",
+      "url": "https://www.ambito.com/economia/la-caba-cayo-25-interanual-y-entro-recesion-tecnica-n6360444",
+      "fecha": "2026-12-29T03:01:00.000Z"
      },
      {
       "medio": "Infobae",
-      "titulo": "La inflación de diciembre viene con subas moderadas en alimentos, pero el dato anual sería casi igual al de 2025",
-      "url": "https://www.infobae.com/economia/2026/12/28/la-inflacion-de-diciembre-viene-con-subas-moderadas-en-alimentos-pero-el-dato-anual-seria-casi-igual-al-de-2025/",
-      "fecha": "2026-12-28T06:17:02.000Z"
+      "titulo": "La actividad económica en CABA cayó por tercer trimestre consecutivo",
+      "url": "https://www.infobae.com/economia/2026/12/28/la-actividad-economica-en-caba-cayo-por-tercer-trimestre-consecutivo/",
+      "fecha": "2026-12-28T15:28:56.000Z"
      }
     ]
    },
@@ -88,30 +82,84 @@
       "fecha": "2026-12-28T19:13:48.000Z"
      }
     ]
+   },
+   {
+    "tema": "Fiscal e impuestos",
+    "titulo": "ARCA aumentó las multas para 2027: los nuevos montos por incumplimiento y cómo evitar pagar hasta $ 89 millones",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "ARCA aumentó las multas para 2027: los nuevos montos por incumplimiento y cómo evitar pagar hasta $ 89 millones",
+      "url": "https://www.cronista.com/economia-politica/arca-aumento-las-multas-para-2027-los-nuevos-montos-por-incumplimiento-y-como-evitar-pagar-hasta-89-millones/",
+      "fecha": "2026-12-28T17:53:15.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "ARCA actualizó los montos por evasión y las multas que regirán en 2027: por qué hay que pagar ahora las de 2026",
+      "url": "https://www.ambito.com/economia/arca-actualizo-los-montos-evasion-y-las-multas-que-regiran-2027-que-hay-que-pagar-ahora-las-2026-n6360097",
+      "fecha": "2026-12-28T14:21:00.000Z"
+     }
+    ]
    }
   ],
   "resto": [
    {
     "tema": "Dólar",
-    "titulo": "El dólar oficial cerró en máximos nominales, los financieros cedieron hasta 1% y la brecha perforó el 7%",
+    "titulo": "Deuda en dólares: cuáles son los dos meses de 2027 que van a poner a prueba al Gobierno y por qué",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Deuda en dólares: cuáles son los dos meses de 2027 que van a poner a prueba al Gobierno y por qué",
+      "url": "https://www.cronista.com/finanzas-mercados/deuda-en-dolares-cuales-son-los-dos-meses-de-2027-que-van-a-poner-a-prueba-al-gobierno-y-por-que/",
+      "fecha": "2026-12-29T12:40:54.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Tasas",
+    "titulo": "El Gobierno actualizó las tasas migratorias para residencias, turistas y salida de menores",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "El dólar oficial cerró en máximos nominales, los financieros cedieron hasta 1% y la brecha perforó el 7%",
-      "url": "https://www.ambito.com/finanzas/el-dolar-abre-la-ultima-semana-del-ano-la-mira-puesta-los-vencimientos-enero-n6360110",
-      "fecha": "2026-12-29T02:36:00.000Z"
+      "titulo": "El Gobierno actualizó las tasas migratorias para residencias, turistas y salida de menores",
+      "url": "https://www.ambito.com/economia/el-gobierno-actualizo-las-tasas-migratorias-residencias-turistas-y-salida-menores-n6360483",
+      "fecha": "2026-12-29T11:39:11.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "El BCRA no compró dólares por segunda rueda al hilo y las reservas anotaron la mayor baja en casi un mes",
+    "titulo": "Dólar: el mercado abre la penúltima rueda del año con la brecha debajo del 7%",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "El BCRA no compró dólares por segunda rueda al hilo y las reservas anotaron la mayor baja en casi un mes",
-      "url": "https://www.ambito.com/finanzas/el-bcra-no-compro-dolares-segunda-rueda-al-hilo-y-las-reservas-anotaron-la-mayor-baja-casi-un-mes-n6360410",
-      "fecha": "2026-12-29T02:28:31.000Z"
+      "titulo": "Dólar: el mercado abre la penúltima rueda del año con la brecha debajo del 7%",
+      "url": "https://www.ambito.com/finanzas/dolar-el-mercado-abre-la-penultima-rueda-del-ano-la-brecha-debajo-del-7-n6360469",
+      "fecha": "2026-12-29T10:57:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "Estancamiento, falta de crédito y polarización electoral, los desafíos 2027 para la actividad",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Estancamiento, falta de crédito y polarización electoral, los desafíos 2027 para la actividad",
+      "url": "https://www.cronista.com/economia-politica/estancamiento-falta-de-credito-y-polarizacion-electoral-los-desafios-2027-para-la-actividad/",
+      "fecha": "2026-12-29T09:00:01.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "La presión impositiva cerraría 2026 un punto del PBI por debajo del nivel que recibió Javier Milei al asumir",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "La presión impositiva cerraría 2026 un punto del PBI por debajo del nivel que recibió Javier Milei al asumir",
+      "url": "https://www.ambito.com/economia/la-presion-impositiva-cerraria-2026-un-punto-del-pbi-debajo-del-nivel-que-recibio-javier-milei-al-asumir-n6360341",
+      "fecha": "2026-12-29T03:11:00.000Z"
      }
     ]
    },
@@ -126,112 +174,76 @@
       "fecha": "2026-12-28T23:16:36.000Z"
      }
     ]
-   },
-   {
-    "tema": "Acciones",
-    "titulo": "Las acciones argentinas sufrieron el impacto global: se sintió en la City pero más en Nueva York",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Las acciones argentinas sufrieron el impacto global: se sintió en la City pero más en Nueva York",
-      "url": "https://www.cronista.com/finanzas-mercados/acciones-argentinas-sufren-la-aversion-al-riesgo-global-y-caen-hasta-9-en-wall-street/",
-      "fecha": "2026-12-28T21:58:12.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Bonos y riesgo país",
-    "titulo": "Caputo suma otros US$250 millones de un organismo regional para pagar la deuda",
-    "notas": [
-     {
-      "medio": "La Nación",
-      "titulo": "Caputo suma otros US$250 millones de un organismo regional para pagar la deuda",
-      "url": "https://www.lanacion.com.ar/economia/caputo-suma-otros-us250-millones-de-un-organismo-regional-para-pagar-la-deuda-nid28122026/",
-      "fecha": "2026-12-28T21:48:47.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Acciones",
-    "titulo": "Las acciones argentinas operaron con bajas, en una rueda pendiente de la renovada tensión internacional por Cuba",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Las acciones argentinas operaron con bajas, en una rueda pendiente de la renovada tensión internacional por Cuba",
-      "url": "https://www.infobae.com/economia/2026/12/28/las-acciones-y-los-bonos-argentinos-operan-con-leves-bajas-en-una-rueda-pendiente-de-la-renovada-tension-internacional-por-cuba/",
-      "fecha": "2026-12-28T21:30:07.000Z"
-     }
-    ]
    }
   ]
  },
  "mundo": {
   "delDia": [
    {
-    "tema": "Acciones",
-    "titulo": "Wall Street cerró en rojo por un doble frente de tensión: el ataque a Cuba y la disputa tecnológica con China",
+    "tema": "Bonos y riesgo país",
+    "titulo": "Wall Street anticipa una baja por las tensiones con Cuba, las dudas sobre la IA y presión sobre los bonos",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Wall Street cerró en rojo por un doble frente de tensión: el ataque a Cuba y la disputa tecnológica con China",
-      "url": "https://www.ambito.com/finanzas/el-ataque-eeuu-cuba-sacude-los-mercados-caen-los-futuros-wall-street-y-se-fortalece-el-dolar-n6360118",
-      "fecha": "2026-12-29T02:16:00.000Z"
+      "titulo": "Wall Street anticipa una baja por las tensiones con Cuba, las dudas sobre la IA y presión sobre los bonos",
+      "url": "https://www.ambito.com/finanzas/wall-street-anticipa-una-baja-las-tensiones-cuba-las-dudas-la-ia-y-presion-los-bonos-n6360495",
+      "fecha": "2026-12-29T12:17:00.000Z"
      },
      {
       "medio": "Investing.com",
-      "titulo": "Los futuros de las acciones de EE.UU. caen por Cuba y restricciones a chips de IA",
-      "url": "https://es.investing.com/news/stock-market-news/los-futuros-de-las-acciones-de-eeuu-caen-por-cuba-y-restricciones-a-chips-de-ia-3975168",
-      "fecha": "2026-12-29T00:42:11.000Z"
+      "titulo": "Tensiones con Cuba, subida del petróleo y Fed: 5 claves de Wall Street",
+      "url": "https://es.investing.com/news/economy-news/tensiones-con-cuba-subida-del-petroleo-y-apuestas-sobre-tipos-de-la-fed-3975288",
+      "fecha": "2026-12-29T08:58:19.000Z"
      }
     ]
    }
   ],
   "resto": [
    {
-    "tema": "Dólar",
-    "titulo": "China Vanke planea reestructurar bonos domésticos por 1.900 millones de dólares",
+    "tema": "Acciones",
+    "titulo": "¿Y si el próximo gran dolor del mercado son tipos más altos y bolsas más bajas?",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "China Vanke planea reestructurar bonos domésticos por 1.900 millones de dólares",
-      "url": "https://es.investing.com/news/stock-market-news/china-vanke-planea-reestructurar-bonos-domesticos-por-1900-millones-de-dolares-3975203",
-      "fecha": "2026-12-29T02:37:37.000Z"
+      "titulo": "¿Y si el próximo gran dolor del mercado son tipos más altos y bolsas más bajas?",
+      "url": "https://es.investing.com/news/stock-market-news/y-si-el-proximo-gran-dolor-del-mercado-son-tipos-mas-altos-y-bolsas-mas-bajas-3975379",
+      "fecha": "2026-12-29T12:28:25.000Z"
      }
     ]
    },
    {
-    "tema": "Bonos y riesgo país",
-    "titulo": "El MSCI Merval y los ADRs cayeron tras el ataque de EEUU a Cuba y el riesgo país rozó los 800 puntos",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "El MSCI Merval y los ADRs cayeron tras el ataque de EEUU a Cuba y el riesgo país rozó los 800 puntos",
-      "url": "https://www.ambito.com/finanzas/los-bonos-dolares-operan-tendencia-mixta-y-el-riesgo-pais-se-ubica-debajo-los-800-puntos-n6360242",
-      "fecha": "2026-12-29T02:09:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "Under Armour sube tras la compra de acciones por 23,3 millones de dólares por parte de Fairfax Financial",
+    "tema": "Actividad y empleo",
+    "titulo": "Poundstretcher solicita administración concursal y pone en riesgo 3.000 empleos",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Under Armour sube tras la compra de acciones por 23,3 millones de dólares por parte de Fairfax Financial",
-      "url": "https://es.investing.com/news/stock-market-news/under-armour-sube-tras-la-compra-de-acciones-por-233-millones-de-dolares-por-parte-de-fairfax-financial-3975131",
-      "fecha": "2026-12-28T22:56:37.000Z"
+      "titulo": "Poundstretcher solicita administración concursal y pone en riesgo 3.000 empleos",
+      "url": "https://es.investing.com/news/stock-market-news/poundstretcher-solicita-administracion-concursal-y-pone-en-riesgo-3000-empleos-3975374",
+      "fecha": "2026-12-29T12:13:06.000Z"
      }
     ]
    },
    {
     "tema": "Mundo",
-    "titulo": "Villarruel puso en duda la reelección de Milei y advirtió sobre su alineamiento con Trump: “No creo en las alianzas de rodillas”",
+    "titulo": "Las exportaciones argentinas superarán este año los USD 100.000 millones, impulsadas por el petróleo",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Las exportaciones argentinas superarán este año los USD 100.000 millones, impulsadas por el petróleo",
+      "url": "https://www.infobae.com/economia/2026/12/29/las-exportaciones-argentinas-superaran-este-ano-los-usd-100000-millones-impulsadas-por-el-petroleo/",
+      "fecha": "2026-12-29T12:06:20.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Wall Street lo decretó: una petrolera podría dejar 60% de ganancias en dólares en 2027",
     "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "Villarruel puso en duda la reelección de Milei y advirtió sobre su alineamiento con Trump: “No creo en las alianzas de rodillas”",
-      "url": "https://www.cronista.com/economia-politica/victoria-villarruel-puso-en-duda-la-reeleccion-de-milei-y-advirtio-sobre-su-alineamiento-con-trump-no-creo-en-las-alianzas-de-rodillas/",
-      "fecha": "2026-12-28T22:50:15.000Z"
+      "titulo": "Wall Street lo decretó: una petrolera podría dejar 60% de ganancias en dólares en 2027",
+      "url": "https://www.cronista.com/finanzas-mercados/wall-street-lo-decreto-una-petrolera-podria-dejar-60-de-ganancias-en-dolares-en-2027/",
+      "fecha": "2026-12-29T11:31:56.000Z"
      }
     ]
    }
