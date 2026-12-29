@@ -5,15 +5,14 @@
 // Genera src/data/bcra.json, que lee la web.
 // Uso: node scripts/bcra/actualizar.mjs
 
-import { mkdir, writeFile, readdir, readFile } from 'node:fs/promises';
+import { writeFile, readdir, readFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { guardarComparador, CARPETA_PF } from './comparador.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const CARPETA_PF = join(RAIZ, 'datos', 'bcra', 'plazos-fijos');
 const SALIDA = join(RAIZ, 'src', 'data', 'bcra.json');
 const API = 'https://api.bcra.gob.ar/estadisticas/v4.0/monetarias';
-const COMPARADOR = 'https://www.bcra.gob.ar/api/endpoints/plazos-fijos.php';
 const HEADERS = { 'User-Agent': 'Mozilla/5.0 (compatible; web-corto-plazo)', Accept: 'application/json' };
 
 // Series que usa la web. `escala`: los porcentajes vienen como 22.5 → se guardan como 0.225.
@@ -42,6 +41,7 @@ async function pedirJson(url) {
 }
 
 // ---------- 1. Series ----------
+const bancos = await guardarComparador(); // primero: es lo único que no se puede bajar otro día
 const desde = iso(new Date(hoy.getTime() - 100 * 86_400_000)); // alcanza para 2-3 datos mensuales
 const series = {};
 for (const [clave, s] of Object.entries(SERIES)) {
@@ -61,24 +61,7 @@ for (const [clave, s] of Object.entries(SERIES)) {
   };
 }
 
-// ---------- 2. Comparador de plazos fijos ----------
-const pf = await pedirJson(COMPARADOR);
-if (!pf.success || !Array.isArray(pf.top10)) throw new Error('El comparador de plazos fijos cambió de formato.');
-const limpiar = (b, grupo) => ({
-  codigo: b.codigo,
-  entidad: String(b.entidad).trim(),
-  grupo, // 'top10' = 10 bancos con más depósitos; 'otros' = informan tasa para no clientes
-  tna_clientes: b.tasa_con_relacion > 0 ? b.tasa_con_relacion / 100 : null,
-  tna_no_clientes: b.tasa_sin_relacion > 0 ? b.tasa_sin_relacion / 100 : null,
-  web: b.web || null,
-});
-const bancos = [...pf.top10.map((b) => limpiar(b, 'top10')), ...(pf.otros ?? []).map((b) => limpiar(b, 'otros'))];
-const fuera = bancos.filter((b) => [b.tna_clientes, b.tna_no_clientes].some((t) => t !== null && (t < 0.01 || t > 2)));
-if (fuera.length) throw new Error(`Tasas fuera de rango en el comparador: ${fuera.map((b) => b.entidad).join(', ')}`);
-
-await mkdir(CARPETA_PF, { recursive: true });
-await writeFile(join(CARPETA_PF, `${hoyIso}.json`), JSON.stringify({ consultado: hoyIso, bancos }, null, 1));
-
+// ---------- 2. Cambios de tasa de los bancos ----------
 // Copia de hace ~7 días, para mostrar cambios de tasa
 const copias = (await readdir(CARPETA_PF)).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
 const hace7 = new Date(Date.parse(hoyIso) - 7 * 86_400_000).toISOString().slice(0, 10);

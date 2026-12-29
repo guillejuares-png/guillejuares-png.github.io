@@ -11,11 +11,18 @@ const CARPETA = join(RAIZ, 'datos', 'cafci', 'planillas');
 const URL_PLANILLA = 'https://api.pub.cafci.org.ar/pb_get'; // botón "Descargar" de cafci.org.ar
 const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
-const resp = await fetch(URL_PLANILLA, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; web-corto-plazo)' } });
-if (!resp.ok) throw new Error(`CAFCI respondió ${resp.status} ${resp.statusText}`);
-
-const tipo = resp.headers.get('content-type') ?? '';
-if (!tipo.includes(XLSX)) throw new Error(`Se esperaba un Excel y llegó "${tipo}". No se guarda nada.`);
+// A veces CAFCI responde «bien» pero sin el Excel (pasó el 29/12/2026 por unos segundos): se prueba hasta tres veces
+let resp;
+for (let i = 1; ; i++) {
+  resp = await fetch(URL_PLANILLA, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; web-corto-plazo)' } });
+  if (!resp.ok) throw new Error(`CAFCI respondió ${resp.status} ${resp.statusText}`);
+  const tipo = resp.headers.get('content-type') ?? '';
+  if (tipo.includes(XLSX)) break;
+  const detalle = (await resp.text()).slice(0, 150);
+  if (i === 3) throw new Error(`Se esperaba un Excel y llegó "${tipo}": ${detalle}. No se guarda nada.`);
+  console.warn(`  Reintento ${i}: CAFCI mandó "${tipo}" en vez del Excel`);
+  await new Promise((r) => setTimeout(r, Number(process.env.ESPERA_CAFCI ?? 20) * 1000));
+}
 
 // El nombre real viene en Content-Disposition: 20261130_Planilla_Diaria_A.xlsx
 const disp = resp.headers.get('content-disposition') ?? '';

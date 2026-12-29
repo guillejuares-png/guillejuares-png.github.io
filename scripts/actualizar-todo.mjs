@@ -1,10 +1,10 @@
-// Actualiza todas las fuentes. Si una falla, las demás siguen igual,
-// y al final sale con error para que quede marcado en el registro.
+// Actualiza todas las fuentes. Si una falla, las demás siguen igual; al final se prueba de nuevo con las que fallaron
+// y, si no hubo caso, conservan su último dato y se sale con error para que quede marcado.
 // Uso: npm run datos
 
 import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PASOS = [
@@ -22,15 +22,23 @@ const PASOS = [
 ];
 
 // Si falla la descarga de CAFCI, el proceso igual corre sobre la última planilla guardada.
-const fallas = [];
-for (const [nombre, script] of PASOS) {
+const RED = pathToFileURL(join(RAIZ, 'scripts', 'red.mjs')).href; // reintentos de descarga
+const correr = ([nombre, script]) => {
   console.log(`\n== ${nombre}`);
-  const r = spawnSync(process.execPath, [join(RAIZ, script)], { cwd: RAIZ, stdio: 'inherit' });
-  if (r.status !== 0) fallas.push(nombre);
+  return spawnSync(process.execPath, ['--import', RED, join(RAIZ, script)], { cwd: RAIZ, stdio: 'inherit', timeout: 300_000 }).status === 0;
+};
+let pendientes = PASOS.filter((p) => !correr(p));
+if (pendientes.length) {
+  // Desde la primera que falló, por si las siguientes usan su dato
+  console.log(`\nSegunda vuelta por: ${pendientes.map((p) => p[0]).join(', ')}`);
+  await new Promise((r) => setTimeout(r, Number(process.env.ESPERA_VUELTA ?? 60) * 1000));
+  pendientes = PASOS.slice(PASOS.indexOf(pendientes[0])).filter((p) => !correr(p));
 }
+const fallas = pendientes.map((p) => p[0]);
+if (!correr(['Fechas de cada fuente', 'scripts/fechas.mjs'])) fallas.push('control de fechas');
 
 if (fallas.length) {
-  console.error(`\nFallaron: ${fallas.join(', ')}. El resto se actualizó.`);
+  console.error(`\nFallaron: ${fallas.join(', ')}. El resto se actualizó; esas conservan su último dato.`);
   process.exit(1);
 }
 console.log('\nTodo actualizado.');

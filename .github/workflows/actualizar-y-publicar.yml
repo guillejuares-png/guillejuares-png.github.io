@@ -6,7 +6,7 @@ name: Actualizar datos y publicar
 # Para volver a publicar: PUBLICAR en 'si', descomentar los titulares y activar Pages en Settings (Source: GitHub Actions).
 env:
   PUBLICAR: 'no'
-  # Los horarios de respaldo solo guardan la planilla de CAFCI
+  # Los horarios de respaldo solo guardan lo que no tiene historial: la planilla de CAFCI y las tasas por banco del BCRA
   TAREA: ${{ contains(fromJSON('["30 2 * * 2-6","0 14 * * 1-6","0 20 * * 1-6"]'), github.event.schedule) && 'cafci' || github.event.schedule == '0 11,13,15,17,19,21,23 * * 1-5' && 'titulares' || 'todo' }}
 
 on:
@@ -15,7 +15,7 @@ on:
   schedule:
     - cron: '45 0 * * 2-6'    # lunes a viernes 21:45 (hora argentina = UTC-3)
     - cron: '0 12 * * 2-6'    # martes a sábado 9:00, por si la de la noche falló
-    # Respaldo: solo CAFCI, por si las de arriba fallaron o la planilla estaba incompleta (hay que repetirlos en TAREA)
+    # Respaldo: solo CAFCI y tasas por banco, por si las de arriba fallaron o la planilla estaba incompleta (hay que repetirlos en TAREA)
     - cron: '30 2 * * 2-6'    # lunes a viernes 23:30
     - cron: '0 14 * * 1-6'    # lunes a sábado 11:00
     - cron: '0 20 * * 1-6'    # lunes a sábado 17:00
@@ -34,6 +34,7 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -45,13 +46,14 @@ jobs:
           node-version: 24
           cache: npm
 
-      - run: npm ci
+      - id: base
+        run: npm ci || (sleep 30 && npm ci)
 
       # Primero y aparte: CAFCI solo deja bajar la última planilla, así que se guarda antes de tocar las demás fuentes
       - name: Guardar la planilla de CAFCI
         run: |
           for i in 1 2 3; do
-            node scripts/cafci/descargar.mjs && node scripts/cafci/procesar.mjs --solo-historial && break
+            node --import ./scripts/red.mjs scripts/cafci/descargar.mjs && node scripts/cafci/procesar.mjs --solo-historial && break
             if [ "$i" = 3 ]; then echo "::error::CAFCI falló tres veces"; exit 1; fi
             sleep 90
           done
@@ -66,8 +68,30 @@ jobs:
             git push origin HEAD:main
           fi
 
+      # Tampoco tiene historial: si un día no se baja, se pierde
+      - name: Guardar las tasas de plazo fijo por banco (BCRA)
+        if: ${{ !cancelled() && steps.base.outcome == 'success' }}
+        run: |
+          for i in 1 2 3; do
+            node --import ./scripts/red.mjs scripts/bcra/comparador.mjs && break
+            if [ "$i" = 3 ]; then echo "::error::El comparador del BCRA falló tres veces"; exit 1; fi
+            sleep 60
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add -A datos/bcra/plazos-fijos
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+          else
+            git commit -m "BCRA: tasas de plazo fijo por banco"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      # De acá en adelante, «!cancelled()»: si falla una fuente, igual se guarda y se publica lo que sí se actualizó.
+      # La corrida queda en rojo para que se vea.
       - name: Actualizar datos
-        if: github.event_name != 'push' && env.TAREA == 'todo'
+        if: ${{ !cancelled() && steps.base.outcome == 'success' && github.event_name != 'push' && env.TAREA == 'todo' }}
         run: npm run datos
 
       # Cada 2 horas solo se renuevan los titulares (no se guardan en el repositorio: lo hace la actualización completa)
@@ -76,7 +100,7 @@ jobs:
         run: npm run datos:research
 
       - name: Guardar los datos nuevos en el repositorio
-        if: github.event_name != 'push' && env.TAREA == 'todo'
+        if: ${{ !cancelled() && steps.base.outcome == 'success' && github.event_name != 'push' && env.TAREA == 'todo' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
@@ -89,17 +113,18 @@ jobs:
             git push origin HEAD:main
           fi
 
-      - run: npm run build
-        if: env.TAREA != 'cafci'
+      - id: armado
+        run: npm run build
+        if: ${{ !cancelled() && steps.base.outcome == 'success' && env.TAREA != 'cafci' }}
 
       - uses: actions/configure-pages@v5
-        if: env.PUBLICAR == 'si' && env.TAREA != 'cafci'
+        if: ${{ !cancelled() && steps.armado.outcome == 'success' && env.PUBLICAR == 'si' }}
 
       - uses: actions/upload-pages-artifact@v3
-        if: env.PUBLICAR == 'si' && env.TAREA != 'cafci'
+        if: ${{ !cancelled() && steps.armado.outcome == 'success' && env.PUBLICAR == 'si' }}
         with:
           path: dist
 
       - id: deploy
         uses: actions/deploy-pages@v4
-        if: env.PUBLICAR == 'si' && env.TAREA != 'cafci'
+        if: ${{ !cancelled() && steps.armado.outcome == 'success' && env.PUBLICAR == 'si' }}

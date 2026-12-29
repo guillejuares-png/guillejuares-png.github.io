@@ -126,8 +126,9 @@ async function leerPlanilla(ruta) {
 }
 
 await mkdir(HISTORIAL, { recursive: true });
-const planillas = (await readdir(PLANILLAS)).filter((f) => /^\d{8}_Planilla_Diaria_[A-Z]\.xlsx$/.test(f)).sort();
-if (!planillas.length) throw new Error('No hay planillas. Corré primero: npm run datos:descargar');
+const planillas = (await readdir(PLANILLAS).catch(() => [])).filter((f) => /^\d{8}_Planilla_Diaria_[A-Z]\.xlsx$/.test(f)).sort();
+// En la nube la carpeta de planillas arranca vacía: si hoy no se pudo bajar, alcanza con el historial
+if (!planillas.length && !(await readdir(HISTORIAL)).length) throw new Error('No hay planillas. Corré primero: npm run datos:descargar');
 
 for (const archivo of planillas) {
   const dia = `${archivo.slice(0, 4)}-${archivo.slice(4, 6)}-${archivo.slice(6, 8)}`;

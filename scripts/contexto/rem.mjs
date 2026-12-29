@@ -36,7 +36,9 @@ await mkdir(CARPETA, { recursive: true });
 try {
   const r = await fetch(URL_REM, { headers: HEADERS });
   if (!r.ok) throw new Error(`respondió ${r.status}`);
-  await writeFile(PLANILLA, Buffer.from(await r.arrayBuffer()));
+  const planilla = Buffer.from(await r.arrayBuffer());
+  if (planilla.length < 20_000 || planilla.subarray(0, 2).toString() !== 'PK') throw new Error('lo que llegó no es una planilla'); // no pisar la copia buena
+  await writeFile(PLANILLA, planilla);
 } catch (e) {
   if (!(await existe(PLANILLA))) throw new Error(`No se pudo descargar el REM (${e.message}) y no hay copia guardada.`);
   console.warn(`Aviso: no se pudo descargar el REM (${e.message}); se usa la copia guardada.`);
