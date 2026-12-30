@@ -64,8 +64,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -80,8 +80,8 @@
         "monto_minimo": 1500
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Electrónico"
+        "Electrónico",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -90,7 +90,7 @@
       "fecha_informacion": "2026-12-01",
       "comun": {
         "tea": 0.0202,
-        "plazo_de_esa_tasa": 90,
+        "plazo_de_esa_tasa": 180,
         "plazo_minimo": 90,
         "monto_minimo": 25000
       },
@@ -142,8 +142,8 @@
         "monto_minimo": 25000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -158,9 +158,9 @@
         "monto_minimo": 1
       },
       "canales": [
-        "Línea telefónica",
+        "Ventanilla de sucursal",
         "Electrónico",
-        "Ventanilla de sucursal"
+        "Línea telefónica"
       ]
     },
     {
@@ -195,8 +195,8 @@
         "monto_minimo": 10000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -248,7 +248,7 @@
     {
       "codigo": 389,
       "entidad": "BANCO COLUMBIA S.A.",
-      "fecha_informacion": "2026-12-22",
+      "fecha_informacion": "2026-12-29",
       "comun": null,
       "precancelable": {
         "tea": 0.01,
@@ -274,8 +274,8 @@
         "monto_minimo": 1000
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -300,7 +300,7 @@
       "comun": null,
       "precancelable": {
         "tea": 0.01,
-        "plazo_de_esa_tasa": 180,
+        "plazo_de_esa_tasa": 90,
         "plazo_minimo": 90,
         "monto_minimo": 1500
       },
@@ -386,16 +386,16 @@
         "monto_minimo": 10000
       },
       "canales": [
-        "Electrónico",
         "Home banking",
-        "Ventanilla de sucursal",
-        "Línea telefónica"
+        "Electrónico",
+        "Línea telefónica",
+        "Ventanilla de sucursal"
       ]
     },
     {
       "codigo": 247,
       "entidad": "BANCO ROELA S.A.",
-      "fecha_informacion": "2026-11-27",
+      "fecha_informacion": "2026-12-29",
       "comun": {
         "tea": 0.01,
         "plazo_de_esa_tasa": 180,
@@ -427,7 +427,7 @@
     {
       "codigo": 147,
       "entidad": "BIBANK S.A.",
-      "fecha_informacion": "2026-12-10",
+      "fecha_informacion": "2026-12-29",
       "comun": {
         "tea": 0.01,
         "plazo_de_esa_tasa": 90,
@@ -436,8 +436,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Línea telefónica",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Línea telefónica"
       ]
     },
     {
@@ -519,7 +519,7 @@
     {
       "codigo": 311,
       "entidad": "NUEVO BANCO DEL CHACO S. A.",
-      "fecha_informacion": "2026-11-30",
+      "fecha_informacion": "2026-12-29",
       "comun": {
         "tea": 0.0001,
         "plazo_de_esa_tasa": 90,
@@ -533,8 +533,8 @@
         "monto_minimo": 2500
       },
       "canales": [
-        "Home banking",
-        "Ventanilla de sucursal"
+        "Ventanilla de sucursal",
+        "Home banking"
       ]
     },
     {
@@ -554,8 +554,8 @@
         "monto_minimo": 3000
       },
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -565,7 +565,7 @@
       "comun": null,
       "precancelable": {
         "tea": 0.0001,
-        "plazo_de_esa_tasa": 90,
+        "plazo_de_esa_tasa": 180,
         "plazo_minimo": 90,
         "monto_minimo": 1000
       },
@@ -601,14 +601,14 @@
       "fecha_informacion": "2026-12-22",
       "comun": {
         "tea": 0,
-        "plazo_de_esa_tasa": 90,
+        "plazo_de_esa_tasa": 180,
         "plazo_minimo": 90,
         "monto_minimo": 100
       },
       "precancelable": null,
       "canales": [
-        "Ventanilla de sucursal",
-        "Home banking"
+        "Home banking",
+        "Ventanilla de sucursal"
       ]
     },
     {
@@ -628,9 +628,9 @@
         "monto_minimo": 5000
       },
       "canales": [
-        "Cajero automático",
+        "Home banking",
         "Ventanilla de sucursal",
-        "Home banking"
+        "Cajero automático"
       ]
     },
     {
@@ -645,8 +645,8 @@
       },
       "precancelable": null,
       "canales": [
-        "Home banking",
         "Ventanilla de sucursal",
+        "Home banking",
         "Línea telefónica"
       ]
     }

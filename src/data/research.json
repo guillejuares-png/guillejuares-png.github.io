@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-29T12:50:22.987Z",
+ "actualizado": "2026-12-30T01:47:04.942Z",
  "horas": 24,
- "leidas": 72,
+ "leidas": 69,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -12,92 +12,44 @@
  "local": {
   "delDia": [
    {
-    "tema": "Tasas",
-    "titulo": "El riesgo país aflojó, pero el mercado aún teme un default en 2028 y exige tasas del 16% ante las dudas electorales",
+    "tema": "Bonos y riesgo país",
+    "titulo": "El riesgo país superó los 800 puntos y acumula una suba de 40% en 2026",
     "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "El riesgo país aflojó, pero el mercado aún teme un default en 2028 y exige tasas del 16% ante las dudas electorales",
-      "url": "https://www.infobae.com/economia/2026/12/29/el-riesgo-pais-aflojo-pero-el-mercado-aun-teme-un-default-en-2028-y-exige-tasas-del-16-ante-las-dudas-electorales/",
-      "fecha": "2026-12-29T05:58:35.000Z"
-     },
      {
       "medio": "El Cronista",
-      "titulo": "Un titán de la City marcó los seis factores que pueden mover el dólar y el riesgo país en 2027",
-      "url": "https://www.cronista.com/finanzas-mercados/un-peso-pesado-de-la-city-marco-los-seis-factores-que-pueden-mover-el-dolar-y-el-riesgo-pais-en-2027/",
-      "fecha": "2026-12-28T19:59:50.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Inflación",
-    "titulo": "Un índice privado que mide precios semana a semana marcó en diciembre la inflación más baja en 13 años",
-    "notas": [
+      "titulo": "El riesgo país superó los 800 puntos y acumula una suba de 40% en 2026",
+      "url": "https://www.cronista.com/finanzas-mercados/el-riesgo-pais-supero-los-800-puntos-y-acumula-una-suba-de-40-en-2026/",
+      "fecha": "2026-12-29T22:31:55.000Z"
+     },
      {
       "medio": "Infobae",
-      "titulo": "Un índice privado que mide precios semana a semana marcó en diciembre la inflación más baja en 13 años",
-      "url": "https://www.infobae.com/economia/2026/12/29/un-indice-privado-que-mide-precios-semana-a-semana-marco-en-diciembre-la-inflacion-mas-baja-en-13-anos/",
-      "fecha": "2026-12-29T05:58:17.000Z"
+      "titulo": "El riesgo país volvió a superar los 800 puntos y el Banco Central no compró dólares por tercer día consecutivo",
+      "url": "https://www.infobae.com/economia/2026/12/29/el-riesgo-pais-volvio-a-superar-los-800-puntos-y-el-banco-central-no-compro-dolares-por-tercer-dia-consecutivo/",
+      "fecha": "2026-12-29T21:32:25.000Z"
      },
      {
       "medio": "La Nación",
-      "titulo": "La inflación de diciembre podría ser la más baja para ese mes en diez años",
-      "url": "https://www.lanacion.com.ar/economia/la-inflacion-de-diciembre-podria-ser-la-mas-baja-para-ese-mes-en-diez-anos-nid28122026/",
-      "fecha": "2026-12-28T19:30:56.000Z"
+      "titulo": "El Banco Central volvió a pausar la compra de reservas",
+      "url": "https://www.lanacion.com.ar/economia/el-banco-central-volvio-a-pausar-la-compra-de-reservas-nid29122026/",
+      "fecha": "2026-12-29T21:01:56.000Z"
      }
     ]
    },
    {
-    "tema": "Actividad y empleo",
-    "titulo": "La economía de CABA cayó 2,5% interanual y entró en recesión técnica",
+    "tema": "Tasas",
+    "titulo": "Plazo fijo: cuál es la tasa de interés banco por banco este martes 29 de diciembre",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "La economía de CABA cayó 2,5% interanual y entró en recesión técnica",
-      "url": "https://www.ambito.com/economia/la-caba-cayo-25-interanual-y-entro-recesion-tecnica-n6360444",
-      "fecha": "2026-12-29T03:01:00.000Z"
+      "medio": "La Nación",
+      "titulo": "Plazo fijo: cuál es la tasa de interés banco por banco este martes 29 de diciembre",
+      "url": "https://www.lanacion.com.ar/economia/plazo-fijo-cual-es-la-tasa-de-interes-banco-por-banco-este-martes-29-de-diciembre-nid29122026/",
+      "fecha": "2026-12-29T13:54:09.000Z"
      },
      {
       "medio": "Infobae",
-      "titulo": "La actividad económica en CABA cayó por tercer trimestre consecutivo",
-      "url": "https://www.infobae.com/economia/2026/12/28/la-actividad-economica-en-caba-cayo-por-tercer-trimestre-consecutivo/",
-      "fecha": "2026-12-28T15:28:56.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "Señales mixtas para el consumo: crecieron las ventas en shoppings y supermercados pero cayeron en mayoristas en octubre",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Señales mixtas para el consumo: crecieron las ventas en shoppings y supermercados pero cayeron en mayoristas en octubre",
-      "url": "https://www.infobae.com/economia/2026/12/28/senales-mixtas-para-el-consumo-crecieron-las-ventas-en-shoppings-y-supermercados-pero-cayeron-en-mayoristas-en-octubre/",
-      "fecha": "2026-12-28T19:25:56.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "Sin repunte: el consumo en supermercados y mayoristas anotó otra caída interanual en octubre",
-      "url": "https://www.cronista.com/economia-politica/sin-repunte-el-consumo-en-supermercados-y-mayoristas-anoto-otra-caida-interanual-en-octubre/",
-      "fecha": "2026-12-28T19:13:48.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Fiscal e impuestos",
-    "titulo": "ARCA aumentó las multas para 2027: los nuevos montos por incumplimiento y cómo evitar pagar hasta $ 89 millones",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "ARCA aumentó las multas para 2027: los nuevos montos por incumplimiento y cómo evitar pagar hasta $ 89 millones",
-      "url": "https://www.cronista.com/economia-politica/arca-aumento-las-multas-para-2027-los-nuevos-montos-por-incumplimiento-y-como-evitar-pagar-hasta-89-millones/",
-      "fecha": "2026-12-28T17:53:15.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "ARCA actualizó los montos por evasión y las multas que regirán en 2027: por qué hay que pagar ahora las de 2026",
-      "url": "https://www.ambito.com/economia/arca-actualizo-los-montos-evasion-y-las-multas-que-regiran-2027-que-hay-que-pagar-ahora-las-2026-n6360097",
-      "fecha": "2026-12-28T14:21:00.000Z"
+      "titulo": "Plazo fijo: cuánto pagan los principales bancos por depósitos de $1 millón",
+      "url": "https://www.infobae.com/economia/2026/12/29/plazo-fijo-cuanto-pagan-los-principales-bancos-por-depositos-de-1-millon/",
+      "fecha": "2026-12-29T13:24:00.000Z"
      }
     ]
    }
@@ -105,73 +57,73 @@
   "resto": [
    {
     "tema": "Dólar",
-    "titulo": "Deuda en dólares: cuáles son los dos meses de 2027 que van a poner a prueba al Gobierno y por qué",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Deuda en dólares: cuáles son los dos meses de 2027 que van a poner a prueba al Gobierno y por qué",
-      "url": "https://www.cronista.com/finanzas-mercados/deuda-en-dolares-cuales-son-los-dos-meses-de-2027-que-van-a-poner-a-prueba-al-gobierno-y-por-que/",
-      "fecha": "2026-12-29T12:40:54.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Tasas",
-    "titulo": "El Gobierno actualizó las tasas migratorias para residencias, turistas y salida de menores",
+    "titulo": "Dólar: el BCRA encadenó su tercera rueda seguida sin compras, aunque las reservas anotaron un leve repunte",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "El Gobierno actualizó las tasas migratorias para residencias, turistas y salida de menores",
-      "url": "https://www.ambito.com/economia/el-gobierno-actualizo-las-tasas-migratorias-residencias-turistas-y-salida-menores-n6360483",
-      "fecha": "2026-12-29T11:39:11.000Z"
+      "titulo": "Dólar: el BCRA encadenó su tercera rueda seguida sin compras, aunque las reservas anotaron un leve repunte",
+      "url": "https://www.ambito.com/finanzas/dolar-el-bcra-encadeno-su-tercera-rueda-seguida-compras-aunque-las-reservas-anotaron-un-leve-repunte-n6360738",
+      "fecha": "2026-12-29T20:48:00.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "Dólar: el mercado abre la penúltima rueda del año con la brecha debajo del 7%",
+    "titulo": "El dólar blue lleva más de cinco ruedas por encima de $1.700 y apunta a cerrar el año en máximos históricos",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Dólar: el mercado abre la penúltima rueda del año con la brecha debajo del 7%",
-      "url": "https://www.ambito.com/finanzas/dolar-el-mercado-abre-la-penultima-rueda-del-ano-la-brecha-debajo-del-7-n6360469",
-      "fecha": "2026-12-29T10:57:00.000Z"
+      "titulo": "El dólar blue lleva más de cinco ruedas por encima de $1.700 y apunta a cerrar el año en máximos históricos",
+      "url": "https://www.ambito.com/finanzas/el-dolar-blue-lleva-mas-cinco-ruedas-encima-1700-y-apunta-cerrar-el-ano-maximos-historicos-n6360706",
+      "fecha": "2026-12-29T20:47:00.000Z"
      }
     ]
    },
    {
-    "tema": "Actividad y empleo",
-    "titulo": "Estancamiento, falta de crédito y polarización electoral, los desafíos 2027 para la actividad",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Estancamiento, falta de crédito y polarización electoral, los desafíos 2027 para la actividad",
-      "url": "https://www.cronista.com/economia-politica/estancamiento-falta-de-credito-y-polarizacion-electoral-los-desafios-2027-para-la-actividad/",
-      "fecha": "2026-12-29T09:00:01.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "La presión impositiva cerraría 2026 un punto del PBI por debajo del nivel que recibió Javier Milei al asumir",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "La presión impositiva cerraría 2026 un punto del PBI por debajo del nivel que recibió Javier Milei al asumir",
-      "url": "https://www.ambito.com/economia/la-presion-impositiva-cerraria-2026-un-punto-del-pbi-debajo-del-nivel-que-recibio-javier-milei-al-asumir-n6360341",
-      "fecha": "2026-12-29T03:11:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Tasas",
-    "titulo": "Plazo fijo: cuál es la tasa de interés banco por banco este lunes 28 de diciembre",
+    "tema": "Inflación",
+    "titulo": "Terminal de Retiro: un canon que perdió contra la inflación y un contrato a prueba de rescisiones, las claves de una polémica licitación",
     "notas": [
      {
       "medio": "La Nación",
-      "titulo": "Plazo fijo: cuál es la tasa de interés banco por banco este lunes 28 de diciembre",
-      "url": "https://www.lanacion.com.ar/economia/plazo-fijo-cual-es-la-tasa-de-interes-banco-por-banco-este-lunes-28-de-diciembre-nid28122026/",
-      "fecha": "2026-12-28T23:16:36.000Z"
+      "titulo": "Terminal de Retiro: un canon que perdió contra la inflación y un contrato a prueba de rescisiones, las claves de una polémica licitación",
+      "url": "https://www.lanacion.com.ar/economia/terminal-de-retiro-un-canon-que-perdio-contra-la-inflacion-y-un-contrato-a-prueba-de-rescisiones-las-nid29122026/",
+      "fecha": "2026-12-29T20:01:15.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "Industria farmacéutica: producción, ventas y exportaciones en alza pese al freno del resto del sector manufacturero",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Industria farmacéutica: producción, ventas y exportaciones en alza pese al freno del resto del sector manufacturero",
+      "url": "https://www.infobae.com/economia/2026/12/29/industria-farmaceutica-produccion-ventas-y-exportaciones-en-alza-pese-al-freno-del-resto-del-sector-manufacturero/",
+      "fecha": "2026-12-29T19:01:49.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Inflación",
+    "titulo": "La inflación de la zona euro se desaceleró, pero la energía se disparó 18% y los alimentos subieron 5,1%",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "La inflación de la zona euro se desaceleró, pero la energía se disparó 18% y los alimentos subieron 5,1%",
+      "url": "https://www.ambito.com/economia/la-inflacion-la-zona-euro-se-desacelero-pero-la-energia-se-disparo-18-y-los-alimentos-subieron-51-n6360642",
+      "fecha": "2026-12-29T17:49:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Fiscal e impuestos",
+    "titulo": "Llega el primer vencimiento del FAL: cómo deben declarar las empresas para cumplir con ARCA",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Llega el primer vencimiento del FAL: cómo deben declarar las empresas para cumplir con ARCA",
+      "url": "https://www.cronista.com/economia-politica/llega-el-primer-vencimiento-del-fal-como-deben-declarar-las-empresas-para-cumplir-con-arca/",
+      "fecha": "2026-12-29T17:32:49.000Z"
      }
     ]
    }
@@ -180,14 +132,32 @@
  "mundo": {
   "delDia": [
    {
-    "tema": "Bonos y riesgo país",
-    "titulo": "Wall Street anticipa una baja por las tensiones con Cuba, las dudas sobre la IA y presión sobre los bonos",
+    "tema": "Acciones",
+    "titulo": "Cedears: cuál fue la acción estrella en Wall Street en 2026 y por qué se disparó más de 700%",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Wall Street anticipa una baja por las tensiones con Cuba, las dudas sobre la IA y presión sobre los bonos",
+      "titulo": "Cedears: cuál fue la acción estrella en Wall Street en 2026 y por qué se disparó más de 700%",
+      "url": "https://www.ambito.com/finanzas/cedears-cual-fue-la-accion-estrella-wall-street-2026-y-que-se-disparo-mas-700-n6360625",
+      "fecha": "2026-12-29T22:38:00.000Z"
+     },
+     {
+      "medio": "Infobae",
+      "titulo": "Las acciones operaron dispares frente a la tendencia negativa de Wall Street",
+      "url": "https://www.infobae.com/economia/2026/12/29/las-acciones-argentinas-repuntan-a-pesar-de-la-tendencia-negativa-de-wall-street/",
+      "fecha": "2026-12-29T21:27:39.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Acciones",
+    "titulo": "Wall Street volvió a ceder por el robo de código de IA de Google y la escalada de tensiones con Cuba",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Wall Street volvió a ceder por el robo de código de IA de Google y la escalada de tensiones con Cuba",
       "url": "https://www.ambito.com/finanzas/wall-street-anticipa-una-baja-las-tensiones-cuba-las-dudas-la-ia-y-presion-los-bonos-n6360495",
-      "fecha": "2026-12-29T12:17:00.000Z"
+      "fecha": "2026-12-29T22:07:00.000Z"
      },
      {
       "medio": "Investing.com",
@@ -200,50 +170,50 @@
   ],
   "resto": [
    {
-    "tema": "Acciones",
-    "titulo": "¿Y si el próximo gran dolor del mercado son tipos más altos y bolsas más bajas?",
+    "tema": "Mundo",
+    "titulo": "Vance se reúne con el jefe de seguridad israelí mientras Trump evalúa sus próximos pasos sobre Irán",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "¿Y si el próximo gran dolor del mercado son tipos más altos y bolsas más bajas?",
-      "url": "https://es.investing.com/news/stock-market-news/y-si-el-proximo-gran-dolor-del-mercado-son-tipos-mas-altos-y-bolsas-mas-bajas-3975379",
-      "fecha": "2026-12-29T12:28:25.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "Poundstretcher solicita administración concursal y pone en riesgo 3.000 empleos",
-    "notas": [
-     {
-      "medio": "Investing.com",
-      "titulo": "Poundstretcher solicita administración concursal y pone en riesgo 3.000 empleos",
-      "url": "https://es.investing.com/news/stock-market-news/poundstretcher-solicita-administracion-concursal-y-pone-en-riesgo-3000-empleos-3975374",
-      "fecha": "2026-12-29T12:13:06.000Z"
+      "titulo": "Vance se reúne con el jefe de seguridad israelí mientras Trump evalúa sus próximos pasos sobre Irán",
+      "url": "https://es.investing.com/news/economy-news/vance-se-reune-con-el-jefe-de-seguridad-israeli-mientras-trump-evalua-sus-proximos-pasos-sobre-iran-3975740",
+      "fecha": "2026-12-30T01:09:45.000Z"
      }
     ]
    },
    {
     "tema": "Mundo",
-    "titulo": "Las exportaciones argentinas superarán este año los USD 100.000 millones, impulsadas por el petróleo",
+    "titulo": "Milei respaldó el ataque de EE.UU. a Cuba junto a Trump en el Escudo de las Américas",
     "notas": [
      {
-      "medio": "Infobae",
-      "titulo": "Las exportaciones argentinas superarán este año los USD 100.000 millones, impulsadas por el petróleo",
-      "url": "https://www.infobae.com/economia/2026/12/29/las-exportaciones-argentinas-superaran-este-ano-los-usd-100000-millones-impulsadas-por-el-petroleo/",
-      "fecha": "2026-12-29T12:06:20.000Z"
+      "medio": "El Cronista",
+      "titulo": "Milei respaldó el ataque de EE.UU. a Cuba junto a Trump en el Escudo de las Américas",
+      "url": "https://www.cronista.com/economia-politica/sillas-vacias-en-mar-a-lago-y-la-promesa-de-milei-a-trump-en-el-escudo-de-las-americas/",
+      "fecha": "2026-12-30T00:42:47.000Z"
      }
     ]
    },
    {
-    "tema": "Dólar",
-    "titulo": "Wall Street lo decretó: una petrolera podría dejar 60% de ganancias en dólares en 2027",
+    "tema": "Tasas",
+    "titulo": "Los futuros de EE.UU. caen a la espera de las actas de la Fed",
     "notas": [
      {
-      "medio": "El Cronista",
-      "titulo": "Wall Street lo decretó: una petrolera podría dejar 60% de ganancias en dólares en 2027",
-      "url": "https://www.cronista.com/finanzas-mercados/wall-street-lo-decreto-una-petrolera-podria-dejar-60-de-ganancias-en-dolares-en-2027/",
-      "fecha": "2026-12-29T11:31:56.000Z"
+      "medio": "Investing.com",
+      "titulo": "Los futuros de EE.UU. caen a la espera de las actas de la Fed",
+      "url": "https://es.investing.com/news/stock-market-news/los-futuros-de-eeuu-caen-a-la-espera-de-las-actas-de-la-fed-3975728",
+      "fecha": "2026-12-30T00:05:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "Cuba arrastra una deuda de u$s3.000 millones con la Argentina desde hace 53 años: qué podría cambiar tras el ataque de EEUU",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Cuba arrastra una deuda de u$s3.000 millones con la Argentina desde hace 53 años: qué podría cambiar tras el ataque de EEUU",
+      "url": "https://www.ambito.com/economia/cuba-arrastra-una-deuda-us3000-millones-la-argentina-hace-53-anos-que-podria-cambiar-el-ataque-eeuu-n6360685",
+      "fecha": "2026-12-29T20:50:00.000Z"
      }
     ]
    }
