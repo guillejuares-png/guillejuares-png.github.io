@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-30T01:47:04.942Z",
+ "actualizado": "2026-12-30T12:47:34.252Z",
  "horas": 24,
- "leidas": 69,
+ "leidas": 76,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -13,8 +13,14 @@
   "delDia": [
    {
     "tema": "Bonos y riesgo país",
-    "titulo": "El riesgo país superó los 800 puntos y acumula una suba de 40% en 2026",
+    "titulo": "Los cinco factores que explican la suba del riesgo país y complican la recuperación de la Argentina",
     "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Los cinco factores que explican la suba del riesgo país y complican la recuperación de la Argentina",
+      "url": "https://www.infobae.com/economia/2026/12/30/los-cinco-factores-que-explican-la-suba-del-riesgo-pais-y-complican-la-recuperacion-de-la-argentina/",
+      "fecha": "2026-12-30T06:18:29.000Z"
+     },
      {
       "medio": "El Cronista",
       "titulo": "El riesgo país superó los 800 puntos y acumula una suba de 40% en 2026",
@@ -22,16 +28,28 @@
       "fecha": "2026-12-29T22:31:55.000Z"
      },
      {
-      "medio": "Infobae",
-      "titulo": "El riesgo país volvió a superar los 800 puntos y el Banco Central no compró dólares por tercer día consecutivo",
-      "url": "https://www.infobae.com/economia/2026/12/29/el-riesgo-pais-volvio-a-superar-los-800-puntos-y-el-banco-central-no-compro-dolares-por-tercer-dia-consecutivo/",
-      "fecha": "2026-12-29T21:32:25.000Z"
-     },
-     {
       "medio": "La Nación",
       "titulo": "El Banco Central volvió a pausar la compra de reservas",
       "url": "https://www.lanacion.com.ar/economia/el-banco-central-volvio-a-pausar-la-compra-de-reservas-nid29122026/",
       "fecha": "2026-12-29T21:01:56.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Dólar: el mercado afronta la última rueda del año con calma y la mirada puesta en las elecciones de 2027",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Dólar: el mercado afronta la última rueda del año con calma y la mirada puesta en las elecciones de 2027",
+      "url": "https://www.ambito.com/finanzas/dolar-el-mercado-afronta-la-ultima-rueda-del-ano-calma-y-la-mirada-puesta-las-elecciones-2027-n6360838",
+      "fecha": "2026-12-30T10:26:00.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "El dólar cierra el año bajo control, pero el mercado ya ajusta sus cinturones de cara a 2027",
+      "url": "https://www.cronista.com/finanzas-mercados/dolar-cierra-el-ano-bajo-control-pero-el-mercado-ajusta-sus-cinturones-de-cara-a-2027/",
+      "fecha": "2026-12-30T09:00:01.000Z"
      }
     ]
    },
@@ -56,74 +74,74 @@
   ],
   "resto": [
    {
-    "tema": "Dólar",
-    "titulo": "Dólar: el BCRA encadenó su tercera rueda seguida sin compras, aunque las reservas anotaron un leve repunte",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Dólar: el BCRA encadenó su tercera rueda seguida sin compras, aunque las reservas anotaron un leve repunte",
-      "url": "https://www.ambito.com/finanzas/dolar-el-bcra-encadeno-su-tercera-rueda-seguida-compras-aunque-las-reservas-anotaron-un-leve-repunte-n6360738",
-      "fecha": "2026-12-29T20:48:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "El dólar blue lleva más de cinco ruedas por encima de $1.700 y apunta a cerrar el año en máximos históricos",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "El dólar blue lleva más de cinco ruedas por encima de $1.700 y apunta a cerrar el año en máximos históricos",
-      "url": "https://www.ambito.com/finanzas/el-dolar-blue-lleva-mas-cinco-ruedas-encima-1700-y-apunta-cerrar-el-ano-maximos-historicos-n6360706",
-      "fecha": "2026-12-29T20:47:00.000Z"
-     }
-    ]
-   },
-   {
     "tema": "Inflación",
-    "titulo": "Terminal de Retiro: un canon que perdió contra la inflación y un contrato a prueba de rescisiones, las claves de una polémica licitación",
+    "titulo": "Viajó a Países Bajos y comparó los precios del supermercado con la Argentina: en qué lugar es más caro llenar el changuito",
     "notas": [
      {
-      "medio": "La Nación",
-      "titulo": "Terminal de Retiro: un canon que perdió contra la inflación y un contrato a prueba de rescisiones, las claves de una polémica licitación",
-      "url": "https://www.lanacion.com.ar/economia/terminal-de-retiro-un-canon-que-perdio-contra-la-inflacion-y-un-contrato-a-prueba-de-rescisiones-las-nid29122026/",
-      "fecha": "2026-12-29T20:01:15.000Z"
+      "medio": "Infobae",
+      "titulo": "Viajó a Países Bajos y comparó los precios del supermercado con la Argentina: en qué lugar es más caro llenar el changuito",
+      "url": "https://www.infobae.com/economia/2026/12/30/viajo-a-paises-bajos-y-comparo-los-precios-del-supermercado-con-la-argentina-en-que-lugar-es-mas-caro-llenar-el-changuito/",
+      "fecha": "2026-12-30T12:06:56.000Z"
      }
     ]
    },
    {
     "tema": "Actividad y empleo",
-    "titulo": "Industria farmacéutica: producción, ventas y exportaciones en alza pese al freno del resto del sector manufacturero",
+    "titulo": "El consumo a dos velocidades en CABA: los shoppings crecieron 8,5% pero se hundieron los mayoristas y las casas de electrodomésticos",
     "notas": [
      {
       "medio": "Infobae",
-      "titulo": "Industria farmacéutica: producción, ventas y exportaciones en alza pese al freno del resto del sector manufacturero",
-      "url": "https://www.infobae.com/economia/2026/12/29/industria-farmaceutica-produccion-ventas-y-exportaciones-en-alza-pese-al-freno-del-resto-del-sector-manufacturero/",
-      "fecha": "2026-12-29T19:01:49.000Z"
+      "titulo": "El consumo a dos velocidades en CABA: los shoppings crecieron 8,5% pero se hundieron los mayoristas y las casas de electrodomésticos",
+      "url": "https://www.infobae.com/economia/2026/12/30/el-consumo-a-dos-velocidades-en-caba-los-shoppings-crecieron-85-pero-se-hundieron-los-mayoristas-y-las-casas-de-electrodomesticos/",
+      "fecha": "2026-12-30T12:00:03.000Z"
      }
     ]
    },
    {
-    "tema": "Inflación",
-    "titulo": "La inflación de la zona euro se desaceleró, pero la energía se disparó 18% y los alimentos subieron 5,1%",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "La inflación de la zona euro se desaceleró, pero la energía se disparó 18% y los alimentos subieron 5,1%",
-      "url": "https://www.ambito.com/economia/la-inflacion-la-zona-euro-se-desacelero-pero-la-energia-se-disparo-18-y-los-alimentos-subieron-51-n6360642",
-      "fecha": "2026-12-29T17:49:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Fiscal e impuestos",
-    "titulo": "Llega el primer vencimiento del FAL: cómo deben declarar las empresas para cumplir con ARCA",
+    "tema": "Dólar",
+    "titulo": "Dólares clave para Milei: por qué la pesadilla que padece Brasil puede engrosar las reservas argentinas",
     "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "Llega el primer vencimiento del FAL: cómo deben declarar las empresas para cumplir con ARCA",
-      "url": "https://www.cronista.com/economia-politica/llega-el-primer-vencimiento-del-fal-como-deben-declarar-las-empresas-para-cumplir-con-arca/",
-      "fecha": "2026-12-29T17:32:49.000Z"
+      "titulo": "Dólares clave para Milei: por qué la pesadilla que padece Brasil puede engrosar las reservas argentinas",
+      "url": "https://www.cronista.com/finanzas-mercados/dolares-clave-para-milei-por-que-la-pesadilla-que-padece-brasil-puede-engrosar-las-reservas-argentinas/",
+      "fecha": "2026-12-30T11:36:32.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "Paritarias estatales: el Gobierno impuso un límite presupuestario para los aumentos de salarios desde 2027",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Paritarias estatales: el Gobierno impuso un límite presupuestario para los aumentos de salarios desde 2027",
+      "url": "https://www.ambito.com/economia/paritarias-estatales-el-gobierno-impuso-un-limite-presupuestario-los-aumentos-salarios-2027-n6360841",
+      "fecha": "2026-12-30T11:08:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "Del fin de las SIRA al cepo: qué cambió, las promesas pendientes y los desafíos del 2027",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Del fin de las SIRA al cepo: qué cambió, las promesas pendientes y los desafíos del 2027",
+      "url": "https://www.cronista.com/economia-politica/del-fin-de-las-sira-al-cepo-que-cambio-las-promesas-pendientes-y-los-desafios-del-2027/",
+      "fecha": "2026-12-30T09:00:01.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Tasas",
+    "titulo": "Sube la caución: la pulseada por los pesos recalienta las tasas de corto plazo en las últimas ruedas del año",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Sube la caución: la pulseada por los pesos recalienta las tasas de corto plazo en las últimas ruedas del año",
+      "url": "https://www.cronista.com/finanzas-mercados/la-pulseada-por-los-pesos-recalienta-las-tasas-de-corto-plazo-en-las-ultimas-ruedas-del-ano-a-cuanto-llego-la-caucion/",
+      "fecha": "2026-12-30T09:00:01.000Z"
      }
     ]
    }
@@ -131,6 +149,60 @@
  },
  "mundo": {
   "delDia": [
+   {
+    "tema": "Acciones",
+    "titulo": "UBS recortó su pronóstico para el S&P 500 en 2027, pero todavía espera ganancias en Wall Street",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "UBS recortó su pronóstico para el S&P 500 en 2027, pero todavía espera ganancias en Wall Street",
+      "url": "https://www.ambito.com/finanzas/ubs-recorto-su-pronostico-el-sp-500-2027-pero-todavia-espera-ganancias-wall-street-n6360887",
+      "fecha": "2026-12-30T12:28:00.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Bofa, JP Morgan y otros bancos de Wall Street proyectan más ganancias para las acciones en 2027",
+      "url": "https://www.cronista.com/finanzas-mercados/bofa-jp-morgan-y-otros-bancos-de-inversion-en-wall-street-proyectan-mas-ganancias-para-las-acciones-en-2027/",
+      "fecha": "2026-12-29T15:14:56.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Tasas",
+    "titulo": "Los futuros de Wall Street operan con volatilidad y a la espera de las actas de la Reserva Federal",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Los futuros de Wall Street operan con volatilidad y a la espera de las actas de la Reserva Federal",
+      "url": "https://www.ambito.com/finanzas/los-futuros-wall-street-operan-volatilidad-y-la-espera-las-actas-la-reserva-federal-n6360869",
+      "fecha": "2026-12-30T11:54:00.000Z"
+     },
+     {
+      "medio": "Investing.com",
+      "titulo": "Actas de la Fed, financiación de IA y ciberataques: 5 claves de Wall Street",
+      "url": "https://es.investing.com/news/economy-news/actas-de-la-fed-financiacion-de-ia-y-ciberataques-que-mueve-los-mercados-3975854",
+      "fecha": "2026-12-30T09:04:39.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Acciones",
+    "titulo": "¿Llegará el rally de Papá Noel a Wall Street este año?",
+    "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "¿Llegará el rally de Papá Noel a Wall Street este año?",
+      "url": "https://es.investing.com/news/stock-market-news/llegara-el-rally-de-papa-noel-a-wall-street-este-ano-3975886",
+      "fecha": "2026-12-30T09:44:23.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "Sin movimiento local, pero con actividad en Wall Street: ¿cómo será la operatoria del mercado el último día del año?",
+      "url": "https://www.ambito.com/finanzas/sin-movimiento-local-pero-actividad-wall-street-como-sera-la-operatoria-del-mercado-el-ultimo-dia-del-ano-n6360343",
+      "fecha": "2026-12-29T17:58:00.000Z"
+     }
+    ]
+   },
    {
     "tema": "Acciones",
     "titulo": "Cedears: cuál fue la acción estrella en Wall Street en 2026 y por qué se disparó más de 700%",
@@ -148,72 +220,54 @@
       "fecha": "2026-12-29T21:27:39.000Z"
      }
     ]
-   },
-   {
-    "tema": "Acciones",
-    "titulo": "Wall Street volvió a ceder por el robo de código de IA de Google y la escalada de tensiones con Cuba",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Wall Street volvió a ceder por el robo de código de IA de Google y la escalada de tensiones con Cuba",
-      "url": "https://www.ambito.com/finanzas/wall-street-anticipa-una-baja-las-tensiones-cuba-las-dudas-la-ia-y-presion-los-bonos-n6360495",
-      "fecha": "2026-12-29T22:07:00.000Z"
-     },
-     {
-      "medio": "Investing.com",
-      "titulo": "Tensiones con Cuba, subida del petróleo y Fed: 5 claves de Wall Street",
-      "url": "https://es.investing.com/news/economy-news/tensiones-con-cuba-subida-del-petroleo-y-apuestas-sobre-tipos-de-la-fed-3975288",
-      "fecha": "2026-12-29T08:58:19.000Z"
-     }
-    ]
    }
   ],
   "resto": [
    {
-    "tema": "Mundo",
-    "titulo": "Vance se reúne con el jefe de seguridad israelí mientras Trump evalúa sus próximos pasos sobre Irán",
-    "notas": [
-     {
-      "medio": "Investing.com",
-      "titulo": "Vance se reúne con el jefe de seguridad israelí mientras Trump evalúa sus próximos pasos sobre Irán",
-      "url": "https://es.investing.com/news/economy-news/vance-se-reune-con-el-jefe-de-seguridad-israeli-mientras-trump-evalua-sus-proximos-pasos-sobre-iran-3975740",
-      "fecha": "2026-12-30T01:09:45.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Mundo",
-    "titulo": "Milei respaldó el ataque de EE.UU. a Cuba junto a Trump en el Escudo de las Américas",
+    "tema": "Acciones",
+    "titulo": "Wall Street apuesta por la nueva carrera espacial: el Cedear “tapado” que podría subir más del 100%",
     "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "Milei respaldó el ataque de EE.UU. a Cuba junto a Trump en el Escudo de las Américas",
-      "url": "https://www.cronista.com/economia-politica/sillas-vacias-en-mar-a-lago-y-la-promesa-de-milei-a-trump-en-el-escudo-de-las-americas/",
-      "fecha": "2026-12-30T00:42:47.000Z"
+      "titulo": "Wall Street apuesta por la nueva carrera espacial: el Cedear “tapado” que podría subir más del 100%",
+      "url": "https://www.cronista.com/finanzas-mercados/wall-street-apuesta-por-la-nueva-carrera-espacial-el-cedear-tapado-que-podria-subir-mas-del-100/",
+      "fecha": "2026-12-30T12:37:30.000Z"
      }
     ]
    },
    {
-    "tema": "Tasas",
-    "titulo": "Los futuros de EE.UU. caen a la espera de las actas de la Fed",
+    "tema": "Acciones",
+    "titulo": "Acciones de ciberseguridad suben; Northrop Grumman y Roper caen",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Los futuros de EE.UU. caen a la espera de las actas de la Fed",
-      "url": "https://es.investing.com/news/stock-market-news/los-futuros-de-eeuu-caen-a-la-espera-de-las-actas-de-la-fed-3975728",
-      "fecha": "2026-12-30T00:05:00.000Z"
+      "titulo": "Acciones de ciberseguridad suben; Northrop Grumman y Roper caen",
+      "url": "https://es.investing.com/news/stock-market-news/acciones-de-ciberseguridad-suben-northrop-grumman-y-roper-caen-3975929",
+      "fecha": "2026-12-30T12:22:23.000Z"
      }
     ]
    },
    {
-    "tema": "Bonos y riesgo país",
-    "titulo": "Cuba arrastra una deuda de u$s3.000 millones con la Argentina desde hace 53 años: qué podría cambiar tras el ataque de EEUU",
+    "tema": "Mundo",
+    "titulo": "Commodities en 2026: el petróleo y la soja lideraron las subas, mientras que el oro y la plata sufrieron fuertes caídas",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Cuba arrastra una deuda de u$s3.000 millones con la Argentina desde hace 53 años: qué podría cambiar tras el ataque de EEUU",
-      "url": "https://www.ambito.com/economia/cuba-arrastra-una-deuda-us3000-millones-la-argentina-hace-53-anos-que-podria-cambiar-el-ataque-eeuu-n6360685",
-      "fecha": "2026-12-29T20:50:00.000Z"
+      "titulo": "Commodities en 2026: el petróleo y la soja lideraron las subas, mientras que el oro y la plata sufrieron fuertes caídas",
+      "url": "https://www.ambito.com/finanzas/commodities-2026-el-petroleo-y-la-soja-lideraron-las-subas-mientras-que-el-oro-y-la-plata-sufrieron-fuertes-caidas-n6360854",
+      "fecha": "2026-12-30T12:14:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Mundo",
+    "titulo": "Corea del Norte convirtió los ciberataques en una fuente millonaria de ingresos con robos por u$s7.000 millones en criptomonedas en 2026",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Corea del Norte convirtió los ciberataques en una fuente millonaria de ingresos con robos por u$s7.000 millones en criptomonedas en 2026",
+      "url": "https://www.ambito.com/finanzas/corea-del-norte-convirtio-los-ciberataques-una-fuente-millonaria-ingresos-robos-us7000-millones-criptomonedas-2026-n6360849",
+      "fecha": "2026-12-30T12:09:00.000Z"
      }
     ]
    }

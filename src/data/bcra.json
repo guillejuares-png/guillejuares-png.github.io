@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-30T01:46:43.715Z",
+  "actualizado": "2026-12-30T12:47:23.510Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
@@ -113,8 +113,8 @@
     }
   },
   "plazo_fijo": {
-    "consultado": "2026-12-29",
-    "base_semana_anterior": "2026-12-22",
+    "consultado": "2026-12-30",
+    "base_semana_anterior": "2026-12-23",
     "fuente": "BCRA · Comparador de plazos fijos online",
     "url_fuente": "https://www.bcra.gob.ar/plazos-fijos-online/",
     "condiciones": "TNA para $100.000 a 30 días, plazo fijo online intransferible",
@@ -187,7 +187,7 @@
         "tna_no_clientes": null,
         "web": null,
         "semana_anterior": {
-          "tna_clientes": 0.2025,
+          "tna_clientes": 0.23,
           "tna_no_clientes": null
         }
       },
@@ -199,7 +199,7 @@
         "tna_no_clientes": null,
         "web": null,
         "semana_anterior": {
-          "tna_clientes": 0.1845,
+          "tna_clientes": 0.191,
           "tna_no_clientes": null
         }
       },
