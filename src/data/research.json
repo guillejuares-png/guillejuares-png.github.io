@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-31T01:45:03.174Z",
+ "actualizado": "2026-12-31T12:48:07.866Z",
  "horas": 24,
- "leidas": 92,
+ "leidas": 90,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -38,6 +38,30 @@
       "titulo": "La compra de dólares volvió a crecer: 1,8 millones de argentinos adquirieron US$4106 millones",
       "url": "https://www.lanacion.com.ar/economia/la-compra-de-dolares-volvio-a-crecer-18-millones-de-argentinos-adquirieron-us4106-millones-nid30122026/",
       "fecha": "2026-12-30T20:41:37.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Dólar",
+    "titulo": "El Banco Central aceleró la compra de dólares en 2026 y logró su segundo mejor registro en 23 años",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "El Banco Central aceleró la compra de dólares en 2026 y logró su segundo mejor registro en 23 años",
+      "url": "https://www.infobae.com/economia/2026/12/31/el-banco-central-acelero-la-compra-de-dolares-en-2026-y-logro-su-segundo-mejor-registro-en-23-anos/",
+      "fecha": "2026-12-31T12:26:45.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Las ON y acciones que eligen los brokers para anticiparse al año electoral 2027",
+      "url": "https://www.cronista.com/finanzas-mercados/las-on-y-acciones-que-eligen-los-brokers-para-anticiparse-al-ano-electoral-2027/",
+      "fecha": "2026-12-31T09:00:00.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "El Banco Central compró en el año más dólares de lo previsto, pero una parte se fue para pagar la deuda",
+      "url": "https://www.lanacion.com.ar/economia/el-banco-central-compro-mas-dolares-de-lo-previsto-pero-una-parte-se-fue-para-pagar-la-deuda-nid30122026/",
+      "fecha": "2026-12-30T19:51:45.000Z"
      }
     ]
    },
@@ -110,74 +134,74 @@
   ],
   "resto": [
    {
-    "tema": "Dólar",
-    "titulo": "Cedears: las 18 empresas que pagan dividendos en dólares en enero",
+    "tema": "Inflación",
+    "titulo": "INDEC: el Gobierno oficializó dos designaciones clave en la medición de la inflación",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Cedears: las 18 empresas que pagan dividendos en dólares en enero",
-      "url": "https://www.ambito.com/finanzas/cedears-las-18-empresas-que-pagan-dividendos-dolares-enero-n6361285",
-      "fecha": "2026-12-31T00:15:00.000Z"
+      "titulo": "INDEC: el Gobierno oficializó dos designaciones clave en la medición de la inflación",
+      "url": "https://www.ambito.com/economia/indec-el-gobierno-oficializo-dos-designaciones-clave-la-medicion-la-inflacion-n6361322",
+      "fecha": "2026-12-31T12:28:00.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "Dólar en enero de 2027: la city ya le puso precio y advirtió sobre tres riesgos cambiarios",
+    "titulo": "US$30.011 millones: pese a un diciembre histórico para la exportación, las cerealeras cerraron 2026 con un 4% menos de ingreso de dólares",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Dólar en enero de 2027: la city ya le puso precio y advirtió sobre tres riesgos cambiarios",
-      "url": "https://www.ambito.com/finanzas/dolar-enero-2027-la-city-ya-le-puso-precio-y-advirtio-tres-riesgos-cambiarios-n6361103",
-      "fecha": "2026-12-31T00:07:00.000Z"
+      "medio": "La Nación",
+      "titulo": "US$30.011 millones: pese a un diciembre histórico para la exportación, las cerealeras cerraron 2026 con un 4% menos de ingreso de dólares",
+      "url": "https://www.lanacion.com.ar/economia/campo/us30011-millones-pese-a-un-diciembre-historico-para-la-exportacion-las-cerealeras-cerraron-2026-con-nid31122026/",
+      "fecha": "2026-12-31T11:19:26.000Z"
      }
     ]
    },
    {
-    "tema": "BCRA y reservas",
-    "titulo": "El BCRA compró u$s17.148 millones en 2026, la segunda mayor cifra en 23 años: ¿cuánto crecieron las reservas?",
+    "tema": "Actividad y empleo",
+    "titulo": "Con la recesión, las provincias perdieron recursos y sólo una se salvó: así quedó el ranking 2026",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "El BCRA compró u$s17.148 millones en 2026, la segunda mayor cifra en 23 años: ¿cuánto crecieron las reservas?",
-      "url": "https://www.ambito.com/finanzas/el-bcra-compro-us17148-millones-2026-la-segunda-mayor-cifra-23-anos-cuanto-crecieron-las-reservas-n6361206",
-      "fecha": "2026-12-30T22:25:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "BCRA y reservas",
-    "titulo": "Tarjetas de crédito: el BCRA creó un sistema para que los comercios paguen menos por adelantar sus cobros",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Tarjetas de crédito: el BCRA creó un sistema para que los comercios paguen menos por adelantar sus cobros",
-      "url": "https://www.ambito.com/finanzas/tarjetas-credito-el-bcra-creo-un-sistema-que-los-comercios-paguen-menos-adelantar-sus-cobros-n6361212",
-      "fecha": "2026-12-30T21:06:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Bonos y riesgo país",
-    "titulo": "CABA tomará deuda por u$s75 millones para completar el viaducto del Belgrano Sur",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "CABA tomará deuda por u$s75 millones para completar el viaducto del Belgrano Sur",
-      "url": "https://www.ambito.com/economia/caba-tomara-deuda-us75-millones-completar-el-viaducto-del-belgrano-sur-n6361108",
-      "fecha": "2026-12-30T19:52:00.000Z"
+      "medio": "El Cronista",
+      "titulo": "Con la recesión, las provincias perdieron recursos y sólo una se salvó: así quedó el ranking 2026",
+      "url": "https://www.cronista.com/economia-politica/con-la-recesion-las-provincias-perdieron-recursos-y-solo-una-se-salvo-asi-quedo-el-ranking-2026/",
+      "fecha": "2026-12-31T11:00:00.000Z"
      }
     ]
    },
    {
     "tema": "Tasas",
-    "titulo": "Créditos más baratos: el BCRA eligió quién operará el nuevo registro para bajar las tasas a los comercios",
+    "titulo": "Plazo fijo en pesos: cuánto invertir antes de fin de año para ganar $100.000 en enero de 2027",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Plazo fijo en pesos: cuánto invertir antes de fin de año para ganar $100.000 en enero de 2027",
+      "url": "https://www.ambito.com/plazo-fijo-pesos-cuanto-invertir-antes-fin-ano-ganar-100000-enero-2027-n6360978",
+      "fecha": "2026-12-31T10:00:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "Carne: la caída en la disponibilidad de ganado podría limitar el crecimiento de las exportaciones",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "Carne: la caída en la disponibilidad de ganado podría limitar el crecimiento de las exportaciones",
+      "url": "https://www.lanacion.com.ar/economia/campo/carne-la-disponibilidad-de-ganado-podria-limitar-el-crecimiento-de-las-exportaciones-nid31122026/",
+      "fecha": "2026-12-31T10:00:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Tasas",
+    "titulo": "Efecto Cuba: el mercado cambia de refugio y teme tasas más elevadas",
     "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "Créditos más baratos: el BCRA eligió quién operará el nuevo registro para bajar las tasas a los comercios",
-      "url": "https://www.cronista.com/finanzas-mercados/debutan-creditos-mas-baratos-para-los-comercios-el-bcra-definio-como-sera-el-sistema-para-bajar-las-tasas/",
-      "fecha": "2026-12-30T19:50:30.000Z"
+      "titulo": "Efecto Cuba: el mercado cambia de refugio y teme tasas más elevadas",
+      "url": "https://www.cronista.com/finanzas-mercados/efecto-cuba-el-mercado-cambia-de-refugio-y-teme-tasas-mas-elevadas/",
+      "fecha": "2026-12-31T09:00:00.000Z"
      }
     ]
    }
@@ -185,6 +209,60 @@
  },
  "mundo": {
   "delDia": [
+   {
+    "tema": "Mundo",
+    "titulo": "Trump impuso un arancel del 15% al cobre refinado y el precio del metal se disparó en el mundo",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Trump impuso un arancel del 15% al cobre refinado y el precio del metal se disparó en el mundo",
+      "url": "https://www.infobae.com/estados-unidos/2026/12/31/trump-impuso-un-arancel-del-15-al-cobre-refinado-y-el-precio-del-metal-se-disparo-en-el-mundo/",
+      "fecha": "2026-12-31T11:59:26.000Z"
+     },
+     {
+      "medio": "Investing.com",
+      "titulo": "BMO Capital analiza los aranceles de la Administración Trump al cobre y el alza de precios",
+      "url": "https://es.investing.com/news/stock-market-news/bmo-capital-analiza-los-aranceles-de-la-administracion-trump-al-cobre-y-el-alza-de-precios-93CH-3976566",
+      "fecha": "2026-12-31T11:52:44.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Tasas",
+    "titulo": "Morgan Stanley prevé tres subidas de tipos de la Fed en 2027",
+    "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "Morgan Stanley prevé tres subidas de tipos de la Fed en 2027",
+      "url": "https://es.investing.com/news/economy-news/morgan-stanley-preve-tres-subidas-de-tipos-de-la-fed-en-2027-3976555",
+      "fecha": "2026-12-31T11:38:26.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "Wall Street profundizó sus pérdidas ante las señales de nuevas subas de tasas de la Fed y las dudas sobre la IA",
+      "url": "https://www.ambito.com/finanzas/los-futuros-wall-street-operan-volatilidad-y-la-espera-las-actas-la-reserva-federal-n6360869",
+      "fecha": "2026-12-30T22:36:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Tasas",
+    "titulo": "El dólar cierra su mejor año desde 2015 ante las apuestas por subidas de la Fed",
+    "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "El dólar cierra su mejor año desde 2015 ante las apuestas por subidas de la Fed",
+      "url": "https://es.investing.com/news/forex-news/divisas-asiaticas-mixtas-el-dolar-apunta-a-su-mejor-ano-desde-2015-y-el-yen-roza-niveles-de-intervencion-3976414",
+      "fecha": "2026-12-31T05:05:42.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "El dólar va por su mejor año desde 2015 y la Fed refuerza las señales de alerta para la Argentina en 2027",
+      "url": "https://www.cronista.com/finanzas-mercados/el-dolar-cerrara-su-mejor-ano-desde-2015-a-nivel-global-la-fed-pone-presion-sobre-la-argentina-de-cara-a-2027/",
+      "fecha": "2026-12-30T21:32:15.000Z"
+     }
+    ]
+   },
    {
     "tema": "Mundo",
     "titulo": "Ciudadanía por inversión: Luis Caputo negó la suspensión de visado a los argentinos en Europa y aclaró su alcance",
@@ -206,50 +284,50 @@
   ],
   "resto": [
    {
-    "tema": "Tasas",
-    "titulo": "La Fed advirtió sobre una nueva amenaza para la economía de EEUU que va más allá de la inflación",
+    "tema": "Acciones",
+    "titulo": "¿Por qué las acciones de Strategy se disparan en Nochevieja?",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "La Fed advirtió sobre una nueva amenaza para la economía de EEUU que va más allá de la inflación",
-      "url": "https://www.ambito.com/economia/la-fed-publicara-los-detalles-su-ultima-reunion-y-el-mercado-busca-senales-el-futuro-las-tasas-n6360928",
-      "fecha": "2026-12-31T01:13:00.000Z"
+      "medio": "Investing.com",
+      "titulo": "¿Por qué las acciones de Strategy se disparan en Nochevieja?",
+      "url": "https://es.investing.com/news/stock-market-news/por-que-las-acciones-de-strategy-se-disparan-en-nochevieja-93CH-3976584",
+      "fecha": "2026-12-31T12:33:19.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "Woolworths afirma que ciberataques afectaron ventas en 647 millones de dólares",
+    "titulo": "El futuro del dólar como principal divisa mundial",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Woolworths afirma que ciberataques afectaron ventas en 647 millones de dólares",
-      "url": "https://es.investing.com/news/stock-market-news/woolworths-afirma-que-ciberataques-afectaron-ventas-en-647-millones-de-dolares-3976388",
-      "fecha": "2026-12-31T00:45:27.000Z"
+      "titulo": "El futuro del dólar como principal divisa mundial",
+      "url": "https://es.investing.com/news/forex-news/el-futuro-del-dolar-como-principal-divisa-mundial-3976567",
+      "fecha": "2026-12-31T11:56:17.000Z"
      }
     ]
    },
    {
     "tema": "Acciones",
-    "titulo": "Los futuros de las acciones de EE.UU. se estabilizan tras tres caídas consecutivas",
+    "titulo": "Las acciones de Caris Life Sciences suben tras su inclusión en el S&P SmallCap 600",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Los futuros de las acciones de EE.UU. se estabilizan tras tres caídas consecutivas",
-      "url": "https://es.investing.com/news/stock-market-news/los-futuros-de-las-acciones-de-eeuu-se-estabilizan-tras-tres-caidas-consecutivas-3976385",
-      "fecha": "2026-12-31T00:32:19.000Z"
+      "titulo": "Las acciones de Caris Life Sciences suben tras su inclusión en el S&P SmallCap 600",
+      "url": "https://es.investing.com/news/stock-market-news/las-acciones-de-caris-life-sciences-suben-tras-su-inclusion-en-el-sp-smallcap-600-93CH-3976558",
+      "fecha": "2026-12-31T11:43:45.000Z"
      }
     ]
    },
    {
-    "tema": "Bonos y riesgo país",
-    "titulo": "El riesgo país bajó casi 19% en diciembre y las acciones argentinas escalaron hasta 14% en Wall Street",
+    "tema": "Tasas",
+    "titulo": "Qué inversión rindió mejor en 2026: dólar, plazo fijo, acciones, bonos o criptomonedas",
     "notas": [
      {
-      "medio": "La Nación",
-      "titulo": "El riesgo país bajó casi 19% en diciembre y las acciones argentinas escalaron hasta 14% en Wall Street",
-      "url": "https://www.lanacion.com.ar/economia/el-riesgo-pais-bajo-casi-19-en-diciembre-y-las-acciones-argentinas-escalaron-hasta-14-en-wall-street-nid30122026/",
-      "fecha": "2026-12-30T22:42:42.000Z"
+      "medio": "Infobae",
+      "titulo": "Qué inversión rindió mejor en 2026: dólar, plazo fijo, acciones, bonos o criptomonedas",
+      "url": "https://www.infobae.com/economia/2026/12/31/que-inversion-rindio-mejor-en-2026-dolar-plazo-fijo-acciones-bonos-o-criptomonedas/",
+      "fecha": "2026-12-31T11:12:35.000Z"
      }
     ]
    }

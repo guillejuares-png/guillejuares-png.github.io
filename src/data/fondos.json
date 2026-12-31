@@ -54,8 +54,8 @@
       "moneda": "ARS",
       "clases": 232,
       "clases_validas": 128,
-      "patrimonio": 40537274961526.77,
-      "flujo_dia": 618264660097.5499,
+      "patrimonio": 53976902086636.39,
+      "flujo_dia": 208250835442.80576,
       "flujos_gestoras": [
         {
           "gestora": "Mercado Pago Asset Management",
@@ -98,6 +98,11 @@
           "patrimonio": 90815063982.74
         },
         {
+          "gestora": "Pellegrini",
+          "flujo_dia": 23531239747.555206,
+          "patrimonio": 2616114419978.44
+        },
+        {
           "gestora": "Cocos Asset Management",
           "flujo_dia": 20389440694.357685,
           "patrimonio": 162508771070.94998
@@ -116,11 +121,6 @@
           "gestora": "Zofingen Investment",
           "flujo_dia": 7278758274.99378,
           "patrimonio": 29219051521.870003
-        },
-        {
-          "gestora": "Pellegrini",
-          "flujo_dia": 7093251318.699865,
-          "patrimonio": 2599676431549.59
         },
         {
           "gestora": "Argenfunds",
@@ -273,9 +273,19 @@
           "patrimonio": 1508266826685.8599
         },
         {
+          "gestora": "Galicia Asset Management",
+          "flujo_dia": -180425612878.66742,
+          "patrimonio": 10333407293383.58
+        },
+        {
           "gestora": "ICBC Investments Argentina",
           "flujo_dia": -204132171270.2149,
           "patrimonio": 1990034744600.3
+        },
+        {
+          "gestora": "Macro Fondos",
+          "flujo_dia": -246026200204.93207,
+          "patrimonio": 3089781843297.1797
         }
       ],
       "mejores": [
@@ -548,8 +558,8 @@
       "moneda": "ARS",
       "clases": 400,
       "clases_validas": 188,
-      "patrimonio": 10269596606146.748,
-      "flujo_dia": 84132469439.40271,
+      "patrimonio": 10269398501870.408,
+      "flujo_dia": 84135350056.27515,
       "flujos_gestoras": [
         {
           "gestora": "Pellegrini",
@@ -613,8 +623,8 @@
         },
         {
           "gestora": "ICBC Investments Argentina",
-          "flujo_dia": 1768328369.575161,
-          "patrimonio": 221122713988.10004
+          "flujo_dia": 1771208986.4475987,
+          "patrimonio": 220924609711.76004
         },
         {
           "gestora": "Supervielle Asset Management",
@@ -904,9 +914,9 @@
       "nombre": "Renta fija en pesos, mediano plazo",
       "moneda": "ARS",
       "clases": 622,
-      "clases_validas": 216,
-      "patrimonio": 7854328998186.537,
-      "flujo_dia": 31663106460.79294,
+      "clases_validas": 218,
+      "patrimonio": 7854299304756.757,
+      "flujo_dia": 31740279244.17209,
       "flujos_gestoras": [
         {
           "gestora": "Adcap Asset Management",
@@ -930,8 +940,8 @@
         },
         {
           "gestora": "ICBC Investments Argentina",
-          "flujo_dia": 1801678302.722396,
-          "patrimonio": 249435725107.49
+          "flujo_dia": 1878851086.1015432,
+          "patrimonio": 249406031677.70996
         },
         {
           "gestora": "Provinfondos",
@@ -1709,13 +1719,13 @@
   },
   "clases_planilla": 4328,
   "exclusiones": {
-    "Cuotaparte sin cambios": 359,
+    "Cuotaparte sin cambios": 360,
     "Sin dato del día ni del anterior": 121,
-    "Patrimonio chico": 321,
+    "Patrimonio chico": 320,
     "Mínimo de inversión alto (institucional)": 31,
     "Solo inversores calificados": 24,
-    "Sin rendimiento del mes": 7,
     "Clase institucional": 4,
+    "Sin rendimiento del mes": 5,
     "Salto diario (para revisar)": 3
   },
   "revisar": [
