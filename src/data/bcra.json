@@ -1,26 +1,26 @@
 {
-  "actualizado": "2026-12-30T12:47:23.510Z",
+  "actualizado": "2026-12-31T01:44:37.403Z",
   "series": {
     "dolar_a3500": {
       "id": 5,
       "nombre": "Dólar oficial mayorista (Com. A 3500)",
       "fuente": "BCRA",
-      "valor": 1629.9718,
-      "fecha": "2026-12-29",
+      "valor": 1628.805,
+      "fecha": "2026-12-30",
       "anterior": {
-        "valor": 1627.707,
-        "fecha": "2026-12-22"
+        "valor": 1629.2208,
+        "fecha": "2026-12-23"
       }
     },
     "dolar_minorista": {
       "id": 4,
       "nombre": "Dólar minorista (promedio vendedor)",
       "fuente": "BCRA",
-      "valor": 1656.25,
-      "fecha": "2026-12-29",
+      "valor": 1655.73,
+      "fecha": "2026-12-30",
       "anterior": {
-        "valor": 1653.81,
-        "fecha": "2026-12-22"
+        "valor": 1656.6,
+        "fecha": "2026-12-23"
       }
     },
     "inflacion_mensual": {
@@ -60,55 +60,55 @@
       "id": 44,
       "nombre": "TAMAR, bancos privados (TNA)",
       "fuente": "BCRA",
-      "valor": 0.251875,
-      "fecha": "2026-12-28",
+      "valor": 0.255,
+      "fecha": "2026-12-29",
       "anterior": {
-        "valor": 0.249375,
-        "fecha": "2026-12-21"
+        "valor": 0.2525,
+        "fecha": "2026-12-22"
       }
     },
     "badlar": {
       "id": 7,
       "nombre": "BADLAR, bancos privados (TNA)",
       "fuente": "BCRA",
-      "valor": 0.23,
-      "fecha": "2026-12-28",
+      "valor": 0.245,
+      "fecha": "2026-12-29",
       "anterior": {
-        "valor": 0.2325,
-        "fecha": "2026-12-21"
+        "valor": 0.236875,
+        "fecha": "2026-12-22"
       }
     },
     "plazo_fijo_promedio": {
       "id": 12,
       "nombre": "Tasa promedio de plazo fijo a 30 días (TNA)",
       "fuente": "BCRA",
-      "valor": 0.2169,
-      "fecha": "2026-12-28",
+      "valor": 0.2313,
+      "fecha": "2026-12-29",
       "anterior": {
-        "valor": 0.219,
-        "fecha": "2026-12-21"
+        "valor": 0.2236,
+        "fecha": "2026-12-22"
       }
     },
     "plazo_fijo_usd_promedio": {
       "id": 1193,
       "nombre": "Tasa promedio de plazo fijo en dólares (TNA)",
       "fuente": "BCRA",
-      "valor": 0.0099,
-      "fecha": "2026-12-28",
+      "valor": 0.0111,
+      "fecha": "2026-12-29",
       "anterior": {
-        "valor": 0.0116,
-        "fecha": "2026-12-21"
+        "valor": 0.0115,
+        "fecha": "2026-12-22"
       }
     },
     "rix": {
       "id": 150,
       "nombre": "Tasa de pases entre terceros a 1 día (TNA)",
       "fuente": "BCRA",
-      "valor": 0.2461,
-      "fecha": "2026-12-28",
+      "valor": 0.24850000000000003,
+      "fecha": "2026-12-29",
       "anterior": {
-        "valor": 0.23260000000000003,
-        "fecha": "2026-12-21"
+        "valor": 0.2273,
+        "fecha": "2026-12-22"
       }
     }
   },
@@ -195,7 +195,7 @@
         "codigo": 15,
         "entidad": "INDUSTRIAL AND COMMERCIAL BANK OF CHINA (ARGENTINA) S.A.U.",
         "grupo": "top10",
-        "tna_clientes": 0.191,
+        "tna_clientes": 0.195,
         "tna_no_clientes": null,
         "web": null,
         "semana_anterior": {
