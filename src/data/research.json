@@ -1,7 +1,7 @@
 {
- "actualizado": "2027-01-01T01:51:35.108Z",
+ "actualizado": "2027-01-01T12:46:26.323Z",
  "horas": 24,
- "leidas": 52,
+ "leidas": 36,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -13,19 +13,37 @@
   "delDia": [
    {
     "tema": "Dólar",
-    "titulo": "A partir de mañana, entra en vigencia un cambio clave para el sector económico que más dólares genera",
+    "titulo": "A cuánto puede llegar el dólar en enero sin que intervenga el Gobierno, según la nueva banda cambiaria",
     "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "A cuánto puede llegar el dólar en enero sin que intervenga el Gobierno, según la nueva banda cambiaria",
+      "url": "https://www.infobae.com/economia/2027/01/01/a-cuanto-puede-llegar-el-dolar-en-enero-sin-que-intervenga-el-gobierno-segun-la-nueva-banda-cambiaria/",
+      "fecha": "2027-01-01T11:54:24.000Z"
+     },
+     {
+      "medio": "El Cronista",
+      "titulo": "Después de El Niño, llega “La Niña”: cómo puede cambiar la ecuación para los dólares de la cosecha 2027",
+      "url": "https://www.cronista.com/economia-politica/despues-de-el-nino-llega-la-nina-como-puede-cambiar-la-ecuacion-para-los-dolares-de-la-cosecha-2027/",
+      "fecha": "2027-01-01T11:00:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Fiscal e impuestos",
+    "titulo": "Impuestos, multas y transporte: lo que cambia en la economía a partir de hoy",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "Impuestos, multas y transporte: lo que cambia en la economía a partir de hoy",
+      "url": "https://www.lanacion.com.ar/economia/impuestos-multas-y-transporte-lo-que-cambia-en-la-economia-a-partir-de-manana-nid31122026/",
+      "fecha": "2027-01-01T03:00:00.000Z"
+     },
      {
       "medio": "Infobae",
       "titulo": "A partir de mañana, entra en vigencia un cambio clave para el sector económico que más dólares genera",
       "url": "https://www.infobae.com/economia/2026/12/31/a-partir-de-manana-entra-en-vigencia-un-cambio-clave-para-el-sector-economico-que-mas-dolares-genera/",
       "fecha": "2026-12-31T19:36:13.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "Impuestos, multas y transporte: lo que cambia en la economía a partir de mañana",
-      "url": "https://www.lanacion.com.ar/economia/impuestos-multas-y-transporte-lo-que-cambia-en-la-economia-a-partir-de-manana-nid31122026/",
-      "fecha": "2026-12-31T14:17:47.000Z"
      }
     ]
    },
@@ -46,27 +64,45 @@
       "fecha": "2026-12-31T13:13:41.000Z"
      }
     ]
-   },
-   {
-    "tema": "Acciones",
-    "titulo": "Las ON y acciones que eligen los brokers para anticiparse al año electoral 2027",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Las ON y acciones que eligen los brokers para anticiparse al año electoral 2027",
-      "url": "https://www.cronista.com/finanzas-mercados/las-on-y-acciones-que-eligen-los-brokers-para-anticiparse-al-ano-electoral-2027/",
-      "fecha": "2026-12-31T09:00:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "El dólar se prepara para el año electoral: las claves para entender qué puede pasar con el tipo de cambio en 2027",
-      "url": "https://www.infobae.com/economia/2026/12/31/el-dolar-se-prepara-para-el-ano-electoral-las-claves-para-entender-que-puede-pasar-con-el-tipo-de-cambio-en-2027/",
-      "fecha": "2026-12-31T05:11:53.000Z"
-     }
-    ]
    }
   ],
   "resto": [
+   {
+    "tema": "Fiscal e impuestos",
+    "titulo": "El Gobierno comienza a bajar las retenciones al campo: cuánto dejará de pagar el sector hasta 2028",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "El Gobierno comienza a bajar las retenciones al campo: cuánto dejará de pagar el sector hasta 2028",
+      "url": "https://www.lanacion.com.ar/economia/campo/el-gobierno-comienza-a-bajar-las-retenciones-al-campo-cuanto-dejara-de-pagar-el-sector-hasta-2028-nid01012027/",
+      "fecha": "2027-01-01T12:23:20.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "Hackeo a la empresa que controla las principales tarjetas de crédito del país: qué hacer si aparece un consumo desconocido",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Hackeo a la empresa que controla las principales tarjetas de crédito del país: qué hacer si aparece un consumo desconocido",
+      "url": "https://www.infobae.com/economia/2027/01/01/hackeo-a-la-empresa-que-controla-las-principales-tarjetas-de-credito-del-pais-que-hacer-si-aparece-un-consumo-desconocido/",
+      "fecha": "2027-01-01T10:57:15.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Inflación",
+    "titulo": "Colectivos, tarifas, prepagas y alquileres: qué servicios aumentarán por encima de la inflación en enero",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Colectivos, tarifas, prepagas y alquileres: qué servicios aumentarán por encima de la inflación en enero",
+      "url": "https://www.infobae.com/economia/2027/01/01/colectivos-tarifas-prepagas-y-alquileres-que-servicios-aumentaran-por-encima-de-la-inflacion-en-enero/",
+      "fecha": "2027-01-01T04:20:08.000Z"
+     }
+    ]
+   },
    {
     "tema": "Fiscal e impuestos",
     "titulo": "Retenciones: según la Rural, la baja del impuesto permitirá a los productores recuperar US$380 millones en 2027",
@@ -92,18 +128,6 @@
     ]
    },
    {
-    "tema": "Fiscal e impuestos",
-    "titulo": "Alerta por las cuentas provinciales: proyectan mayores presiones y déficit financiero en pleno año electoral",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Alerta por las cuentas provinciales: proyectan mayores presiones y déficit financiero en pleno año electoral",
-      "url": "https://www.ambito.com/economia/alerta-las-cuentas-provinciales-proyectan-mayores-presiones-y-deficit-financiero-pleno-ano-electoral-n6361067",
-      "fecha": "2026-12-31T18:32:00.000Z"
-     }
-    ]
-   },
-   {
     "tema": "Dólar",
     "titulo": "Cavallo presentó su hoja de ruta para 2027: la receta para evitar un salto del dólar y reactivar la economía",
     "notas": [
@@ -112,30 +136,6 @@
       "titulo": "Cavallo presentó su hoja de ruta para 2027: la receta para evitar un salto del dólar y reactivar la economía",
       "url": "https://www.cronista.com/finanzas-mercados/cavallo-presento-su-hoja-de-ruta-para-2027-la-receta-para-evitar-un-salto-del-dolar-y-reactivar-la-economia/",
       "fecha": "2026-12-31T18:13:13.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Inflación",
-    "titulo": "Inflación 2026: qué pasó con los precios en diciembre, cómo cerró el año y el factor que puede complicar la baja",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Inflación 2026: qué pasó con los precios en diciembre, cómo cerró el año y el factor que puede complicar la baja",
-      "url": "https://www.infobae.com/economia/2026/12/31/inflacion-2026-que-paso-con-los-precios-en-diciembre-como-cerro-el-ano-y-el-factor-que-puede-complicar-la-baja/",
-      "fecha": "2026-12-31T17:37:08.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "Cavallo reapareció tras su duro cruce con Milei y lanzó una advertencia al Gobierno: crédito, cepo y el desafío para 2027",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Cavallo reapareció tras su duro cruce con Milei y lanzó una advertencia al Gobierno: crédito, cepo y el desafío para 2027",
-      "url": "https://www.infobae.com/economia/2026/12/31/cavallo-reaparecio-tras-su-duro-cruce-con-milei-y-lanzo-una-advertencia-al-gobierno-credito-cepo-y-el-desafio-para-2027/",
-      "fecha": "2026-12-31T16:32:43.000Z"
      }
     ]
    }
@@ -164,80 +164,56 @@
       "titulo": "Donald Trump impuso un arancel del 15% al cobre y su precio se disparó hasta 18%",
       "url": "https://www.ambito.com/finanzas/donald-trump-impuso-un-arancel-del-15-al-cobre-y-su-precio-se-disparo-18-n6361370",
       "fecha": "2026-12-31T13:05:09.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "Trump impuso un arancel del 15% al cobre refinado y el precio del metal se disparó en el mundo",
-      "url": "https://www.infobae.com/estados-unidos/2026/12/31/trump-impuso-un-arancel-del-15-al-cobre-refinado-y-el-precio-del-metal-se-disparo-en-el-mundo/",
-      "fecha": "2026-12-31T11:59:26.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Bonos y riesgo país",
-    "titulo": "Wall Street cerró en rojo tras repunte del petróleo y rendimientos de bonos en la última rueda del año",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Wall Street cerró en rojo tras repunte del petróleo y rendimientos de bonos en la última rueda del año",
-      "url": "https://www.ambito.com/finanzas/wall-street-retrocede-la-ultima-rueda-del-ano-la-disparada-del-petroleo-y-los-nuevos-aranceles-eeuu-n6361427",
-      "fecha": "2026-12-31T22:03:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "La Argentina cerró el año a contramano de Wall Street y el peso resistió la devaluación regional",
-      "url": "https://www.infobae.com/economia/2026/12/31/la-argentina-cerro-el-ano-a-contramano-de-wall-street-y-el-peso-resistio-la-devaluacion-regional/",
-      "fecha": "2026-12-31T05:10:55.000Z"
      }
     ]
    }
   ],
   "resto": [
    {
-    "tema": "Mundo",
-    "titulo": "Trump impondrá un arancel del 35% a los autos importados de Canadá",
+    "tema": "Acciones",
+    "titulo": "REBAJAS DE AÑO NUEVO: Las selecciones de acciones con IA de enero ya están disponibles. Accede a ellas con un 55% de descuento",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Trump impondrá un arancel del 35% a los autos importados de Canadá",
-      "url": "https://es.investing.com/news/economy-news/trump-impondra-un-arancel-del-35-a-los-autos-importados-de-canada-3976874",
-      "fecha": "2026-12-31T23:08:24.000Z"
+      "titulo": "REBAJAS DE AÑO NUEVO: Las selecciones de acciones con IA de enero ya están disponibles. Accede a ellas con un 55% de descuento",
+      "url": "https://es.investing.com/news/stock-market-news/rebajas-de-ano-nuevo-las-acciones-ia-de-enero-ya-estan-disponibles-con-un-55-de-descuento-3976945",
+      "fecha": "2027-01-01T11:00:16.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "El dólar canadiense cae un 5% en 2026 y registra su peor año",
+    "titulo": "TotalEnergies invertirá 165,82 millones de dólares más en su JV con Adani Green",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "El dólar canadiense cae un 5% en 2026 y registra su peor año",
-      "url": "https://es.investing.com/news/forex-news/el-dolar-canadiense-cae-un-5-en-2026-y-registra-su-peor-ano-3976869",
-      "fecha": "2026-12-31T22:57:37.000Z"
+      "titulo": "TotalEnergies invertirá 165,82 millones de dólares más en su JV con Adani Green",
+      "url": "https://es.investing.com/news/stock-market-news/totalenergies-invertira-16582-millones-de-dolares-mas-en-su-jv-con-adani-green-93CH-3976919",
+      "fecha": "2027-01-01T09:04:34.000Z"
      }
     ]
    },
    {
-    "tema": "Bonos y riesgo país",
-    "titulo": "Rendimientos canadienses se disparan en medio de venta masiva de bonos; el de 2 años sube más de 70 pb en 2026",
+    "tema": "Mundo",
+    "titulo": "China promete contramedidas ante la prohibición de coches chinos en EE.UU.",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Rendimientos canadienses se disparan en medio de venta masiva de bonos; el de 2 años sube más de 70 pb en 2026",
-      "url": "https://es.investing.com/news/stock-market-news/rendimientos-canadienses-se-disparan-en-medio-de-venta-masiva-de-bonos-el-de-2-anos-sube-mas-de-70-pb-en-2026-3976850",
-      "fecha": "2026-12-31T22:29:33.000Z"
+      "titulo": "China promete contramedidas ante la prohibición de coches chinos en EE.UU.",
+      "url": "https://es.investing.com/news/economy-news/china-promete-contramedidas-ante-la-prohibicion-de-coches-chinos-en-eeuu-3976914",
+      "fecha": "2027-01-01T08:18:42.000Z"
      }
     ]
    },
    {
-    "tema": "Acciones",
-    "titulo": "¿Por qué caen hoy las acciones de Datadog?",
+    "tema": "Tasas",
+    "titulo": "Petróleo, dólar y tasas: el cóctel que mantiene en tensión al mercado y que amenaza con golpear a la Argentina",
     "notas": [
      {
-      "medio": "Investing.com",
-      "titulo": "¿Por qué caen hoy las acciones de Datadog?",
-      "url": "https://es.investing.com/news/stock-market-news/por-que-caen-hoy-las-acciones-de-datadog-93CH-3976759",
-      "fecha": "2026-12-31T19:20:23.000Z"
+      "medio": "Infobae",
+      "titulo": "Petróleo, dólar y tasas: el cóctel que mantiene en tensión al mercado y que amenaza con golpear a la Argentina",
+      "url": "https://www.infobae.com/economia/2027/01/01/petroleo-dolar-y-tasas-el-coctel-que-mantiene-en-tension-al-mercado-y-que-amenaza-con-golpear-a-la-argentina/",
+      "fecha": "2027-01-01T04:19:08.000Z"
      }
     ]
    }
