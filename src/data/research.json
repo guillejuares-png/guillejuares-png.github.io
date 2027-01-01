@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-31T12:48:07.866Z",
+ "actualizado": "2027-01-01T01:51:35.108Z",
  "horas": 24,
- "leidas": 90,
+ "leidas": 52,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -13,31 +13,19 @@
   "delDia": [
    {
     "tema": "Dólar",
-    "titulo": "En noviembre, argentinos sacaron de bancos cifra récord de dólares y compraron u$s 4600 millones",
+    "titulo": "A partir de mañana, entra en vigencia un cambio clave para el sector económico que más dólares genera",
     "notas": [
      {
-      "medio": "El Cronista",
-      "titulo": "En noviembre, argentinos sacaron de bancos cifra récord de dólares y compraron u$s 4600 millones",
-      "url": "https://www.cronista.com/finanzas-mercados/en-noviembre-argentinos-sacaron-de-bancos-cifra-record-de-dolares-y-compraron-us-4600-millones/",
-      "fecha": "2026-12-30T23:37:04.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "La compra de dólar ahorro trepó a u$s4.421 millones en noviembre, récord desde la previa electoral de 2025",
-      "url": "https://www.ambito.com/finanzas/la-compra-dolar-ahorro-trepo-us4421-millones-noviembre-record-la-previa-electoral-2025-n6361203",
-      "fecha": "2026-12-30T22:10:00.000Z"
-     },
-     {
       "medio": "Infobae",
-      "titulo": "Se aceleró la demanda de dólares: los argentinos compraron en noviembre el monto más elevado desde las elecciones de 2025",
-      "url": "https://www.infobae.com/economia/2026/12/30/se-acelero-la-demanda-de-dolares-los-argentinos-compraron-en-noviembre-el-monto-mas-elevado-desde-las-elecciones-de-2025/",
-      "fecha": "2026-12-30T21:03:15.000Z"
+      "titulo": "A partir de mañana, entra en vigencia un cambio clave para el sector económico que más dólares genera",
+      "url": "https://www.infobae.com/economia/2026/12/31/a-partir-de-manana-entra-en-vigencia-un-cambio-clave-para-el-sector-economico-que-mas-dolares-genera/",
+      "fecha": "2026-12-31T19:36:13.000Z"
      },
      {
       "medio": "La Nación",
-      "titulo": "La compra de dólares volvió a crecer: 1,8 millones de argentinos adquirieron US$4106 millones",
-      "url": "https://www.lanacion.com.ar/economia/la-compra-de-dolares-volvio-a-crecer-18-millones-de-argentinos-adquirieron-us4106-millones-nid30122026/",
-      "fecha": "2026-12-30T20:41:37.000Z"
+      "titulo": "Impuestos, multas y transporte: lo que cambia en la economía a partir de mañana",
+      "url": "https://www.lanacion.com.ar/economia/impuestos-multas-y-transporte-lo-que-cambia-en-la-economia-a-partir-de-manana-nid31122026/",
+      "fecha": "2026-12-31T14:17:47.000Z"
      }
     ]
    },
@@ -49,8 +37,20 @@
       "medio": "Infobae",
       "titulo": "El Banco Central aceleró la compra de dólares en 2026 y logró su segundo mejor registro en 23 años",
       "url": "https://www.infobae.com/economia/2026/12/31/el-banco-central-acelero-la-compra-de-dolares-en-2026-y-logro-su-segundo-mejor-registro-en-23-anos/",
-      "fecha": "2026-12-31T12:26:45.000Z"
+      "fecha": "2026-12-31T15:22:07.000Z"
      },
+     {
+      "medio": "Ámbito",
+      "titulo": "Dólares del campo: la liquidación se disparó 183% y anotó el segundo mejor diciembre en 25 años",
+      "url": "https://www.ambito.com/economia/dolares-del-campo-la-liquidacion-se-disparo-183-y-anoto-el-segundo-mejor-diciembre-25-anos-n6361375",
+      "fecha": "2026-12-31T13:13:41.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Acciones",
+    "titulo": "Las ON y acciones que eligen los brokers para anticiparse al año electoral 2027",
+    "notas": [
      {
       "medio": "El Cronista",
       "titulo": "Las ON y acciones que eligen los brokers para anticiparse al año electoral 2027",
@@ -58,150 +58,84 @@
       "fecha": "2026-12-31T09:00:00.000Z"
      },
      {
-      "medio": "La Nación",
-      "titulo": "El Banco Central compró en el año más dólares de lo previsto, pero una parte se fue para pagar la deuda",
-      "url": "https://www.lanacion.com.ar/economia/el-banco-central-compro-mas-dolares-de-lo-previsto-pero-una-parte-se-fue-para-pagar-la-deuda-nid30122026/",
-      "fecha": "2026-12-30T19:51:45.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "Un 2026 bursátil para el olvido: el Merval se hundió 25% en dólares, los ADRs hasta 54% y el riesgo país saltó 40%",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "Un 2026 bursátil para el olvido: el Merval se hundió 25% en dólares, los ADRs hasta 54% y el riesgo país saltó 40%",
-      "url": "https://www.ambito.com/finanzas/los-bonos-operan-estables-y-el-riesgo-pais-supera-los-800-puntos-la-ultima-rueda-del-ano-n6360918",
-      "fecha": "2026-12-30T22:15:00.000Z"
-     },
-     {
       "medio": "Infobae",
-      "titulo": "El riesgo país subió 250 puntos en 2026 y los activos argentinos cerraron el año con caídas",
-      "url": "https://www.infobae.com/economia/2026/12/30/el-riesgo-pais-subio-250-puntos-en-2026-y-los-activos-argentinos-cerraron-el-ano-con-caidas/",
-      "fecha": "2026-12-30T21:56:34.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "El riesgo país trepó un 40%, mientras que el dólar subió por debajo de la inflación",
-      "url": "https://www.lanacion.com.ar/economia/el-riesgo-pais-trepo-un-40-mientras-que-el-dolar-subio-por-debajo-de-la-inflacion-nid30122026/",
-      "fecha": "2026-12-30T21:26:22.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "El dólar blue bajó $ 5 en la última rueda del año y subió 12% durante 2026",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "El dólar blue bajó $ 5 en la última rueda del año y subió 12% durante 2026",
-      "url": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-30-de-diciembre-con-el-mep-y-el-ccl/",
-      "fecha": "2026-12-30T19:19:17.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "El dólar oficial subió apenas 12% en 2026, menos de la mitad respecto de la inflación anual estimada",
-      "url": "https://www.ambito.com/finanzas/dolar-el-mercado-afronta-la-ultima-rueda-del-ano-calma-y-la-mirada-puesta-las-elecciones-2027-n6360838",
-      "fecha": "2026-12-30T19:10:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "El dólar subió 12% en 2026: perdió contra la inflación y quedó a 400 pesos del techo de las bandas",
-      "url": "https://www.infobae.com/economia/2026/12/30/el-dolar-subio-12-en-2026-perdio-contra-la-inflacion-y-quedo-a-400-pesos-del-techo-de-las-bandas/",
-      "fecha": "2026-12-30T19:09:58.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "La actividad industrial volvió a caer en noviembre y empeoran las expectativas para 2027",
-    "notas": [
-     {
-      "medio": "Ámbito",
-      "titulo": "La actividad industrial volvió a caer en noviembre y empeoran las expectativas para 2027",
-      "url": "https://www.ambito.com/economia/la-actividad-industrial-volvio-caer-noviembre-y-empeoran-las-expectativas-2027-n6360965",
-      "fecha": "2026-12-30T17:02:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "La industria no logra repuntar: volvió a caer en noviembre y acumula una baja del 2% en el año",
-      "url": "https://www.infobae.com/economia/2026/12/30/la-industria-no-logra-repuntar-volvio-a-caer-en-noviembre-y-acumula-una-baja-del-2-en-el-ano/",
-      "fecha": "2026-12-30T14:40:32.000Z"
+      "titulo": "El dólar se prepara para el año electoral: las claves para entender qué puede pasar con el tipo de cambio en 2027",
+      "url": "https://www.infobae.com/economia/2026/12/31/el-dolar-se-prepara-para-el-ano-electoral-las-claves-para-entender-que-puede-pasar-con-el-tipo-de-cambio-en-2027/",
+      "fecha": "2026-12-31T05:11:53.000Z"
      }
     ]
    }
   ],
   "resto": [
    {
+    "tema": "Fiscal e impuestos",
+    "titulo": "Retenciones: según la Rural, la baja del impuesto permitirá a los productores recuperar US$380 millones en 2027",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "Retenciones: según la Rural, la baja del impuesto permitirá a los productores recuperar US$380 millones en 2027",
+      "url": "https://www.lanacion.com.ar/economia/campo/retenciones-segun-la-rural-la-baja-del-impuesto-permitira-a-los-productores-recuperar-us380-millones-nid31122026/",
+      "fecha": "2026-12-31T19:36:48.000Z"
+     }
+    ]
+   },
+   {
     "tema": "Inflación",
-    "titulo": "INDEC: el Gobierno oficializó dos designaciones clave en la medición de la inflación",
+    "titulo": "Consumo y actividad: menos pagos con tarjeta y cheques muy lejos de la inflación",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Consumo y actividad: menos pagos con tarjeta y cheques muy lejos de la inflación",
+      "url": "https://www.cronista.com/finanzas-mercados/consumo-y-actividad-menos-pagos-con-tarjeta-y-cheques-muy-lejos-de-la-inflacion/",
+      "fecha": "2026-12-31T19:07:40.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Fiscal e impuestos",
+    "titulo": "Alerta por las cuentas provinciales: proyectan mayores presiones y déficit financiero en pleno año electoral",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "INDEC: el Gobierno oficializó dos designaciones clave en la medición de la inflación",
-      "url": "https://www.ambito.com/economia/indec-el-gobierno-oficializo-dos-designaciones-clave-la-medicion-la-inflacion-n6361322",
-      "fecha": "2026-12-31T12:28:00.000Z"
+      "titulo": "Alerta por las cuentas provinciales: proyectan mayores presiones y déficit financiero en pleno año electoral",
+      "url": "https://www.ambito.com/economia/alerta-las-cuentas-provinciales-proyectan-mayores-presiones-y-deficit-financiero-pleno-ano-electoral-n6361067",
+      "fecha": "2026-12-31T18:32:00.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "US$30.011 millones: pese a un diciembre histórico para la exportación, las cerealeras cerraron 2026 con un 4% menos de ingreso de dólares",
-    "notas": [
-     {
-      "medio": "La Nación",
-      "titulo": "US$30.011 millones: pese a un diciembre histórico para la exportación, las cerealeras cerraron 2026 con un 4% menos de ingreso de dólares",
-      "url": "https://www.lanacion.com.ar/economia/campo/us30011-millones-pese-a-un-diciembre-historico-para-la-exportacion-las-cerealeras-cerraron-2026-con-nid31122026/",
-      "fecha": "2026-12-31T11:19:26.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Actividad y empleo",
-    "titulo": "Con la recesión, las provincias perdieron recursos y sólo una se salvó: así quedó el ranking 2026",
+    "titulo": "Cavallo presentó su hoja de ruta para 2027: la receta para evitar un salto del dólar y reactivar la economía",
     "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "Con la recesión, las provincias perdieron recursos y sólo una se salvó: así quedó el ranking 2026",
-      "url": "https://www.cronista.com/economia-politica/con-la-recesion-las-provincias-perdieron-recursos-y-solo-una-se-salvo-asi-quedo-el-ranking-2026/",
-      "fecha": "2026-12-31T11:00:00.000Z"
+      "titulo": "Cavallo presentó su hoja de ruta para 2027: la receta para evitar un salto del dólar y reactivar la economía",
+      "url": "https://www.cronista.com/finanzas-mercados/cavallo-presento-su-hoja-de-ruta-para-2027-la-receta-para-evitar-un-salto-del-dolar-y-reactivar-la-economia/",
+      "fecha": "2026-12-31T18:13:13.000Z"
      }
     ]
    },
    {
-    "tema": "Tasas",
-    "titulo": "Plazo fijo en pesos: cuánto invertir antes de fin de año para ganar $100.000 en enero de 2027",
+    "tema": "Inflación",
+    "titulo": "Inflación 2026: qué pasó con los precios en diciembre, cómo cerró el año y el factor que puede complicar la baja",
     "notas": [
      {
-      "medio": "Ámbito",
-      "titulo": "Plazo fijo en pesos: cuánto invertir antes de fin de año para ganar $100.000 en enero de 2027",
-      "url": "https://www.ambito.com/plazo-fijo-pesos-cuanto-invertir-antes-fin-ano-ganar-100000-enero-2027-n6360978",
-      "fecha": "2026-12-31T10:00:00.000Z"
+      "medio": "Infobae",
+      "titulo": "Inflación 2026: qué pasó con los precios en diciembre, cómo cerró el año y el factor que puede complicar la baja",
+      "url": "https://www.infobae.com/economia/2026/12/31/inflacion-2026-que-paso-con-los-precios-en-diciembre-como-cerro-el-ano-y-el-factor-que-puede-complicar-la-baja/",
+      "fecha": "2026-12-31T17:37:08.000Z"
      }
     ]
    },
    {
-    "tema": "Actividad y empleo",
-    "titulo": "Carne: la caída en la disponibilidad de ganado podría limitar el crecimiento de las exportaciones",
+    "tema": "Dólar",
+    "titulo": "Cavallo reapareció tras su duro cruce con Milei y lanzó una advertencia al Gobierno: crédito, cepo y el desafío para 2027",
     "notas": [
      {
-      "medio": "La Nación",
-      "titulo": "Carne: la caída en la disponibilidad de ganado podría limitar el crecimiento de las exportaciones",
-      "url": "https://www.lanacion.com.ar/economia/campo/carne-la-disponibilidad-de-ganado-podria-limitar-el-crecimiento-de-las-exportaciones-nid31122026/",
-      "fecha": "2026-12-31T10:00:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Tasas",
-    "titulo": "Efecto Cuba: el mercado cambia de refugio y teme tasas más elevadas",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Efecto Cuba: el mercado cambia de refugio y teme tasas más elevadas",
-      "url": "https://www.cronista.com/finanzas-mercados/efecto-cuba-el-mercado-cambia-de-refugio-y-teme-tasas-mas-elevadas/",
-      "fecha": "2026-12-31T09:00:00.000Z"
+      "medio": "Infobae",
+      "titulo": "Cavallo reapareció tras su duro cruce con Milei y lanzó una advertencia al Gobierno: crédito, cepo y el desafío para 2027",
+      "url": "https://www.infobae.com/economia/2026/12/31/cavallo-reaparecio-tras-su-duro-cruce-con-milei-y-lanzo-una-advertencia-al-gobierno-credito-cepo-y-el-desafio-para-2027/",
+      "fecha": "2026-12-31T16:32:43.000Z"
      }
     ]
    }
@@ -211,123 +145,99 @@
   "delDia": [
    {
     "tema": "Mundo",
-    "titulo": "Trump impuso un arancel del 15% al cobre refinado y el precio del metal se disparó en el mundo",
+    "titulo": "Trump arranca 2027 con un arancel del 15% al cobre y desató un salto global en el precio del metal",
     "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Trump arranca 2027 con un arancel del 15% al cobre y desató un salto global en el precio del metal",
+      "url": "https://www.cronista.com/finanzas-mercados/trump-arranca-2027-con-un-arancel-del-15-al-cobre-y-desato-un-salto-global-en-el-precio-del-metal/",
+      "fecha": "2026-12-31T15:12:22.000Z"
+     },
+     {
+      "medio": "La Nación",
+      "titulo": "Aranceles de Trump al cobre: cómo afectan a la Argentina",
+      "url": "https://www.lanacion.com.ar/economia/sorprende-trump-con-una-medida-que-afecta-a-uno-de-los-negocios-estrella-de-la-argentina-en-los-nid31122026/",
+      "fecha": "2026-12-31T13:25:34.000Z"
+     },
+     {
+      "medio": "Ámbito",
+      "titulo": "Donald Trump impuso un arancel del 15% al cobre y su precio se disparó hasta 18%",
+      "url": "https://www.ambito.com/finanzas/donald-trump-impuso-un-arancel-del-15-al-cobre-y-su-precio-se-disparo-18-n6361370",
+      "fecha": "2026-12-31T13:05:09.000Z"
+     },
      {
       "medio": "Infobae",
       "titulo": "Trump impuso un arancel del 15% al cobre refinado y el precio del metal se disparó en el mundo",
       "url": "https://www.infobae.com/estados-unidos/2026/12/31/trump-impuso-un-arancel-del-15-al-cobre-refinado-y-el-precio-del-metal-se-disparo-en-el-mundo/",
       "fecha": "2026-12-31T11:59:26.000Z"
-     },
-     {
-      "medio": "Investing.com",
-      "titulo": "BMO Capital analiza los aranceles de la Administración Trump al cobre y el alza de precios",
-      "url": "https://es.investing.com/news/stock-market-news/bmo-capital-analiza-los-aranceles-de-la-administracion-trump-al-cobre-y-el-alza-de-precios-93CH-3976566",
-      "fecha": "2026-12-31T11:52:44.000Z"
      }
     ]
    },
    {
-    "tema": "Tasas",
-    "titulo": "Morgan Stanley prevé tres subidas de tipos de la Fed en 2027",
-    "notas": [
-     {
-      "medio": "Investing.com",
-      "titulo": "Morgan Stanley prevé tres subidas de tipos de la Fed en 2027",
-      "url": "https://es.investing.com/news/economy-news/morgan-stanley-preve-tres-subidas-de-tipos-de-la-fed-en-2027-3976555",
-      "fecha": "2026-12-31T11:38:26.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Wall Street profundizó sus pérdidas ante las señales de nuevas subas de tasas de la Fed y las dudas sobre la IA",
-      "url": "https://www.ambito.com/finanzas/los-futuros-wall-street-operan-volatilidad-y-la-espera-las-actas-la-reserva-federal-n6360869",
-      "fecha": "2026-12-30T22:36:00.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Tasas",
-    "titulo": "El dólar cierra su mejor año desde 2015 ante las apuestas por subidas de la Fed",
-    "notas": [
-     {
-      "medio": "Investing.com",
-      "titulo": "El dólar cierra su mejor año desde 2015 ante las apuestas por subidas de la Fed",
-      "url": "https://es.investing.com/news/forex-news/divisas-asiaticas-mixtas-el-dolar-apunta-a-su-mejor-ano-desde-2015-y-el-yen-roza-niveles-de-intervencion-3976414",
-      "fecha": "2026-12-31T05:05:42.000Z"
-     },
-     {
-      "medio": "El Cronista",
-      "titulo": "El dólar va por su mejor año desde 2015 y la Fed refuerza las señales de alerta para la Argentina en 2027",
-      "url": "https://www.cronista.com/finanzas-mercados/el-dolar-cerrara-su-mejor-ano-desde-2015-a-nivel-global-la-fed-pone-presion-sobre-la-argentina-de-cara-a-2027/",
-      "fecha": "2026-12-30T21:32:15.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Mundo",
-    "titulo": "Ciudadanía por inversión: Luis Caputo negó la suspensión de visado a los argentinos en Europa y aclaró su alcance",
+    "tema": "Bonos y riesgo país",
+    "titulo": "Wall Street cerró en rojo tras repunte del petróleo y rendimientos de bonos en la última rueda del año",
     "notas": [
      {
       "medio": "Ámbito",
-      "titulo": "Ciudadanía por inversión: Luis Caputo negó la suspensión de visado a los argentinos en Europa y aclaró su alcance",
-      "url": "https://www.ambito.com/economia/ciudadania-inversion-luis-caputo-nego-la-suspension-visado-los-argentinos-europa-y-aclaro-su-alcance-n6361149",
-      "fecha": "2026-12-30T21:04:00.000Z"
+      "titulo": "Wall Street cerró en rojo tras repunte del petróleo y rendimientos de bonos en la última rueda del año",
+      "url": "https://www.ambito.com/finanzas/wall-street-retrocede-la-ultima-rueda-del-ano-la-disparada-del-petroleo-y-los-nuevos-aranceles-eeuu-n6361427",
+      "fecha": "2026-12-31T22:03:00.000Z"
      },
      {
-      "medio": "El Cronista",
-      "titulo": "Ciudadanía por inversión: Caputo aclaró qué pasa con los visados tras las advertencias de Europa",
-      "url": "https://www.cronista.com/economia-politica/ciudadania-por-inversion-caputo-aclaro-que-pasa-con-los-visados-tras-las-advertencias-de-europa/",
-      "fecha": "2026-12-30T19:04:38.000Z"
+      "medio": "Infobae",
+      "titulo": "La Argentina cerró el año a contramano de Wall Street y el peso resistió la devaluación regional",
+      "url": "https://www.infobae.com/economia/2026/12/31/la-argentina-cerro-el-ano-a-contramano-de-wall-street-y-el-peso-resistio-la-devaluacion-regional/",
+      "fecha": "2026-12-31T05:10:55.000Z"
      }
     ]
    }
   ],
   "resto": [
    {
-    "tema": "Acciones",
-    "titulo": "¿Por qué las acciones de Strategy se disparan en Nochevieja?",
+    "tema": "Mundo",
+    "titulo": "Trump impondrá un arancel del 35% a los autos importados de Canadá",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "¿Por qué las acciones de Strategy se disparan en Nochevieja?",
-      "url": "https://es.investing.com/news/stock-market-news/por-que-las-acciones-de-strategy-se-disparan-en-nochevieja-93CH-3976584",
-      "fecha": "2026-12-31T12:33:19.000Z"
+      "titulo": "Trump impondrá un arancel del 35% a los autos importados de Canadá",
+      "url": "https://es.investing.com/news/economy-news/trump-impondra-un-arancel-del-35-a-los-autos-importados-de-canada-3976874",
+      "fecha": "2026-12-31T23:08:24.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "El futuro del dólar como principal divisa mundial",
+    "titulo": "El dólar canadiense cae un 5% en 2026 y registra su peor año",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "El futuro del dólar como principal divisa mundial",
-      "url": "https://es.investing.com/news/forex-news/el-futuro-del-dolar-como-principal-divisa-mundial-3976567",
-      "fecha": "2026-12-31T11:56:17.000Z"
+      "titulo": "El dólar canadiense cae un 5% en 2026 y registra su peor año",
+      "url": "https://es.investing.com/news/forex-news/el-dolar-canadiense-cae-un-5-en-2026-y-registra-su-peor-ano-3976869",
+      "fecha": "2026-12-31T22:57:37.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "Rendimientos canadienses se disparan en medio de venta masiva de bonos; el de 2 años sube más de 70 pb en 2026",
+    "notas": [
+     {
+      "medio": "Investing.com",
+      "titulo": "Rendimientos canadienses se disparan en medio de venta masiva de bonos; el de 2 años sube más de 70 pb en 2026",
+      "url": "https://es.investing.com/news/stock-market-news/rendimientos-canadienses-se-disparan-en-medio-de-venta-masiva-de-bonos-el-de-2-anos-sube-mas-de-70-pb-en-2026-3976850",
+      "fecha": "2026-12-31T22:29:33.000Z"
      }
     ]
    },
    {
     "tema": "Acciones",
-    "titulo": "Las acciones de Caris Life Sciences suben tras su inclusión en el S&P SmallCap 600",
+    "titulo": "¿Por qué caen hoy las acciones de Datadog?",
     "notas": [
      {
       "medio": "Investing.com",
-      "titulo": "Las acciones de Caris Life Sciences suben tras su inclusión en el S&P SmallCap 600",
-      "url": "https://es.investing.com/news/stock-market-news/las-acciones-de-caris-life-sciences-suben-tras-su-inclusion-en-el-sp-smallcap-600-93CH-3976558",
-      "fecha": "2026-12-31T11:43:45.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Tasas",
-    "titulo": "Qué inversión rindió mejor en 2026: dólar, plazo fijo, acciones, bonos o criptomonedas",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Qué inversión rindió mejor en 2026: dólar, plazo fijo, acciones, bonos o criptomonedas",
-      "url": "https://www.infobae.com/economia/2026/12/31/que-inversion-rindio-mejor-en-2026-dolar-plazo-fijo-acciones-bonos-o-criptomonedas/",
-      "fecha": "2026-12-31T11:12:35.000Z"
+      "titulo": "¿Por qué caen hoy las acciones de Datadog?",
+      "url": "https://es.investing.com/news/stock-market-news/por-que-caen-hoy-las-acciones-de-datadog-93CH-3976759",
+      "fecha": "2026-12-31T19:20:23.000Z"
      }
     ]
    }
