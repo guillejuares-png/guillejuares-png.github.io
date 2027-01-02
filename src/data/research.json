@@ -1,7 +1,7 @@
 {
- "actualizado": "2027-01-01T12:46:26.323Z",
+ "actualizado": "2027-01-02T01:42:45.179Z",
  "horas": 24,
- "leidas": 36,
+ "leidas": 28,
  "fuentes": [
   "Ámbito",
   "Infobae",
@@ -13,8 +13,14 @@
   "delDia": [
    {
     "tema": "Dólar",
-    "titulo": "A cuánto puede llegar el dólar en enero sin que intervenga el Gobierno, según la nueva banda cambiaria",
+    "titulo": "Dólar: a cuánto puede llegar la divisa en enero sin que intervenga el Gobierno tras la demanda récord de noviembre",
     "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Dólar: a cuánto puede llegar la divisa en enero sin que intervenga el Gobierno tras la demanda récord de noviembre",
+      "url": "https://www.ambito.com/finanzas/dolar-cuanto-puede-llegar-la-divisa-enero-que-intervenga-el-gobierno-la-demanda-record-noviembre-n6361700",
+      "fecha": "2027-01-01T18:34:00.000Z"
+     },
      {
       "medio": "Infobae",
       "titulo": "A cuánto puede llegar el dólar en enero sin que intervenga el Gobierno, según la nueva banda cambiaria",
@@ -30,59 +36,33 @@
     ]
    },
    {
-    "tema": "Fiscal e impuestos",
-    "titulo": "Impuestos, multas y transporte: lo que cambia en la economía a partir de hoy",
+    "tema": "Mundo",
+    "titulo": "Las importaciones de China ganan terreno: las compras de autos crecieron más de 1.600% desde 2023",
     "notas": [
-     {
-      "medio": "La Nación",
-      "titulo": "Impuestos, multas y transporte: lo que cambia en la economía a partir de hoy",
-      "url": "https://www.lanacion.com.ar/economia/impuestos-multas-y-transporte-lo-que-cambia-en-la-economia-a-partir-de-manana-nid31122026/",
-      "fecha": "2027-01-01T03:00:00.000Z"
-     },
-     {
-      "medio": "Infobae",
-      "titulo": "A partir de mañana, entra en vigencia un cambio clave para el sector económico que más dólares genera",
-      "url": "https://www.infobae.com/economia/2026/12/31/a-partir-de-manana-entra-en-vigencia-un-cambio-clave-para-el-sector-economico-que-mas-dolares-genera/",
-      "fecha": "2026-12-31T19:36:13.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Dólar",
-    "titulo": "El Banco Central aceleró la compra de dólares en 2026 y logró su segundo mejor registro en 23 años",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "El Banco Central aceleró la compra de dólares en 2026 y logró su segundo mejor registro en 23 años",
-      "url": "https://www.infobae.com/economia/2026/12/31/el-banco-central-acelero-la-compra-de-dolares-en-2026-y-logro-su-segundo-mejor-registro-en-23-anos/",
-      "fecha": "2026-12-31T15:22:07.000Z"
-     },
      {
       "medio": "Ámbito",
-      "titulo": "Dólares del campo: la liquidación se disparó 183% y anotó el segundo mejor diciembre en 25 años",
-      "url": "https://www.ambito.com/economia/dolares-del-campo-la-liquidacion-se-disparo-183-y-anoto-el-segundo-mejor-diciembre-25-anos-n6361375",
-      "fecha": "2026-12-31T13:13:41.000Z"
-     }
-    ]
-   }
-  ],
-  "resto": [
-   {
-    "tema": "Fiscal e impuestos",
-    "titulo": "El Gobierno comienza a bajar las retenciones al campo: cuánto dejará de pagar el sector hasta 2028",
-    "notas": [
+      "titulo": "Las importaciones de China ganan terreno: las compras de autos crecieron más de 1.600% desde 2023",
+      "url": "https://www.ambito.com/economia/las-importaciones-china-ganan-terreno-las-compras-autos-crecieron-mas-1600-2023-n6361735",
+      "fecha": "2027-01-01T21:54:00.000Z"
+     },
      {
-      "medio": "La Nación",
-      "titulo": "El Gobierno comienza a bajar las retenciones al campo: cuánto dejará de pagar el sector hasta 2028",
-      "url": "https://www.lanacion.com.ar/economia/campo/el-gobierno-comienza-a-bajar-las-retenciones-al-campo-cuanto-dejara-de-pagar-el-sector-hasta-2028-nid01012027/",
-      "fecha": "2027-01-01T12:23:20.000Z"
+      "medio": "Infobae",
+      "titulo": "Las importaciones de bienes de consumo y autos desde China se duplicaron respecto de 2023",
+      "url": "https://www.infobae.com/economia/2027/01/01/las-importaciones-de-bienes-de-consumo-y-autos-desde-china-se-duplicaron-respecto-de-2023/",
+      "fecha": "2027-01-01T17:45:45.000Z"
      }
     ]
    },
    {
     "tema": "Actividad y empleo",
-    "titulo": "Hackeo a la empresa que controla las principales tarjetas de crédito del país: qué hacer si aparece un consumo desconocido",
+    "titulo": "Hackeo a Prisma: cómo desconocer un consumo de la tarjeta de crédito y reclamar ante el banco",
     "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Hackeo a Prisma: cómo desconocer un consumo de la tarjeta de crédito y reclamar ante el banco",
+      "url": "https://www.ambito.com/finanzas/hackeo-prisma-como-desconocer-un-consumo-la-tarjeta-credito-y-reclamar-el-banco-n6361646",
+      "fecha": "2027-01-01T15:28:00.000Z"
+     },
      {
       "medio": "Infobae",
       "titulo": "Hackeo a la empresa que controla las principales tarjetas de crédito del país: qué hacer si aparece un consumo desconocido",
@@ -90,130 +70,131 @@
       "fecha": "2027-01-01T10:57:15.000Z"
      }
     ]
-   },
+   }
+  ],
+  "resto": [
    {
-    "tema": "Inflación",
-    "titulo": "Colectivos, tarifas, prepagas y alquileres: qué servicios aumentarán por encima de la inflación en enero",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Colectivos, tarifas, prepagas y alquileres: qué servicios aumentarán por encima de la inflación en enero",
-      "url": "https://www.infobae.com/economia/2027/01/01/colectivos-tarifas-prepagas-y-alquileres-que-servicios-aumentaran-por-encima-de-la-inflacion-en-enero/",
-      "fecha": "2027-01-01T04:20:08.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Fiscal e impuestos",
-    "titulo": "Retenciones: según la Rural, la baja del impuesto permitirá a los productores recuperar US$380 millones en 2027",
-    "notas": [
-     {
-      "medio": "La Nación",
-      "titulo": "Retenciones: según la Rural, la baja del impuesto permitirá a los productores recuperar US$380 millones en 2027",
-      "url": "https://www.lanacion.com.ar/economia/campo/retenciones-segun-la-rural-la-baja-del-impuesto-permitira-a-los-productores-recuperar-us380-millones-nid31122026/",
-      "fecha": "2026-12-31T19:36:48.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Inflación",
-    "titulo": "Consumo y actividad: menos pagos con tarjeta y cheques muy lejos de la inflación",
+    "tema": "Bonos y riesgo país",
+    "titulo": "El riesgo país ante una nueva prueba: las cuatro señales que espera el mercado del Gobierno en 2027",
     "notas": [
      {
       "medio": "El Cronista",
-      "titulo": "Consumo y actividad: menos pagos con tarjeta y cheques muy lejos de la inflación",
-      "url": "https://www.cronista.com/finanzas-mercados/consumo-y-actividad-menos-pagos-con-tarjeta-y-cheques-muy-lejos-de-la-inflacion/",
-      "fecha": "2026-12-31T19:07:40.000Z"
+      "titulo": "El riesgo país ante una nueva prueba: las cuatro señales que espera el mercado del Gobierno en 2027",
+      "url": "https://www.cronista.com/finanzas-mercados/el-riesgo-pais-ante-una-nueva-prueba-las-cuatro-senales-que-espera-el-mercado-del-gobierno-en-2027/",
+      "fecha": "2027-01-01T23:19:12.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "La Costa Atlántica le da aire a Milei: el dato del verano que reaviva el debate por el consumo",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "La Costa Atlántica le da aire a Milei: el dato del verano que reaviva el debate por el consumo",
+      "url": "https://www.cronista.com/economia-politica/la-costa-atlantica-le-da-aire-a-milei-el-dato-del-verano-que-reaviva-el-debate-por-el-consumo/",
+      "fecha": "2027-01-01T22:28:52.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "Sin un “plan platita”, el Gobierno apuesta al repunte de uno de los principales motores económicos para impulsar la actividad",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Sin un “plan platita”, el Gobierno apuesta al repunte de uno de los principales motores económicos para impulsar la actividad",
+      "url": "https://www.infobae.com/economia/2027/01/01/sin-un-plan-platita-el-gobierno-apuesta-al-repunte-de-uno-de-los-principales-motores-economicos-para-impulsar-la-actividad/",
+      "fecha": "2027-01-01T21:10:37.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "Cavallo presentó su hoja de ruta para 2027: la receta para evitar un salto del dólar y reactivar la economía",
+    "titulo": "Los bancos esperan ruido político, tensión con el dólar y más ciberataques",
     "notas": [
      {
-      "medio": "El Cronista",
-      "titulo": "Cavallo presentó su hoja de ruta para 2027: la receta para evitar un salto del dólar y reactivar la economía",
-      "url": "https://www.cronista.com/finanzas-mercados/cavallo-presento-su-hoja-de-ruta-para-2027-la-receta-para-evitar-un-salto-del-dolar-y-reactivar-la-economia/",
-      "fecha": "2026-12-31T18:13:13.000Z"
+      "medio": "La Nación",
+      "titulo": "Los bancos esperan ruido político, tensión con el dólar y más ciberataques",
+      "url": "https://www.lanacion.com.ar/economia/los-bancos-esperan-ruido-politico-tension-con-el-dolar-y-mas-ciberataques-nid01012027/",
+      "fecha": "2027-01-01T21:01:03.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Inflación",
+    "titulo": "Es uno de los instrumentos en pesos más rendidores contra la inflación y su uso se multiplicó en 2026: cómo funciona",
+    "notas": [
+     {
+      "medio": "Infobae",
+      "titulo": "Es uno de los instrumentos en pesos más rendidores contra la inflación y su uso se multiplicó en 2026: cómo funciona",
+      "url": "https://www.infobae.com/economia/2027/01/01/es-uno-de-los-instrumentos-en-pesos-mas-rendidores-contra-la-inflacion-y-su-uso-se-multiplico-en-2026-como-funciona/",
+      "fecha": "2027-01-01T19:52:30.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Bonos y riesgo país",
+    "titulo": "Garante a la carta: Nación avaló US$2150 millones de deuda de diez provincias, con Neuquén a la cabeza y Buenos Aires afuera",
+    "notas": [
+     {
+      "medio": "La Nación",
+      "titulo": "Garante a la carta: Nación avaló US$2150 millones de deuda de diez provincias, con Neuquén a la cabeza y Buenos Aires afuera",
+      "url": "https://www.lanacion.com.ar/economia/garante-a-la-carta-nacion-avalo-us2150-millones-de-deuda-de-diez-provincias-con-neuquen-a-la-cabeza-nid01012027/",
+      "fecha": "2027-01-01T19:41:38.000Z"
      }
     ]
    }
   ]
  },
  "mundo": {
-  "delDia": [
-   {
-    "tema": "Mundo",
-    "titulo": "Trump arranca 2027 con un arancel del 15% al cobre y desató un salto global en el precio del metal",
-    "notas": [
-     {
-      "medio": "El Cronista",
-      "titulo": "Trump arranca 2027 con un arancel del 15% al cobre y desató un salto global en el precio del metal",
-      "url": "https://www.cronista.com/finanzas-mercados/trump-arranca-2027-con-un-arancel-del-15-al-cobre-y-desato-un-salto-global-en-el-precio-del-metal/",
-      "fecha": "2026-12-31T15:12:22.000Z"
-     },
-     {
-      "medio": "La Nación",
-      "titulo": "Aranceles de Trump al cobre: cómo afectan a la Argentina",
-      "url": "https://www.lanacion.com.ar/economia/sorprende-trump-con-una-medida-que-afecta-a-uno-de-los-negocios-estrella-de-la-argentina-en-los-nid31122026/",
-      "fecha": "2026-12-31T13:25:34.000Z"
-     },
-     {
-      "medio": "Ámbito",
-      "titulo": "Donald Trump impuso un arancel del 15% al cobre y su precio se disparó hasta 18%",
-      "url": "https://www.ambito.com/finanzas/donald-trump-impuso-un-arancel-del-15-al-cobre-y-su-precio-se-disparo-18-n6361370",
-      "fecha": "2026-12-31T13:05:09.000Z"
-     }
-    ]
-   }
-  ],
+  "delDia": [],
   "resto": [
    {
     "tema": "Acciones",
-    "titulo": "REBAJAS DE AÑO NUEVO: Las selecciones de acciones con IA de enero ya están disponibles. Accede a ellas con un 55% de descuento",
+    "titulo": "Nvidia se hundió 28% en Wall Street durante 2026 y registró su peor pérdida en cuatro años",
     "notas": [
      {
-      "medio": "Investing.com",
-      "titulo": "REBAJAS DE AÑO NUEVO: Las selecciones de acciones con IA de enero ya están disponibles. Accede a ellas con un 55% de descuento",
-      "url": "https://es.investing.com/news/stock-market-news/rebajas-de-ano-nuevo-las-acciones-ia-de-enero-ya-estan-disponibles-con-un-55-de-descuento-3976945",
-      "fecha": "2027-01-01T11:00:16.000Z"
+      "medio": "Ámbito",
+      "titulo": "Nvidia se hundió 28% en Wall Street durante 2026 y registró su peor pérdida en cuatro años",
+      "url": "https://www.ambito.com/finanzas/nvidia-se-hundio-28-wall-street-2026-y-registro-su-peor-perdida-cuatro-anos-n6361719",
+      "fecha": "2027-01-01T20:33:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Actividad y empleo",
+    "titulo": "Donald Trump elevó al 35% los aranceles a la industria automotriz canadienses y reaviva la guerra comercial",
+    "notas": [
+     {
+      "medio": "Ámbito",
+      "titulo": "Donald Trump elevó al 35% los aranceles a la industria automotriz canadienses y reaviva la guerra comercial",
+      "url": "https://www.ambito.com/economia/donald-trump-elevo-al-35-los-aranceles-la-industria-automotriz-canadienses-y-reaviva-la-guerra-comercial-n6361685",
+      "fecha": "2027-01-01T17:06:00.000Z"
+     }
+    ]
+   },
+   {
+    "tema": "Mundo",
+    "titulo": "Milei abrió el año electoral con una promesa económica, elogios a Rosemblat y una revelación sobre Trump",
+    "notas": [
+     {
+      "medio": "El Cronista",
+      "titulo": "Milei abrió el año electoral con una promesa económica, elogios a Rosemblat y una revelación sobre Trump",
+      "url": "https://www.cronista.com/economia-politica/milei-abrio-el-ano-electoral-con-una-promesa-economica-elogios-a-rosenblat-y-una-revelacion-sobre-trump/",
+      "fecha": "2027-01-01T15:15:36.000Z"
      }
     ]
    },
    {
     "tema": "Dólar",
-    "titulo": "TotalEnergies invertirá 165,82 millones de dólares más en su JV con Adani Green",
+    "titulo": "Los Cedears ganadores de 2026: qué acciones subieron hasta 765% en dólares y superaron al S&P 500",
     "notas": [
      {
-      "medio": "Investing.com",
-      "titulo": "TotalEnergies invertirá 165,82 millones de dólares más en su JV con Adani Green",
-      "url": "https://es.investing.com/news/stock-market-news/totalenergies-invertira-16582-millones-de-dolares-mas-en-su-jv-con-adani-green-93CH-3976919",
-      "fecha": "2027-01-01T09:04:34.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Mundo",
-    "titulo": "China promete contramedidas ante la prohibición de coches chinos en EE.UU.",
-    "notas": [
-     {
-      "medio": "Investing.com",
-      "titulo": "China promete contramedidas ante la prohibición de coches chinos en EE.UU.",
-      "url": "https://es.investing.com/news/economy-news/china-promete-contramedidas-ante-la-prohibicion-de-coches-chinos-en-eeuu-3976914",
-      "fecha": "2027-01-01T08:18:42.000Z"
-     }
-    ]
-   },
-   {
-    "tema": "Tasas",
-    "titulo": "Petróleo, dólar y tasas: el cóctel que mantiene en tensión al mercado y que amenaza con golpear a la Argentina",
-    "notas": [
-     {
-      "medio": "Infobae",
-      "titulo": "Petróleo, dólar y tasas: el cóctel que mantiene en tensión al mercado y que amenaza con golpear a la Argentina",
-      "url": "https://www.infobae.com/economia/2027/01/01/petroleo-dolar-y-tasas-el-coctel-que-mantiene-en-tension-al-mercado-y-que-amenaza-con-golpear-a-la-argentina/",
-      "fecha": "2027-01-01T04:19:08.000Z"
+      "medio": "El Cronista",
+      "titulo": "Los Cedears ganadores de 2026: qué acciones subieron hasta 765% en dólares y superaron al S&P 500",
+      "url": "https://www.cronista.com/finanzas-mercados/los-tapados-de-wall-street-en-2026-los-cedears-que-volaron-casi-700-y-le-ganaron-al-sp-500/",
+      "fecha": "2027-01-01T14:05:18.000Z"
      }
     ]
    }
